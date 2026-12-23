@@ -1,0 +1,42 @@
+---
+title: "35 Décision par IA"
+sidebar_position: 36
+---
+Catégorie : Extension
+
+![Interface de configuration de la décision IA (texte de l'écran et options candidates)](/img/1.3/MacroCMD/AiDecision.png)
+
+« Extension → Décision IA » sélectionne une option parmi les choix suggérés en fonction de la question, puis écrit la valeur associée dans la « Variable de résultat ». Après avoir renseigné l'URL API, la clé API et le modèle dans les paramètres IA, l'instruction peut lancer la requête. La version publiée affiche un message demandant de compléter les configurations manquantes avant l'ouverture de l'éditeur.
+
+Pendant l'exécution, la date du système local est fournie. « Seule la question » sert à juger directement ; « Fenêtre active » fournit en plus le titre de la fenêtre actuelle et d'autres informations sur le processus.
+
+- « Texte de l'écran » et « Texte de la fenêtre » subissent d'abord une reconnaissance optique de caractères (OCR) locale, puis le texte reconnu est soumis à l'IA.
+- « Contenu de l'écran » et « Contenu de la fenêtre » envoient directement une capture d'image de la zone sélectionnée à l'IA, nécessitant un modèle capable de traiter les images.
+- Sous la question à juger, vous pouvez indiquer les coordonnées de début et de fin. Cliquez sur les étiquettes de coordonnées à gauche pour prévisualiser et ajuster le cadre, ou utilisez le bouton de sélection dans la barre de titre à droite pour redéfinir la zone. Le mode fenêtre nécessite la configuration de la « Liaison de fenêtre » ; les coordonnées sont calculées par rapport au coin supérieur gauche de la zone client de la fenêtre cible.
+
+Ajoutez des options en cliquant sur le bouton plus situé sous la zone de candidats ; la liste est défilante. Remplissez « Nom de l'option » et « Valeur enregistrée » sur chaque ligne. Si la valeur enregistrée est laissée vide, la variable de résultat utilise le nom de l'option. Vous pouvez configurer « Autres » en option par défaut. Si le modèle retourne un numéro invalide, l'exécution est considérée comme échouée.
+
+Par exemple, remplissez la question « Quel jour est aujourd'hui ? », définissez les valeurs de sauvegarde pour « Lundi », « Mardi », « Autres » respectivement sur `1`, `2`, `3`, et utilisez la valeur par défaut `AiRes` pour la variable de résultat.
+
+Le délai d'attente dans le schéma est une valeur d'exemple. Le jugement IA attend par défaut jusqu'à 60000 ms par requête ; vous pouvez définir un délai de 1 à 3600000 ms. Vous pouvez configurer le traitement de délai d'expiration et la variable d'état de délai d'expiration : par défaut, la tentative de rééchec est de 1 fois et l'état de délai d'expiration final est écrit dans `OverState` (délai d'expiration = `1`, pas de délai d'expiration = `0`). Lorsque le traitement de délai d'expiration est défini sur « Ignorer », la variable de résultat est effacée et la macro continue son exécution.
+
+### 🧾 Format de l'instruction
+
+- Écrivez `AI判断序号` ou `AI判断序号_备注` dans la macro, par exemple `AI判断1_识别当前界面`.
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "AI判断",
+  "config": {
+    "Source": "仅问题",
+    "Question": "3大于2吗？",
+    "Options": "是|yes\n否|no",
+    "ResultVar": "Decision"
+  }
+}
+```
+
+Chaque ligne contient une étiquette Options|Valeur de retour, au moins deux lignes. La source visuelle nécessite un modèle visuel ; l'échec n'est pas égal à « Non ». Basé uniquement sur le texte fixe ou la question fourni par l'utilisateur, Source = « Seule la question » ; si aucun texte fixe n'est présent, ne sélectionnez pas le texte de l'écran.
+
+---

@@ -1,0 +1,45 @@
+---
+title: "23 Prozessverwaltung"
+sidebar_position: 24
+---
+Kategorie: Prozess/Fenster
+
+UI-Makros und neu erstellte Befehle verwenden den Namen des «Prozesses». Die alten «Prozessverwaltung»-Befehle und -Konfigurationen bleiben kompatibel. Wenn das Feld «Hinweis» leer ist, werden es basierend auf der Aktion, der Match-Methoden und dem Ziel automatisch generiert, z. B. `检测进程（进程名）：notepad.exe`.
+
+Prozesse über den Windows-Prozessnamen oder PID abfragen und beenden; unterstützt auch Hintergrundprogramme ohne Fenster.
+
+- **Prozess prüfen**: Gibt `1` zurück, wenn ein Match gefunden wird, sonst `0`.
+- **Prozessinformationen**: Liest den Prozessnamen, die PID und den Programmverlaufpfad eines übereinstimmenden Prozesses ab; die Standardvariablennamen sind `Name`, `PID` und `Path`. Es können auch Informationen über die Existenz, den Status, die Startzeit, die Laufzeit, die CPU-/GPU-Auslastung und die Berechtigungsstufe gespeichert werden. Bei der Suche nach Prozessnamen oder Regularausdrücken wird der erste oder letzte Prozess nach aufsteigender PID-Nummer ausgewählt. Bei der Bindung an Fenster wird die Reihenfolge der Fenstermatchs beibehalten; ein Prozess wird nur einmal gezählt.
+- **Prozesse auflisten**: Speichert alle übereinstimmenden PIDs im Ergebnisarray; keine PID-Match-Methoden verfügbar. Bei der Suche nach Prozessnamen wird bei leerem Ziel der gesamte Prozessauflist.
+- **Prozess beenden**: Keine Ergebnisvariablen oder Option zum Beenden aller Prozesse verfügbar. Bei mehreren übereinstimmenden Prozessen muss die PID angegeben werden.
+- **Regularausdruck-Match**: Matcht den Prozessnamen (inkl. Erweiterung), z. B. `i)^notepad\.exe$`, ignoriert aber den Programmverlaufpfad.
+- **Vollständiger Pfad**: Geben Sie den vollständigen Pfad zur ausführbaren Datei ein. Groß- und Kleinschreibung wird ignoriert, um Prozesse mit demselben Namen in anderen Verzeichnissen auszuschließen. `{变量}` werden unterstützt. Wenn das Ziel leer ist, wird eine Eingabeanweisung angezeigt.
+
+Bei der Suche nach Prozessnamen geben Sie den vollständigen Dateinamen ein; die Suche ist groß- und kleinschreibungssensitiv. Für die reguläre Suche wird der Prozessdateiname verwendet; standardmäßig ist die Suche groß- und kleinschreibungssensitiv, kann aber mit `i)` groß- und kleinschreibungsunempfindlich gemacht werden, z. B. `i)^notepad\.exe$`. Das Ziel unterstützt `{变量}`; im regulären Modus kann eine Variable den vollständigen Ausdruck speichern. Bei der Erstellung eines neuen Befehls wird `notepad.exe` als Ziel und `Res` als Ergebnisvariable vorgefüllt.
+
+Bei der Auswahl von «Fensterbindung» können Sie die Fensterbindung des aktuellen Fensters, der Makro-Einstellungen oder eines Moduls auswählen, oder Sie können mit dem Bearbeiten-Button ein Fenster festlegen. Bei anderen Modusarten kann das Ziel im Dropdown-Menü manuell eingegeben oder ein Prozess oder eine Variable ausgewählt werden. Bei der Suche nach Prozessnamen oder PID führen Sie den Mauszeiger über das Ziel-Fenster und drücken F1, oder klicken Sie auf die Fensterauswahl-Button in der Titelleiste und wählen Sie das Ziel-Fenster aus, um den Prozessnamen oder die PID einzufügen.
+
+«Existiert» gibt `1` oder `0` zurück. Wenn ein Prozess nicht existiert oder bestimmte Daten nicht abgefragt werden können, sind die entsprechenden anderen Ergebnisse leer. Der Status kann als «Normal», «Keine Antwort», «Blockiert», «Laden» oder «Hängenbleiben» zurückgegeben werden. Blockiert wird basierend auf der lesbaren Thread-Warte-Liste bestimmt; Laden bedeutet, dass Windows weiterhin darauf wartet, dass das GUI-Programm in den initialen Eingabe-Freizustand übergeht.
+
+Die Startzeit wird als lokale Zeit verwendet, Format `yyyy-MM-dd HH:mm:ss`. Die Laufzeit wird in Sekunden angegeben. Die CPU-Auslastung wird basierend auf der Gesamtkapazität aller logischen Prozessoren berechnet, die GPU-Auslastung bezieht sich auf den am meisten ausgelasteten Engine dieses Prozesses. Die Berechtigungsstufe liest die Integritätsstufe des Windows-Access-Tokens ab. Beim Speichern in eine Makro werden nur zusätzliche Metriken abgefragt, für die Ergebnisvariablen konfiguriert sind.
+
+Klicken Sie auf den Ausführen-Button in der rechten oberen Ecke des Titelleinstabs, um eine Testlauf durchzuführen und die Ergebnisse anzuzeigen. Eine Bestätigung wird angezeigt, bevor der Testlauf beendet wird.
+
+### 🧾 Befehlsformat
+
+`进程序号[_备注]`, z. B. `进程1_读取记事本信息`; die alte `进程管理序号` bleibt für die Kompatibilität erhalten.
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "进程管理",
+  "config": {
+    "Action": "列出进程",
+    "ResultArray": "Processes"
+  }
+}
+```
+
+Das zurückgegebene Array für die Auflistung von Prozessen ist ResultArray; ein Prozess kann nur beendet werden, wenn ein klares Ziel vorliegt.
+
+---

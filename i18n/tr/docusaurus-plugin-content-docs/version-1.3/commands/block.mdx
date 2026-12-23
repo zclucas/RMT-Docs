@@ -1,0 +1,33 @@
+---
+title: "40 Bölüm"
+sidebar_position: 41
+---
+Sınıflandırma: Diğer
+
+Bölümler iç komutları orijinal sırayla çalıştırır. Not, açıklama ve renk ayarlanabilir; bölümler içine gömülebilir. Katlama sadece görüntüyü etkiler; bölümün tamamının çalıştırılmasını durdurmak için "Komut Atla" kullanın.
+
+Bölümler doğrudan komut içerir. Bölümün ilk satırına sağ tıklayarak komut ekleyebilir veya yapıştırabilirsiniz. İlk satırın üstüne sürükleyerek bölümden önce, alt kısmına sürükleyerek bölüme içine yerleştirebilirsiniz.
+
+Yeni oluşturulurken veya paketlenirken komşu bölümlere göre otomatik renk seçilir. Bölümün ilk satırına çift tıklayarak notu ve açıklamayı düzenleyebilir ve 12 renkten yeniden seçebilirsiniz.
+
+Mantık ağacında aynı seviyedeki ardışık komutları seçin ve sağ tıklayarak "Bölüm Olarak Paketle" seçeneğini seçin. Atlanmış tekli boş olmayan bölümlerin ilk satırına sağ tıklayıp "Bölüm Kaldır" seçeneğini seçin; iç komutlar orijinal sırayla üst seviyeye geri döner.
+
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "区块注释",
+  "config": {},
+  "options": {
+    "title": "说明区块",
+    "body_commands": [
+      {
+        "type": "interval",
+        "ms": 50
+      }
+    ]
+  }
+}
+```
+
+body_commands, bölümden sırayla çalıştırılan komut dizisidir. Eski ayarlarla uyumluluk için MCP örneğinde "Bölüm Yorumu" tipi adı korunmuştur.

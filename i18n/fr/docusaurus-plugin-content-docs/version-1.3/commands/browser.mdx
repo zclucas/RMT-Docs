@@ -1,0 +1,81 @@
+---
+title: "33 Navigateur"
+sidebar_position: 34
+---
+Catégorie : Extension
+
+Les commandes de navigateur sont divisées en sept groupes : page, informations d'élément, interaction d'élément, modification de la valeur d'élément, simulation clavier/souris, condition d'attente, outils de page. Les noms d'opération ci-dessous correspondent à ceux de l'éditeur actuel ; les formats des anciennes pages, saisie, effacement, cocher, capture d'écran, etc., sont utilisés uniquement pour la compatibilité avec les macros existantes.
+
+### ⚙️ Ouvrir un site web et CDP
+
+« Site web → Ouvrir un site web » permet de sélectionner le navigateur détecté, le navigateur par défaut ou un chemin personnalisé, puis de saisir l'URL. Le mode d'ouverture est par défaut, dans une nouvelle fenêtre ou en mode privé. **CDP par défaut est décoché** : en mode décoché, le navigateur s'ouvre comme un navigateur normal ; en mode coché, il s'ouvre ou réutilise une session CDP indépendante de RMT, destinée aux commandes telles que les éléments, la souris/clavier et les outils de page. CDP est le protocole de débogage du navigateur ; l'état de connexion d'une session indépendante peut différer du navigateur quotidien.
+
+Les étapes nécessitant CDP ne s'appliquent que aux navigateurs ouverts via cette commande avec CDP coché ; elles n'autorisent ni ne prennent le contrôle des fenêtres normales. Le message CDP de l'éditeur peut être cliqué pour afficher les explications. Les paramètres URL et texte peuvent utiliser `{变量}` ; les chemins personnalisés doivent pointer vers le programme du navigateur.
+
+### 🧩 Site web
+
+- **Ouvrir un site web** : saisir le navigateur, l'URL, le mode d'ouverture et la configuration CDP ; un navigateur personnalisé nécessite le chemin du programme.
+- **Informations de l'onglet** : sélectionner la source, sauvegarder l'ID de l'onglet, l'URL, le titre ou l'état de chargement ; si non rempli, la sortie est ignorée. Pour Chrome et Edge normaux, l'URL et le titre peuvent être lus directement ; l'ID de l'onglet, l'état de chargement et la correspondance d'éléments nécessitent CDP.
+- **Onglet actuel** : sélectionner rafraîchir, reculer, avancer, fermer ou effacer le cache ; l'effacement du cache nécessite CDP.
+- **Changer d'onglet** : Sélectionner la cible en fonction de l'ID de l'onglet, de l'URL, du titre, de la régularité d'expression de l'URL, de la régularité d'expression du titre ou de la correspondance d'éléments.
+- **Fermer l'onglet** : En plus des méthodes de correspondance ci-dessus, il est également possible de sélectionner l'onglet actuel ; la méthode de fermeture consiste à correspondre à l'onglet ou non à l'onglet. La fermeture de l'onglet actuel peut être effectuée via les opérations de navigateur standard, tandis que les autres localisations nécessitent une session disponible.
+
+Il n'est plus nécessaire d'utiliser les anciens « numéros de pagination » ou d'insérer individuellement « obtenir l'ID de la pagination actuelle » ; lorsque l'ID doit être réutilisé, sauvegarder l'« information de l'onglet » dans une variable, puis la faire référence dans les valeurs de correspondance ultérieures.
+
+### 📋 Informations sur l'élément
+
+- **Informations sur l'élément** : Localiser en fonction du CSS/XPath, sauvegarder l'existence de `Res`, la valeur de l'élément `ElValue` et la référence de l'élément `TargetEl` ; l'ID de l'onglet, l'état de l'élément et le HTML sont des sorties optionnelles. L'état de l'élément est un JSON contenant `exists`, `visible`, `enabled` ; la valeur est lue en fonction du type d'élément sous forme de texte, d'état de cocher, de numéro d'option ou de proportion.
+- **Position/Dimensions des éléments** : Sauvegarde les coordonnées X/Y de l'axe central de l'élément, ainsi que les coordonnées X/Y de la fenêtre, la largeur et la hauteur. Les variables par défaut sont `ElX`, `ElY`, `PageX`, `PageY`, `ElWidth`, `ElHeight`. Les coordonnées de la fenêtre sont basées sur le coin supérieur gauche de la zone client du navigateur, en pixels physiques, et nécessitent une fenêtre de navigateur visible. Laissez vide pour ne pas sauvegarder.
+
+Lors du choix d'une variable de référence d'élément dans la liste déroulante, le type de sélecteur est automatiquement défini sur le CSS/XPath source et verrouillé ; si vous utilisez un sélecteur direct, cela devient à nouveau optionnel. Lors de la sélection, cliquez sur l'élément mis en surbrillance pour confirmer, ou appuyez sur Échap pour annuler.
+
+### 🖱️ Interaction avec les éléments et modification de leurs valeurs
+
+Les types d'interaction **élément** sont le clic gauche simple, double clic, clic gauche long, clic droit simple, double clic, clic droit long, ainsi que la mise en surbrillance, le focus et le défilement vers la cible. Seuls les clics longs affichent une durée, par défaut `500` ms, avec support de `{变量}`. Ce groupe localise les onglets via l'élément unique correspondant, sans afficher l'onglet cible, les variables de résultat ou le module de délai.
+
+**Modifier la valeur d'un élément** : la saisie est automatiquement déterminée par l'élément. Le texte peut s'étendre sur plusieurs lignes et supporte la construction de texte ; laisser vide pour effacer. L'état utilise `0/1`. Les listes déroulantes utilisent les numéros d'option commençant par `1`. Les contrôles de plage utilisent le rapport `0～1`. Les boîtes de saisie de valeur contiennent la valeur réelle. L'état d'expansion est par défaut `1`. Après sélection, l'explication de l'élément s'affiche ; le choix du type de valeur n'est affiché que lorsque le type ne peut pas être déterminé. Lors de l'exécution, une nouvelle vérification est effectuée, sans répertorier séparément le contenu d'entrée ancien, les paramètres d'option, le résultat ou les paramètres de délai.
+
+### ⌨️ Simulation clavier/souris
+
+- **Glisser-déplacer la souris** : le point de départ est fixe via la correspondance d'élément ; le point d'arrivée peut être un déplacement relatif, un déplacement absolu - écran, un déplacement absolu - fenêtre ou une correspondance d'élément. Le décalage relatif est basé sur le centre de l'élément de départ, les coordonnées d'écran sont basées sur l'écran, et les coordonnées de fenêtre sont basées sur la zone client du navigateur. Le type de bouton de sélection du bouton gauche / droit / milieu.
+- **Roue de la souris** : d'abord localiser via l'onglet actuel, l'ID, l'URL, le titre, l'expression régulière ou la correspondance d'élément. Sans correspondance d'élément, spécifier la position de défilement avec les coordonnées X/Y de la zone client du navigateur, puis saisir le décalage horizontal et vertical de défilement.
+- **Clic de bouton / Appui sur bouton / Relâchement de bouton** : après correspondance de la cible, effectuer l'opération sur le bouton sélectionné ou la combinaison de touches ; le sélecteur de bouton peut sélectionner directement une touche. « Clic » affiche le temps de clic, par défaut `100` millisecondes, appuyer d'abord dans l'ordre, puis relâcher dans l'ordre inverse ; l'appui et le relâchement peuvent être configurés étape par étape.
+
+Les coordonnées, les décalages et la durée supportent des variables. Lors de la correspondance d'éléments, les coordonnées de positionnement à remplir sont masquées ; pour la positionnement des touches sans correspondance d'éléments, les coordonnées de fenêtre sont utilisées. Le bouton « Prendre les coordonnées de la barre de titre » (F1) peut capturer les coordonnées selon le formulaire actuel ; les fenêtres ordinaires non supportées afficheront une demande CDP. Le point de départ du survol par glisser-déplacement est fixe, la coordonnée de fin peut être ajustée par glisser-déplacement, et la coordonnée de fin de l'élément est uniquement pour le survol.
+
+### ⏳ Conditions d'attente
+
+Sélectionner l'onglet contenant l'élément correspondant à la correspondance CSS/XPath. Options disponibles : apparition, disparition, visible, invisible, utilisable, désactivé, changement de valeur, valeur satisfaisant une condition, valeur ne satisfaisant pas une condition. Une erreur est affichée si plusieurs onglets correspondent ; le changement de valeur est basé sur l'exécution de la ligne actuelle. Les conditions de valeur multi-lignes peuvent être ajoutées ou supprimées, combinées selon « ET / OU », et la valeur actuelle utilise `{运行时元素值}`.
+
+L'attente utilise le module de délai général par défaut, avec une durée de `5000` ms, un nombre de réessayage de 1 et une variable d'état `OverState` ; en cas de délai final, écrire `1`, en cas de succès écrire `0`. Seules les opérations du module d'attente réellement affichées dans le formulaire utilisent cette configuration ; la lecture et l'interaction d'éléments ordinaires ne réessaient pas automatiquement en fonction des paramètres d'attente.
+
+### 🛠️ Outils de page
+
+JS, Cookie et Storage sont localisés par des méthodes de correspondance explicites, supportant l'onglet actuel, l'ID, l'URL, le titre, la régularité et la correspondance d'éléments.
+
+- **JS** : Saisir le script JS, avec la variable de résultat par défaut `JSResult` ; si aucun retour n'est fourni, une chaîne vide est sauvegardée.
+- **Cookie** : Le comportement peut être Lire, Lire tout, Définir, Définir tout ou Effacer. Pour une utilisation unique, utilisez le champ et la valeur ; vous pouvez configurer le domaine et le chemin. Lire tout retourne un tableau JSON des cookies disponibles sur la page actuelle. Effacer agit sur les cookies de la session du navigateur actuel.
+- **Storage** : Il fournit également cinq comportements ; sélectionnez d'abord Local ou Session. Lire tout retourne un objet JSON clé-valeur. Local conserve les données de manière permanente par site et les partage entre onglets du même domaine ; Session conserve les données par site et par onglet, et sont généralement supprimées lorsque l'onglet est fermé.
+
+Seules Lire et Lire tout affichent des variables de résultat, par défaut respectivement `CookieResult` et `StorageResult` ; Définir / Définir tout / Effacer n'affichent pas de résultat. La configuration par lots conserve les autres éléments non fournis, et supporte l'entrée directe de JSON ou la référence à une variable de résultat de lecture.
+
+Exemple Cookie : `[{"name":"theme","value":"dark","path":"/"}]` ; Exemple Storage : `{"theme":"dark","language":"zh"}`, la valeur doit être du texte. L'entrée de `{CookieResult}` ou `{StorageResult}` permet de réutiliser les résultats de Lire tout.
+
+### 🧾 Format de l'instruction
+
+`浏览器序号[_备注]`, par exemple `浏览器1_打开工作网页`. Procédure recommandée : Ouvrir l'URL et cocher CDP → Attendre que l'élément soit disponible → Modifier la valeur de l'élément / Interagir avec l'élément → Lire les résultats des informations de l'élément.
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "浏览器",
+  "config": {
+    "ActionType": "打开网址",
+    "Url": "https://example.com"
+  }
+}
+```
+
+Dépend du pont navigateur réel ; les Selecteurs doivent provenir de la localisation réelle d'une page existante.
+
+---

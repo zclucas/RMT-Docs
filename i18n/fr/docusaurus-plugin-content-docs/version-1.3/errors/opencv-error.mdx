@@ -1,0 +1,19 @@
+---
+title: "Échec de la capture ou de la recherche d'image (OpenCV)"
+sidebar_position: 8
+---
+Une erreur d'OpenCV, un échec du chargement de la DLL ou l'absence d'images dans `Images\TempShot` après l'exécution d'une commande de capture ou lors d'une recherche d'image.
+
+**Cause :**
+- Extraction incomplète ou suppression par un antivirus du dossier `Plugins/OpenCV`.
+- Incompatibilité entre la version bêta (numéro de version contenant F) et les ressources officielles.
+- Confusion entre l'échec de la capture et la nécessité de modifier la « Méthode de capture d'image » dans les paramètres (la capture ne passe pas par cette option).
+
+**Solution**
+- Paramètres → Vérification des fichiers, complétez le plugin OpenCV.
+- Téléchargez à nouveau le package complet depuis la version GitHub/GitCode.
+- Pour la capture, consultez `Setting\<当前方案>\Images\TempShot` ; si le dossier d'installation n'a pas les permissions, consultez le dossier temporaire utilisateur `RMT_TempShot`.
+- Ne modifiez que dans les paramètres les périphériques Microsoft / RMT / SC si les captures d'écran via raccourci clavier ou la commande « Capture d'écran » de RMT échouent.
+
+---
+- Pour toute autre question, veuillez rejoindre le groupe d'échange des utilisateurs ou soumettre une issue sur GitHub pour obtenir une aide supplémentaire.

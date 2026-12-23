@@ -1,0 +1,69 @@
+---
+title: "4 Mouse"
+sidebar_position: 5
+---
+Categoria: Tastiera e mouse / Manette
+
+![Interfaccia di configurazione del mouse](/img/1.3/MacroCMD/MovePro.png)
+
+### 📌 Funzionalità
+Muove il mouse in base alle coordinate e, una volta raggiunto il punto, può cliccare, doppio clic o trascinare con il tasto sinistro premuto. Supporta coordinate variabili, riferimento alle finestre e traiettorie realistiche.
+
+L'antico "Mouse in background" è stato integrato nel comando mouse; selezionare l'operazione in background tramite l'interfaccia corrente. L'ingresso per "Spostamento incrementale" è stato nascosto; le configurazioni precedenti continuano a funzionare con lo spostamento relativo e il numero di volte, senza necessità di creare nuovi comandi vecchi.
+
+### 🧩 Descrizione dei tipi
+
+| Riferimento coordinate | Metodo di posizionamento |
+| --- | --- |
+| **Riferimento schermo** | Durante lo spostamento assoluto, il posizionamento avviene in base alle coordinate dello schermo; durante lo spostamento relativo, il punto di partenza è la posizione attuale del cursore. |
+| **Riferimento finestra** | Il punto target viene calcolato sommando lo spostamento all'angolo superiore sinistro della finestra selezionata, utilizzando lo spostamento assoluto. |
+
+### ⚙️ Parametri di configurazione
+1. **Tipo di operazione**: Schermo, finestra in primo piano o finestra in background. Per le operazioni su finestre è necessario specificare la finestra target; la nuova versione predefinisce il rilevamento nella zona cliente, mentre il vecchio riferimento finestra mantiene l'angolo superiore esterno come origine.
+2. **Coordinate X / Y**: inserisci un valore o una variabile; il significato è determinato dalla base di coordinate, dal metodo di movimento e dall'azione del mouse. In caso di trascinamento assoluto viene visualizzato come "Punto di partenza".
+3. **Punto di fine**: viene visualizzato solo nel trascinamento "A a B" del movimento assoluto; supporta valori e variabili. Per il trascinamento normale ("Drag") è sufficiente inserire il punto di destinazione o l'offset.
+4. **Metodo di movimento**: movimento assoluto o relativo; sotto la base della finestra viene utilizzato sempre il movimento assoluto.
+5. **Oggetto del mouse e azione**: seleziona prima il tasto sinistro, destro, centrale, la rotellina o il cursore, poi l'azione (clic, premere, rilasciare, scorrere, muovere o trascinare); per il clic puoi impostare il numero di ripeterlo, il tempo e l'intervallo.
+   - **Trascinamento**: tieni premuto il tasto sinistro dalla posizione attuale del cursore, trascina fino al punto di destinazione o trascina secondo l'offset X / Y, poi rilascia.
+   - **Trascinamento da A a B**: sposta il cursore al punto di partenza, poi tieni premuto il tasto sinistro e trascina fino al punto di fine.
+6. **Velocità di movimento**: 0～100; maggiore è il valore, più veloce è il movimento, 100 indica un arrivo istantaneo.
+7. **Traiettoria realistica**: quando attivato, si muove seguendo una traiettoria più simile a quella di una mano umana.
+8. **Note**: aiuta a identificare l'istruzione senza modificare il comportamento di esecuzione.
+
+### 💡 Note importanti
+- Le operazioni di movimento sullo schermo e sulla finestra in primo piano spostano il cursore reale; le operazioni in secondo piano vengono eseguite selezionando "Finestra in secondo piano" nell'editor del mouse unificato e tramite messaggi di finestra, senza spostare il cursore reale.
+- Lo spostamento, il clic e il trascinamento (premesa e rilascio) seguono il tipo di chiave impostato nella macro; sono supportati metodi di invio come Standard, AHI o VIIPER.
+- Quando l'opzione "Traiettoria realistica" è abilitata, l'azione del mouse è bloccata su "Spostamento" e le impostazioni per "Metodo di spostamento" e "Azione del mouse" non sono più modificabili; disabilitandola si ripristina la possibilità di scelta. Sotto il tipo di chiave AHI, lo spostamento con traiettoria standard non utilizza la traiettoria realistica.
+- Le coordinate sono influenzate dal valore di fluttuazione impostato; se non viene trovato la finestra di riferimento o la coordinate appartengono a una variabile con valore non ancora acquisito, questa istruzione non viene eseguita.
+- Al termine del trascinamento il tasto sinistro viene rilasciato automaticamente; in caso di errore o interruzione durante l'operazione, il tasto viene rilasciato per evitare che rimanga premuto.
+- In modalità AHI e VIIPER, dopo lo spostamento relativo viene inserita una breve pausa prima del clic.
+- La compatibilità con la versione precedente "Spostamento Pro" e la configurazione dello spostamento incrementale è mantenuta; l'accesso allo spostamento incrementale è stato nascosto e, dopo l'editing, viene fuso con lo spostamento relativo e il conteggio; l'interfaccia corrente non richiede più la configurazione di diversi set di coordinate in base alle specifiche dello schermo.
+
+### ⌨️ Scorciatoie da tastiera
+- **F1**: Prende le coordinate attuali del mouse. In caso di spostamento relativo, il valore già inserito viene convertito in un offset; durante il trascinamento, si focalizza prima sulla casella di coordinate iniziale o finale per poi acquisire il punto corrispondente.
+- **Pulsante Anteprima Intestazione**: Alterna l'anteprima del comando, mostrando sul schermo in modo continuo frecce di percorso con il tema di colore; si disattiva cliccando nuovamente o chiudendo l'editor. Il trascinamento inizia dalla posizione del cursore quando il pulsante è acceso, mostrando il punto di partenza fino a quello di fine; l'origine della finestra si allinea all'angolo in alto a sinistra della finestra di destinazione. Le coordinate variabili non possono essere anticipate, mostrerà un avviso per sostituire prima con valori numerici; se la finestra di destinazione non viene trovata sotto l'origine della finestra, verrà mostrato un avviso. L'anteprima disegna solo linee, non muoverà realmente il mouse.
+
+### 🧾 Formato comando
+- I parametri vengono salvati nella configurazione, il numero di serie viene scritto nel macro.
+- Formato: `鼠标序号` o `鼠标序号_备注`
+- Esempio: `鼠标1`, `鼠标1_点按钮`
+- I vecchi nomi `移动Pro序号`, `鼠标移动Pro序号` sono ancora riconosciuti ed eseguibili, si consiglia di usare i nuovi nomi.
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "鼠标",
+  "config": {
+    "ActionType": "移动后单击",
+    "MouseObject": "左键",
+    "PosVarX": "200",
+    "PosVarY": "300",
+    "MouseMoveMode": "绝对移动",
+    "RefMode": "屏幕"
+  }
+}
+```
+
+ActionType è un sotto-azione del mouse, kind è mouse; OperationType seleziona Schermo, Finestra in primo piano o Finestra in secondo piano, WindowOrigin determina l'origine delle coordinate della finestra, le configurazioni vecchie mantengono il significato del bordo esterno.
+
+---

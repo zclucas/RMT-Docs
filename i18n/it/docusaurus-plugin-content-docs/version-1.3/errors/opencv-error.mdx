@@ -1,0 +1,19 @@
+---
+title: "Cattura immagine / ricerca immagine fallita (OpenCV)"
+sidebar_position: 8
+---
+Le istruzioni per catturare immagini o la ricerca di immagini riportano che OpenCV non è disponibile, il caricamento del DLL è fallito, o non ci sono immagini nel folder `Images\TempShot` dopo la cattura.
+
+**Causa:**
+- Non è stato completato lo smistamento dell'archivio o un antivirus ha eliminato `Plugins/OpenCV`.
+- La versione beta (con numero di versione che include "F") non corrisponde alle risorse ufficiali.
+- Si è confuso il fallimento della funzione «Cattura immagini» con la necessità di modificare l'impostazione «Metodo di cattura immagini» (la funzione di cattura non utilizza questa impostazione).
+
+**Soluzione**
+- Impostazioni → Verifica file, completamento del plugin OpenCV.
+- Scaricare e reinstallare l'archivio completo da GitHub / GitCode.
+- Per la cattura delle immagini, controllare `Setting\<当前方案>\Images\TempShot`; se non sono impostate le autorizzazioni per la directory di installazione, controllare la directory temporanea dell'utente `RMT_TempShot`.
+- Effettuare una cattura di schermo tramite la scorciatoia da tastiera dello strumento o tramite l'istruzione RMT «Cattura schermo»; solo in caso di errore si deve cambiare Microsoft / RMT / SC nelle impostazioni.
+
+---
+- Per ulteriori assistenza, rivolgetevi al gruppo di discussione degli utenti o inviate una richiesta su GitHub.

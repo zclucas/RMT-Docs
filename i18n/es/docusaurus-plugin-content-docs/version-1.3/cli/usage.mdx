@@ -1,0 +1,26 @@
+---
+title: "📌 Instrucciones de uso"
+sidebar_position: 2
+---
+Abra RMT normalmente una vez. El software escribirá la ruta del programa en la variable de entorno `rmt` y añadirá el comando `rmt` al PATH del usuario actual. Posteriormente, **reabra el terminal**; desde cualquier directorio podrás introducir comandos directamente.
+
+| Proyecto | Descripción |
+|------|------|
+| 🔤 **Variable de entorno `rmt`** | La versión compilada apunta al exe; la versión de código fuente apunta al `rmt.cmd` del usuario actual, que llama a AutoHotkey. |
+| 🖥️ **Comando `rmt`** | Úsalo directamente en la terminal recién abierta; no es necesario entrar en el directorio del software primero. |
+| 🔢 **Ubicación `m-n`** | `m` es el número de la pestaña y `n` el de la macro en esa pestaña. Ambos empiezan en **1**. No cuente los títulos de los módulos. Compruebe los números al cambiar el orden. Por ejemplo, `1-2` selecciona la segunda macro de la primera pestaña. |
+| ✅ **Código de salida `0`** | Ejecución exitosa. Los resultados de los comandos de consulta se escriben en la salida estándar. |
+| ❌ **Código de salida `1`** | Parámetros incorrectos, o no existen la pestaña, el macro, la variable o el array. La causa se escribe en la salida estándar. |
+| ⏱️ **Código de salida `2`** | Tiempo de espera agotado al iniciar la instancia persistente (máximo 120 segundos), inicio fallido, o tiempo de espera agotado para el resultado del comando (15 segundos). Después del tiempo límite, el comando aún podría ejecutarse; antes de volver a intentar, verifica primero el estado. |
+
+> Cuando RMT ya está abierto, el comando se entrega a la instancia actual para ejecución sin cerrar los macros que están en ejecución. Cuando RMT no está abierto, el comando levantará primero el software y luego ejecutará.
+
+> Al ejecutar con privilegios de administrador, las variables con el mismo nombre también se escribirán en las variables de entorno del sistema y se actualizará la entrada de comandos del sistema.
+
+Cada llamada ejecuta un comando. Si el valor contiene espacios, agrúpalo entre comillas dobles. Las opciones de inicio `-min`, `-admin` y `-elevated` se analizarán por separado para evitar pasar estas cadenas completas como parámetros independientes a `-set` o `-get`.
+
+```bat
+rmt -set 标题 "第一行 内容"
+```
+
+---

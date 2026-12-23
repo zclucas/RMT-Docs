@@ -1,0 +1,89 @@
+---
+title: "32 Excel"
+sidebar_position: 33
+---
+Category: Extension
+
+![Excel Configuration Interface](/img/1.3/MacroCMD/Excel.png)
+
+### 📌 Function
+Read, write, or mark an Excel workbook, supporting cells, rows, columns, and specified ranges. Shares underlying read/write capabilities with "File Management" but uses a separate Excel parameter interface.
+
+### 🧩 Type Descriptions
+
+| Operation Mode | Worksheet Behavior |
+| --- | --- |
+| **Read Cell** | Read a specified cell and save it to a variable. |
+| **Read Specified Row / Specified Column** | Read from the starting cell along a row or column and save to an array; stop when encountering consecutive spaces meeting the stop condition. |
+| **Read Specified Range-Row / Specified Range-Column** | Read a rectangular area based on start/end row and column, and organize the results according to the selected row or column direction. |
+| **Write Cell** | Write content to a specified cell. |
+| **Auto-Increment Row Number / Auto-Increment Column Number** | From a specified cell, search downward or rightward for a space to write. |
+| **Write Specified Range-Row / Write Specified Range-Column** | Write arrays into a region row-wise or column-wise; a one-dimensional array can be written as a single row or column. |
+| **Target Marker** | Evaluate each cell in the specified region sequentially, changing the color of cells or entire rows that meet or do not meet the conditions. |
+
+### ⚙️ Configuration Parameters
+1. **File Path**: Existing `.xlsx` or `.xls` workbooks; support path construction using `{变量名}`.
+2. **Sheet Name or Index**: Enter the worksheet name or an index starting from 1, or select a variable from the dropdown.
+3. **Row and Column Numbers**: When specifying rows, start from the specified column number; when specifying columns, start from the specified row number. Row numbers range from 1 to 1,048,576; column numbers range from 1 to 16,384; variables can be used. When reading a region, fill in the starting and ending row and column numbers; the end point must not be earlier than the start point. When writing to a region, expand according to the array size specified by `ArrName`.
+4. **Content / Array**: Use content for single-cell writing; use an array for row, column, or region writing.
+5. **Result Variable / Result Array**: Cell reading defaults to saving to variable `Content`; row, column, and region reading defaults to saving to array `ResArr`.
+6. **Remarks**: For easy identification of commands.
+
+### Target Marker
+- The target range starts from the specified row and column positions. Cells check only one cell; when specifying a row, fill in the ending column number; when specifying a column, fill in the ending row number; when specifying a region, fill in two ending positions.
+- Match mode can be set to "Numeric Condition" or "Regular Expression". Numeric conditions compare cell values or formula results, while regular expressions use displayed text. Merged regions fully within the check range are evaluated based on the top-left cell value; merged regions extending outside the range are skipped.
+- Click "+" to add a numeric condition. Comparison values can be entered as numbers or variables selected. "AND" requires all conditions to be true, while "OR" requires only one condition to be true.
+- Mark category can be set to "Matched" or "Unmatched"; the latter inverts the result for the entire group. When "Entire Row" is selected, if any cell in the range meets the chosen category, the background color for all columns in that row will be changed.
+- For example, check B2 to B20, select "Numeric Condition", add "Greater than or equal to 60" and "Less than 90", and set the condition relationship to "AND". Then select "Matched" and "Entire Row" to mark rows in column B with scores of 60 or above and below 90.
+- You can select a color block or enter a #RRGGBB code. After execution, save the workbook; targets that do not match will retain their original background.
+
+### 💡 Special Note
+- The local machine must have an available Excel automation environment. Reading, writing, and target marking are opened via the selected C# DLL or AHK (compatible) according to settings.
+- When multiple macros operate on the same workbook, commands are queued individually. Other macro operations may be inserted between a read command and a subsequent write command. Use "Increment Row Number" or "Increment Column Number" to append records. When writing to the same cell, the last write takes precedence.
+- A specified range can span one row or one column, resulting in a one-dimensional array. If the range spans both rows and columns, a two-dimensional array is generated based on the selected direction. Use "Cell" mode when reading a single cell.
+- Reading returns the text displayed in the cell, including display formats such as dates and currency. For merged cells, the content displayed in the top-left cell is returned.
+- You can directly read from and write to open workbooks. When accessing Excel running with administrator privileges, authorize as prompted by the system.
+
+### 🧾 Command Format
+- Parameters are saved in the configuration. In macros, write `Excel序号` or `Excel序号_备注`.
+- Examples: `Excel1`, `Excel1_读取订单`
+### MCP Generation Example
+
+```json
+{
+  "kind": "Excel",
+  "config": {
+    "FilePath": "C:\\Example\\book.xlsx",
+    "OperType": "读取Excel",
+    "OperMode": "单元格",
+    "NameOrSerial": "Sheet1",
+    "RowVar": 1,
+    "ColVar": 1,
+    "SaveName": "Cell"
+  }
+}
+```
+
+`OperType` options are Read Excel, Write Excel, or Target Mark. Row and column indices start from 1. `NameOrSerial` specifies the worksheet name or index.
+
+To mark cells in B2 to B50 with values below 60 in red, generate commands as follows.
+
+```json
+{
+  "kind": "Excel",
+  "config": {
+    "FilePath": "C:\\Example\\book.xlsx",
+    "OperType": "目标标记",
+    "OperMode": "数值条件",
+    "MarkRange": "指定列",
+    "RowVar": 2,
+    "ColVar": 2,
+    "RowEndVar": 50,
+    "MarkConditions": [{"Op": "小于", "Value": 60}],
+    "MarkScope": "单元格",
+    "MarkColor": "#FF0000"
+  }
+}
+```
+
+---

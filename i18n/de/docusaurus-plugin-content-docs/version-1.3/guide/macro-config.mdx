@@ -1,0 +1,23 @@
+---
+title: "🎯 Makro-Konfiguration"
+sidebar_position: 5
+---
+Wird verwendet, um die Auslöseart und das Ausführungsverhalten einer einzelnen Makro zu definieren:
+
+| Parameter | Beschreibung |
+|------|------|
+| 📝 **Makroname** | Beschreibung des Makros zum besseren Management und Wartung. |
+| ⌨️ **Auslöse-Taste bearbeiten** | Öffnet die Einstellungsoberfläche für die Auslösetaste zur visuellen Konfiguration. |
+| 🖼️ **Auslöse-Taste bearbeiten (Radialmenü / UI-Makro)** | Öffnet die Einstellungsoberfläche für Symbole auf einem Sektor oder einer UI-Button. |
+| ⏰ **Auslöse-Taste bearbeiten (Zeitplan)** | Öffnet die Einstellungsoberfläche für Zeitpläne. |
+| 🎯 **Auslöseart** | Einstellung der Auslösetaste und der Methode für das Makro:<br/>• **Drücken**: Auslösung beim Drücken; wiederholte Auslösung möglich, solange nicht gelöst<br/>• **Lösen**: Auslösung beim Lösen<br/>• **Halten**: Kontinuierliche Auslösung beim Halten; Beendigung beim Lösen<br/>• **Schalter**: Bei erster Auslösung wird gestartet, bei zweiter Auslösung beendet<br/>• **Langdrücken**: Auslösung nach einer bestimmten Dauer beim Halten<br/>• **Doppelklick**: Auslösung nach einem Doppelklick auf die Taste |
+| 🔁 **Anzahl der Wiederholungen** | Einstellung der Anzahl der Wiederholungen des Makros (kann auf „Unendlich" per Dropdown ausgewählt werden). |
+| 🎹 **Makro-Einstellungen · Tastentyp** | • **AHK Send**: Allgemeine Methode, geeignet für Büroanwendungen und die meisten Spiele (mit Administratorrechten können weitere Spiele unterstützt werden)<br/>• **keybd_event**: System-Schnittstellen-Methode, geeignet für ältere Software oder Spiele (Administratorrechte erforderlich)<br/>• **AHI**: Ruft den Interception-Treiber auf, um Tastendrucke zu simulieren (Administratorrechte erforderlich und Interception muss installiert sein)<br/>⚠️ *keybd_event, AHI und VIIPER können als Auslöser für Makros verwendet werden; vermeiden Sie es, sich selbst auszulösen, um einen Todesschleife zu verursachen* |
+| 🔊 **Makro-Einstellungen · Startton** | • **Kein Ton**: Kein Startton abspielen<br/>• **Auslöse-Ton**: Ton abspielen beim Auslösen; bei wiederholtem Auslösen wird der Ton mehrfach abgespielt<br/>• **Erster Ton bei Schleife**: Ton abspielen beim Auslösen; bei wiederholtem Auslösen wird der Ton nicht mehr abgespielt |
+| 🔊 **Makro-Einstellungen · Endton** | • **Kein Ton**: Kein Startton abspielen<br/>• **End-Ton**: Ton abspielen beim Ende der Makro; bei wiederholtem Ende wird der Ton mehrfach abgespielt<br/>• **Schlusston bei Schleife**: Ton abspielen beim Ende; bei Beendigung der Schleife wird der Ton nicht mehr abgespielt |
+| ✏️ **Makro-Befehls-Editor** | Öffnen Sie den Makro-Befehls-Editor und bearbeiten Sie den Makro-Inhalt. |
+| 📋 **Kopieren** | Kopieren Sie den aktuellen Makro-Inhalt und fügen Sie ihn an einer anderen Stelle ein. |
+| 🚫 **Deaktivieren** | Deaktivieren Sie die aktuelle Makro-Konfiguration; sie wird nicht ausgelöst oder ausgeführt. |
+| 🗑️ **Löschen** | Löschen Sie die aktuelle Makro-Konfiguration (nicht wiederherstellbar). |
+
+---

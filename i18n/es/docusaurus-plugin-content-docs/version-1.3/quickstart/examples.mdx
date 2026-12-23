@@ -1,0 +1,227 @@
+---
+title: "Descripción de casos"
+sidebar_position: 3
+---
+### 1️⃣. Disparador de repetición de teclas
+
+**Descripción de la función**: Cuando presiona la tecla de disparo, el software RMT le ayudará a hacer clics rápidos y continuos en las teclas.
+
+**Pasos de operación**:
+
+1. En la pestaña «Macro», en el módulo «Macro de disparo», haga clic en «Añadir macro» y seleccione «Teclado/Ratón» como origen de disparo.
+2. Configure la tecla de disparo: haga clic en el botón `Editar` del editor de teclas de disparo, en la nueva ventana seleccione la tecla de disparo (por ejemplo `F6`) y haga clic en `OK`.
+3. Abra el editor de macros, seleccione «Tecla», marque A. Seleccione la operación de la tecla como «Hacer clic», ingrese 100 milisegundos para la duración del clic, 10 para el número de clics y 200 milisegundos para el intervalo entre cada clic. Confirme secuencialmente las ventanas de edición de teclas y macros.
+![Ilustración de configuración de macro de disparo](/img/1.3/Quickly/KeyMacro.png)
+ ***Diagram: Trigger Macro Editing Interface***
+
+![Final Key Configuration Interface](/img/1.3/Quickly/MultiplyClickSet.png)
+***Diagram: Legacy Key Layout, current field is "Click Count".***
+4. Pulse the `Guardar` button in the bottom-left corner of the main interface.
+
+**Configuration Effect**: When the trigger key `F6` is pressed, the software assists in pressing the `A` key `10` times, with each key press lasting `100ms`, each interval `200ms`, and total command duration `2800ms`.
+
+---
+
+### 2️⃣. Trigger Macro with Key Combinations
+
+**Function Description**: The macro triggers only when a specific set of key combinations is pressed simultaneously.
+
+**Pasos de operación**:
+
+1. En la pestaña «Macro», en el módulo «Macro de disparo», haga clic en «Añadir macro» y seleccione «Teclado/Ratón» como origen de disparo.
+2. Set trigger keys: In the `La clave del truco` editing interface, check the key combinations you want, for example `Ctrl + Alt + A`.
+![Trigger Key Configuration Interface](/img/1.3/Quickly/ComTriggerSet.png)
+***Diagram: Trigger Key Configuration Interface***
+
+3. Set macro commands: In the `宏指令` editing interface → click `Fuera.` in the command options → enter `Contenido del producto` in `RMT` → click `OK` in the output editing interface → click `OK` in the macro command editing interface.
+![Configuración final de la interfaz de teclas](/img/1.3/Quickly/OutputSet.png)
+***Ilustración: Interfaz de configuración de comandos de salida***
+
+4. Pulse the `Guardar` button in the bottom-left corner of the main interface.
+
+**Efecto de la configuración**: Al presionar la tecla de activación `Ctrl + Alt + A`, el software emite automáticamente el texto `RMT`.
+
+---
+
+### 3️⃣. Combinación de teclas de activación
+
+**Descripción de la función**: Presione una tecla para que ejecute automáticamente un conjunto de combinaciones de teclas, por ejemplo, presionar `F9` envía automáticamente `Ctrl + V`.
+
+**Pasos de operación**:
+
+1. En la pestaña «Macro», en el módulo «Macro de disparo», haga clic en «Añadir macro» y seleccione «Teclado/Ratón» como origen de disparo.
+2. Configurar la tecla de activación: Haga clic en el botón `La clave del truco`, seleccione la tecla de activación en la nueva ventana, por ejemplo `F9`.
+3. Configure las instrucciones de macro: en la interfaz de edición de `宏指令` → en la opción de instrucciones haga clic en `Clave` → haga clic en `Ctrl` → haga clic en `V` → Confirmar → haga clic en el botón de la interfaz de edición de instrucciones de macro `OK`.
+![Interfaz de configuración final](/img/1.3/Quickly/ComMacro.png)
+***Ilustración: Interfaz de configuración de combinaciones de teclas***
+
+4. Pulse the `Guardar` button in the bottom-left corner of the main interface.
+
+**Efecto de la configuración**: Al presionar la tecla de activación `F9`, el software presiona automáticamente `Ctrl + V`.
+
+---
+
+### 4️⃣. Grabación de comandos (Grabador de macros)
+
+**Descripción de la función**: Registra automáticamente sus operaciones en el teclado y el ratón, generando automáticamente comandos de macro.
+
+**Pasos de operación**:
+
+1. Abra el editor de macros: Interfaz principal → Botón de edición de macros
+2. Activar grabación: Interfaz de edición de macros → marcar la casilla `Grabación`
+3. Ejecute las acciones que desea grabar en cualquier lugar (presionar teclas, hacer clic, etc.).
+4. Finalizar grabación: Interfaz de edición → desmarcar la casilla `Grabación` (los comandos grabados se rellenarán automáticamente en el cuadro de comandos y se copiarán al portapapeles).
+![Diagrama de grabación de comandos](/img/1.3/Quickly/RecordSet.png)
+***Diagrama: Interfaz de grabación de comandos***
+
+5. Haga clic en el botón `OK` en la interfaz de edición de comandos de macros.
+6. Configurar la tecla de disparo: haga clic en el botón `La clave del truco`, seleccione la tecla de disparo en la nueva ventana, por ejemplo `F9`.
+7. Haga clic en el botón `Guardar` en la esquina inferior izquierda de la interfaz principal para finalizar.
+
+**Efecto de configuración**: al presionar la tecla de disparo `F9`, se ejecutará automáticamente el contenido grabado.
+📌 El grabador es ideal para establecer rápidamente flujos de trabajo; después, puede realizar ajustes manuales.
+
+---
+
+### 5️⃣. Macros de cadena de texto
+
+**Descripción de funciones**:
+- Cuando se presiona una serie de cadenas de texto configuradas, se activa la macro.
+- Por ejemplo, ingrese cadenas como `wasd、word、aa、aaaa`, etc.
+- La diferencia entre las macros de cadena de texto y las de teclas es que las macros de cadena de texto se activan según la cadena de texto ingresada, mientras que las de teclas se activan según el estado de la tecla.
+
+**Pasos de operación**:
+1. En la pestaña «Macros», busque el módulo «Activar macro».
+2. Haga clic en «Agregar macro» y establezca el origen de activación como «Cadena de texto».
+3. Configure la tecla de disparo: haga clic en el botón `La clave del truco`, haga clic dos veces en el botón `按钮A` en la nueva ventana.
+![Interfaz de configuración de tecla final](/img/1.3/Quickly/StrTriggerSet.png)
+***Ilustración: Interfaz de configuración de tecla de activación de macro de texto***
+
+3. Configure la instrucción de la macro: haga clic en el botón `宏指令` → en la opción de instrucción, haga clic en `Corre` → en el objetivo, introduzca `notepad.exe` → haga clic en el botón `OK` de la interfaz de edición → haga clic en el botón `OK` de la interfaz de edición de la instrucción de la macro.
+![Interfaz de configuración de tecla final](/img/1.3/Quickly/RunSet.png)
+***Ilustración: Interfaz de configuración de instrucción de ejecución***
+
+4. Pulse the `Guardar` button in the bottom-left corner of the main interface.
+
+**Efecto de la configuración**: al hacer doble clic en la `按键A`, el software abre notepad.exe.
+
+---
+
+### 6️⃣. Macro programada (activación en hora específica)
+
+**Descripción de la función**: cuando se alcanza la hora especificada, se activa la macro.
+
+**Pasos de operación**:
+
+1. En la pestaña «Macro», en el módulo «Disparar macro» haga clic en «Agregar macro» y seleccione «Cronómetro» como origen de disparo.
+2. Haga clic en el botón «Cronómetro», seleccione «Una sola vez», establezca la hora de inicio en dos minutos. Para ejecutarlo repetidamente, seleccione «Disparo periódico» y configure el intervalo, o seleccione «Al iniciar el software».
+3. Configure la hora de finalización y la duración de la tarea según sea necesario. La duración fija se calcula desde cada activación; al llegar al plazo, solo se detiene la ejecución de la vez actual. Antes de guardar, puede ver la próxima hora de activación en el editor.
+![Configuración final de la interfaz de teclas](/img/1.3/Quickly/TimingSet.png)
+***Ilustración: Interfaz de configuración de tiempo para macros temporizadas***
+
+4. Haga clic en «Macro», agregue una «Notificación», seleccione «Ventana de software», escriba el texto a mostrar y guarde la macro.
+![Configuración final de la interfaz de teclas](/img/1.3/Quickly/TimingOutputSet.png)
+***Ilustración: Interfaz de configuración de comandos de salida***
+
+5. Haga clic en «Aplicar y guardar» en la esquina inferior izquierda de la interfaz principal.
+
+**Efecto de la configuración**: Cuando se alcance el tiempo establecido, la ventana de software mostrará el contenido de texto especificado.
+
+---
+
+### 7️⃣. Buscar imágenes (Reconocimiento de imágenes)
+
+**Descripción de la función**: Busca una imagen específica en la pantalla y, al encontrarla, ejecuta la acción de clic. (Implementa el like de Bilibili mediante tecla)
+
+**Pasos de operación**:
+1. En la pestaña «Macro», en el módulo «Macro de disparo», haga clic en «Añadir macro» y seleccione «Teclado/Ratón» como origen de disparo.
+2. Configure la tecla de activación: Haga clic en el botón `La clave del truco`, seleccione una tecla en la nueva ventana, por ejemplo `F7`.
+3. Configure la macro: En la interfaz de edición de `宏指令`, en la opción de comando, haga clic en `Búsqueda`.
+4. Abra un video de Bilibili de UP: https://www.bilibili.com/video/BV1oWVRzaEzk
+5. Configure la imagen: Haga clic en el botón `Captura de pantalla`, capture la imagen que desea reconocer; asegúrese de que la parte seleccionada en la captura contenga características identificables.
+![Captura](/img/1.3/Quickly/Star.png)
+***Imagen de referencia: captura de pantalla (debe hacerse usted mismo, ya que los tonos de color y el escalado varían entre computadoras)***
+
+6. Configurar el área de búsqueda (opcional): presione `F1` y arrastre un área rectangular con el `鼠标左键`
+7. Configurar el clic: marque la casilla para mover el ratón al objetivo y hacer clic
+![Interfaz de configuración de búsqueda final](/img/1.3/Quickly/SearchSetting.png)
+ ***Imagen de referencia: Interfaz de configuración de comando de búsqueda***
+
+8. Confirmar la configuración: haga clic en el botón `OK` en la interfaz de edición de búsqueda → luego haga clic en el botón `OK` en la interfaz de edición de comando de macro.
+9. Haga clic en el botón `Guardar` en la esquina inferior izquierda de la interfaz principal para finalizar.
+
+**Efecto de la configuración**: al presionar la tecla de activación `F7`, el software localiza automáticamente el icono de "me gusta" y hace clic en él al moverse hacia él.
+
+📌 Nota: Las imágenes no deben estar escaladas; el tamaño de 48x48 píxeles ofrece el mejor rendimiento de reconocimiento. Reducir el área de búsqueda disminuye el consumo de recursos y aumenta la velocidad de búsqueda.
+
+---
+
+### 8️⃣. Búsqueda de color
+
+**Descripción de la función**: Buscar un color específico en una zona de pantalla designada (útil para detectar el estado de la interfaz).
+
+**Pasos de operación**:
+
+1. En la pestaña «Macro», en el módulo «Macro de disparo», haga clic en «Añadir macro» y seleccione «Teclado/Ratón» como origen de disparo.
+2. Configurar la tecla de activación: haga clic en el botón `La clave del truco`, seleccione una tecla en la nueva ventana, por ejemplo `F6`.
+3. Configure la macro: En la interfaz de edición de `宏指令`, en la opción de comando, haga clic en `Búsqueda`.
+4. Configurar el tipo de búsqueda: seleccione "Color" para el tipo de búsqueda.
+5. Muestrear color: mueva el ratón a la posición de muestreo y presione `F3` para completar la acción; el cuadro de texto de color rellenará automáticamente el valor del color.
+6. Configurar el comando tras encontrar: configure cualquier comando deseado.
+7. Configuración de la instrucción después de no encontrar: configure cualquier instrucción
+![Interfaz final de configuración de búsqueda](/img/1.3/Quickly/SearchColorSet.png)
+***Imagen de referencia: Interfaz de configuración de comando de búsqueda***
+
+8. Confirmar la configuración: haga clic en el botón `OK` en la interfaz de edición de salida → haga clic en el botón `OK` en la interfaz de edición de instrucciones de macro.
+9. Haga clic en el botón `Guardar` en el lado izquierdo de la interfaz principal.
+
+**Efecto de la configuración**: al presionar la tecla de activación `F6`, si el software encuentra el color, ejecuta la instrucción después de encontrarlo; de lo contrario, ejecuta la instrucción después de no encontrarlo.
+
+📌 Nota: reducir el rango de búsqueda puede disminuir el consumo de rendimiento y aumentar la velocidad de búsqueda. Si no se limita el rango de búsqueda, cualquier coincidencia de este color en la pantalla activará la acción, lo cual podría no ser deseado.
+
+---
+
+### 9️⃣. Búsqueda de texto (Reconocimiento OCR)
+
+**Descripción de la función**: identifica el contenido de texto en la pantalla y ejecuta una acción condicional en consecuencia.
+
+**Pasos de operación**:
+
+1. En la pestaña «Macro», en el módulo «Macro de disparo», haga clic en «Añadir macro» y seleccione «Teclado/Ratón» como origen de disparo.
+2. Configuración de la tecla de activación: haga clic en el botón `La clave del truco`, seleccione una tecla de activación en la nueva ventana, por ejemplo `F3`.
+3. Configure la macro: En la interfaz de edición de `宏指令`, en la opción de comando, haga clic en `Búsqueda`.
+4. Configuración del tipo de búsqueda: seleccione Texto para el tipo de búsqueda.
+5. Configuración del texto: introduzca el texto a buscar en el cuadro de edición de texto (por ejemplo: Texto de prueba).
+6. Configurar el área de búsqueda (opcional): presione `F1` y arrastre un área rectangular con el `鼠标左键`
+7. Configuración de la instrucción después de encontrar: configure cualquier instrucción.
+8. Configuración de la instrucción después de no encontrar: configure cualquier instrucción.
+![Interfaz final de configuración de búsqueda](/img/1.3/Quickly/SearchTextSet.png)
+***Imagen de referencia: Interfaz de configuración de comando de búsqueda***
+
+9. Confirmar configuración: haga clic en el botón `OK` de la interfaz de búsqueda y edición → haga clic en el botón `OK` de la interfaz de edición de comandos de macro.
+10. Haga clic en el botón `Guardar` en el lado izquierdo de la interfaz principal.
+
+**Efecto de configuración**: al presionar la tecla de activación `F3`, el software identifica el texto y ejecuta el comando de "encontrado" si se encuentra, o ejecuta el comando de "no encontrado" en caso contrario.
+
+---
+
+### 🔟. Mover
+
+**Descripción de la función**: Mueve el ratón a una coordenada especificada. Para el movimiento absoluto, ingrese las coordenadas de pantalla; para el movimiento relativo, ingrese el desplazamiento desde el puntero actual. Utilice «Ratón» para variables de coordenadas, clics después del movimiento, coordenadas de ventana de referencia o trayectorias realistas; utilice «Movimiento incremental» para girar la cámara en el juego. Consulte el manual de comandos para más detalles.
+
+**Pasos de operación**:
+
+1. En la pestaña «Macro», en el módulo «Macro de disparo», haga clic en «Añadir macro» y seleccione «Teclado/Ratón» como origen de disparo.
+2. Configurar la tecla de activación: haga clic en el botón `La clave del truco`, seleccione una tecla de activación en la nueva ventana, por ejemplo `F4`.
+3. Configurar el comando de macro: haga clic en el botón `宏指令` → haga clic en `Muévanse.` en la opción de comandos.
+4. Configurar las coordenadas de movimiento: modifique `坐标位置x` y `坐标位置y`.
+5. Configurar la velocidad de movimiento: modifique la velocidad de movimiento (100 significa teletransporte instantáneo).
+![Interfaz de configuración de movimiento final](/img/1.3/Quickly/MoveSet.png)
+***Imagen: Interfaz de configuración de comando de movimiento***
+
+6. Haga clic en el botón `OK` de la interfaz de edición de movimiento → haga clic en el botón `OK` de la interfaz de edición de comandos de macro.
+7. Haga clic en el botón `Guardar` en el lado izquierdo de la interfaz principal.
+
+**Configurar el efecto**: Al presionar la tecla de disparo `F4`, el software mueve el cursor al coordenada de escritorio (100,100)
+
+---

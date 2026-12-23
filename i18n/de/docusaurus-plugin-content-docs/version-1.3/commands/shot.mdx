@@ -1,0 +1,65 @@
+---
+title: "31 Bild erfassen"
+sidebar_position: 32
+---
+Kategorie: Erweiterung
+
+![Screenshot-Konfigurationsinterface](/img/1.3/MacroCMD/ScreenShot.png)
+
+### 📌 Funktionen
+1. **Bereichs-Screenshot**: Schnappert ein Rechteck auf dem Bildschirm ab oder ein Rechteck innerhalb des Kundenbereichs eines bestimmten Fensters.
+2. **Für die Suche**: Der vollständige Pfad der gespeicherten Bilder kann in eine Variable geschrieben werden, damit sie von späteren «Suche / Suche Pro» als Bildmaterial verwendet werden können.
+
+### 🧩 Typen-Erklärung
+
+| Screenshot-Typen | Coordinate Reference |
+| --- | --- |
+| **Bildschirm-Screenshot** | Nach Bildschirmkoordinaten abgeschnitten; unabhängig davon, welches Fenster im Vordergrund ist. |
+| **Fensters-Screenshot** | Nach Koordinaten des Kundenbereichs des Fensters abgeschnitten. Das Fenster kann im Hintergrund laufen. |
+| **Benutzerdefinierter Screenshot** | Beim Ausführen wird der Bereich manlich markiert; bei Abbruch der Markierung wird dieser Screenshot übersprungen. |
+
+### ⚙️ Konfigurationsparameter
+1. **Screenshot-Typ** kann Bildschirm-Screenshot, Fensters-Screenshot oder benutzerdefinierter Screenshot sein. Bei benutzerdefiniertem Screenshot werden die vordefinierten Koordinaten ignoriert.
+2. **Fensterinformationen**: Nur bei Fensters-Screenshot verwenden; darf nicht leer sein. Mit «Bearbeiten» kann mit der Maus ausgewählt werden.
+3. **Start-/Endkoordinaten**: Variablen können eingegeben werden. Die Endkoordinaten für Breite und Höhe müssen größer als die Startkoordinaten sein; die Differenz entspricht der Breite und Höhe des Bildes. Bei Bildschirm-Screenshots werden Bildschirmkoordinaten verwendet, bei Fensters-Screenshots Kundenbereichskoordinaten.
+4. Wenn „Fest" für die **Benennungsmethode** ausgewählt ist, wird `NameType` zu `固定名称`, z. B. wird das Screenshot 3 als `Shot3.png` gespeichert. Bei „Automatische Nummerierung" wird `NameType` zu `默认`; ein verfügbares Nummernfeld wird verwendet.
+5. Bei "**Ergebnisvariable**" wird der vollständige Speicherpfad mit `ResultSaveName` gespeichert; Standard ist `ImgPath`. Wenn leer gelassen wird, wird nur das Bild gespeichert.
+6. Bei "**In die Zwischenablage kopieren**" ist `ToClipboard=1` eingestellt; das Bild wird gleichzeitig beim Speichern der Datei kopiert.
+7. Bei "**Anmerkung**" wird der Seriennummer nachgeschrieben; dies dient ausschließlich zur Unterscheidung.
+
+### 💡 Wichtige Hinweise
+
+> 💡 **Speicherort**
+> Der feste Speicherort ist `Setting\<方案>\Images\TempShot` im aktuellen Szenario. Wenn keine Schreibrechte im Installationsverzeichnis vorhanden sind, wird das Bild in den Verzeichnispfad `Cache/RMT_TempShot/<方案>` gespeichert. Der Speicherort kann auf der Oberfläche nicht selbst festgelegt werden.
+
+1. "**Suchen und Verwenden**": Wenn bei der Suche nach dem Pfad zum Bild einer Anweisung derselbe Variablenname verwendet wird, kann das frisch erfasste Bild zur Suche verwendet werden.
+2. "**Übernehmen**": Wenn die Namenart auf "Fest" eingestellt ist, werden bei wiederholtem Erfassen Dateien mit demselben Namen überschrieben.
+3. **OpenCV-Abhängigkeit**: Dieser Befehl macht Screenshots mit OpenCV. Er kann fehlschlagen und eine Meldung anzeigen, wenn das Plugin nicht verfügbar ist. Dies hat nichts mit der Einstellung „Screenshot-Methode" (Microsoft / RMT / SC) in den Einstellungen zu tun; diese dient ausschließlich dem Befehl „RMT-Befehl · Screenshot".
+4. **Fenster-Screenshot**: Nur das erste abgetastete Fenster wird eingefangen; es werden keine Screenshot für mehrere Fenster erstellt.
+
+### ⌨️ Tastenkürzel
+1. **F1** / **Bereich mit Linksklick auswählen**: Nach der Auswahl werden Start- und Endkoordinaten geschrieben.
+
+### 🧾 Befehlsformat
+- Die Parameter dieses Befehls werden in der Konfiguration gespeichert; im Makro schreiben Sie nur die Seriennummer.
+- Format: `抓图序号`, mit Anmerkung: `抓图序号_备注`
+- Beispiel: `抓图1`, `抓图1_当前血条`
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "抓图",
+  "config": {
+    "ScreenShotType": "屏幕抓图",
+    "StartPosX": 0,
+    "StartPosY": 0,
+    "EndPosX": 200,
+    "EndPosY": 150,
+    "ResultSaveName": "ImagePath"
+  }
+}
+```
+
+Automatische Speicherung im aktuellen Konfigurations-Verzeichnis Images; ResultSaveName ist eine Pfadvariable, kein Dateiname oder Verzeichnis. Für einen benutzerdefinierten Ausgabepfad verwenden Sie einen direkten Screenshot-Befehl.
+
+---

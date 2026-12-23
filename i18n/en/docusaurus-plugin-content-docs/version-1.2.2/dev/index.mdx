@@ -1,0 +1,436 @@
+---
+title: "🛠️ Developer Guide"
+sidebar_position: 1
+---
+This document outlines the module architecture and features of RMT Key Macro Tool, helping developers quickly understand the project structure and functionality.
+
+---
+
+## 📂 Overall Project Architecture
+
+```
+用户操作 / 热键触发
+    ↓
+BindUtil.ahk (热键路由)
+    ↓
+MacroUtil.ahk.OnTriggerMacroOnce (指令解析 & 分发)
+    ↓
+ExecuteMacroCmdOnce (单条指令执行)
+    ├─ 键盘/鼠标/手柄模拟
+    ├─ 图片识别 (OpenCV)
+    ├─ 文字识别 (RapidOcr)
+    ├─ 循环/条件判断
+    ├─ 运行程序/脚本
+    └─ 其他指令...
+支持多线程: WorkPool.ahk → Thread/Work.exe (独立进程)
+```
+
+---
+
+## 📂 Main Program Entry
+
+### `RMT.ahk`
+The main entry point, responsible for initialization and startup.
+
+**Initialization Flow:**
+1. `SelfCheckMissingFiles()` — File integrity self-check (commented out during development)
+2. `InitFilePath()` — Initialize file paths (configuration files, logs, etc.)
+3. `LoadCurMacroSetting()` — Load user configuration file
+4. `HandleOpenArg()` — Handle software opening arguments
+5. `EditListen()` — Scroll wheel key listening
+6. `InitData()` — Initialize internal software data cache
+7. `InitUI()` — Initialize main interface UI
+8. `SetEditData()` — Cache editor data
+9. `PluginInit()` — Initialize plugins (time-consuming, placed later)
+10. `TimingCheck()` — Polling detection for timed triggers
+11. `BindKey()` — Bind global keyboard shortcuts
+
+---
+
+## 🧠 Core Modules (`Main/`)
+
+### `GlobalUtil.ahk`
+**Overview:**
+Global variable declarations and module reference center. Connects all core modules and GUI modules via `#Include`.
+
+**Responsibilities:**
+- Declare global variables such as `MySoftData` and `MainSoftData`
+- `#Include` all core modules (WorkPool, UIUtil, TimingUtil, BindUtil, VariableUtil, etc.)
+- `#Include` all GUI modules
+- `#Include` selected plugins (ViGEm, AHK-XAML, MacroGraph)
+
+---
+
+### `DataClass.ahk`
+**Overview:**
+Define data structures and macro command data models used in the program.
+
+**Responsibilities:**
+- `TableItem` — Main table data structure containing status, trigger keys, loop counts, etc. for each macro item
+- `Timer` — Timer/scheduled task configuration
+- `SoftData` / `MainConfig` — Global configuration objects (themes, keyboard shortcut mappings, user preferences)
+- Various `*Data` classes (`KeyboardData`, `SearchData`, `LoopData`, `RunData`, etc.) — Macro command data models
+
+---
+
+### `AssetUtil.ahk`
+**Overview:**
+Unified management of resource loading, saving, and conversion (such as icons, configuration files, etc.).
+
+**Responsibilities:**
+- `InitFilePath()` — Initialize all file paths
+- Load local resources (images, icons, templates, etc.)
+- Save user-generated data (macro configuration files)
+- Language file loading and switching
+
+---
+
+### `SelfCheck.ahk`
+**Overview:**
+File integrity self-check tool.
+
+**Responsibilities:**
+- `SelfCheckMissingFiles()` — Check for the existence of critical dependency files (OCR models, DLLs, audio, etc.)
+- Automatically download from GitHub Releases if missing
+
+---
+
+### Tool modules (`Main/Util/`)
+
+#### `MacroUtil.ahk` — ⭐ Core macro execution logic
+**Overview:**
+Parse and execute macro commands.
+
+**Responsibilities:**
+- `OnTriggerMacroOnce(tableItem, macro, index)` — Trigger and execute a single macro (split commands, iterate execution)
+- `ExecuteMacroCmdOnce(tableItem, cmdStr, index, graphNode)` — Execute a single macro command
+- Execution functions for all command types: `OnPressKey`, `OnInterval`, `OnSearchWrapper`, `OnMouseMove`, `OnRunFile`, `OnCompare`, `OnVariable`, `OnLoop`, etc.
+- Supports recursive calls (loops, conditional branches, etc.)
+
+#### `MacroClipboardUtil.ahk`
+Macro copy, paste, import, and export operations.
+
+#### `GraphMacroUtil.ahk`
+Execution logic for flowchart macros.
+
+#### `JsonUtil.ahk`
+JSON parsing and serialization.
+
+#### `InputUtil.ahk`
+Input box validation and processing tools.
+
+#### `TextOpsUtil.ahk`
+Execution logic for text processing commands.
+
+#### `SearchUtil.ahk`
+Execution logic for image search commands (calls OpenCV plugin).
+
+#### `CompareUtil.ahk`
+Utility functions for conditional comparison commands.
+
+#### `ExcelUtil.ahk`
+Excel file read/write tools.
+
+#### `FileIOUtil.ahk`
+Execution logic for file read/write commands.
+
+#### `ExpressUtil.ahk`
+Expression calculation engine.
+
+#### `LangUtil.ahk`
+Internationalization tools (load language files, translate strings).
+
+#### `FixCompatUtil.ahk`
+Migration and rewriting of old configuration files (entry point `Gui/SettingMgrGui.ahk`). Only the main program loads it; it is introduced by `Main/GlobalUtil.ahk`, and workers do not load it. Place any new migration functions here.
+
+#### `CompatDataUtil.ahk`
+Old version memory structure field padding (`Compat1_0_8F4FlodInfo`, `CompatEnsureArrLength`). Shared between the main program and Worker, introduced by `Main/AssetUtil.ahk`, therefore cannot reference main program-exclusive functions.
+
+#### `Gdip_All.ahk`
+GDI+ image processing library.
+
+#### `HumanMouse.ahk`
+Humanized mouse movement algorithm.
+
+#### `PressKeyUtil.ahk`
+Low-level key simulation tool.
+
+#### `ArrayUtil.ahk`
+Array operation utility functions.
+
+#### `SerialUtil.ahk`
+Command serialization identifier management (`GetCMDSerialStr`).
+
+#### `RingBuffer.ahk`
+Circular buffer (for Worker process communication).
+
+#### `SharedMemory.ahk`
+Shared memory encapsulation (for Worker process communication).
+
+#### `PluginUtil.ahk`
+Plugin loading and management.
+
+#### `ErrorHandler.ahk`
+Global error handling and reporting.
+
+#### `MergeUtil.ahk`
+Configuration merging tool.
+
+---
+
+### Other Core Modules
+
+#### `WorkPool.ahk`
+**Overview:**
+Multi-threaded Worker pool management.
+
+**Responsibilities:**
+- `TaskQueue` — Task queue
+- `WorkerData` — Worker process data encapsulation
+- Creation, destruction, and task distribution of Worker processes
+- Communication with Worker via shared memory + circular buffer
+
+#### `BindUtil.ahk`
+**Overview:**
+Global hotkey registration and trigger routing.
+
+**Responsibilities:**
+- `BindKey()` — Bind all shortcuts
+- `BindShortcut()` — Register individual hotkey/hotstring
+- `InitTriggerKeyMap()` — Initialize trigger key mapping
+- Hotkeys for pause/terminate/screenshot/free paste, etc.
+
+#### `UIUtil.ahk`
+**Overview:**
+Main window UI template, responsible for building and controlling all UI elements related to the main window.
+
+#### `TimingUtil.ahk`
+**Overview:**
+Scheduling and execution of timed/scheduled macros.
+
+**Responsibilities:**
+- `TimingScheduler` — Timing scheduler class
+- Supports triggering by time, interval, system startup, and other methods
+
+#### `VariableUtil.ahk`
+**Overview:**
+Variable management and replacement engine.
+
+**Responsibilities:**
+- Read/write of system variables and user variables
+- Variable replacement within macro text
+- Supports `{变量名}` syntax
+
+#### `RecordUtil.ahk`
+**Overview:**
+Keyboard/mouse macro recording.
+
+**Responsibilities:**
+- Low-level raw input monitoring
+- Capture and serialization of key/mouse actions
+
+#### `RecordJoyUtil.ahk`
+**Overview:**
+Gamepad macro recording.
+
+#### `JoyMacro.ahk`
+**Overview:**
+Gamepad macro support (key mapping, axis handling).
+
+#### `TriggerKeyData.ahk`
+**Overview:**
+Trigger key data structure definition.
+
+**Responsibilities:**
+- `TriggerKeyData` class — Manages multiple trigger modes for a single key (press, release, long press, double-click, toggle, etc.)
+
+#### `WindowHotkeyManager.ahk`
+**Overview:**
+Window hotkey manager (binds hotkeys to specific windows).
+
+#### `FolderPackager.ahk`
+**Overview:**
+Folder packaging tool (used for exporting configurations).
+
+---
+
+## 🖥️ GUI Module (`Gui/`)
+
+### `MacroEditGui.ahk`
+**Overview:**
+Main macro editor, supporting user-defined macro logic.
+
+**Responsibilities:**
+- Layout and control initialization of the editing interface
+- Supports multi-step macro command add/insert/delete, etc.
+- Provides convenient features such as "Record Key" and "Debug"
+- Entry buttons for various command types
+
+### Flowchart Editor (`MacroGraph/`)
+**Overview:**
+Visual flowchart macro editing and execution module, containing 12 files:
+
+| File | Responsibility |
+|------|------|
+| `MacroGraphGui.ahk` | Main Interface |
+| `MacroGraphData.ahk` | Data Structure |
+| `MacroGraphNodeUI.ahk` | Node UI Rendering |
+| `MacroGraphConnections.ahk` | Connection Management |
+| `MacroGraphEvents.ahk` | Event Handling |
+| `MacroGraphFormal.ahk` | Formatting/Layout |
+| `MacroGraphFormalHandlers.ahk` | Formatting Event Handling |
+| `MacroGraphHandlers.ahk` | Generic Event Handling |
+| `MacroGraphEdit.ahk` | Editing Functions |
+| `MacroGraphBranch.ahk` | Branch Logic |
+| `MacroGraphIfPro.ahk` | Conditional Judgment Node |
+| `MacroGraphMenu.ahk` | Right-click Menu |
+
+### Command Edit GUI (Partial List)
+
+| File | Editing Functions |
+|------|---------|
+| `KeyGui.ahk` | Key Command Editing |
+| `BGKeyGui.ahk` | Background Key Editing |
+| `BGMouseGui.ahk` | Background Mouse Edit |
+| `SearchGui.ahk` | Image Search Edit |
+| `SearchProGui.ahk` | Professional Search Edit |
+| `LoopGui.ahk` | Loop Command Edit |
+| `RunGui.ahk` | Run File Edit |
+| `CompareGui.ahk` | Condition Comparison Edit |
+| `CompareProGui.ahk` | Professional Comparison Edit |
+| `TextOpsGui.ahk` | Text Processing Edit |
+| `ArrayGui.ahk` | Array Operation Edit |
+| `InputGui.ahk` | Input Command Edit |
+| `FileIOGui.ahk` | File Read/Write Edit |
+| `VariableGui.ahk` | Variable Edit |
+| `ExVariableGui.ahk` | Variable Extraction Edit |
+| `OperationGui.ahk` | Calculation Edit |
+| `UIMacroGui.ahk` | UI Macro Edit |
+| `MouseMoveGui.ahk` | Mouse Move Edit |
+| `MMProGui.ahk` | Professional Mouse Move Edit |
+| `KeyCheckGui.ahk` | Key Detection Edit |
+| `OutputGui.ahk` | Output Command Edit |
+| `SubMacroGui.ahk` | Submacro Call Edit |
+| `WindowManageGui.ahk` | Window Management Edit |
+| `ScreenShotGui.ahk` | Screenshot Command Edit |
+| `CommentGui.ahk` | Comment Editing |
+| `TimingGui.ahk` | Timer Settings Editing |
+| `TriggerKeyGui.ahk` | Trigger Key Configuration |
+| `TriggerStrGui.ahk` | Trigger String Configuration |
+| `MenuWheelGui.ahk` | Menu Scroll Wheel Settings |
+| `FreePasteGui.ahk` | Free Paste Settings |
+| `SettingMgrGui.ahk` | Configuration Management |
+| `VarListenGui.ahk` | Variable Monitoring |
+| `RMTCMDGui.ahk` | RMT Commands |
+
+---
+
+## 🧵 Thread Worker (`Thread/`)
+
+| File | Description |
+|------|------|
+| `Work.ahk` | Worker script entry point, compiled to `Work.exe` for parallel macro execution |
+| `WorkUtil.ahk` | Worker utility functions (initialization, command execution, communication) |
+| `WorkGlobalUtil.ahk` | Worker global configuration and variable declarations |
+
+Worker communicates with the main process via shared memory (`SharedMemory`) + ring buffer (`RingBuffer`)
+
+---
+
+## 🔌 Plugins (`Plugins/`)
+
+| Plugin | Capability |
+|------|------|
+| `OpenCV/` | Image Recognition (template matching, feature detection), includes x64/x86 version DLLs |
+| `RapidOcr/` | Text Recognition (OCR), supports Chinese/English models |
+| `ViGEm/` | Virtual Gamepad Simulation (simulates Xbox/DS4 via ViGEmBus driver) |
+| `AhiDriver/` | Virtual Input Driver |
+| `ScreenCapture/` | Screen Capture Tool (independent exe process) |
+| `AHK-XAML/` | XAML/WPF UI Rendering Library |
+| `IbInputSimulator.ahk` + `.dll` | Input Simulation Library |
+| `MouseControl.ahk` + `.dll` | Mouse Control Library |
+| `CLR.ahk` | .NET CLR Host, supporting C# code invocation |
+| `RMT/` | C# Helper Library (RMT.dll, Device.cs, Http.cs) |
+
+---
+
+## 🌐 Localization (`Lang/`)
+
+| File | Description |
+|------|------|
+| `中文.txt` | Chinese UI strings |
+| `English.txt` | English UI strings |
+
+Language switching is implemented via key-value pair lookup in `LangUtil.ahk`.
+
+---
+
+## 📦 Other Resource Directories
+
+| Directories | Description |
+|------|------|
+| `Audio/` | Sound effects (Start.wav, End.wav) |
+| `Images/` | Image resources (FreePaste, Gif, ScreenShot, Soft) |
+| `Setting/` | User configuration files (MainSettings.ini, themes.ini) |
+| `MinTool/` | Utilities (CountDown countdown, PlayAudio audio playback) |
+| `Log/` | Runtime logs |
+| `Web/` | Documentation (Developer Guide, Command Manual, Changelog, FAQ, etc.) |
+| `ReleaseX64/` / `ReleaseX86/` | Release version resources |
+| `Joy/` | Gamepad drivers and key mapping images |
+
+---
+
+## 🆕 New Command Addition Process (using "OpenSource" as an example)
+
+If you wish to add a new command, please refer to the following process:
+
+1. **Add data save file path**  
+   Add the following in the `InitFilePath` function of `AssetUtil.ahk`:  
+   ```ahk
+   global OpenSourceFile := A_WorkingDir "\Setting\OpenSourceSettings.ini"
+   ```
+
+2. **Define command data structure**  
+   Add a new struct `OpenSourceData` in `DataClass.ahk`, similar to the existing `RunData`.  
+   Key fields:  
+   - `SerialStr` — Command serialization identifier; must be unique to distinguish different commands.  
+   - Other parameters defined based on command requirements.
+
+3. **Add command editing interface**  
+   - Copy the existing `Gui/RunGui.ahk` and rename it to `Gui/OpenSourceGui.ahk`.  
+   - Change `GetCMDSerialStr("运行")` to `GetCMDSerialStr("开源")`.
+   - Adjust `AddGui()` and related interfaces according to command parameters to ensure the interface can edit the corresponding parameters.
+
+4. **Add command button entry**  
+   - Add a new button in `Gui/MacroEditGui.ahk` to call `OpenSourceGui.ahk` and open the editing interface.  
+   - Refer to the implementation of the existing "File" button.
+
+5. **Implement command execution logic**  
+   - Add `Actions` mapping in `ExecuteMacroCmdOnce()` within `Main/Util/MacroUtil.ahk`:  
+     ```ahk
+     "Open Source", OnOpenSource,
+     ```
+   - Implement the `OnOpenSource()` function; for complex commands refer to the "Key" command, and for simple commands refer to the "File" command.
+
+---
+
+## 🚀 Debug Run Test
+
+### Compile Work.ahk
+If adjustments affect `Work.ahk`, you must recompile first:
+If recompiling feels troublesome, you can temporarily set multithreading to 0.
+
+1. **Clean old files**  
+   Delete all `.exe` files in the `Thread` directory (or they will be automatically regenerated upon deletion and runtime).
+
+2. **Open the compiler**  
+   Via `AutoHotkey Dash` → select `Compile`.
+
+3. **Select source file**  
+   - **Source**: Select the `Thread\Work.ahk` file.
+
+4. **Set output path**  
+   - **Destination**: Set to `Work.exe` in the `Thread` directory.
+
+### Run RMT.ahk
+Simply double-click the `RMT.ahk` file to run it.

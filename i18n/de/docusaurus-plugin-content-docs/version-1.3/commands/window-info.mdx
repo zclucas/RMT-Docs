@@ -1,0 +1,47 @@
+---
+title: "24 Fensterinformationen"
+sidebar_position: 25
+---
+Kategorie: Prozess/Fenster
+
+![Fensterinformationen-Konfigurationsinterface](/img/1.3/MacroCMD/WindowManage.png)
+
+Suchen Sie Fenster über Fensterbindungen und schreiben Sie die Suchergebnisse in Variablen oder Arrays ein. Bindungen können nach Titel, Klassenname und Prozessname abgeglichen werden oder Variablen referenzieren. Klicken Sie auf den Bearbeiten-Button neben der Bindung, um Fenster mit der Maus auszuwählen.
+
+
+### 📋 Suchergebnisse
+
+| Suchtyp | Schreibinhalt |
+| --- | --- |
+| **Position und Größe** | Gibt die Bildschirm-X- und Y-Koordinaten der oberen linken Ecke des Fensters sowie die Größe, die die Titelleiste und den Rahmen einschließt, zurück. Leerfeld-Resultate werden übersprungen. |
+| **Titelklassen-Handle** | Gibt separat den Fenstertitel, den Klassennamen und den Handle zurück. |
+| **Prozessinformationen** | Gibt Prozessnamen, PID und Pfad zurück. |
+| **Fensterstatus** | Gibt Existenz, Aktivierung, Minimierung, Maximierung, Vordergrundstellung, Sichtbarkeit und Mausdurchdringung zurück. Schalterzustände werden mit `0` oder `1` dargestellt; Sichtbarkeit liegt zwischen 0 und 100. |
+| **Fenster-Liste abgleichen** | Gibt ein Array von Fensterspezifikationen zurück. Wenn kein Fenster gefunden wird, wird ein leeres Array zurückgegeben. |
+
+Ermöglicht die Auswahl des ersten oder letzten abgeglichenen Fensters; die Liste kann auch alle Fenster auswählen. Die Reihenfolge wird nach der Fensterüberlagerungsreihenfolge bestimmt. Bei der Suche nach Titeln, Klassennamen oder Prozessnamen werden versteckte Fenster übersprungen.
+
+> 💡 **Prüfen, ob ein Fenster existiert**
+> Wählen Sie «Fensterstatus». Wenn kein Fenster gefunden wird, gibt «Existenz» `0` zurück. Wenn das Ergebnisvariable leer ist, wird dieser Eintrag übersprungen.
+
+### 🧾 Befehlsformat
+
+- Schreiben Sie in der Makro `窗口信息序号` ein, z. B. `窗口信息1_查询窗口位置`.
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "窗口信息",
+  "config": {
+    "SearchValue": "记事本⎖⎖",
+    "ActionType": "标题类名句柄",
+    "ResultVar1": "Title",
+    "ResultVar2": "Class",
+    "ResultVar3": "Hwnd"
+  }
+}
+```
+
+Titel, Klassename und Spezifikation werden nacheinander in `ResultVar1`, `ResultVar2` und `ResultVar3` geschrieben. Fensterinformationen und Fensteraktionen werden mit `SearchValue` an das Fenster gebunden. Bei bekannter Spezifikation wird ein dezimaler String eingegeben, z. B. `"123"`. Mehrere Spezifikationen werden durch `|`. Für die Titelsuche verwenden Sie `标题⎖类名⎖进程名` (Titel, Klasse, Prozessname). Lassen Sie leere Felder stehen. Für den Titel 123 schreiben Sie `"123⎖⎖"`.
+
+---

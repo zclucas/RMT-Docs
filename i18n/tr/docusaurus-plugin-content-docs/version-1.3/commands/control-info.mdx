@@ -1,0 +1,51 @@
+---
+title: "26 Denetim Bilgisi"
+sidebar_position: 27
+---
+Kategori: Süreç/Pencere
+
+Masaüstü kontrol elemanlarını Windows UI Automation ile sorgular, Excel hücreleri de desteklenir. "Temel Bilgi" veya "Kontrol Konumu/Yükseklik" seçin; her komut yalnızca seçilen işlemi çalıştırır, zaman aşımı, yeniden deneme veya hata değişkeni sağlamaz.
+
+### ⚙️ Hedef Kontrol Elemanı
+
+Konumlandırma butonuna tıklayın, hedef kontrol elemanı önizleme parlama alanına taşıyın; Enter ile onaylayın, Esc ile iptal edin; Detay butonu seçiciyi görüntüleyebilir. Ayrıca kaydedilmiş kontrol değişkenlerinden aşağıdaki kutudan seçim yapılabilir. Çalışma sırasında yeniden konumlandırma yapılır; aynı tür kontrol elemanlarındaki sıra numarası hedef arayüzün ekleme, çıkarma veya yeniden düzenleme durumuna göre değişir; birden fazla pencere eşleşirse başlık koşulu eklenmelidir.
+
+### 📋 Temel Bilgi
+
+| Arayüz Parametreleri | Çıktı ve Varsayılan Değerler |
+| --- | --- |
+| **Değişken Var mı** | Varsayılan `Res`, bulunursa `1`, bulunamazsa `0` yazılır; bu, kontrolün görünür olup olmadığını veya etkileşime açıp açılmadığını göstermez. |
+| **Kontrol Değeri Değişkeni** | Varsayılan `ConValue`, mevcut metni, durumu, seçenek sırasını veya aralık oranını kaydeder; okunamazsa boş bırakılır. |
+| **Kontrol Değişkeni** | Varsayılan `TargetCon`, sonraki kontrol komutları için hedef referansını kaydeder; bulunamazsa temizlenir. |
+| **Hücre ID Değişkeni** | İsteğe bağlı, giriş ipucu `ConHwnd`; kontrolün kendi pencere hücre numarasını kaydeder, bağımsız hücre numarası yoksa `0` olur. |
+| **Kontrol Durumu** | İsteğe bağlı, giriş ipucu `ConState`; "Etkileşime Açık-Görünür", "Etkileşime Kapalı-Görünür" gibi durumları döndürür; bulunamazsa "Görünmez" döner. |
+
+Çıktı değişkeni boş bırakılırsa kaydedilmez; ipucu metni doldurulmamış bir değişken değildir. Kontrol bulunamazsa bu bir tespit sonucudur; değişken varsa `0` yazılır, diğer çıktılar varsayılan değerlerine geri döner.
+
+**Kontrol değerlerinin anlamı**: Çıkma kutusu veya toggle `0/1` döndürür; üçlü yarı seçili `0.5` döndürür; tek seçenekli kontrol `0/1` döndürür; genişletilebilir kontrol katlanmış `0`, açılmış `1` döndürür; aşağıya doğru açılır kutu seçilen seçeneğin `1`'den başlayan numarasını döndürür, seçilmemişse `0`; aralık kontrolü `0～1` oranını döndürür. Metin kutusu mevcut metni okur; normal buton veya label kontrol adı metnini okuyabilir. Boş metin geçerli bir değerdir; düzenleme konteyneri veya ilgili arayüzü desteklemeyen kontrol okunamayabilir.
+
+### 📋 Kontrol konumu/boyutları
+
+Ekran koordinatları X/Y, pencere koordinatları X/Y, genişlik değişkeni ve yükseklik değişkenini ayrı ayrı ayarlayın. Varsayılan isimler `ConX`, `ConY`, `ConWinX`, `ConWinY`, `ConWidth`, `ConHeight`'dir. Koordinatlar kontrolün merkezinden alınır ve aşağı yuvarlanır; pencere koordinatları, ait ana pencerenin müşteri alanının sol üst köşesini başlangıç noktası olarak alır ve birimi fiziksel pikseldir. Boş bırakmak atlatmayı sağlar; farklı çıktı değişkenleri aynı isimde olamaz.
+
+Bu işlem kontrolü kaydırmaz veya odaklamaz; kontrol bulunamazsa veya geçerli bir dikdörtgen yoksa hata mesajı gösterir; ayarlanmış konum ve boyutlar `0` olarak ayarlanır. Excel'de bölge birleştirme tüm bölgeye göre konumu hesaplar; temel bilgiler sol üst hücreden okunur; hedef gizli bir çalışma sayfasında veya pencerede ise geçerli bir ekran konumu okunamaz.
+
+### 🧾 Komut formatı
+
+`控件信息序号[_备注]`, örneğin `控件信息1_读取保存按钮`. Başlık çubuğu çalıştırma butonu veya `Alt+L` ile deneme çalıştırılabilir ve çıktı görüntülenebilir. Eski kontrol değerlerini okuma işlemleri yeniden düzenlendiğinde artık "Temel Bilgiler" bölümüne dahil edilir, ayrı bir işlem olarak kalmaz.
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "控件信息",
+  "config": {
+    "ActionType": "检测控件存在",
+    "Selector": "{\"version\":1,\"exe\":\"notepad.exe\",\"windowClass\":\"Notepad\",\"titleContains\":\"记事本\",\"path\":[{\"type\":50004,\"index\":1,\"id\":\"\",\"name\":\"文本编辑器\",\"class\":\"Edit\"}]}",
+    "ResultVar": "Exists"
+  }
+}
+```
+
+Selector, bir kontrol elemanını veya kontrol elemanı listesini seçtiğinde döndürülen tam JSON'dur; name= gibi tahminleri desteklemez. Bu örnek yalnızca yapıyı gösterir; gerçek çalıştırmadan önce önce seçim yapılmalıdır.
+
+---

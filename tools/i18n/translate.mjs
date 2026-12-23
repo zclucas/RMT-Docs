@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 多语言同步入口。
 //
-//   npm run i18n:sync                 # 翻 current + 最新已发布版本，跳过没变的文件
+//   npm run i18n:sync                 # 按 locales.json 的版本范围翻译，跳过没变的文件
 //   npm run i18n:sync -- --locale en  # 只处理某门语言
 //   npm run i18n:sync -- --all-versions
 //   npm run i18n:sync -- --force      # 忽略缓存全量重翻
@@ -17,7 +17,7 @@ import {spawnSync} from 'node:child_process';
 import {
   siteDir,
   loadLocales,
-  listDocSources,
+  docSourcesFor,
   targetPathFor,
   listTranslationJson,
   localeRoot,
@@ -109,7 +109,7 @@ function printHelp() {
 
 选项:
   -l, --locale <code>     只处理指定语言，可逗号分隔；默认处理 locales.json 里全部目标语言
-      --all-versions      连历史版本快照一起翻；默认只翻 current + 最新已发布版
+      --all-versions      忽略 locales.json 的版本范围，翻译所有版本及更新日志
       --docs-only         只翻文档，不动 JSON 文案
       --json-only         只翻 JSON 文案（侧边栏、导航、页脚）
       --all-messages      连不含中日韩文字的 JSON 条目也翻（目标语言不是英文时有用）
@@ -216,7 +216,7 @@ async function translateDocFile({
   const target = targetPathFor(entry, code);
   const key = `${code}|${entry.rel}`;
   const raw = fs.readFileSync(entry.abs, 'utf8');
-  const srcHash = sha1(raw);
+  const srcHash = sha1(raw.replaceAll('\r\n', '\n'));
 
   if (!options.force && cache.files[key]?.src === srcHash && fs.existsSync(target)) {
     return {status: 'skip', rel: entry.rel};
@@ -281,7 +281,7 @@ function runWriteTranslations(code) {
       '--locale',
       code,
     ],
-    {cwd: siteDir, stdio: 'inherit', env: process.env},
+    {cwd: siteDir, stdio: 'inherit', env: {...process.env, DOCUSAURUS_CURRENT_LOCALE: code}},
   );
   if (result.status !== 0) {
     throw new Error(`[i18n] docusaurus write-translations --locale ${code} 失败`);
@@ -371,18 +371,6 @@ async function translateJsonFiles({
   return {translated, skipped, pending: 0};
 }
 
-function selectVersions(options) {
-  if (options.allVersions) return null; // 不过滤
-  const versions = ['current'];
-  try {
-    const released = JSON.parse(fs.readFileSync(path.join(siteDir, 'versions.json'), 'utf8'));
-    if (released[0]) versions.push(`version-${released[0]}`);
-  } catch {
-    // versions.json 不存在（全新仓库）时只翻 current
-  }
-  return new Set(versions);
-}
-
 async function pool(items, size, worker) {
   let cursor = 0;
   const runners = Array.from({length: Math.min(size, items.length)}, async () => {
@@ -398,7 +386,7 @@ async function pool(items, size, worker) {
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   const locales = loadLocales();
-  const glossary = loadGlossary();
+  const terms = loadGlossary();
   const cache = loadCache();
 
   const wanted = options.locales.length
@@ -432,13 +420,14 @@ async function main() {
     console.log('[i18n] dry-run：只列计划，不调用模型\n');
   }
 
-  const versionFilter = selectVersions(options);
   let failures = 0;
   let totalTranslated = 0;
   let totalSkipped = 0;
   let totalPending = 0;
 
   for (const locale of wanted) {
+    // glossary.json 的固定译法是英文，其他语言只保留产品名等通用词。
+    const glossary = locale.code === 'en' ? terms : {...terms, preferred: {}};
     console.log(`── ${locale.code}（${locale.label}） ──`);
     fs.mkdirSync(localeRoot(locale.code), {recursive: true});
 
@@ -447,12 +436,9 @@ async function main() {
     }
 
     if (!options.jsonOnly) {
-      const all = listDocSources().filter((entry) => {
-        if (!versionFilter) return true;
-        return versionFilter.has(entry.versionKey);
-      });
+      const all = docSourcesFor(locale, options.allVersions);
       const queue = all.slice(0, options.limit);
-      console.log(`  文档 ${queue.length} 篇（共 ${listDocSources().length} 篇候选）`);
+      console.log(`  文档 ${queue.length} 篇（共 ${all.length} 篇候选）`);
 
       const results = [];
       await pool(queue, options.concurrency, async (entry) => {

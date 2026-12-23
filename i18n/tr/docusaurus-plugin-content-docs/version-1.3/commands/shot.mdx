@@ -1,0 +1,65 @@
+---
+title: "31 Yakala"
+sidebar_position: 32
+---
+Kategori: Genişletme
+
+![Ekran Görüntüsü Ayarları](/img/1.3/MacroCMD/ScreenShot.png)
+
+### 📌 Özellikler
+1. **Alan Görüntüsü Al**: Ekranın bir dikdörtgen alanını veya belirli bir pencere müşteri alanındaki (client area) bir dikdörtgen alanı yakalar.
+2. **Arama İçin Kullanım**: Kaydedilen resmin tam yolunu bir değişkene yazabilir; bu, sonraki "Ara / Ara Pro" komutlarının resim materyali olarak kullanılmasını sağlar.
+
+### 🧩 Type Descriptions
+
+| Görüntüleme Tipi | Coordinate Reference |
+| --- | --- |
+| **Ekran Görüntüsü Al** | Ekran koordinatlarına göre yakalar; hangi pencerenin ön planda olduğu ile ilgisi yoktur. |
+| **Pencere Görüntüsü Al** | Pencere müşteri alanı koordinatlarına göre yakalar. Pencere arka planda olabilir. |
+| **Özel Görüntüleme** | Çalışma sırasında alanı manuel olarak seçin; seçimi iptal etmek bu görüntüleme atlar. |
+
+### ⚙️ Parametre Ayarları
+1. **Görüntüleme Tipi** Ekran Görüntüsü Al, Pencere Görüntüsü Al veya Özel Görüntüleme seçeneklerinden birini seçebilir. Özel Görüntüleme önceden belirlenen koordinatlara saygı duymaz.
+2. **Pencere Bilgisi**: Sadece Pencere Görüntüsü Al kullanıldığında geçerlidir ve boş bırakılamaz. "Düzenle" butonuna tıklayarak fare ile seçebilirsiniz.
+3. **Başlangıç / Bitiş Koordinatları**: Değişkenler girilebilir. Yatay ve dikey bitiş koordinatları her ikisi de başlangıç koordinatlarından büyük olmalıdır; fark resmin genişliği ve yüksekliğidir. Ekran Görüntüsü Al ekran koordinatlarını, Pencere Görüntüsü Al müşteri alanı koordinatlarını kullanır.
+4. **Adlandırma** "Sabit" seçildiğinde, `NameType`  `固定名称` olarak değiştirilir; örneğin ekran görüntüsü 3, `Shot3.png` olarak kaydedilir. "Sıra Otomatik Artırma" seçildiğinde, `NameType`  `默认` olarak değiştirilir ve kullanımda olan sırayla adlandırılır.
+5. **Sonuç Değişkeni** `ResultSaveName` ile resim dosyasının tam yolunu kaydeder; varsayılan `ImgPath`'tir. Boş bırakılırsa sadece resim kaydedilir.
+6. **Panoya Kopyalama** `ToClipboard=1` olarak ayarlandığında, dosya kaydedilirken resim aynı anda panoya kopyalanır.
+7. **Not** seri numarasının sonuna yazılır ve sadece tanımlama için kullanılır.
+
+### 💡 Önemli Notlar
+
+> 💡 **Kayıt Yeri**
+> Sabit olarak mevcut senaryonun `Setting\<方案>\Images\TempShot` klasörüne kaydedilir. Kurulum dizinine yazma izni yoksa, önbellek dizinine `Cache/RMT_TempShot/<方案>` olarak kaydedilir. Arayüzden kayıt yolu kendiliğinden belirlenemez.
+
+1. **Arama ve Kullanım**: Komutun resim yoluna aynı değişken adı girildiğinde, yeni çekilen resimle arama yapılabilir.
+2. **Yazma**: İsimlendirme yöntemi "Sabit" seçildiğinde, aynı isimli dosya üzerine tekrar çekilen resim yazılır.
+3. **OpenCV bağımlılığı**: Bu komut OpenCV ile ekran görüntüsü alır; eklenti kullanılamıyorsa başarısız olur ve uyarı verir. Bu, ayarlar bölümündeki "Ekran görüntüsü alma yöntemi" (Microsoft / RMT / SC) ayarından bağımsızdır; o alan sadece "RMT komutu · Ekran görüntüsü alma" için kullanılır.
+4. **Pencere ekran görüntüsü alma**: Sadece eşleşen ilk pencereyi alır; birden fazla pencere için ayrı ayrı ekran görüntüsü almaz.
+
+### ⌨️ Kısayol Tuşları
+1. **F1** / **Sol tık ile ekran görüntüsü alma alanı belirleme**: Alanı seçtikten sonra başlangıç ve bitiş koordinatlarını yazar.
+
+### 🧾 Komut formatı
+- Bu komut parametreleri ayarlarda saklanır; makroda sadece seri numarası yazılır.
+- Format: `抓图序号`, not varsa `抓图序号_备注`
+- Örnek: `抓图1`, `抓图1_当前血条`
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "抓图",
+  "config": {
+    "ScreenShotType": "屏幕抓图",
+    "StartPosX": 0,
+    "StartPosY": 0,
+    "EndPosX": 200,
+    "EndPosY": 150,
+    "ResultSaveName": "ImagePath"
+  }
+}
+```
+
+Otomatik olarak mevcut ayarlar dizinindeki Images klasörüne kaydedilir; ResultSaveName yol değişkenidir, dosya adı veya klasör değildir. Farklı bir çıktı yolu belirlemek için doğrudan komut ile ekran görüntüsü alın.
+
+---

@@ -1,0 +1,42 @@
+---
+title: "⚙️ Software Settings"
+sidebar_position: 8
+---
+Used to adjust global parameters for overall behavior and simulation realism:
+
+| Settings | Description |
+|--------|------|
+| ⏱️ **Click Time Variance (%)** | The variance range for key press timing. For example: set to 10, original 50ms → final approximately 45～55ms. |
+| ⏳ **Interval Variance (%)** | The variance range for multiple clicks, multiple searches, and multiple extractions. For example: set to 10, original 500ms → actual approximately 450～550ms. |
+| ⌛ **Interval Command Float (%)** | The float range for interval commands. For example: set to 10, original 3000ms → actual approximately 2700～3300ms. |
+| ↔️ **Coordinate X Float (px)** | The float range for the X coordinate when simulating a click. For example: set to 30, original X=900 → actual approximately 870～930. |
+| ↕️ **Coordinate Y Float (px)** | The float range for the Y coordinate when simulating a click. For example: set to 50, original Y=400 → actual approximately 350～450. |
+| 🧵 **Multi-threading Count** | `-1`: Expand on demand, queue when resources are insufficient; `0`: Single thread; `n`: Fixed multi-threading at n. |
+| ⚡ **Auto-start on Boot** | Automatically run the software when the system starts. |
+| 🛡️ **Run as Administrator** | Elevate the software to administrator privileges after launch. |
+| ⌨️ **Auto-release Modifier Keys** | Automatically release modifier keys when triggering a macro with modifier + regular key combinations. |
+| 🔁 **Continuous Trigger** | Press, Toggle, and Long Press can be held to trigger continuously. (Keys without release events, such as scroll wheels, are not affected by this option.) |
+| 💬 **No Variable Warning** | Display a popup prompt when using a non-existent variable. |
+| 🪟 **Modal Sub-window** | Only the main window can be operated after closing the sub-window. |
+| 🌐 **Language / Lang** | Set the display language of the software. |
+| 🔤 **Software Font** | Set the font for the interface. |
+| 🧩 **Default Editor** | Set the editor type that opens when the macro content is empty. |
+| 📸 **Screenshot Method** | Set the screenshot implementation method; switch to another screenshot method if an error occurs. |
+| 🎮 **Gamepad Type** | Set the key type for gamepad macros. |
+| ⌨️ **On Press** | Special adjustment options for when a macro key is pressed again after being pressed. |
+| 🎨 **Theme** | Configure all color ratios for the software. |
+| ⌨️ **Keyboard Shortcuts** | Modify all keyboard shortcuts for the software. |
+| ⏺️ **Command Recording** | Set some recording details during command recording. |
+| 🎡 **Wheel** | Set the size, trigger method, and display position of the menu wheel. |
+| 🪟 **Floating Window** | Set the default position, size, and other properties for floating window macros. |
+| 📺 **Macro Monitor** | Displays executed commands; supports collapsing into a real-time status floating window. |
+
+### Settings and Monitor
+
+- **Extensions → Module Settings**: Centrally configure screenshot tools, OCR, Excel opening methods, and image recognition. Translation models, devices, and terminology lists are configured uniformly in the translation module; after applying and saving, they are available for all translation commands.
+- **Shortcuts**: Divided into Global, Tool, and Debug categories; Voice Input, Text Extraction, Screenshot, Freeform Paste, and Dashboard Girl are grouped under Tools and are unbound by default, though old custom bindings are retained.
+- **UI**: The roulette macro is named "Roulette Macro - Roulette"; the "Macro Floating Window" displays first when the interface activates, with font size not set separately.
+- **Monitor Floating Window**: The title bar dot collapses; click to expand the floating window and save the drag position. The icon is a rabbit with a circular badge in the bottom-right corner; variable monitors use `{x}`, and macro monitors display Ready, Running, Paused, or Sleeping states. Variable content defaults to transparent, with the title bar always operable; after enabling interaction, double-click to edit variables.
+- **Logs**: "Macro Monitor" controls standard flow records; "Pin Macro Monitor" independently records pinned messages, default checked. Logs are saved by date; the Log Center provides date and Chinese level filtering, auto-updates, and allows clearing or exporting.
+- **Extensions → RMT Bunny**: Below write permissions, you can refresh the knowledge base, add files or directories, open the index list, and open the directory. Materials are copied to Docs/MyKnowledge and auto-indexed after updates. Supports text, image OCR, and Office documents. When using an API model, the matched snippet and source are sent with the query.
+- **Restore & Permissions**: Each module provides a restore button in the top-right corner, grayed out at default values; enabled by default when launched as an administrator. Set write permissions in "Settings → Extensions → RMT Bunny".

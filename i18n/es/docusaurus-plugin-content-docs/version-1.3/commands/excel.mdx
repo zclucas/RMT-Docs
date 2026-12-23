@@ -1,0 +1,89 @@
+---
+title: "32 Excel"
+sidebar_position: 33
+---
+Categoría: Extension
+
+![Interfaz de configuración de Excel](/img/1.3/MacroCMD/Excel.png)
+
+### 📌 Funcionalidad
+Leer, escribir o marcar una hoja de cálculo de Excel, con soporte para celdas, filas, columnas y áreas específicas. Comparte la capacidad de lectura y escritura subyacente con «Gestión de archivos», pero utiliza una interfaz de parámetros de Excel independiente.
+
+### 🧩 Explicación de tipos
+
+| Modo de operación | Comportamiento de la hoja de cálculo |
+| --- | --- |
+| **Leer celda** | Leer una celda específica y guardar el valor en una variable. |
+| **Leer fila específica / Leer columna específica** | Leer desde una celda inicial a lo largo de una fila o columna y guardar en un array; finalizar cuando se detecten espacios consecutivos que cumplan la condición de parada. |
+| **Leer área específica - fila / Leer área específica - columna** | Leer un área rectangular según las filas y columnas de inicio y fin, y organizar los resultados según la dirección de filas o columnas seleccionada. |
+| **Escribir en celda** | Escribir contenido en una celda específica. |
+| **Incrementar número de fila / Incrementar número de columna** | Buscar espacios vacíos hacia abajo o hacia la derecha desde una celda específica para escribir. |
+| **Escribir en área específica - fila / Escribir en área específica - columna** | Escribir un array en una región en dirección de filas o columnas; un array unidimensional puede escribirse como una fila o una columna. |
+| **Etiqueta de objetivo** | Evaluar celda por celda en la región especificada, cambiando el color de las celdas o de toda la fila que cumplan o no cumplan las condiciones. |
+
+### ⚙️ Parámetros de configuración
+1. **Ruta de archivo**: Hoja de cálculo `.xlsx` o `.xls` existente; se admite la construcción de la ruta usando `{变量名}`.
+2. **Nombre de la hoja o número de serie**: Introducir el nombre de la hoja o el número de serie comenzando desde 1, o seleccionar una variable desde el cuadro de desplegable.
+3. **Números de fila y columna**: Al especificar una fila, comenzar desde el número de columna de inicio; al especificar una columna, comenzar desde el número de fila de inicio. Los números de fila van de 1 a 1048576 y los de columna de 1 a 16384; se pueden usar variables. Al leer una región, introducir los números de fila y columna de inicio y fin; el punto final no puede ser anterior al punto de inicio. Al escribir en una región, expandirse según el tamaño del array especificado en `ArrName`.
+4. **Contenido / Array**: Para escribir en una celda usar el contenido; para escribir en filas, columnas o regiones usar un array.
+5. **Variable de resultado / Array de resultado**: La lectura de celdas guarda por defecto en la variable `Content`; la lectura de filas, columnas y regiones guarda por defecto en el array `ResArr`.
+6. **Notas**: Para facilitar la identificación de la instrucción.
+
+### Etiqueta de objetivo
+- El rango objetivo comienza en la posición de fila y columna especificada. Se verifica solo una celda; al especificar una fila, introducir el número de columna de fin; al especificar una columna, introducir el número de fila de fin; al especificar una región, introducir dos posiciones de fin.
+- El método de coincidencia puede ser «Condición numérica» o «Coincidencia regular». La condición numérica compara el valor de una celda o el resultado de una fórmula; la coincidencia regular utiliza el texto mostrado. Las áreas fusionadas completamente dentro del rango de verificación se evalúan según el valor en la esquina superior izquierda; las áreas fusionadas que se extienden fuera del rango se omiten.
+- Haga clic en «+» para agregar una condición numérica; el valor de comparación puede ser un número o una variable seleccionada. «Y» requiere que todas las condiciones se cumplan; «O» solo requiere que se cumpla al menos una condición.
+- La categoría de marcado puede ser «Cumple la condición» o «No cumple la condición»; la última invierte el resultado para todo el grupo. Al seleccionar «Toda fila», si alguna celda en el área cumple la categoría seleccionada, se cambiará el color de fondo de todas las columnas de esa fila.
+- Por ejemplo, verifique de B2 a B20, seleccione «Condición numérica», agregue «Mayor o igual a 60» y «Menor que 90», y elija la relación de condiciones como «Y». Luego, seleccione «Cumple la condición» y «Toda fila» para marcar las filas de la columna B con una puntuación de 60 o más y menos de 90.
+- Puede seleccionar un color haciendo clic en una mancha de color o ingresar #RRGGBB. Después de ejecutarlo, guarde el libro de trabajo; los objetivos no coincidentes conservarán su fondo original.
+
+### 💡 Notas especiales
+- El equipo local debe tener un entorno de automatización de Excel disponible. La lectura, escritura y marcado de objetivos se abren según la configuración seleccionando C# DLL o AHK (compatible) para abrir el libro de trabajo.
+- Cuando se ejecutan múltiples macros en el mismo libro de trabajo, las instrucciones se procesan en cola una por una. Entre dos instrucciones que leen y escriben, pueden insertarse otras operaciones de macros. Para agregar registros, utilice «Aumentar número de fila» o «Aumentar número de columna». Si se escribe en la misma celda, prevalece la última escritura.
+- El área especificada puede abarcar una fila o una columna, resultando en un array unidimensional. Si abarca filas y columnas, se genera un array bidimensional según la dirección seleccionada. Al leer una sola celda, utilice el modo «Celda».
+- La lectura devuelve el texto mostrado en la celda, incluyendo formatos de fecha, moneda, etc. Al leer celdas fusionadas, se devuelve el contenido mostrado en la celda superior izquierda.
+- Se pueden leer y escribir directamente en libros de trabajo abiertos. Al acceder a Excel ejecutado con permisos de administrador, autorice según las indicaciones del sistema.
+
+### 🧾 Formato de la instrucción
+- Los parámetros se guardan en la configuración. En las macros, escriba `Excel序号` o `Excel序号_备注`.
+- Ejemplo: `Excel1`, `Excel1_读取订单`
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "Excel",
+  "config": {
+    "FilePath": "C:\\Example\\book.xlsx",
+    "OperType": "读取Excel",
+    "OperMode": "单元格",
+    "NameOrSerial": "Sheet1",
+    "RowVar": 1,
+    "ColVar": 1,
+    "SaveName": "Cell"
+  }
+}
+```
+
+`OperType` puede ser lectura de Excel, escritura en Excel o marcado de objetivo. Las filas y columnas comienzan en 1, y `NameOrSerial` especifica el nombre de la hoja o su número.
+
+Para marcar en rojo las celdas de B2 a B50 con un valor inferior a 60, puede generar la instrucción de la siguiente manera.
+
+```json
+{
+  "kind": "Excel",
+  "config": {
+    "FilePath": "C:\\Example\\book.xlsx",
+    "OperType": "目标标记",
+    "OperMode": "数值条件",
+    "MarkRange": "指定列",
+    "RowVar": 2,
+    "ColVar": 2,
+    "RowEndVar": 50,
+    "MarkConditions": [{"Op": "小于", "Value": 60}],
+    "MarkScope": "单元格",
+    "MarkColor": "#FF0000"
+  }
+}
+```
+
+---

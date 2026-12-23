@@ -1,0 +1,17 @@
+---
+title: "6. Şimdilik desteklenmeyen alanlar"
+sidebar_position: 7
+---
+Aşağıdaki komutlar veya veriler şu anda alan beyaz listesinde yer almamaktadır. Veri nesnelerinde özellik bulunması nedeniyle otomatik olarak seçiciye görünmezler.
+
+| Komut / Alan | Şimdilik desteklenememe nedeni |
+|---|---|
+| Zaman | `SubMode` çeşitli modlara karşılık gelir; aynı isimli alanların anlamı farklıdır |
+| Yorum | Çalıştırma dışındadır; sadece bağlanan metni değiştirir |
+| Eğer / Eğer Pro koşulu alanı | Karşılaştırma türü ve değişken değeri desen ve dizim indeks semantiklerine sahiptir; dalma konteyneri kendisi hala genişletilebilir |
+| İşlem / Metin işleme / Diziler / Dosya yönetimi | Alan ve işlem modu, dizim yapısıyla ilgilidir; alan bazlı detaylandırma henüz mevcut değildir |
+| Ekran yakalama / Grafik düğümleri / Grafik başlatma düğümü | Yolu nesnesi veya düğüm dizisi kullanın; tek alan yazısı tam yapılandırmanı ifade edemez |
+| Pencere yönetimi | Parametreler, hareket, boyutlandırma, kapatma gibi eylem türleriyle kopluk gösterir |
+| Arka plan mouse / Tuş (Hedef pencere) / Zamanlama / Tuş algılama / Kontroller algılama | Veri yapısı ve yazım semantikleri henüz beyin listesine dahil edilmemiştir |
+| Makro işleminin hedef alanı | Makro türü ve hedef ID'ye göre bağlanır; Makro işlemler editöründe seçilmelidir |
+| Arama içinde çoklu nokta ekran yakalama örnekleme verisi | Dizim verisine aittir; tek alan düzenleme örnekleme yapısını bozabilir |

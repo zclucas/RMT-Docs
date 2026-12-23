@@ -1,0 +1,13 @@
+---
+title: "Eseguzione con errore 2"
+sidebar_position: 3
+---
+Eseguzione dell'applicazione RMT con errore
+![Screenshot of the issue](/img/1.3/Question/Init.png) ![Screenshot of the issue](/img/1.3/Question/Init1.png)
+
+**Causa:**
+I RMT è stato installato in una cartella protetta, causando la mancanza di permessi per creare la cartella e per accedere al proprio file di configurazione durante l'esecuzione
+**Soluzione**
+- Spostare la cartella di installazione di I RMT
+- Rimuovere le restrizioni di protezione sui file relativi: Centro di sicurezza di Windows -> Protezione contro virus e minacce -> Impostazioni di gestione -> Limitazioni di accesso alle cartelle -> Cartelle protette, trovare la cartella corrispondente e rimuoverla
+---

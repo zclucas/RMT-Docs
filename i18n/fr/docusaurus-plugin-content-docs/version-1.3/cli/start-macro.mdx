@@ -1,0 +1,17 @@
+---
+title: "▶️ Démarrer une macro spécifique"
+sidebar_position: 6
+---
+Exécuter la macro `n` de l’onglet `m`.
+
+```bat
+rmt -run 1-2
+```
+
+| Projet | Description |
+|------|------|
+| 📍 **Paramètres** | `m-n`. `1-2` indique la deuxième macro de l'onglet numéro 1. |
+| ✅ **Succès** | Le code de sortie `0` indique que la demande d'activation a été traitée. La commande retourne immédiatement ; son statut peut être vérifié avec `-status` pour savoir si la macro est toujours en cours d'exécution. |
+| 🚫 **Désactiver** | Si cette macro ou le module qui la contient est désactivé, elle ne se lancera pas et renverra « Cette macro est désactivée ». |
+
+---

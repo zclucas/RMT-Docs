@@ -1,0 +1,51 @@
+---
+title: "27 Acciones del control"
+sidebar_position: 28
+---
+Categoría: Proceso/Ventana
+
+Interactúa, escribe o espera en controles de escritorio mediante Windows UI Automation; también soporta celdas de Excel. Para la selección y referencia del control objetivo, consulte «Información del control».
+
+### 🧩 Operación y parámetros
+
+| Operación | Parámetros de la interfaz actual |
+| --- | --- |
+| **Interacción con el control** | El tipo de operación puede ser clic izquierdo, doble clic, clic largo, clic derecho, doble clic, clic largo, pasar el ratón, enfocar o hacer scroll hacia el objetivo. Solo el clic largo muestra el tiempo de espera, por defecto `500` milisegundos, rango `1～3600000`, admite `{变量}`. |
+| **Modificación del valor del control** | Ingrese texto, estado o valor según el texto mostrado al seleccionar el objetivo; si no se reconoce, seleccione el tipo de valor. Soporta construcción de texto y `{变量}`. |
+| **Condiciones de espera** | Seleccione esperar aparición, esperar desaparición, disponible, deshabilitado, cambio de valor, valor que cumple la condición o valor que no cumple la condición; las condiciones de valor admiten agregar/borrar múltiples filas y combinaciones «Y / O». |
+
+Las nuevas instrucciones no proporcionan variables de resultado ni de error; para leer valores utilice «Información del control». Excepto las condiciones de espera, las demás operaciones solo intentan una vez y no muestran el módulo de tiempo de espera.
+
+### ⚙️ Modificar valor de control
+
+- **Texto**: Rellene texto en varias líneas; déjelo vacío para borrar el texto editable. El texto de botones normales o etiquetas que es de solo lectura no puede modificarse de forma forzada.
+- **Estado**: Rellene `0/1`, que indica deseleccionado/Seleccionado, Acorde/Acordeón; el estado de expansión predeterminado es `1`, y las restricciones obligatorias de destino propio siguen siendo válidas.
+- **Opciones de lista**: Rellene el número de serie que comienza en `1`; se mostrará un error si excede el rango de opciones disponibles.
+- **Valor de rango**: Rellene la proporción `0～1`; se convierte automáticamente al rango original del control; los controles de solo lectura que no admiten escritura mostrarán un error.
+
+Tras seleccionar, se mostrará la descripción del control y el tipo de escritura automática; la entrada de texto soporta construcción de texto. Si no se puede identificar el destino, es necesario seleccionar manualmente el tipo de valor; durante la ejecución se realizará una nueva verificación.
+
+### ⚙️ Espera y tiempo de espera
+
+«Cambio de valor» se basa en el valor al inicio de la ejecución de esta instrucción. Las condiciones de valor pueden comparar texto, números o estados; durante la ejecución el valor actual utiliza `{运行时控件值}`; el texto soporta juicios de inclusión, comienza por, termina por, está vacío, etc., y los números soportan comparaciones de tamaño.
+
+Solo espera el tiempo de espera general del módulo: por defecto `5000` milisegundos, reintentos por defecto 1, soporta detener, ignorar, reintentar 2 veces o reintentar infinitamente. La variable de estado por defecto es `OverState`, el tiempo de espera final es `1`, y el éxito es `0`. Cuando se necesita esperar la carga completa, primero ejecute la espera, luego interactúe o modifique el valor.
+
+### 🧾 Formato de la instrucción
+
+`控件操作序号[_备注]`, por ejemplo `控件操作1_点击保存`. El botón de ejecución de la barra de título o `Alt+L` permite una prueba. La antigua «Interacción de control enfocado» se incluye en la interacción de control después de editarla; las antiguas operaciones eliminadas se mantienen para compatibilidad, pero los nuevos pasos deben seleccionar una de las tres categorías de operaciones actuales.
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "控件操作",
+  "config": {
+    "ActionType": "点击控件",
+    "Selector": "{\"version\":1,\"exe\":\"notepad.exe\",\"windowClass\":\"Notepad\",\"titleContains\":\"记事本\",\"path\":[{\"type\":50004,\"index\":1,\"id\":\"\",\"name\":\"文本编辑器\",\"class\":\"Edit\"}]}"
+  }
+}
+```
+
+El Selector debe provenir de los resultados reales de la selección de controles y no puede inventarse; para las operaciones únicas, consulte primero la lista de controles.
+
+---

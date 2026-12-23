@@ -1,0 +1,17 @@
+---
+title: "📊 Consultar estado"
+sidebar_position: 17
+---
+Consultar el estado de la macro `n` de la pestaña `m`.
+
+```bat
+rmt -status 1-2
+```
+
+| Valor de retorno | Significado |
+|--------|------|
+| `0` | Inactivo, no está ejecutándose actualmente. |
+| `1` | Ejecutándose. |
+| `2` | Pausado. |
+
+> Cualquier otro software puede leer este número en la salida estándar. El código de salida es `0` en caso de éxito. Si la pestaña o el macro no existen, el código de salida es `1`.

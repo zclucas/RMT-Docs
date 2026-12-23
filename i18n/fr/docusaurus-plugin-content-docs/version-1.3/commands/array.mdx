@@ -1,0 +1,67 @@
+---
+title: "15  Tableau"
+sidebar_position: 16
+---
+Catégorie : Variable / Données
+
+![Interface de configuration de création de tableau](/img/1.3/MacroCMD/Array1.png)
+![Interface de configuration de récupération de valeur de tableau](/img/1.3/MacroCMD/Array2.png)
+
+### 📌 Fonctionnalités
+1. **Données de liste** : Créer, modifier ou interroger un ensemble de valeurs triées par ordre.
+2. **Tableaux imbriqués** : Cocher « Tableau sous » et indiquer son index dans le tableau original, puis utiliser « Index » pour spécifier l'élément concerné.
+
+### 🧩 Explications de type
+
+| Opération | Fonction |
+| --- | --- |
+| **Création** | Créer un nouveau tableau à partir des données initiales saisies. |
+| **Clonage** | Copier un tableau existant pour en obtenir un autre de même contenu. |
+| **Suppression** | Supprimer l'intégralité du tableau. |
+| **Inclusion** | Vérifier si le tableau contient une valeur spécifiée ou un autre tableau, et écrire « Oui » / « Non » dans une variable. |
+| **Lecture / Écriture** | Lire un élément via son index ou modifier un élément. |
+| **Insertion / Ajout** | Insérer à une position intermédiaire spécifiée ou ajouter à la fin. |
+| **Suppression / Suppression du dernier** | Supprimer un élément via son index ou supprimer le dernier. |
+| **Inversion** | Échanger les extrémités : le premier élément devient le dernier. |
+| **Longueur** | Écrire le nombre d'éléments dans une variable. |
+
+### ⚙️ Paramètres de configuration
+1. **Nom du tableau** : Le tableau à manipuler.
+2. **Sous-tableau** : Désactivé par défaut, manipule directement le tableau original. Si activé, vous pouvez saisir un numéro (par défaut 1) ou sélectionner une variable.
+3. **Paramètres** : Varie selon le type, peut s'agir de la valeur à écrire, de la valeur à rechercher ou de l'index.
+4. **Type de sauvegarde / Nom** : « Contenu » ou « Longueur » pour écrire dans une variable. Pour extraire une valeur simple, sélectionnez « Variable » ; pour extraire un tableau imbriqué, sélectionnez « Tableau ».
+5. **Ignorer si existant** : Lors de la création, si ce nom de tableau existe déjà, vous pouvez le sauter pour éviter de supprimer l'ancien tableau.
+6. **Note** : À écrire après le numéro de séquence de la chaîne d'instructions, uniquement pour l'identification.
+
+### 💡 Notes importantes
+
+> 💡 **Emplacement d'insertion**
+> Par exemple, si le tableau contient déjà 3 éléments, l'index `1` s'insère au début, l'index `4` s'insère à la fin. L'opération est ignorée si l'index des éléments est `0` ou hors limites.
+
+1. **Indexation à partir de 1** : L'index du premier élément est 1, pas 0. Par exemple, si vous activez « Sous-tableau » et saisissez 2, et que vous saisissez 1 dans « Index », l'élément 1 du tableau original sera accédé.
+2. **Développement de sortie** : Dans les instructions de sortie, `{ε数组名}` permet d'étendre le contenu du tableau en texte.
+3. **Global** : Les tableaux et les variables sont globaux ; toutes les macros partagent le même nom.
+
+### 🧾 Format de l'instruction
+- Les paramètres de cette commande sont sauvegardés dans la configuration ; dans la macro, écrivez uniquement le numéro de série.
+- Format : `数组序号`, avec note : `数组序号_备注`
+- Exemple : `数组1`, `数组1_建技能表`
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "数组",
+  "config": {
+    "Type": "创建",
+    "Name": "Items",
+    "InitArr": [
+      "x",
+      "y"
+    ]
+  }
+}
+```
+
+InitArr est un élément de tableau ; Name est le nom du tableau.
+
+---

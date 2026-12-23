@@ -1,0 +1,32 @@
+---
+title: "3. Sequence Command Field"
+sidebar_position: 4
+---
+Sequence command fields are stored in the corresponding command data object. The maximum length for text fields is 500 characters; "Allow Separator" indicates that the field can contain macro separators and `_`.
+
+| Command Type | Field (Storage Path) | Type / Range | Candidate Control | Condition and Remarks |
+|---|---|---|---|---|
+| Variable | Assignment Content (`VariableArr.1`) | Text | Input Box | Only the first variable slot is open |
+| Variable | Random Lower Limit (`MinVariableArr.1`) | Integer `0–999999999` | Input Box |  |
+| Variable | Random Upper Limit (`MaxVariableArr.1`) | Integer `0–999999999` | Input Box |  |
+| Loop | Loop Count (`LoopCount`) | Integer `-1–999999` | Input Box | `-1` indicates infinite looping |
+| Run | Target (`Target`) | Text | Input Box |  |
+| Wait | Timeout Milliseconds (`TimeoutMs`) | Integer `0–4294967295` | Input Box | `0` indicates no timeout limit |
+| Wait | Main Parameter (`Param1`) | Text | Input Box | Meaning varies with wait mode |
+| Search / Search Pro / Search Combo / Combined search / Search Multi | Similarity (`Similar`) | Integer `50–100` | Input Box | Image search type only |
+| Search / Search Pro / Search Combo / Combined search / Search Multi | Search Text (`SearchText`) | Text | Input Box | Text search type only; allows delimiters |
+| Search / Search Pro / Search Combo / Combined search / Search Multi | Search Count (`SearchCount`) | Integer `-1–9999` | Input Box | `-1` indicates infinite |
+| Search / Search Pro / Search Combo / Combined search / Search Multi | Search Interval (`SearchInterval`) | Integer `0–60000` | Input Box |  |
+| Output | Output Content (`Text`) | Text | Input Box | Allows delimiters |
+| Mouse Move / Move | Target X (`PosX`) | Integer `0–65535` | Input Box |  |
+| Mouse Move / Move | Target Y (`PosY`) | Integer `0–65535` | Input Box |  |
+| Mouse Move / Move | Move Speed (`Speed`) | Integer `0–100` | Input Box |  |
+| Incremental Move | Horizontal Displacement (`DeltaX`) | Text | Input Box | Supports `{变量}`; allows delimiters |
+| Incremental Move | Vertical displacement (`DeltaY`) | Text | Input Box | Supports `{变量}`; allows delimiters |
+| Incremental Move | Offset count (`Count`) | Text | Input Box | Supports `{变量}`; allows delimiters |
+| Incremental Move | Interval per offset (`Interval`) | Text | Input Box | Supports `{变量}`; allows delimiters |
+| Countdown | Seconds (`Seconds`) | Integer `1–86400` | Input Box |  |
+| RMT command | Command (`CmdStr`) | Enumeration, totaling 27 items | Dropdown | Preset values are consistent with the RMT command editor |
+| RMT command | Menu index (`MenuIndex`) | Integer `1–99` | Input Box | Only meaningful when "Display menu" is active |
+
+Search fields are filtered by the data object's `SearchType`: similarity is used only for image search, text retrieval is used only for text search; search count and search interval are always optional. For legacy data objects without a `SearchType`, the picker retains these candidates to avoid accidental field hiding.

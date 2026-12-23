@@ -1,0 +1,98 @@
+---
+title: "1 Schlüssel"
+sidebar_position: 2
+---
+Kategorie: Tastatur/Maus/Gamepad
+
+![Tasteneinstellungsinterface](/img/1.3/MacroCMD/Key.png)
+
+### 📌 Funktionen
+1. **Drücken / Loslassen / Klicken**: Führt für die in der Oberfläche angehakteten Tasten die entsprechenden Aktionen aus.
+2. **Kombinationstaste**: Mehrere Tasten können gleichzeitig angehaktet werden. Bei der Ausführung werden sie in der Hakenreihenfolge nacheinander gedrückt; beim Loslassen werden sie in umgekehrter Reihenfolge gelöst.
+
+### 🧩 Typen-Erklärung
+
+| Aktion | Ausführungsart |
+| --- | --- |
+| **Drücken** | Nach dem Drücken der angegebenen Taste wird sofort zur nächsten Zeile übergegangen (instant, diese Zeile verbraucht keine Zeit). |
+| **Loslassen** | Nach dem Loslassen der angegebenen Taste wird sofort zur nächsten Zeile übergegangen (instant). |
+| **Klicken** | Zuerst drücken, dann nach der «Klickdauer» loslassen; kann mehrfach nacheinander wiederholt werden. |
+
+### ⚙️ Konfigurationsparameter
+1. **Operationstyp**: Standardmäßig «Bildschirm», sendet Eingaben basierend auf der in der Makro festgelegten Tastentyp. Bei Auswahl von «Ziel-Fenster» kann über «Bearbeiten» ein Fenster ausgewählt oder die Fensterbindung der Makro übernommen werden, und ein Kommentar kann eingegeben werden.
+2. **Tasteneingabe**: Drücken / Loslassen / Klicken. Nur bei Auswahl von «Klicken» werden die folgenden drei Optionen wirksam.
+3. **Klickdauer**: Die Zeit von Drücken bis zum Loslassen (Millisekunden). Wird weggelassen, ist der Standardwert `100`.
+4. **Klickanzahl**: Wie oft nacheinander geklickt wird. Wird weggelassen, ist der Standardwert `1`.
+5. **Pausenintervall**: Wartezeit zwischen zwei Klicks. Der neue Editor füllt standardmäßig `200` Millisekunden vor. Bei bestehenden Befehlen, die diesen Abschnitt überspringen, wird `0` ausgeführt. Geben Sie bei mehreren Klicks eine nicht-negative ganze Zahl ein.
+
+### 💡 Wichtige Hinweise
+
+> 💡 **Paarung mit Loslassen**
+> Nach einem Befehl zum „Drücken" wird empfohlen, einen Befehl zum „Loslassen" dazuzufügen. Nur Drücken ohne Loslassen und sofortiges erneutes Drücken kann zu ineffektiven Befehlen führen (eingeklemmte Tasten).
+
+1. **Instant**: Drücken und Loslassen werden sofort ausgeführt; der nächste Befehl wird sofort bearbeitet. Dieser Befehl wartet nicht.
+2. **Rapidfire**: Wenn wiederholtes Senden von Drücken und Loslassen erforderlich ist, verwenden Sie „Klicken" und legen Sie die Anzahl der Klicks fest. „Drücken" sendet nur das Drückereignis.
+3. **Klicken und Langdrücken**: Die Klickdauer steuert das Intervall zwischen Drücken und Loslassen. Das Zielprogramm entscheidet selbst, wie es einen einzelnen Klick und einen Langdruck erkennt.
+4. **Klickdauer**: Die tatsächliche von diesem Befehl genutzte Zeit ≈ (Klickdauer + Pausenintervall) × Anzahl der Klicks − Pausenintervall. Nach dem letzten Loslassen wird das „Pausenintervall" nicht mehr gewartet.
+5. **Schwankung**: Die Klickdauer wird durch die Einstellung „Klickdauer-Schwankung (%)" beeinflusst; das Pausenintervall wird durch „Pausenintervall-Schwankung (%)" beeinflusst. Drücken und Loslassen sind instantan und werden nicht von der Klickdauer-Schwankung beeinflusst. Diese beiden Optionen sind auch keine „Befehlsschwankung".
+6. **Enden des Loslassens**: Hier wird die **Auslöseart** der Makro (Drücken / Loslassen / Doppelklick / Langdrücken / Umschalten) beschrieben, nicht das Drücken/Loslassen/Klicken dieser Anweisung. Bei Auslösearten Drücken, Loslassen, Doppelklick oder Langdrücken führt das Makro **normalerweise** nicht automatisch zum Loslassen, wenn es beendete wird, während der Schlüssel noch gedrückt ist. Nur bei Beendigung durch Terminierung oder bei der Auslöseart **Umschalten** wird der Schlüssel zuverlässig gelöst. Daher scheint „Nur drücken, nicht loslassen" in Umschalt-Makros in Ordnung zu sein, führt aber bei anderen Auslösearten leicht zu hängenden Tasten.
+7. **Tastentyp im Bildschirmmodus**: Wird durch die „Makro-Einstellungen" dieser Makrozeile bestimmt.
+   - **AHK Send**: Universell, geeignet für Büroanwendungen und die meisten Spiele (mit Administratorrechten können weitere Spiele betroffen sein).
+   - **keybd_event**: Systeminterface, geeignet für alte Software oder Spiele (Administratorrechte erforderlich).
+   - **AHI**: Nutzt den Interception-Treiber (Administratorrechte erforderlich und Installation von Interception notwendig).
+   - **VIIPER**: Sendet Tastatur- und Mauseingaben über ein virtuelles USB-Gerät; Installation von usbip-win2 und Start der VIIPER-Dienstleistung erforderlich.
+   Wenn Notizenbuch-Eingaben ausgelöst werden, aber in Spielen nicht funktionieren, wählen Sie zuerst „Als Administrator starten" aus, ändern dann den Tastentyp dieser Makrozeile und nicht die Klickzeit dieser Anweisung.
+8. **Während des Drückens drücken**: Die Makro hält bereits eine Taste gedrückt und führt erneut den Befehl „Drücken" aus. Das Verhalten wird durch die Einstellung „Während des Drückens drücken" bestimmt: Automatisch loslassen (Standard, zuerst loslassen, dann drücken), Wiederholungen ignorieren oder Wiederholungen erlauben.
+9. **Selbstauslösen**: Tasten, die von keybd_event oder AHI simuliert werden, können als Auslöser für Makros verwendet werden. Der Auslöser darf nicht mit der Taste übereinstimmen, die dieser Befehl auslöst, sonst löst sich das Makro selbst aus und es entsteht ein Todesschleife.
+10. **Empfohlene Klickzeit**: Es wird empfohlen, mindestens **100ms** zu warten. Bei Werten unter **30ms** können nachfolgende Befehle leicht verloren gehen. Wenn keine extremen Geschwindigkeiten angestrebt werden, fügen Sie nach dem Klick eine weitere Verzögerung hinzu, um mehr Stabilität zu gewährleisten.
+11. **Gamepad**: Für Tastatur und Maus verwenden Sie diesen Befehl. Für virtuelle Gamepads verwenden Sie den Befehl „Gamepad".
+
+### Ziel-Fenster-Modus
+
+Sendet Tastaturnachrichten an das passende Fenster und unterstützt Kombinations-Tasten sowie Drücken, Halten und Loslassen. Im Ziel-Fenster-Modus werden Maus, Scrollrad, Medien- und Systemfunktionen-Tasten ausgeblendet. Einige Spiele und Programme ignorieren Tastaturnachrichten des Fensters. Nach dem Befehl „Drücken" senden Sie bitte die entsprechende Nachricht „Loslassen" an dasselbe Fenster.
+
+Das Ziel-Fenster wird unter `按键序号` gespeichert, eine Beschreibung kann hinzugefügt werden, z. B. `按键1_记事本回车`. Die Parameter werden in `KeyDataFile.toml` gespeichert. Bei einem Upgrade von 1.2.2 oder 1.3F6 werden alte „Hintergrund-Tasten" in diesen Modus umgewandelt.
+
+### Tastatur-Taste-Erkennung
+1. Klicken Sie auf das Eingabefeld in der Oberfläche.
+2. Drücken Sie die zu simulierende Taste oder Tastenkombination.
+3. Klicken Sie auf „OK", um die entsprechenden Tasten automatisch zu markieren; Sie müssen sie nicht einzeln in der Liste suchen.
+
+### 🧾 Befehlsformat
+- Drücken: `按键_按键名_按下`
+- Loslassen: `按键_按键名_松开`
+- Klicken: `按键_按键名_点击_点击时间_点击次数_每次间隔`
+- Mehrere Tasten: Mit `⎖` verbinden, z. B. `按键_Ctrl⎖a_点击_100`
+- Beispiel: `按键_a_按下`, `按键_a_点击_100`, `按键_a_点击_100_10_200`. Bei älteren Nummernbildschirm-Tasten nach der Neuanpassung als Inline-Format angeben.
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "按键",
+  "config": {
+    "KeyName": "b",
+    "KeyType": "点击",
+    "Count": 3,
+    "HoldTime": 80,
+    "IntervalTime": 200
+  }
+}
+```
+
+Tastenkombinationen im Bildschirmmodus mit `⎖` verbinden; für das Ziel-Fenster-Modus wird `KeyArr` verwendet. Bei der direkten Ausführung von `execute_instruction` können die über die Fensterliste zurückgegebenen `hwnd`-Werte verwendet werden, um Tastaturnachrichten an dieses Fenster zu senden.
+
+Beispiel für Ziel-Fenster-Modus. Anmerkungen können in **options.remark** eingetragen werden.
+
+```json
+{
+  "kind": "按键",
+  "config": {
+    "OperationType": "目标窗口",
+    "FrontStr": "记事本⎖⎖",
+    "Type": "点击",
+    "KeyArr": ["Enter"]
+  }
+}
+```
+
+---

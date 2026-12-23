@@ -1,0 +1,47 @@
+---
+title: "24 Pencere bilgisi"
+sidebar_position: 25
+---
+Kategori: Süreç/Pencere
+
+![Pencere Bilgisi Yapılandırma Arayüzü](/img/1.3/MacroCMD/WindowManage.png)
+
+Pencere bağlaması ile pencere bulunur ve sorgu sonuçları değişkene veya dizine yazılır. Bağlantı başlık, sınıf adı ve işlem adı eşleştirmesine göre yapılabilir; ayrıca değişken referansı da kullanılabilir. Bağlantı yanındaki düzenle butonuna tıklayarak fare ile pencere seçimi yapılabilir.
+
+
+### 📋 Sorgu Sonuçları
+
+| Sorgu Türü | Yazılacak İçerik |
+| --- | --- |
+| **Konum ve Boyutlar** | Pencerenin sol üst köşesindeki ekran X, Y koordinatlarını ve başlık çubuğu ile çerçeve dahil boyutları döndürür. Boş bırakılmış sonuç alanları atlanır. |
+| **Başlık Sınıf ve Pencere Adresi** | Pencere başlığı, sınıf adı ve pencere adresini ayrı ayrı döndürür. |
+| **İşlem Bilgisi** | İşlem adı, PID ve program yolunu döndürür. |
+| **Pencere Durumu** | Mevcut, aktif, küçültülmüş, büyütülmüş, en üstte, görünürlük ve fare geçiş durumu döndürür. Anahtar durumu `0` veya `1` ile gösterilir, görünürlük 0~100 aralığındadır. |
+| **Uyumlu Pencere Listesi** | Uyumlu pencere dizisi döndürür; uyumlu pencere bulunamazsa boş dizi döndürür. |
+
+İlk veya son uyumlu pencere seçilebilir; uyumlu pencere listesinde tümünü seçmek de mümkündür. Sıralama pencere katman sırasına göre belirlenir; gizli pencereler atlanır. Başlık, sınıf adı ve işlem adı eşleşmeleri gizli pencereleri atlar.
+
+> 💡 **Pencerenin Varlığını Kontrol Etme**
+> "Pencere Durumu" seçilir. Uyumlu pencere bulunamazsa "Mevcut" değeri `0` döndürür. Sonuç değişkeni boş bırakılırsa bu madde atlanır.
+
+### 🧾 Komut formatı
+
+- Makroda `窗口信息序号` yazın, örneğin `窗口信息1_查询窗口位置`.
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "窗口信息",
+  "config": {
+    "SearchValue": "记事本⎖⎖",
+    "ActionType": "标题类名句柄",
+    "ResultVar1": "Title",
+    "ResultVar2": "Class",
+    "ResultVar3": "Hwnd"
+  }
+}
+```
+
+Başlık, sınıf adı ve pencere tanıtıcısı sırasıyla `ResultVar1`, `ResultVar2` ve `ResultVar3` değişkenlerine yazılır. Pencere bilgileri ve pencere işlemleri, pencereye bağlanmak için `SearchValue` kullanır. Tanıtıcı biliniyorsa ondalık bir dize girin, örneğin `"123"`. Birden çok tanıtıcıyı ayırmak için `|` kullanın. Başlığa göre eşleştirmek için `标题⎖类名⎖进程名` (başlık, sınıf, işlem adı) biçimini kullanın. Boş alanları koruyun. Başlığı 123 olan pencere için `"123⎖⎖"` yazın.
+
+---

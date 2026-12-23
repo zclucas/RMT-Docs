@@ -1,0 +1,18 @@
+---
+title: "🌙 Esegui in background"
+sidebar_position: 5
+---
+Apri RMT in modo silenzioso senza mostrare l'interfaccia principale; il software rimane attivo nella barra delle applicazioni.
+
+```bat
+rmt -min
+```
+
+| Progetto | Descrizione |
+|------|------|
+| 🪟 **Interfaccia** | Non aprire la finestra principale. |
+| 🔗 **Combinazione** | Può essere combinato con altri comandi, ad esempio `rmt -min -run 1-2`: apre RMT in background e avvia la macro numero 2 della pagina 1. |
+
+> Se esiste già un'istanza, l'esecuzione singola di `rmt -min` richiama l'interfaccia principale. Quando combinato con un comando operativo, l'istanza esistente esegue solo tale operazione. Lo starter chiama `-min` e ritorna immediatamente; il codice di uscita 0 non può essere usato per determinare se l'istanza è pronta.
+
+---

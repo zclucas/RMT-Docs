@@ -1,0 +1,66 @@
+---
+title: "16  Opérations textuelles"
+sidebar_position: 17
+---
+Catégorie : Variable / Données
+
+![Interface de configuration du traitement de texte](/img/1.3/MacroCMD/TextOps.png)
+
+### 📌 Fonctionnalités
+1. **Transformation de texte** : Séparation, extraction, remplacement, suppression des espaces, changement de casse, statistiques, concaténation, ou conversion de timestamp.
+2. **Écriture du résultat** : Enregistre le résultat traité dans une variable ou un tableau sans modifier la variable source (sauf si le résultat est également nommé identiquement).
+
+### 🧩 Explications de type
+
+| Types de traitement | Comportement |
+| --- | --- |
+| **Séparation de texte** | Supporte la coupure par séparateur, longueur fixe ou expression régulière. Les séparateurs peuvent être des tabulations, retours chariot, sauts de ligne, retours chariot et saut de ligne, ou le presse-papier actuel. |
+| **Extraction de texte** | Extraire des chiffres, des lettres ou du chinois du texte, ou extraire les parties correspondantes selon une expression régulière. |
+| **Remplacement de texte** | Rechercher et remplacer. Possible par correspondance de texte ordinaire ou par expression régulière. |
+| **JSON** | « Conversion tableau vers JSON » convertit un tableau spécifié en texte JSON et l'écrit dans une variable. « Conversion JSON vers tableau » lit un tableau JSON dans un texte ou une variable et l'écrit dans un tableau cible. |
+| **Suppression des espaces** | Supprimer les espaces avant, après ou avant/arrière, ou supprimer tous les caractères blancs. |
+| **Conversion majuscules/minuscules** | Tout en majuscules, tout en minuscules, ou mettre chaque mot en majuscule initiale. |
+| **Statistiques de texte** | Compter le nombre de caractères, de mots ou de lignes. Le nombre de mots est compté par segments de lettres continues en anglais. |
+| **Concaténation de texte** | Le mode personnalisé permet d'entrer du texte et d'insérer des variables ou des références de tableau. Le mode tableau concatène les éléments d'un tableau spécifié dans l'ordre. |
+| **Traitement des horodatages** | Convertir en date/heure, date, heure ou format personnalisé, ou extraire une ou toutes les quantités de temps. |
+
+### ⚙️ Paramètres de configuration
+1. **Source du texte** : Saisir du texte ou sélectionner une variable. Si la valeur saisie correspond exactement au nom d'une variable existante, utiliser prioritairement la valeur actuelle de la variable. La concaténation de texte utilise par défaut « Personnalisé » ; en sélectionnant « Tableau », on peut spécifier le nom du tableau et le symbole de concaténation.
+2. **Options de type / Paramètres de type** : Varient selon le type de traitement ci-dessus, par exemple séparateur, longueur par segment, texte à rechercher, texte à remplacer, expression régulière.
+3. **Nom de sauvegarde** : « Séparation de texte », « Extraction de texte », « Conversion JSON en tableau » et « Extraction de toutes les quantités de temps » sont écrits dans un tableau ; les autres types sont écrits dans une variable.
+4. **Remarque** : À écrire après le numéro de séquence de la chaîne d'instructions, uniquement pour l'identification.
+5. **Symbole de concaténation** : Par défaut `-`, vous pouvez entrer d'autres symboles, ou choisir l'onglet, le retour, le saut de ligne, le retour-saut de ligne ou le presse-papier actuel. Lors du choix du presse-papier, le texte du presse-papier est lu lors de l'exécution de l'instruction.
+
+### 💡 Notes importantes
+
+> 💡 **Conversion JSON**
+> Prend en charge les tableaux imbriqués, par exemple ["A",[1,2]]. Lors de l'importation, true, false et null sont respectivement convertis en 1, 0 et chaîne vide. En cas d'erreur de format d'entrée ou de présence d'objet, le résultat original est conservé.
+
+> 💡 **Remplacement et extraction**
+> Le remplacement régulier peut faire référence aux groupes capturés `$1` dans le texte de remplacement. L'extraction régulière collecte les correspondances complètes ; si aucune n'est trouvée, un tableau vide est écrit.
+
+1. **Résultat de séparation** : Après découpage, il s'agit généralement de plusieurs segments, généralement sauvegardés dans un tableau, puis utilisés avec l'instruction « Tableau » pour extraire des valeurs par position.
+2. **Horodatage** : « Horodatage actuel », valeur d'horodatage ou variable peuvent être utilisés. « Extraction de quantités de temps » retourne l'entier de la partie sélectionnée. « Extraction de toutes les quantités de temps » écrit dans un tableau dans l'ordre année, mois, jour, heure, minute, seconde, milliseconde.
+3. **Format personnalisé** : Un fond clair indique que la quantité de temps est activée. Lors de la cocher, du tri par glisser-déposer ou de la modification des séparateurs, le résultat est prévisualisé à droite de « Traitement ». Les timestamps d'exécution ou les variables non encore assignées utilisent l'heure actuelle pour la prévisualisation.
+
+### 🧾 Format de l'instruction
+- Les paramètres de cette commande sont sauvegardés dans la configuration ; dans la macro, écrivez uniquement le numéro de série.
+- Format : `文本处理序号`, avec note : `文本处理序号_备注`
+- Exemple : `文本处理1`, `文本处理1_按逗号拆`
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "文本处理",
+  "config": {
+    "Type": "大小写转换",
+    "Name": "HELLO",
+    "ArgsType": "全部小写",
+    "SaveName": "Lower"
+  }
+}
+```
+
+Type est le type de traitement ; ArgsType doit appartenir au mode de ce Type ; un Name normal est traité comme du texte brut si aucune variable de ce nom n'est trouvée.
+
+---

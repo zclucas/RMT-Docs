@@ -1,0 +1,100 @@
+---
+title: "34 File Management"
+sidebar_position: 35
+---
+Category: Extension
+
+![Text Read/Write in File Management](/img/1.3/MacroCMD/FileIO.png)
+
+### 📌 Function
+Select a category and operation, then enter the path. Paths support `{变量名}`. Excel workbooks use a separate "Excel" command.
+
+| Category | Available operations |
+| --- | --- |
+| File read/write | Read or write text, supporting line-by-line processing. |
+| File operations | Create files by extension, copy, move, rename, and move to Recycle Bin. |
+| Folder operations | Create, copy, move, rename, move to Recycle Bin, and get a list. |
+| File information | Get existence, file name, file stem, extension, directory, file size, creation time, modification time, and access time. |
+| File compression | Compress a single file or an entire folder into a ZIP, or unzip a ZIP to a new directory. |
+
+### Get list
+
+Select one of the following operations in "Folder operations", enter the directory and result array name. The "Search scope" defaults to "Current directory". Selecting "Current directory and subdirectories" recursively traverses all levels, skipping the internal contents of linked directories. Array elements are full paths; empty directories return an empty array.
+
+| Operation | Return content |
+| --- | --- |
+| Get file list | Files only |
+| Get folder list | Folders only |
+| Get all file list | Files and folders, excluding the starting directory itself |
+
+For example, if the directory contains `a.txt` and a folder named `图片` which contains `b.png`, selecting "Get All Files List" returns two items by default, while selecting "Current Directory and Subdirectories" returns three items.
+
+### Paths and Results
+
+- File operations, folder operations, file information, and file compression use absolute paths. When copying or moving, specify the target path as the final filename or folder name. When renaming, enter only the new name; if the file extension must be preserved, include it.
+- When creating a file, the "File Extension" defaults to the path. After selecting a specific extension, it appends or replaces the file name's extension after variable expansion. For example, selecting xlsx changes "Report.txt" at the end of the path to "Report.xlsx".
+- txt, csv, md, log, and ini create empty files; json, xml, and html create basic structures. xlsx, xls, docx, doc, pptx, and ppt are created by the corresponding Microsoft Office application on the local machine. When following the path, unlisted extensions create empty files.
+- Supports create, copy, move, rename, compress, and decompress with "duplicate handling". By default, Windows prompts to overwrite or skip. When "Popup" is selected, RMT displays the operation, path, file size, and modification time, providing Overwrite, Skip, and Auto-Rename buttons. File sizes are displayed in 1024-based units, automatically showing B, KB, MB, or GB. Closing the window is treated as a skip.
+- "Overwrite" directly replaces the target file; for directories, it merges folders with the same name and replaces files with the same name, preserving other contents. "Skip" makes no changes to the target. "Auto-Rename" keeps the original target and sequentially attempts names such as "Report (1).txt", "Report (2).txt", etc.
+- When compressing, enter the new ZIP file path as the target; when decompressing, enter the new directory path. Compression and decompression use Windows PowerShell.
+- File information returns a single variable. Existence returns 1 or 0; file size is in bytes; time format is `yyyyMMddHHmmss`. For example, the filename `a.txt` has a base name of `a` and an extension of `txt`.
+
+### 🧩 File Read/Write Modes
+
+| Read/Write Modes | File Behavior |
+| --- | --- |
+| **Read Entire Content** | Reads the entire file into a variable. |
+| **Read Line by Line** | Reads subsequent lines starting from a specified line into an array. |
+| **Read Specific Line** | Reads the content of a specific line into a variable. |
+| **Overwrite Write** | Overwrite after clearing original content. |
+| **Append write** | Appended to the end of the file without automatic line breaks. |
+| **Append write - line** | Create a line break first, then append content. |
+| **Write to specified line** | Overwrite a specific line; pad with empty lines if the line count is insufficient. |
+| **Auto-increment line number** | Search downward from the specified line for an empty line to write; if necessary, add a new line at the end. |
+
+### ⚙️ File Read/Write Parameters
+1. **Path**: Enter a path directly or construct it using `{变量名}`. Reading requires an existing file; writing can create a file.
+2. **Encoding**: The text encoding of the file. Default is UTF-8; must match the actual file encoding.
+3. **Read/Write Mode**: Line-by-line reading and auto-increment start from the "Start Line Number"; writing to a specified line only affects the row corresponding to the "Specified Line Number". Line numbers start from 1.
+4. **Write Content**: Can insert `{变量名}` or `{ε数组名}`, which are replaced during execution.
+5. **Result Variable / Result Array**: Line-by-line reading defaults to saving to array `ResArr`; reading all content or a specified range defaults to saving to variable `Content`.
+6. **Remarks**: For easy identification of commands.
+
+### 💡 Special Note
+- Overwrite writing clears the original content; checks the target path before execution.
+- When writing by line, if the target line exceeds the file end, empty lines are padded. Auto-increment searches for the first empty line starting from the specified line.
+- Text file and Excel parameters differ; Excel operations in old configurations should be edited via the "Excel" entry.
+
+### 🧾 Command Format
+- Retain original configuration keys; write `文件读写序号` or `文件读写序号_备注` within the macro.
+- Example: `文件读写1`, `文件读写1_读配置`
+### MCP Generation Example
+
+```json
+{
+  "kind": "文件读写",
+  "config": {
+    "FilePath": "C:\\Example\\input.txt",
+    "OperType": "读取文件",
+    "OperMode": "读取全部内容",
+    "SaveName": "Text"
+  }
+}
+```
+
+`OperType` options include: Read File, Write File, File Operation, Folder Operation, File Info, File Compression. `OperMode` selects an operation from the corresponding category. For example, recursively collecting full paths of files and folders in a directory can be configured as follows.
+
+```json
+{
+  "kind": "文件管理",
+  "config": {
+    "OperType": "文件夹操作",
+    "OperMode": "获取所有文件列表",
+    "FilePath": "C:\\Example",
+    "IncludeSubdirs": 1,
+    "SaveName": "ResArr"
+  }
+}
+```
+
+---

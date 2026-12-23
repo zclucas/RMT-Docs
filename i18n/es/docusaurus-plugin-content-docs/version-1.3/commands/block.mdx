@@ -1,0 +1,33 @@
+---
+title: "40 Bloque"
+sidebar_position: 41
+---
+Categoría: Otros
+
+Los bloques ejecutan los comandos internos en el orden original. Se pueden establecer notas, descripciones y colores, o anidar bloques. El plegado solo afecta la visualización; para pausar la ejecución de todo un bloque, utilice "Saltar comando".
+
+Los bloques contienen comandos directamente. Haga clic derecho en la primera línea del bloque para añadir o pegar comandos. Arrastre a la parte superior de la primera línea para colocarlo antes del bloque, o a la parte inferior para colocarlo dentro del bloque.
+
+Al crear o empaquetar, se seleccionará automáticamente un color según los bloques circundantes. Haga doble clic en la primera línea del bloque para modificar las notas y la descripción, y elegir de nuevo entre 12 colores.
+
+Seleccione comandos consecutivos del mismo nivel en el árbol lógico, haga clic derecho y elija "Empaquetar en bloque". Haga clic derecho en la primera línea de un bloque individual no saltado y no vacío, y elija "Eliminar bloque"; los comandos internos se devolverán al nivel superior en su orden original.
+
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "区块注释",
+  "config": {},
+  "options": {
+    "title": "说明区块",
+    "body_commands": [
+      {
+        "type": "interval",
+        "ms": 50
+      }
+    ]
+  }
+}
+```
+
+body_commands es un array de comandos que se ejecutan en orden dentro del bloque. Para compatibilidad con configuraciones antiguas, el ejemplo MCP conserva el nombre de tipo "Comentario de bloque".

@@ -1,0 +1,83 @@
+---
+title: "21 Wenn +"
+sidebar_position: 22
+---
+Kategorie: Workflow
+
+![Wenn-Pro-Konfigurations-Oberfläche](/img/1.3/MacroCMD/IfPro.png)
+
+### 📌 Funktionen
+1. **Mehrwege-Verzweigung**: Von oben nach unten werden die Bedingungen nacheinander geprüft; sobald eine Bedingung erfüllt ist, wird der entsprechende Zweig ausgeführt und die restlichen werden ignoriert.
+2. **Standardzweig**: Wenn keine der oben genannten Bedingungen erfüllt ist, wird der Befehl «Keines der oben genannten» ausgeführt.
+
+### 🧩 Typen-Erklärung
+
+| Zweig | Auslösebedingung |
+| --- | --- |
+| **Zweigbedingung** | Innerhalb jedes Zweigs können mehrere Bedingungen nacheinander geprüft werden, wobei die Vergleichsmethode und die Syntax mit «Wenn» identisch sind; mehrere Bedingungen können innerhalb desselben Zweigs mit UND / ODER verknüpft werden. |
+| **Keines der oben genannten** | Fallback, der ausgeführt wird, wenn keine der oben genannten Bedingungen übereinstimmt. Dieser Feld kann leer gelassen werden, um anzugeben, dass bei Nichtübereinstimmung nichts geschieht. |
+
+### ⚙️ Konfigurationsparameter
+1. **Zweigliste**: Jeder Zweig wird unabhängig mit seinen eigenen Bedingungen und Befehlen konfiguriert. Um Schleifen zu steuern oder den Zweig zu verlassen, fügen Sie eine Makrooperation mit dem Ziel «Aktuelles Makro» hinzu.
+2. **Standardzweig**: Der Befehl, der bei «Keines der oben genannten» ausgeführt wird; hier können auch Makrooperationen hinzugefügt werden, um zu springen.
+3. **Hinweis**: Wird hinter der Seriennummer des Befehls geschrieben und dient ausschließlich zur Kennzeichnung.
+
+### 💡 Wichtige Hinweise
+
+> 💡 **Nur einen Zweig ausführen**
+> Sobald der erste Zweig getroffen wurde, werden auch nachfolgende Zweige nicht ausgeführt, selbst wenn sie ebenfalls erfüllt sind. Spezifischere Fälle sollten nach oben, allgemeinere Bedingungen nach unten platziert werden.
+
+1. **Zweig-Rightklick**: Durch einen Rechtsklick auf einen Zweig können dieser bearbeitet, nach oben / unten eingefügt, nach oben verschoben (Priorität erhöhen), nach unten verschoben oder gelöscht werden.
+2. **Und Wenn**: Wenn es nur zwei Möglichkeiten gibt («Erfüllt» / «Nicht erfüllt»), ist «Wenn» einfacher. Für eine Aufteilung nach mehreren Zuständen wird dieser Befehl verwendet.
+3. **Voraussetzung für die Fallback-Logik**: Nur wenn alle überprüften Bedingungen erfolgreich bewertet wurden und alle falsch sind, wird auf «Keines der oben genannten» ausgeführt. Wenn eine Bedingung die erforderlichen Variablen fehlt, wird dieser Befehl sofort abgebrochen. Die fehlenden Variablen können mit dem Prädikat «Variable existiert» geprüft werden.
+
+### 🧾 Befehlsformat
+- Die Parameter dieses Befehls werden in der Konfiguration gespeichert; im Makro schreiben Sie nur die Seriennummer.
+- Format: `如果Pro序号`, mit Anmerkung: `如果Pro序号_备注`
+- Beispiel: `如果Pro1`, `如果Pro1_状态机`
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "如果Pro",
+  "config": {},
+  "options": {
+    "branches": [
+      {
+        "conditions": [
+          {
+            "left": "Value",
+            "op": "大于",
+            "right": "5"
+          }
+        ],
+        "commands": [
+          {
+            "type": "interval",
+            "ms": 50
+          }
+        ]
+      },
+      {
+        "conditions": [
+          {
+            "left": "Value",
+            "op": "小于等于",
+            "right": "5"
+          }
+        ],
+        "commands": [
+          {
+            "type": "interval",
+            "ms": 80
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Mehrere Verzweigungen werden durch die oberste Ebene branches verwaltet; jeder Zweig enthält Arrays für conditions und commands.
+
+---

@@ -1,0 +1,47 @@
+---
+title: "24 Información de ventana"
+sidebar_position: 25
+---
+Categoría: Proceso/Ventana
+
+![Interfaz de configuración de información de ventana](/img/1.3/MacroCMD/WindowManage.png)
+
+Busque ventanas mediante vinculación de ventanas y escriba los resultados de la consulta en variables o arrays. Las vinculaciones pueden coincidir por título, nombre de clase y nombre de proceso, o referenciar variables. Haga clic en el botón de edición junto a la vinculación para seleccionar la ventana con el ratón.
+
+
+### 📋 Resultados de consulta
+
+| Tipo de consulta | Contenido a escribir |
+| --- | --- |
+| **Ubicación y dimensiones** | Devuelve las coordenadas de pantalla X e Y en la esquina superior izquierda de la ventana, así como el tamaño que incluye la barra de título y el borde. Los campos de resultado vacíos se omitirán. |
+| **Título, nombre de clase y manejador** | Devuelve respectivamente el título de la ventana, el nombre de clase y el manejador. |
+| **Información del proceso** | Devuelve el nombre del proceso, PID y ruta del programa. |
+| **Estado de la ventana** | Devuelve el estado de existencia, activación, minimización, maximización, superposición, visibilidad y penetración del ratón. El estado de interruptores se representa con `0` o `1`, y la visibilidad con un valor entre 0 y 100. |
+| **Lista de ventanas coincidentes** | Devuelve un array de manijas de ventana; si no hay coincidencia, devuelve un array vacío. |
+
+Consulta permite seleccionar la primera o última ventana coincidente; la lista de ventanas coincidentes también permite seleccionar todas. El orden se determina por el orden de superposición de las ventanas. Las coincidencias por título, clase y nombre de proceso saltan las ventanas ocultas.
+
+> 💡 **Verificar si existe una ventana**
+> Seleccione «Estado de la ventana». Si no hay coincidencia, «Existe» devuelve `0`. Si la variable de resultado está vacía, se omite este ítem.
+
+### 🧾 Formato de la instrucción
+
+- Escriba `窗口信息序号` en el macro, por ejemplo `窗口信息1_查询窗口位置`.
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "窗口信息",
+  "config": {
+    "SearchValue": "记事本⎖⎖",
+    "ActionType": "标题类名句柄",
+    "ResultVar1": "Title",
+    "ResultVar2": "Class",
+    "ResultVar3": "Hwnd"
+  }
+}
+```
+
+El título, la clase y la manija se escriben secuencialmente en `ResultVar1`, `ResultVar2` y `ResultVar3`. Tanto la información de ventana como las operaciones de ventana se vinculan con `SearchValue`. Si se conoce la manija, se rellena con una cadena decimal, por ejemplo `"123"`. Para múltiples manijas, se usan `|`. Para buscar por título, use `标题⎖类名⎖进程名` (título, clase, proceso). Conserve los campos vacíos. Para una ventana titulada 123, escriba `"123⎖⎖"`.
+
+---

@@ -1,0 +1,23 @@
+---
+title: "🎯 Configuration des macros"
+sidebar_position: 5
+---
+Utilisé pour définir la méthode de déclenchement et le comportement d'exécution d'une macro unique :
+
+| Paramètres | Description |
+|------|------|
+| 📝 **Nom de la macro** | Indique l'utilité de la macro pour faciliter sa gestion et sa maintenance. |
+| ⌨️ **Édition de la touche de déclenchement** | Ouvre l'interface de configuration de la touche de déclenchement pour une configuration visuelle. |
+| 🖼️ **Édition de la touche de déclenchement (Roue / Macro d'interface)** | Ouvre la configuration des icônes sur les secteurs ou les boutons d'interface. |
+| ⏰ **Édition de la touche de déclenchement (Horloge)** | Ouvre l'interface de configuration de l'horloge. |
+| 🎯 **Type de déclenchement** | Configure la touche et la méthode de déclenchement de la macro :<br/>• **Appui** : Déclenchement à l'appui, déclenchement répété tant que la touche n'est pas relâchée<br/>• **Relâchement** : Déclenchement au relâchement<br/>• **Appui continu** : Déclenchement continu tant que la touche est enfoncée, arrêt au relâchement<br/>• **Interrupteur** : Déclenchement au premier appui pour commencer, arrêt au second appui<br/>• **Appui long** : Déclenchement après un appui continu maintenu pendant un temps spécifié<br/>• **Double appui** : Déclenchement après un double appui sur la touche |
+| 🔁 **Nombre de répétitions** | Configure le nombre de répétitions d'exécution de la macro (choix par défilement « Infini »). |
+| 🎹 **Paramètres de la macro · Type de touche** | • **AHK Send** : Méthode universelle, adaptée aux logiciels bureautiques et à la plupart des jeux (permet d'activer davantage de jeux avec les privilèges d'administrateur)<br/>• **keybd_event** : Méthode d'interface système, adaptée aux logiciels anciens ou aux jeux (nécessite les privilèges d'administrateur)<br/>• **AHI** : Appelle le pilote Interception pour simuler des touches (nécessite les privilèges d'administrateur et l'installation de Interception)<br/>⚠️ *keybd_event, AHI et VIIPER peuvent servir de déclencheurs de macros. Ne déclenchez pas vous-même votre propre macro pour éviter une boucle infinie.* |
+| 🔊 **Paramètres de la macro · Son de début** | • **Aucun** : Ne joue pas le son de notification<br/>• **Notification au déclenchement** : Joue le son au déclenchement ; plusieurs notifications si déclenchement répété<br/>• **Notification au premier déclenchement** : Joue le son au déclenchement ; ne joue plus le son lors de déclenchements répétés |
+| 🔊 **Paramètres de la macro · Son de fin** | • **Aucun** : Ne joue pas le son de notification<br/>• **Notification de fin** : Joue le son à la fin de la macro ; plusieurs notifications si la macro se termine plusieurs fois<br/>• **Notification de fin de boucle** : Joue le son à la fin ; ne joue plus le son lorsque la boucle se termine |
+| ✏️ **Édition des commandes de macro** | Ouvrez l'éditeur de commandes de macro pour modifier le contenu de la macro. |
+| 📋 **Copier** | Copie le contenu de la macro actuelle, qui peut être collé et utilisé sur un module. |
+| 🚫 **Désactiver** | Désactive la configuration de la macro actuelle ; elle ne participera ni au déclenchement ni à l'exécution. |
+| 🗑️ **Supprimer** | Supprime la configuration de la macro actuelle (irréversible). |
+
+---

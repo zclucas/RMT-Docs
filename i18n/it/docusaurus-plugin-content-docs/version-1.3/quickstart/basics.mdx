@@ -1,0 +1,49 @@
+---
+title: "Guida all'uso di base"
+sidebar_position: 2
+---
+In questa sezione viene introdotta la modalità di utilizzo più basilare dell'editor.
+
+### Barra di stato dell'interfaccia principale
+
+- CPU e GPU mostrano i valori per l'intero sistema/RMT; per la GPU viene visualizzato il valore dell'engine più impegnato. In caso di impossibilità di acquisizione viene mostrato «Non disponibile».
+- La memoria mostra l'utilizzo totale del sistema, la capacità totale e l'insieme di lavoro di RMT; la memoria condivisa potrebbe essere conteggiata più volte.
+- RMT include il processo principale, Worker, l'host XAML, i suoi processi WebView2 e gli assistenti interni registrati; non include il programma target in cui vengono eseguite le macro. Alcuni assistenti avviati in sincrono durante l'installazione o la compilazione potrebbero non essere ancora inclusi; durante l'attesa del processo principale, la quantità totale di RMT viene mostrata come «Non disponibile».
+- Posizionando il cursore del mouse su CPU, GPU o memoria, è possibile visualizzare sopra l'utilizzo dell'intero sistema e i primi 8 processi con maggiore consumo interno a RMT. I dettagli sono campionati asincronamente e potrebbero presentare lievi differenze rispetto al totale mostrato nella barra di stato.
+- La velocità di rete è la somma totale di upload e download di tutte le schede di rete del sistema, incluse quelle virtuali; il traffico di forwarding potrebbe essere conteggiato più volte.
+- Cliccando su «Scarica» si apre la gestione dei download; cliccando su «Notifiche» è possibile visualizzare gli ultimi 200 messaggi di avviso e avvisi generati durante l'esecuzione corrente. Dopo l'apertura vengono contrassegnati come letti e possono essere cancellati. Le notifiche relative al progresso non sono incluse nel conteggio delle notifiche.
+
+### 🌳 Editor a albero
+
+**Descrizione delle funzionalità**: L'editor a albero è l'interfaccia per la creazione e l'editing dei comandi di RMT; attraverso questa interfaccia è possibile creare e modificare le macro.
+
+> La funzione Timeline è attualmente incompleta e disabilitata di default. Nel Logica dell'albero dell'Editor Macro indipendente, puoi attivarla cliccando il pulsante "Timeline" a destra di "Preview Codice"; un altro clic la disattiva. L'editor memorizza l'ultima scelta.
+
+- Il pulsante a sinistra, utilizzato per aggiungere un comando macro.
+  - Il clic sinistro aggiunge un comando alla fine della lista.
+  - Trascinare con il tasto sinistro per inserire un comando in una posizione specifica. (Consigliato)
+- L'interfaccia di modifica a destra, utilizzata per modificare e regolare i comandi macro.
+  - Il clic destro apre il menu per le operazioni.
+  - Il clic sinistro permette di modificare i parametri del comando.
+  - Il trascinamento con il tasto sinistro consente di riordinare i comandi.
+  - Tenere premuto `Shift` per selezionare più comandi consecutivamente.
+  - Tenere premuto `Ctrl` per deselezionare o selezionare un comando.
+  - `Ctrl C` per copiare un comando.
+  - `Ctrl V` per incollare un comando.
+  - `Delete` per eliminare un comando.
+- Cliccando su "Debug" si apre una barra di strumenti indipendente per eseguire Continue, Step Over, Step Into, Step Out, Go to Cursor o Terminate. La barra può essere trascinata dal suo lato sinistro fuori dall'editor.
+- Nell'avanzata impostazioni di un singolo comando, cliccando su "Prima Esecuzione" o "Dopo Esecuzione" si possono modificare rispettivamente le stringhe macro per l'inizializzazione e la pulizia. Quando il ciclo macro si ripete più volte, le stringhe macro prima e dopo l'esecuzione vengono eseguite una volta ciascuna.
+
+**Nota**: Per utilizzare la funzione `Copia condivisa` o modificare il menu del clic destro, puoi configurare tutto in [Impostazioni] > [Impostazioni Menu Clic Destro].
+
+### 🕸️ Editor grafico dei nodi
+
+**Descrizione delle funzionalità**: L'editor grafico dei nodi è l'interfaccia per le istruzioni di modifica di RMT. Attraverso questa interfaccia è possibile creare e modificare le macro.
+
+- Il tasto destro permette di aggiungere nodi, trascinare il canvas e aprire il menu.
+- Il tasto sinistro permette di trascinare i nodi per modificarne la posizione.
+- Trascinando le linee dai nodi, è possibile collegarli ad altri nodi o creare nuovi nodi.
+- Tenendo premuto `Ctrl`, deselezione o selezione dei nodi.
+- `Ctrl C`, copia del nodo.
+- `Ctrl V`, incolla del nodo.
+- `Delete`, cancella il nodo.

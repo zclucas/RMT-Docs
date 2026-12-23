@@ -1,0 +1,26 @@
+---
+title: "📌 Instructions d'utilisation"
+sidebar_position: 2
+---
+Ouvrez d'abord normalement RMT. Le logiciel écrira le chemin du programme dans la variable d'environnement `rmt` et ajoutera la commande `rmt` au PATH de l'utilisateur actuel. Ensuite, **redémarrez le terminal** ; vous pourrez alors taper des commandes directement depuis n'importe quel dossier.
+
+| Projet | Description |
+|------|------|
+| 🔤 **Variable d'environnement `rmt`** | La version compilée pointe vers l'exécutable ; la version source pointe vers `rmt.cmd` du compte utilisateur actuel, qui appelle AutoHotkey. |
+| 🖥️ **Commande `rmt`** | Utiliser directement dans un terminal nouvellement ouvert, sans avoir besoin de naviguer vers le répertoire du logiciel d'abord. |
+| 🔢 **Position `m-n`** | `m` désigne le numéro de l’onglet et `n` celui de la macro dans cet onglet. Les deux commencent à **1**. Ne comptez pas les titres des modules. Vérifiez les numéros après tout changement d’ordre. Exemple : `1-2` sélectionne la deuxième macro du premier onglet. |
+| ✅ **Code de sortie `0`** | Exécution réussie. Le résultat des commandes de type requête est écrit dans la sortie standard. |
+| ❌ **Code de sortie `1`** | Paramètres incorrects ou l'onglet, la macro, la variable ou le tableau n'existe pas. La raison est écrite dans la sortie standard. |
+| ⏱️ **Code de sortie `2`** | Délai d'attente dépassé au démarrage de l'instance résidente (maximum 120 secondes), échec du démarrage, ou délai d'attente dépassé pour le résultat de la commande (15 secondes). Après l'expiration du délai, la commande peut toujours s'exécuter ; veuillez vérifier l'état avant de réessayer. |
+
+> Lorsque RMT est déjà ouvert, la commande est exécutée par l'instance actuelle sans fermer les macros en cours d'exécution. Lorsque RMT n'est pas ouvert, la commande lancera d'abord le logiciel avant d'exécuter.
+
+> Lors de l'exécution en tant qu'administrateur, les variables de même nom seront également écrites dans les variables d'environnement système et l'entrée de commande système sera mise à jour.
+
+Chaque appel exécute une commande. Ajoutez des guillemets doubles si la valeur contient des espaces. Les interrupteurs de démarrage `-min`, `-admin`, `-elevated` sont analysés séparément pour éviter de passer ces chaînes complètes en tant que paramètres individuels à `-set` ou `-get`.
+
+```bat
+rmt -set 标题 "第一行 内容"
+```
+
+---

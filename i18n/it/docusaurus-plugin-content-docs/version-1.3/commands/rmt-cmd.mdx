@@ -1,0 +1,54 @@
+---
+title: "29 RMT Inst"
+sidebar_position: 30
+---
+Categoria: Regolazione
+
+![Interfaccia di configurazione dei comandi RMT](/img/1.3/MacroCMD/rabit.png)
+
+### 📌 Funzionalità
+1. **Attiva funzionalità software**: Invoca le funzioni proprie del software, ad esempio cattura screenshot, monitor macro, menu a ruota, modalità sospensione.
+2. **Imposta input di sistema**: abilita o disabilita mouse e tastiera, oppure abilita/disabilita l'accelerazione del mouse. Queste operazioni richiedono generalmente i permessi di amministratore.
+
+### 🧩 Descrizione dei tipi
+
+| Categoria di comando | Metodo di operazione |
+| --- | --- |
+| **Immagine e testo** | Screenshot (salvati in `Images\ScreenShot`), estrazione testo da screenshot (il risultato di riconoscimento viene incollato negli appunti). |
+| **Controllo input** | Abilita / disabilita mouse, tastiera o entrambi; abilita / disabilita l'accelerazione del mouse. Richiedono permessi di amministratore, altrimenti non avranno effetto. |
+| **Controllo macro** | Mostra o nascondi il menu a dischi, apri la finestra fluttuante, chiudi la finestra dell'interfaccia, disabilita o abilita un modulo, sospende altre macro, ripristina tutte le macro o termina tutte le macro. |
+| **Debug** | Abilita / disabilita il monitoraggio delle variabili, abilita / disabilita il monitor delle macro. |
+| **Software stesso** | Poni in ibernazione, ricarica, chiudi il software. |
+
+### ⚙️ Parametri di configurazione
+1. **Categoria di comando**: prima filtra per categoria, poi seleziona l'azione da «Metodo di operazione». Selezionando «Tutto» si vedono tutte le azioni.
+2. **Numero del menu a dischi**: necessario solo per «Mostra menu a dischi», seleziona il menu a dischi da mostrare.
+3. **Modulo**: quando si seleziona «Disabilita modulo» o «Abilita modulo», specifica il modulo target.
+
+### 💡 Note importanti
+
+> ⚠️ **Disabilita tastiera e mouse**
+> Assicurati di avere un metodo di ripristino pronto (esecuirne una abilitazione dopo o preparare una scorciatoia da tastiera), altrimenti il mouse e la tastiera di questa macchina verranno bloccati.
+
+1. **Ibernazione**: termina immediatamente tutte le macro e disabilita le funzionalità del software; è la stessa cosa dell'ibernazione sulla schermata principale.
+2. **Termina tutte le macro**: dopo l'interruzione non è possibile ripristinarle; è necessario riavviarle.
+3. **Ricarica**: ricarica nuovamente la configurazione già salvata. Le modifiche non ancora salvate tramite «Applica e salva» verranno perse.
+
+### 🧾 Formato comando
+- Salva durante la creazione come `RMT指令序号_动作备注`, ad esempio `RMT指令1_开启宏监视器`.
+- Compatibile con `RMT指令_类别_指令`. L'antico «Apri menu» può essere scritto come `RMT指令_宏控制_显示菜单_序号`; se omessa la sequenza, viene aperto il primo.
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "RMT指令",
+  "config": {
+    "Category": "全部",
+    "CmdStr": "恢复所有宏"
+  }
+}
+```
+
+CmdStr deve essere un'azione RMT esistente; per interrompere una macro target senza fermare l'azione macro corrente, utilizzare l'operazione macro.
+
+---

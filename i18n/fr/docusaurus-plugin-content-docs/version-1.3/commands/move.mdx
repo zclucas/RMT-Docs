@@ -1,0 +1,52 @@
+---
+title: "3 Bouge"
+sidebar_position: 4
+---
+Catégorie : Clavier/Souris/Manette
+
+![Interface de configuration de déplacement](/img/1.3/MacroCMD/Move.png)
+
+### 📌 Fonctionnalités
+Déplacer le curseur de souris à des coordonnées fixes. Vous pouvez choisir un déplacement absolu ou relatif ; pour les coordonnées variables, un clic après déplacement, des coordonnées de fenêtre ou un trajet réaliste, utilisez « Souris ». Le déplacement de la perspective du jeu utilise « Déplacement incrémental ».
+
+### 🧩 Explications de type
+1. **Déplacement absolu** : Remplir les coordonnées d'écran du point cible.
+2. **Déplacement relatif** : Indiquez le décalage par rapport au curseur actuel. Par exemple, si vous êtes actuellement à `(100,100)`, entrez `10,0`, la cible étant `(110,100)`.
+
+### ⚙️ Paramètres de configuration
+
+| Paramètres | Valeur |
+| --- | --- |
+| **Coordonnées X / Y** | Entrez un entier signé. Le déplacement absolu prend en charge les coordonnées négatives pour les écrans situés à gauche ou en haut de l'écran principal ; en déplacement relatif, les nombres négatifs décalent vers la gauche ou vers le haut. |
+| **Vitesse de déplacement** | Limité à 0～100 lors de l'exécution ; plus la valeur est élevée, plus c'est rapide, 100 étant le plus rapide, la valeur par défaut est 90. |
+| **Mode de déplacement** | Déplacement absolu ou relatif. |
+
+### 💡 Notes importantes
+- Le mode de déplacement suit le type de bouton défini dans les paramètres de la macro, supportant des méthodes d'envoi telles que les méthodes standard, AHI ou VIIPER.
+- Cette commande ne se contente pas de déplacer, elle ne clique pas ; les coordonnées sont affectées par la dérive de coordonnées définie dans les paramètres.
+- Compatible avec le nom « Déplacement de la souris », le nom actuel de l'interface est « Déplacement ».
+
+### ⌨️ Raccourcis clavier
+- **F1** : En mode absolu, entrez les coordonnées de l'écran de la souris actuelle ; en mode relatif, soustrayez les coordonnées actuelles de l'écran de la valeur initiale dans la zone, la saisie manuelle permet de spécifier directement le décalage.
+- **Bouton de prévisualisation de l'en-tête** : Basculer la prévisualisation de la commande, affichant en continu sur l'écran une flèche de chemin avec la couleur du thème ; cliquez à nouveau ou fermez l'éditeur pour la fermer. En déplacement relatif, l'affichage correspond au curseur actuel plus le décalage. La prévisualisation ne exécute pas les actions de la souris.
+
+### 🧾 Format de l'instruction
+- Les paramètres sont écrits dans la chaîne de commande : `移动_坐标X_坐标Y_移动速度_移动方式`. La section du mode peut être omise pour le déplacement absolu.
+- Exemple : `移动_800_600_90`、`移动_10_0_90_相对移动`.
+- Le mode de déplacement `0` ou l'omission indique une valeur absolue, `1` ou `相对移动` indique une valeur relative. Le format d'ancien numéro `移动1` reste exécutable.
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "移动",
+  "config": {
+    "PosX": 200,
+    "PosY": 300,
+    "MoveMode": "绝对移动"
+  }
+}
+```
+
+Les champs de coordonnées PosX/PosY ; MoveMode est en chinois.
+
+---

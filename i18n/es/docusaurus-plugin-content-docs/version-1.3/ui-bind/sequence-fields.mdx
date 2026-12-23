@@ -1,0 +1,32 @@
+---
+title: "3. Campo de instrucciones secuenciales"
+sidebar_position: 4
+---
+Los campos de comandos de secuencia se guardan en el objeto de datos de la instrucción correspondiente. El límite de longitud de los campos de texto es de 500 caracteres; "Permitir separadores" indica que este campo puede contener separadores de macro y `_`.
+
+| Tipo de comando | Campo (ruta de almacenamiento) | Tipo / Rango | Controles candidatos | Condiciones y notas |
+|---|---|---|---|---|
+| Variable | Contenido de asignación (`VariableArr.1`) | Texto | Campo de entrada | Solo abrir el primer ranur de variable |
+| Variable | Límite inferior aleatorio (`MinVariableArr.1`) | Entero `0–999999999` | Campo de entrada |  |
+| Variable | Límite superior aleatorio (`MaxVariableArr.1`) | Entero `0–999999999` | Campo de entrada |  |
+| Bucle | Número de repeticiones (`LoopCount`) | Entero `-1–999999` | Campo de entrada | `-1` indica bucle infinito |
+| Ejecutar | Objetivo (`Target`) | Texto | Campo de entrada |  |
+| Esperar | Tiempo de espera en milisegundos (`TimeoutMs`) | Entero `0–4294967295` | Campo de entrada | `0` significa sin límite de tiempo |
+| Esperar | Parámetro principal (`Param1`) | Texto | Campo de entrada | El significado varía según el modo de espera |
+| Buscar / Buscar Pro / Buscar Combo / Buscar Combinado / Buscar Multi | Similitud (`Similar`) | Entero `50–100` | Campo de entrada | Solo tipo de búsqueda por imagen |
+| Buscar / Buscar Pro / Buscar Combo / Buscar Combinado / Buscar Multi | Buscar texto (`SearchText`) | Texto | Campo de entrada | Solo tipo de búsqueda por texto; permite delimitadores |
+| Buscar / Buscar Pro / Buscar Combo / Buscar Combinado / Buscar Multi | Número de búsquedas (`SearchCount`) | Entero `-1–9999` | Campo de entrada | `-1` significa infinito |
+| Buscar / Buscar Pro / Buscar Combo / Buscar Combinado / Buscar Multi | Intervalo de búsqueda (`SearchInterval`) | Entero `0–60000` | Campo de entrada |  |
+| Salida | Contenido de salida (`Text`) | Texto | Campo de entrada | Permite delimitadores |
+| Mover el ratón / Mover | Objetivo X (`PosX`) | Entero `0–65535` | Campo de entrada |  |
+| Mover el ratón / Mover | Objetivo Y (`PosY`) | Entero `0–65535` | Campo de entrada |  |
+| Mover el ratón / Mover | Velocidad de movimiento (`Speed`) | Entero `0–100` | Campo de entrada |  |
+| Movimiento incremental | Desplazamiento horizontal (`DeltaX`) | Texto | Campo de entrada | Soporta `{变量}`; permite delimitadores |
+| Movimiento incremental | Desplazamiento vertical (`DeltaY`) | Texto | Campo de entrada | Soporta `{变量}`; permite delimitadores |
+| Movimiento incremental | Número de desplazamientos (`Count`) | Texto | Campo de entrada | Soporta `{变量}`; permite delimitadores |
+| Movimiento incremental | Intervalo entre cada uno (`Interval`) | Texto | Campo de entrada | Soporta `{变量}`; permite delimitadores |
+| Cuenta regresiva | Segundos (`Seconds`) | Entero `1–86400` | Campo de entrada |  |
+| Comando RMT | Comando (`CmdStr`) | Enumeración, con un total de 27 elementos | Menú desplegable | Los valores predeterminados coinciden con el editor de comandos RMT |
+| Comando RMT | Índice de menú (`MenuIndex`) | Entero `1–99` | Campo de entrada | Solo tiene sentido de ejecución cuando está «mostrando menú» |
+
+El campo de búsqueda filtra según el `SearchType` del objeto de datos: la similitud solo se usa para búsquedas de imágenes, y la búsqueda de texto solo para texto; el número de búsquedas y el intervalo siempre son opcionales. Si los objetos de datos antiguos no tienen `SearchType`, el selector mantendrá estos candidatos para evitar ocultarlos por error.

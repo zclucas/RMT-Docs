@@ -1,0 +1,18 @@
+---
+title: "Befehl verloren"
+sidebar_position: 9
+---
+Bei zu dicht gepackten Makro-Befehlen können Befehle vom System nicht erkannt oder ausgeführt werden.
+Ursache: Die Verarbeitung von Befehlen benötigt Zeit; ohne angemessene Pausen zwischen den Befehlen können spätere Befehle verworfen werden.
+### Lösung
+Durch das Hinzufügen angemessener **Pausen** zwischen den Befehlen kann die Stabilität der Makro-Ausführung erheblich verbessert werden.
+### Empfohlene Empfehlungen
+| Szenario | Empfohlener Wert / Vorgehensweise |
+|------|-------------|
+| Makro-Taste-Klickdauer (von Drücken bis zum Loslassen) | Empfehlung: **100ms** |
+| Makro-Taste-Klickdauer (untere Grenze, nicht empfohlen) | Werte unter **30ms** führen zu Verlusten |
+| Suchen-Button-Klick-Operation (unter der Voraussetzung, dass die Funktion nicht beeinträchtigt wird) | Hinzufügen von **500ms** oder mehr Pausen, um eine langsame Button-Antwort zu vermeiden, die spätere Befehle beeinträchtigen könnte. |
+| Makro-Ende (unter der Voraussetzung, dass die Funktion nicht beeinträchtigt wird) | Hinzufügen von **200ms** Pause hilft, Abweichungen im Statuszustand zu vermeiden. |
+| Allgemeine Gewohnheiten | Wenn keine extremen Geschwindigkeiten angestrebt werden, ist es eine gute Gewohnheit, **100ms** Pausen einzufügen. |
+> Hinweis: Eine angemessene Erhöhung des Zeitabstands beeinflusst die Benutzererfahrung nicht merklich, erhöht aber die Zuverlässigkeit der Makros erheblich.
+---

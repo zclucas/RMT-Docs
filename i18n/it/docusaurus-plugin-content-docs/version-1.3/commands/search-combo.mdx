@@ -1,0 +1,73 @@
+---
+title: "8 Ricerca Combo"
+sidebar_position: 9
+---
+L'editor indipendente per「Cerca Combo」: nella parte sinistra si impostano le condizioni generali della combinazione, nella parte destra si configurano gli obiettivi di ricerca tramite schede. Lo stile dei campi di input, delle icone e dei pulsanti è coerente con quello di「Cerca»; le informazioni in alto si avvolgono automaticamente se lo spazio è insufficiente.
+
+Categoria: Cerca / Riconosci immagine
+
+![Interfaccia di configurazione per Cerca Combo](/img/1.3/MacroCMD/SearchCombo.png)
+
+### 📌 Funzionalità
+È possibile configurare più obiettivi di ricerca nella stessa istruzione. Il successo della ricerca corrente viene determinato dal numero di obiettivi soddisfatti. Ogni obiettivo può essere cercato tramite immagine, colore o testo; tutti gli obiettivi condividono la selezione dello schermo o della finestra.
+
+### ⚙️ Parametri di configurazione
+
+| Parametri di configurazione | Regole di combinazione |
+| --- | --- |
+| **Tipo di ricerca / Finestra obiettivo** | Nella parte destra seleziona uniformemente schermo o finestra; dopo la selezione della finestra viene visualizzata la finestra obiettivo, da condividere da parte di tutti gli obiettivi. Le configurazioni precedenti vengono inizializzate dal primo obiettivo e, una volta salvate, vengono uniformate. |
+| **Elenco obiettivi** | Aggiungi, rimuovi e seleziona l'obiettivo attualmente in modifica. Ogni obiettivo ha impostazioni indipendenti per tipo (immagine / colore / testo), ambito, contenuto obiettivo e soglia di similarità. |
+| **Numero obiettivi soddisfatti** | Seleziona «Tutti» per indicare che devono essere trovati tutti gli obiettivi; inserisci un intero positivo per specificare che basta trovare almeno quel numero di obiettivi. Vengono conteggiati gli elementi degli obiettivi che soddisfano le condizioni. |
+| **Numero tentativi / Intervallo tra tentativi** | Imposta il numero massimo di round di tentativi e il tempo di attesa tra i round; se viene selezionato «Infinito», il sistema continua a tentare finché non vengono soddisfatti gli obiettivi o non viene terminata la macro. |
+| **Azioni del mouse** | L'esecuzione avviene solo se soddisfatte la condizione complessiva. Per gli obiettivi sullo schermo è possibile spostare il cursore; per gli obiettivi nelle finestre è possibile cliccare in background. Quando si seleziona «Sposta verso l'obiettivo», l'obiettivo nella finestra partecipa solo alla ricerca. |
+| **Salvataggio risultati / Salvataggio punti obiettivo** | Il risultato di successo o insuccesso può essere scritto in una variabile specifica. Per gli obiettivi sullo schermo viene scritto la coordinata dello schermo; per gli obiettivi nelle finestre viene scritta la coordinata dell'area cliente. In caso di fallimento globale, i valori di coordinata esistenti vengono mantenuti. |
+| **Dopo la ricerca / Dopo il mancato ritrovamento** | L'esecuzione del ramo corrispondente avviene in caso di successo globale o quando il successo non si verifica entro un numero limitato di tentativi. Entrambi i rami possono essere lasciati vuoti. |
+
+### 💡 Note importanti
+- In ogni turno si cerca in ordine nell'elenco degli obiettivi; una volta raggiunto il numero richiesto di obiettivi soddisfacenti, il turno viene terminato senza garantire la ricerca di ulteriori obiettivi.
+- Una volta soddisfatta la condizione globale, il ramo «Dopo la ricerca» viene eseguito una sola volta; in caso di più posizioni, le variabili di coordinata dello stesso gruppo vengono scritte in sequenza, conservando infine l'ultima posizione scritta.
+- La selezione dell'area, lo screenshot e il campionamento del colore si applicano all'obiettivo selezionato. Dopo aver cambiato obiettivo, vengono controllati i parametri corrispondenti per evitare di assegnare l'area di un obiettivo a un altro.
+- Ad esempio, se l'obiettivo A non viene trovato e l'obiettivo B viene trovato, il turno è considerato riuscito quando il numero richiesto è `1`, e fallito quando impostato su «Tutti».
+- Quando si cerca un solo obiettivo, viene utilizzato «Cerca». La vecchia funzione di ricerca multi-obiettivo Pro può essere continuata a essere modificata in questo editor.
+
+### ⌨️ Scorciatoie da tastiera
+- **F1**: Seleziona l'area di ricerca dell'obiettivo corrente.
+- **F2**: Esegue uno screenshot dell'obiettivo corrente.
+- **F3**: Campiona il colore.
+
+### 🧾 Formato comando
+- I parametri vengono salvati nella configurazione; nella macro scrivi `搜索Combo序号` o `搜索Combo序号_备注`.
+- Esempio: `搜索Combo1`, `搜索Combo1_检查多个按钮`
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "搜索Combo",
+  "config": {},
+  "options": {
+    "targets": [
+      {
+        "text": "按钮一",
+        "mouse": "无动作",
+        "x1": 0,
+        "y1": 0,
+        "x2": 640,
+        "y2": 480
+      },
+      {
+        "text": "按钮二",
+        "mouse": "无动作",
+        "x1": 0,
+        "y1": 0,
+        "x2": 640,
+        "y2": 480
+      }
+    ],
+    "satisfy": "所有"
+  }
+}
+```
+
+Per più obiettivi, utilizzare l'array targets di livello superiore; ogni obiettivo può usare abbreviazioni come text, image o color; non è necessario copiare i campi predefiniti di SearchTargetArr.
+
+---

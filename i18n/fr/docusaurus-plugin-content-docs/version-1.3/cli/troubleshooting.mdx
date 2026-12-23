@@ -1,0 +1,11 @@
+---
+title: "Commande introuvable ou démarrage d'une version ancienne"
+sidebar_position: 19
+---
+Exécutez `where.exe rmt` dans un nouveau terminal pour voir l'ordre de recherche du lanceur. Si le premier résultat pointe vers une installation ancienne, un message d'erreur « commande introuvable » peut apparaître et retourner `9009`. Ouvrez d'abord normalement la version de RMT que vous souhaitez utiliser, puis vérifiez directement le lanceur pour le compte utilisateur actuel dans PowerShell :
+
+```powershell
+& "$env:APPDATA\RMT\rmt.cmd" -help
+```
+
+Si cette commande réussit mais que `rmt -help` échoue encore, vérifiez les anciens lanceurs placés en premier dans PATH. Lorsque plusieurs installations coexistent, utilisez le lanceur correspondant à l'instance permanente.

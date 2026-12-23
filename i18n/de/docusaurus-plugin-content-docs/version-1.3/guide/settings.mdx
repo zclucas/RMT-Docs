@@ -1,0 +1,42 @@
+---
+title: "⚙️ Software-Einstellungen"
+sidebar_position: 8
+---
+Dient zur Einstellung globaler Parameter für das gesamte Verhalten und die Simulation von Realismus:
+
+| Einstellungen | Beschreibung |
+|--------|------|
+| ⏱️ **Klick-Zeit-Schwankung (%)** | Der Bereich der Schwankung der Tasten-Klickzeit. Beispiel: Bei 10 wird eine ursprüngliche 50 ms zu ca. 45–55 ms. |
+| ⏳ **Intervall-Schwankung pro Aktion (%)** | Mehrfachklicks, mehrfache Suchen und mehrfache Extraktionen mit variabler Zeitintervallspanne. Beispiel: Auf 10 eingestellt, ursprüngliche 500ms → tatsächliche ca. 450～550ms. |
+| ⌛ **Variabler Zeitintervall (%)** | Variabler Zeitintervall für Befehle. Beispiel: Auf 10 eingestellt, ursprüngliche 3000ms → tatsächliche ca. 2700～3300ms. |
+| ↔️ **Variabler X-Koordinate (px)** | Variabler X-Koordinatenbereich beim Simulieren eines Klicks. Beispiel: Auf 30 eingestellt, ursprüngliche X=900 → tatsächliche ca. 870～930. |
+| ↕️ **Variabler Y-Koordinate (px)** | Variabler Y-Koordinatenbereich beim Simulieren eines Klicks. Beispiel: Auf 50 eingestellt, ursprüngliche Y=400 → tatsächliche ca. 350～450. |
+| 🧵 **Anzahl der Threads** | `-1`: Dynamische Erweiterung bei Bedarf; Warteschleife bei Ressourcenmangel; `0`: Ein Thread; `n`: Fixierte Anzahl von n Threads. |
+| ⚡ **Automatische Start beim Hochfahren** | Software automatisch beim Hochfahren starten. |
+| 🛡️ **Als Administrator starten** | Software nach dem Start mit Administratorrechten ausführen. |
+| ⌨️ **Automatische Loslassen von Modifikator-Tasten** | Bei Auslösen von Makros mit Modifikator- und Normal-Taste automatisch Modifikator-Taste loslassen. |
+| 🔁 **Kontinuierliches Auslösen** | Drücken, Umschalten und Langdrücken können kontinuierlich ausgelöst werden. (Tasten wie die Scrollrad-Taste, die keine Loslass-Event haben, werden von dieser Option nicht beeinflusst) |
+| 💬 **Keine Warnung bei undefinierten Variablen** | Bei Verwendung einer nicht existierenden Variable wird ein Popup angezeigt. |
+| 🪟 **Modales Unterfenster** | Nur das Unterfenster kann geschlossen werden, um das Hauptfenster zu bedienen. |
+| 🌐 **Sprache / Lang** | Legt die Sprache der Software fest. |
+| 🔤 **Schriftart der Software** | Legt die Schriftart der Oberfläche fest. |
+| 🧩 **Standard-Editor** | Legt den Editor-Typ fest, der beim Öffnen verwendet wird, wenn der Makroinhalt leer ist. |
+| 📸 **Screenshot-Modus** | Legt die Screenshot-Implementierung fest; wechseln Sie bei Screenshot-Fehlern zu einem anderen Screenshot-Modus. |
+| 🎮 **Gamepad-Typ** | Legt die Tastentypen für Gamepad-Makros fest. |
+| ⌨️ **Drücken beim Drücken** | Spezialanpassungsoptionen, die nach dem Drücken eines Makro-Tastens erneut beim Drücken angewendet werden. |
+| 🎨 **Thema** | Konfiguriert alle Farbwerte der Software. |
+| ⌨️ **Tastenkürzel** | Ändert alle Tastenkürzel der Software. |
+| ⏺️ **Befehlsaufnahme** | Legt einige Details bei der Befehlsaufnahme fest. |
+| 🎡 **Radmenü** | Legt die Größe, die Aktivierungsmethode und die Anzeigeposition des Menü-Rads fest. |
+| 🪟 **Oberflächen-Fenster** | Legt die Standardposition, Größe und andere Einstellungen für Oberflächen-Makros fest. |
+| 📺 **Macro-Überwachung** | Zeigt ausgeführte Befehle an; Zusammenklappen zum Echtzeit-Status-Fenster möglich. |
+
+### Einstellungen und Überwachung
+
+- **Erweitert → Modul-Einstellungen**: Zentrale Konfiguration für Screenshot-Tool, OCR, Excel-Öffnungsart und Bilderkennung. Übersetzungsmodelle, Geräte und Terminologietabellen werden im Übersetzungsmodul zentral konfiguriert; nach Anwenden und Speichern stehen sie allen Übersetzungsbefehlen zur Verfügung.
+- **Tastenkürzel**: Unterteilt in Global, Tools und Debugging; Spracheingabe, Textextraktion, Screenshot, Free-Text und Kanban-Mädchen gehören zur Tool-Gruppe, sind standardmäßig nicht gebunden, alte benutzerdefinierte Bindungen bleiben erhalten.
+- **Benutzeroberfläche**: Räder-Einstellung heißt «Rad-Macro-Rad»; «Macro-Fenster» wird zuerst bei Aktivierung der Oberfläche angezeigt, ohne separate Schriftgrößen-Einstellung.
+- **Überwachungsfenster**: Schließen durch Klick auf den Punkt in der Titelleiste, Erweitern durch Klick auf das Fenster, Position beim Ziehen speichern. Icon ist ein Hase mit rundem Untertitel rechts unten; Variablenüberwachung verwendet `{x}`, Macro-Überwachung zeigt Bereit, Laufend, Pausiert oder Schlaf an. Variablendateien sind standardmäßig durchdringend, die Titelleiste ist immer bedienbar; bei aktivierter Interaktion können Variablen durch Doppelklick bearbeitet werden.
+- **Protokolle**: «Macro-Überwachung» steuert den normalen Ablaufprotokoll; «Macro-Überwachung oben» protokolliert separat die obenstehenden Nachrichten, standardmäßig aktiviert. Protokolle werden nach Datum gespeichert, das Protokollzentrum bietet Datums- und Chinesen-Niveau-Filterung, automatische Aktualisierung, Leeren oder Exportieren.
+- **Erweiterung → RMT**: Unter Berechtigungen zum Schreiben können Sie das Wissensdatenbank aktualisieren, Dateien oder Verzeichnisse hinzufügen, die Indexliste und das Verzeichnis öffnen. Kopierte Materialien werden in Docs/MyKnowledge kopiert und nach der Aktualisierung automatisch indexiert. Unterstützung für Text, Bilderkennung und Office-Dokumente. Bei Verwendung von API-Modellen werden Trefferabschnitte und Quellen mit der Frage gesendet.
+- **Wiederherstellung und Berechtigungen**: In jeder Module oben rechts befindet sich ein Wiederherstellungsbutton, der in Standardwerten ausgegraut ist; Administratoren starten mit standardmäßig aktiviertem Haken. Stellen Sie die Schreibberechtigung in «Einstellungen → Erweiterung → RMT» ein.

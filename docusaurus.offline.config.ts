@@ -36,15 +36,13 @@ const offlineLocaleCodes = offlineLocales.map((item) => item.code);
 const offlineI18nDir = path.join(siteDir, '.i18n-offline');
 // 只有真的存在某门目标语言的译文目录才算"支持多语言"。
 // 空目录或只有默认语言时一律按单语言构建，避免产出没有内容的 /en/ 路由。
-const hasOfflineI18n = offlineLocaleCodes.some(
+const preparedLocales = offlineLocaleCodes.filter(
   (code) => code !== localeList.defaultLocale && fs.existsSync(path.join(offlineI18nDir, code)),
 );
 // 临时译文目录不存在时（比如单独跑 docusaurus build），不声称支持多语言，
 // 否则会产出 /en/ 路由却没有任何译文，打开是一片空白。
 // 默认语言必须始终在列表里，否则 Docusaurus 会拒绝加载配置。
-const offlineActiveLocales = hasOfflineI18n
-  ? Array.from(new Set([localeList.defaultLocale, ...offlineLocaleCodes]))
-  : [localeList.defaultLocale];
+const offlineActiveLocales = [localeList.defaultLocale, ...preparedLocales];
 
 const versions: string[] = fs.existsSync(path.join(siteDir, 'versions.json'))
   ? JSON.parse(fs.readFileSync(path.join(siteDir, 'versions.json'), 'utf8'))
@@ -89,6 +87,9 @@ const sidebarId: string =
 
 console.log(`[build:offline] 文档版本: ${versionLabel}  目录: ${docsPath}`);
 
+const currentLocale = process.env.DOCUSAURUS_CURRENT_LOCALE ?? localeList.defaultLocale;
+const offlineHome = currentLocale === localeList.defaultLocale ? '/' : `/${currentLocale}/`;
+
 const offlineConfig: Config = {
   ...base,
 
@@ -119,7 +120,7 @@ const offlineConfig: Config = {
       }),
     ),
     // 指向 prepare-offline 生成的临时目录，不动仓库里的 i18n/
-    ...(hasOfflineI18n ? {path: '.i18n-offline'} : {}),
+    ...(preparedLocales.length ? {path: '.i18n-offline'} : {}),
   },
 
   // 在线那套 @easyops-cn/docusaurus-search-local 在离线版用不了：
@@ -169,6 +170,7 @@ const offlineConfig: Config = {
     ...base.themeConfig,
     navbar: {
       ...base.themeConfig?.navbar,
+      logo: {...base.themeConfig?.navbar?.logo, href: offlineHome},
       items: [
         {
           type: 'docSidebar',
@@ -176,8 +178,7 @@ const offlineConfig: Config = {
           position: 'left',
           label: '使用文档',
         },
-        // 离线包走 hash 路由，语言切换器生成的链接会是 #/en/...，
-        // 这点和在线站不同，改动导航时别把 type: 'localeDropdown' 换成普通链接
+        // 由 DropdownNavbarItem 将语言链接转换为相对文件路径。
         ...(offlineActiveLocales.length > 1
           ? [{type: 'localeDropdown' as const, position: 'right' as const}]
           : []),

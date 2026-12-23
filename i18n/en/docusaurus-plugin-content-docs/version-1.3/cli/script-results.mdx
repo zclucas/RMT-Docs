@@ -1,0 +1,17 @@
+---
+title: "Read the result in the script"
+sidebar_position: 18
+---
+In PowerShell, you can read standard output and exit code separately. The following example displays a prompt when the macro is paused and shows the reason for the query failure when the query fails.
+
+```powershell
+$status = rmt -status 1-2
+$code = $LASTEXITCODE
+if ($code -ne 0) {
+    Write-Error "查询失败（退出码 $code）：$status"
+} elseif ($status -eq '2') {
+    Write-Output '宏已暂停'
+}
+```
+
+In a batch file using CMD, use `call rmt.cmd -status 1-2`; the exit code is obtained on the next line using `%ERRORLEVEL%`. When reading variables, an empty standard output with an exit code of 0 indicates the variable exists but has an empty value.

@@ -1,0 +1,38 @@
+{
+  "version.label": {
+    "message": "1.3 Beta",
+    "description": "The label for version 1.3"
+  },
+  "sidebar.rmtSidebar.category.软件介绍": {
+    "message": "Panoramica",
+    "description": "The label for category '软件介绍' in sidebar 'rmtSidebar'"
+  },
+  "sidebar.rmtSidebar.category.快速上手": {
+    "message": "Guida rapida",
+    "description": "The label for category '快速上手' in sidebar 'rmtSidebar'"
+  },
+  "sidebar.rmtSidebar.category.指令手册": {
+    "message": "Riferimento dei comandi",
+    "description": "The label for category '指令手册' in sidebar 'rmtSidebar'"
+  },
+  "sidebar.rmtSidebar.category.命令行": {
+    "message": "Riga di comando",
+    "description": "The label for category '命令行' in sidebar 'rmtSidebar'"
+  },
+  "sidebar.rmtSidebar.category.界面宏字段绑定": {
+    "message": "Associazione dei campi delle macro di interfaccia",
+    "description": "The label for category '界面宏字段绑定' in sidebar 'rmtSidebar'"
+  },
+  "sidebar.rmtSidebar.category.常见问题": {
+    "message": "Domande frequenti",
+    "description": "The label for category '常见问题' in sidebar 'rmtSidebar'"
+  },
+  "sidebar.rmtSidebar.category.常见报错": {
+    "message": "Errori comuni",
+    "description": "The label for category '常见报错' in sidebar 'rmtSidebar'"
+  },
+  "sidebar.rmtSidebar.category.开发指南": {
+    "message": "Guida per sviluppatori",
+    "description": "The label for category '开发指南' in sidebar 'rmtSidebar'"
+  }
+}

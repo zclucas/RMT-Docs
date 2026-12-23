@@ -1,0 +1,46 @@
+---
+title: "38 Traducir"
+sidebar_position: 39
+---
+Categoría: Extension
+
+Antes de agregar una nueva instrucción de traducción, se verificarán los métodos disponibles: si se ha descargado un modelo de traducción y se han preparado los componentes, se ha configurado un modelo de IA local disponible o se ha configurado una IA en línea, no se mostrará ningún aviso; si faltan todos, se mostrará una ventana emergente con la ubicación para descargar y configurar. El motor de ejecución real seguirá las configuraciones del módulo de traducción.
+
+En «Configuración → Extensiones → Módulo de traducción» seleccione de forma unificada el modelo, el dispositivo y mantenga la tabla de términos; después de aplicar y guardar, todas las instrucciones de traducción leerán este conjunto de configuraciones al ejecutarse. Se puede elegir localmente Index-Translate 2B, 9B o el canal de IA; el dispositivo solo es válido para modelos locales. El canal de IA utiliza la configuración de la interfaz de «Asistente de IA» en la misma categoría; este módulo también incluye configuraciones de modelo y permisos.
+
+El glosario permite alternar entre «Edición de mapeo» y «Edición de texto». El método de mapeo agrega línea por línea el original y la traducción; el método de texto escribe por línea una cadena `key=value`, soporta copiar, pegar y modificar en lotes, y sincroniza el contenido actual al alternar. Las líneas vacías se ignoran. Los errores de formato, campos o traducciones vacíos, y campos duplicados muestran la línea correspondiente y conservan el borrador. El signo igual dentro de los campos se escribe como `\=`, el salto de línea como `\n` y la barra invertida como `\\`; la traducción puede contener directamente signos iguales. Cancelar la edición no guarda el borrador.
+
+La traducción de comandos conserva el idioma objetivo, notas, contenido y variables de resultado, eliminando la selección individual de origen, modelo, dispositivo y glosario. El contenido soporta construcción de texto y `{变量}`, por ejemplo `你好，{姓名}`; la lectura del portapapeles permite usar `{运行时剪切板}`. Las configuraciones de origen antiguas siguen siendo ejecutables; al abrir la edición se convierten en referencias de contenido. Si se selecciona «Personalizado» para el idioma objetivo, se puede escribir el nombre del idioma.
+
+Al elegir el canal de IA, el editor muestra el módulo de tiempo de espera genérico, donde se puede configurar el tiempo de espera en milisegundos (soporta variables), detener, ignorar, reintentos limitados o ilimitados, y la variable de estado de tiempo de espera. El valor final de tiempo de espera se escribe como `1`, el éxito como `0`, y al terminar la macro se cancela la solicitud y los reintentos. Los límites de tiempo de los modelos locales se configuran en el módulo de traducción.
+
+### ⚙️ Parámetros de comando
+
+- **Idioma objetivo**: Predeterminado chino simplificado, se pueden seleccionar idiomas comunes o nombres personalizados.
+- **Contenido**: Rellene directamente el texto original o construya texto; durante la ejecución reemplace `{变量}`; para leer el portapapeles, escriba `{运行时剪切板}`.
+- **Variable de resultado**: Por defecto `TransRes`, recibe la traducción; ya no se incluye una variable de error por separado.
+- **Tiempo límite**: Solo visible en el canal de IA, por defecto `30000` milisegundos, 1 intento de reintentación, variable de estado `OverState`; el límite de tiempo para la inferencia local se configura en el módulo de traducción.
+- **Notas**: Solo se utiliza para identificar comandos y no afecta el contenido de la traducción.
+
+El botón de ejecución en la barra de título o `Alt+L` permite probar la traducción y ver el texto traducido y el tiempo de ejecución.
+
+### 🧾 Formato de la instrucción
+
+`翻译序号[_备注]`, por ejemplo `翻译1_翻译剪贴板`.
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "翻译",
+  "config": {
+    "Source": "固定文本",
+    "Text": "早上好",
+    "Target": "英语",
+    "ResultVar": "Translation"
+  }
+}
+```
+
+El motor hereda la configuración global; Source usa texto fijo o contenido, no adivine el nombre del modelo.
+
+---

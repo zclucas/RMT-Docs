@@ -11,9 +11,7 @@
 
   var DATA = window.__RMT_SEARCH__;
 
-  // 多语言：按当前路由的语言前缀挑索引桶。
-  // 离线包走 hash 路由，地址形如 #/en/guide/x，第一段就是语言代码；
-  // 切语言不刷新页面，所以每次搜索都重新取一次，不能缓存成常量。
+  // 每个语言目录独立加载索引，同时兼容旧的多语言索引。
   function currentBucket() {
     if (DATA && DATA.locales) {
       var hash = (window.location.hash || '').replace(/^#\/?/, '');
@@ -28,6 +26,17 @@
 
   var BUCKET = currentBucket();
   if (!BUCKET || !BUCKET.docs || !BUCKET.docs.length) return;
+  var messages = {
+    'zh-Hans': ['搜索文档', '离线版', '没有找到', '条结果 · ↑↓ 选择 · 回车打开 · Esc 关闭'],
+    'zh-TW': ['搜尋文件', '離線版', '找不到', '筆結果 · ↑↓ 選擇 · Enter 開啟 · Esc 關閉'],
+    en: ['Search docs', 'Offline', 'No results for', 'results · ↑↓ Select · Enter Open · Esc Close'],
+    de: ['Dokumentation durchsuchen', 'Offline', 'Keine Treffer für', 'Treffer · ↑↓ Auswählen · Enter Öffnen · Esc Schließen'],
+    es: ['Buscar en la documentación', 'Sin conexión', 'Sin resultados para', 'resultados · ↑↓ Seleccionar · Enter Abrir · Esc Cerrar'],
+    fr: ['Rechercher dans la documentation', 'Hors ligne', 'Aucun résultat pour', 'résultats · ↑↓ Choisir · Entrée Ouvrir · Échap Fermer'],
+    it: ['Cerca nella documentazione', 'Offline', 'Nessun risultato per', 'risultati · ↑↓ Seleziona · Invio Apri · Esc Chiudi'],
+    tr: ['Belgelerde ara', 'Çevrimdışı', 'Sonuç bulunamadı', 'sonuç · ↑↓ Seç · Enter Aç · Esc Kapat'],
+  };
+  var words = messages[DATA.defaultLocale] || messages.en;
   var MAX_RESULTS = 12;
   var SNIPPET_PAD = 44;
 
@@ -105,11 +114,12 @@
       var found = haystack.indexOf(terms[i]);
       if (found !== -1 && (at === -1 || found < at)) at = found;
     }
-    if (at === -1) {
-      return body.length > SNIPPET_PAD * 2 ? body.slice(0, SNIPPET_PAD * 2) + '…' : body;
-    }
+    if (at === -1) at = SNIPPET_PAD;
     var start = Math.max(0, at - SNIPPET_PAD);
     var end = Math.min(body.length, at + SNIPPET_PAD);
+    // 截取摘要时避免把标题中的 emoji 从 UTF-16 代理对中间切开。
+    if (/[\uDC00-\uDFFF]/.test(body.charAt(start))) start--;
+    if (/[\uDC00-\uDFFF]/.test(body.charAt(end))) end++;
     return (start > 0 ? '…' : '') + body.slice(start, end) + (end < body.length ? '…' : '');
   }
 
@@ -232,8 +242,8 @@
   var input = document.createElement('input');
   input.className = 'navbar__search-input';
   input.type = 'search';
-  input.placeholder = '搜索文档';
-  input.setAttribute('aria-label', '搜索文档');
+  input.placeholder = words[0];
+  input.setAttribute('aria-label', words[0]);
   input.setAttribute('autocomplete', 'off');
   input.setAttribute('spellcheck', 'false');
 
@@ -245,7 +255,7 @@
 
   var results = [];
   var activeIndex = -1;
-  var versionTip = BUCKET.version ? '离线版 ' + BUCKET.version : '离线版';
+  var versionTip = words[1] + (BUCKET.version ? ' ' + BUCKET.version : '');
 
   function openPanel() {
     panel.classList.add('is-open');
@@ -266,7 +276,7 @@
     activeIndex = -1;
 
     if (!results.length) {
-      render('<div class="rmt-search__empty">没有找到「' + escapeHtml(query) + '」</div>');
+      render('<div class="rmt-search__empty">' + words[2] + ' “' + escapeHtml(query) + '”</div>');
       return;
     }
 
@@ -284,7 +294,7 @@
         '<div class="rmt-search__hit-snippet">' + highlight(hit.snippet, terms) + '</div>' +
         '</a>';
     }
-    html += '<div class="rmt-search__tip">' + results.length + ' 条结果 · ↑↓ 选择 · 回车打开 · Esc 关闭</div>';
+    html += '<div class="rmt-search__tip">' + results.length + ' ' + words[3] + '</div>';
     html += '<div class="rmt-search__kbd">' + escapeHtml(versionTip) + '</div>';
     render(html);
   }

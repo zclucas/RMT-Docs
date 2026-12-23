@@ -1,0 +1,49 @@
+---
+title: "Guía básica de uso"
+sidebar_position: 2
+---
+Aquí se describe la forma más básica de utilizar el editor.
+
+### Barra de estado de la interfaz principal
+
+- CPU y GPU se muestran según «Sistema completo / RMT»; para GPU se selecciona el motor más activo. Cuando no se puede realizar la captura, se muestra «Indisponible».
+- La memoria muestra el uso total del sistema, el tamaño total y el conjunto de trabajo de RMT; la memoria compartida puede contarse repetidamente.
+- RMT incluye el proceso principal, Worker, el host XAML, sus procesos WebView2 y los asistentes internos registrados; no incluye el programa objetivo donde se ejecutan las macros. Algunos asistentes de instalación o compilación iniciados en sincronización o aún no compilados no están incluidos; durante la espera del proceso principal, la cantidad total de RMT se muestra como «Indisponible».
+- Al pasar el ratón sobre CPU, GPU o memoria, se pueden ver en la parte superior los 8 procesos internos de RMT con mayor uso, así como el uso del sistema completo. La muestra es asíncrona y puede diferir ligeramente de la cantidad total mostrada en la barra de estado.
+- La velocidad de red es la suma total de tráfico entrante y saliente de todas las tarjetas de red del sistema, incluidas las virtuales; el tráfico de reenvío puede contarse repetidamente.
+- Haga clic en Descargar para abrir el gestor de descargas; haga clic en Notificaciones para ver las últimas 200 advertencias y mensajes de esta ejecución, márcelos como leídos al abrirlos o elimínelos. Las notificaciones de progreso no se cuentan en las notificaciones.
+
+### 🌳 Editor jerárquico
+
+**Descripción de funciones**: El editor jerárquico es la interfaz para editar comandos en RMT; a través de esta interfaz se pueden crear y editar macros.
+
+> La función de línea de tiempo está incompleta y está deshabilitada por defecto. En el modo árbol de lógica del editor de macros independiente, haga clic en el botón «Línea de tiempo» a la derecha de «Vista de código» para activarla; vuelva a hacer clic para desactivarla. El editor recordará la última selección.
+
+- Botón en el lado izquierdo para añadir una instrucción de macro.
+  - Al hacer clic con el botón izquierdo, se añade una instrucción al final.
+  - Al arrastrar con el botón izquierdo, se añade una instrucción en la posición especificada. (Recomendado)
+- La interfaz de edición en el lado derecho se utiliza para editar y ajustar las instrucciones de macro.
+  - Al hacer clic con el botón derecho, se abre un menú para realizar operaciones.
+  - Al hacer clic con el botón izquierdo, se reeditan los parámetros de dicha instrucción.
+  - Al arrastrar con el botón izquierdo, se puede ajustar el orden de las instrucciones.
+  - Mantenga pulsado `Shift` para seleccionar múltiples instrucciones.
+  - Mantenga pulsado `Ctrl` para deseleccionar/seleccionar instrucciones.
+  - `Ctrl C`, copiar instrucción.
+  - `Ctrl V`, pegar instrucción.
+  - `Delete`, eliminar instrucción.
+- Al hacer clic en «Depuración», se abre una barra de herramientas independiente para ejecutar Continuar, Saltar, Ir a, Ir fuera, Ejecutar hasta el cursor o Terminar. Puede arrastrar el extremo izquierdo de la barra de herramientas fuera del editor.
+- En la configuración avanzada de una macro individual, haga clic en «Antes de ejecutar» o «Después de ejecutar» para editar respectivamente las cadenas de macros de inicialización y limpieza. Cuando la macro se ejecuta en múltiples vueltas, las cadenas de macros antes y después se ejecutan una vez cada una.
+
+**Nota**: Si desea usar la función `Copia compartida` o editar el menú contextual derecho, puede configurar esto en 【Configuración】> 【Configuración del menú contextual derecho】.
+
+### 🕸️ Editor de nodos gráficos
+
+**Descripción de la función**: El editor de nodos gráficos es la interfaz para las instrucciones de edición de RMT. A través de esta interfaz se pueden crear y editar macros.
+
+- Con el botón derecho se pueden añadir nodos, arrastrar el lienzo y abrir el menú.
+- Con el botón izquierdo se pueden arrastrar los nodos para ajustar su posición.
+- Al arrancar las líneas de los nodos, se pueden conectar a otros nodos o crear nuevos nodos.
+- Mantener pulsado `Ctrl` para deseleccionar/seleccionar nodos.
+- `Ctrl C`, copiar nodos.
+- `Ctrl V`, pegar nodos.
+- `Delete`, eliminar nodos.

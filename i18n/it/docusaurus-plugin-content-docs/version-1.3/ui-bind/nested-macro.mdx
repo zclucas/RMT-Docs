@@ -1,0 +1,14 @@
+---
+title: "5. Contenitori macro nidificati"
+sidebar_position: 6
+---
+I seguenti contenitori possono essere espansi nel selettore. I passaggi all'interno dei contenitori utilizzano la stessa lista bianca dei campi; le assegnazioni salvano il percorso di nidificazione completo.
+
+| Istruzione | Contenuto espandibile |
+|---|---|
+| Se | Ramo vero, ramo falso |
+| Se Pro | Ramo 1 fino a N, ramo predefinito |
+| Ciclo | Corpo del ciclo |
+| Cerca / Cerca Pro / Cerca Combo / Cerca Combinata / Cerca Multi | Ramo vero, ramo falso |
+
+Massimo 5 livelli di nidificazione. Se vengono modificati o eliminati passaggi o contenitori, il percorso di binding originale potrebbe diventare invalido; i percorsi invalidi mostreranno un avviso e non dovrebbero essere scritti nella posizione precedente. Le modalità di riferimento delle macro a sottomacro sono instabili, pertanto non verrà eseguita una espansione ricorsiva dei target macro.

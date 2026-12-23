@@ -1,0 +1,98 @@
+---
+title: "1 Key"
+sidebar_position: 2
+---
+Category: Keyboard/Mouse/Gamepad
+
+![Key Configuration Interface](/img/1.3/MacroCMD/Key.png)
+
+### 📌 Function
+1. **Press / Release / Click**: Execute the corresponding action on the checked keys in the interface.
+2. **Key Combination**: You can check multiple keys simultaneously. When executing, press them in the order they are checked, and release them in the reverse order.
+
+### 🧩 Type Descriptions
+
+| Action | Execution Method |
+| --- | --- |
+| **Press** | Immediately continue to the next line after pressing the specified key (instant; this line does not consume time). |
+| **Release** | Immediately continue to the next line after releasing the specified key (instant). |
+| **Click** | Press first, wait for the "Click Duration", then release; can be repeated continuously multiple times. |
+
+### ⚙️ Configuration Parameters
+1. **Operation Type**: Default is "Screen", sending input based on the key type set in the macro. When selecting "Target Window", choose a window via "Edit" or inherit the window binding from the macro, and optionally add a note.
+2. **Key Operation**: Press / Release / Click. Only when "Click" is selected do the following three items take effect.
+3. **Click Duration**: The time elapsed from press to release (milliseconds). If omitted, the default is `100`.
+4. **Click Count**: How many times to click continuously. If omitted, the default is `1`.
+5. **Interval**: The wait time between two clicks. The new editor is pre-filled with `200` milliseconds; if an existing command omits this section, it executes as `0`. Enter a non-negative integer for multiple clicks.
+
+### 💡 Special Note
+
+> 💡 **Pair Release**
+> After using "Press", it is recommended to add a "Release" command afterwards. Repeatedly pressing without releasing may cause the subsequent press to be ineffective (stuck key).
+
+1. **Instant**: Execute the next command immediately after pressing and releasing; this command itself does not wait.
+2. **Rapid Fire**: When explicitly repeating press and release events, use "Click" and set the click count. "Press" only sends the press event.
+3. **Click and Hold**: Controls the interval between press and release for clicks. The target program decides how to recognize single clicks and long presses.
+4. **Click Duration**: The actual time occupied by this command ≈ (Click Time + Interval) × Click Count − Interval. No "Interval" wait occurs after the final release.
+5. **Float**: Click time is affected by the "Click Time Float (%)" setting; Interval is affected by the "Interval Float (%)" setting. Press and Release are instant and are not affected by Click Time Float. These two items are also not "Interval Command Float".
+6. **End Key Hold**: This refers to the macro's **trigger type** (Press / Release / Double-click / Long press / Toggle), not the Press / Release / Click actions of this specific command. When the trigger type is Press, Release, Double-click, or Long press, the macro will **not** automatically release keys that remain held after execution completes. Keys are only released if the macro is terminated, or if the trigger type is **Toggle** and the macro ends. Therefore, "Press without Release" may appear to work in Toggle macros, but it often causes key sticking when using other trigger types.
+7. **Key Type in Screen Mode**: Determined by the macro's "Macro Settings".
+   - **AHK Send**: Universal; suitable for office work and most games (requires administrator privileges to work in more games).
+   - **keybd_event**: System interface; suitable for legacy software or games (requires administrator privileges).
+   - **AHI**: Uses the Interception driver (requires administrator privileges and installation of Interception).
+   - **VIIPER**: Sends keyboard and mouse input via a virtual USB device; requires installation of usbip-win2 and starting the VIIPER service.
+   When the Notepad macro triggers but fails in games, prioritize checking "Start as Administrator", then modify the key type for this specific macro rather than the click duration of this command.
+8. **Press while Pressed**: If a macro has already held a key and executes a "Press" command again, the behavior is determined by the "Press while Pressed" setting: Auto Release (default, release before re-press), Ignore Duplicate Presses, or Allow Duplicate Presses.
+9. **Self-trigger**: keybd_event and AHI-simulated keys can serve as macro trigger keys. Trigger keys must not match keys output by this instruction, otherwise it will self-trigger itself, creating an infinite loop.
+10. **Click Duration Recommendation**: Recommend a duration of no less than **100ms**. Below **30ms**, subsequent commands may be lost. If not targeting extreme speed, adding a delay after the click makes the operation more stable.
+11. **Gamepad**: Use this command for keyboard and mouse. For virtual gamepads, use the "Gamepad" command instead.
+
+### Target Window Mode
+
+Sends keyboard messages to matching windows, supporting combinations, clicks, presses, and releases. Target Window Mode hides the mouse, scroll wheel, media keys, and system function keys. Some games and applications may ignore window keyboard messages. After using "Press", send the corresponding "Release" to the same window.
+
+Target windows are saved by `按键序号`, with optional notes (e.g., `按键1_记事本回车`). Parameters are stored in `KeyDataFile.toml`. When upgrading from 1.2.2 or 1.3F6, old "Background Keys" are converted to this mode.
+
+### Keyboard Key Detection
+1. Click the input box on the interface.
+2. Press the target key or key combination you wish to simulate.
+3. Click "OK"; the software will automatically check the corresponding key, so you do not need to search for it one by one in the list.
+
+### 🧾 Command Format
+- Press: `按键_按键名_按下`
+- Release: `按键_按键名_松开`
+- Click: `按键_按键名_点击_点击时间_点击次数_每次间隔`
+- Multiple Keys: Connect key names with `⎖`, for example `按键_Ctrl⎖a_点击_100`
+- Example: `按键_a_按下`, `按键_a_点击_100`, `按键_a_点击_100_10_200`. Old-style numbered screen keys should be rewritten in inline format after re-editing.
+### MCP Generation Example
+
+```json
+{
+  "kind": "按键",
+  "config": {
+    "KeyName": "b",
+    "KeyType": "点击",
+    "Count": 3,
+    "HoldTime": 80,
+    "IntervalTime": 200
+  }
+}
+```
+
+Screen mode combinations use `⎖`; target window mode uses `KeyArr`. When executing keys via `execute_instruction`, pass the `hwnd` returned by the window list to send keyboard messages to that window.
+
+Target window mode example. You can add remarks in options.remark.
+
+```json
+{
+  "kind": "按键",
+  "config": {
+    "OperationType": "目标窗口",
+    "FrontStr": "记事本⎖⎖",
+    "Type": "点击",
+    "KeyArr": ["Enter"]
+  }
+}
+```
+
+---

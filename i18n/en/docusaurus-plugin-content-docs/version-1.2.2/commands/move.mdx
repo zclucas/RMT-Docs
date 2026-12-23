@@ -1,0 +1,28 @@
+---
+title: "5 Move"
+sidebar_position: 6
+---
+**Command Interface**  
+![Configuration Interface](/img/1.2.2/MacroCMD/Move.png) 
+
+## Function Description
+The mouse pointer moves according to the parameters.
+
+## Keyboard Shortcuts
+- **F1**: Sets the current coordinates to the command target point.
+
+## Basic Parameters
+- **Coordinate Position X**: X-axis coordinate of the move target point.
+- **Coordinate Position Y**: Y-axis coordinate of the move target point.
+- **Move Speed**: Speed of the pointer movement (0~100, 100 is instant teleport).
+
+## Relative Displacement
+1. **Check**: When checked, use relative displacement:
+  - Target Point X Coordinate: Current Mouse X Coordinate + Coordinate Position X.
+  - Target Point Y Coordinate: Current Mouse Y Coordinate + Coordinate Position Y.
+2. **Unchecked**: When unchecked, use absolute displacement.
+  - Target Point X Coordinate: Coordinate Position X.
+  - Target Point Y Coordinate: Coordinate Position Y.
+
+## Command Format
+`移动_坐标X_坐标Y_移动速度_是否相对位移`

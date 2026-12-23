@@ -1,0 +1,63 @@
+---
+title: "37  Demande HTTP"
+sidebar_position: 38
+---
+Catégorie : Extension
+
+![Interface de configuration de la demande réseau](/img/1.3/MacroCMD/HttpRequest.png)
+
+Envoie une demande à un service HTTP/HTTPS, adapté aux webhooks, services locaux et lectures de configuration. Prend en charge GET, POST, PUT, DELETE ; GET n'envoie pas de corps.
+
+
+### ⚙️ Paramètres de configuration
+
+| Configuration de la demande | Comportement |
+| --- | --- |
+| **URL / Header / Body** | Les valeurs de URL, des en-têtes et du corps supportent `{变量名}` ; elles sont remplacées à l'exécution. Chaque ligne de l'en-tête doit contenir `名称: 值`. |
+| **Type du corps** | JSON, formulaires, texte brut. JSON et texte brut sont envoyés selon le contenu après remplacement ; dans les formulaires, chaque ligne doit être remplie sous la forme `名称=值`, le nom et la valeur étant encodés automatiquement en UTF-8 URL, avec possibilité de répéter des champs de même nom. |
+| **Content-Type** | Le type Body est défini automatiquement ; si une valeur est explicitement remplie dans les en-têtes, celle-ci prévaudra. |
+| **Délai d'expiration** | Durée totale par tentative, en millisecondes, par défaut 5000, plage 1 à 3600000. |
+| **Gestion du délai d'expiration** | Arrêt, ignore, réessayer 1 fois, réessayer 2 fois ou réessayer indéfiniment (par défaut : réessayer 1 fois). Après un délai d'expiration (y compris les erreurs HTTP 408, 504), la réessai se produit avec un délai d'environ 500 ms ; une fois les réessais limités épuisés, la macro actuelle s'arrête. Les réessais POST peuvent entraîner une soumission répétée. |
+| **État du délai d'expiration** | Écrit par défaut dans `OverState`. En cas de délai d'expiration final, écrit `1` ; sinon, écrit `0`. |
+| **Variables de code de statut / corps de réponse / corps d'erreur** | Écrit par défaut respectivement dans `HTTP状态码`, `HTTP响应体`, `HTTP错误信息`. En l'absence de réponse, le code de statut est `0`. Le corps de réponse est toujours conservé même en cas d'erreur HTTP ; la variable de corps d'erreur enregistre l'état d'erreur HTTP ou l'information d'échec de la requête, et reste vide en l'absence d'erreur. |
+| **Redirection** | Retourne le code 3xx original, ne suit pas automatiquement, pour éviter le transfert des en-têtes d'authentification vers d'autres hôtes. HTTPS utilise la validation de certificat système. |
+
+### 🧪 Exemple de demande
+
+Par exemple, configurez POST, l'URL vers votre webhook, et remplissez l'entête avec :
+
+```text
+Authorization: Bearer {服务密钥}
+```
+
+JSON Body：
+
+```json
+{"text":"{识别结果}"}
+```
+
+Par la suite, utilisez « Si » pour vérifier si le `HTTP状态码` est 200, puis utilisez « Extraction de variable » pour traiter le `HTTP响应体`. Le remplacement de variables dans le JSON ne fait pas l'échappement automatique ; si les variables contiennent des guillemets ou des retours de ligne, vous devez d'abord construire un JSON valide. Vous pouvez également faire référence à l'ensemble du corps `{请求JSON}` ou passer à un formulaire avec codage automatique.
+
+Il est recommandé d'insérer la clé dans une variable via une saisie ou une autre méthode au moment de l'exécution. La référence à une variable n'écrit pas la valeur réelle dans cette commande, mais si la clé est toujours écrite dans d'autres commandes ou dans la valeur initiale d'une variable, elle peut apparaître lors de l'exportation de la configuration. L'arrêt de la macro annule la demande en attente ; les actions déjà reçues par le serveur ne peuvent pas être annulées.
+
+### 🧾 Format de l'instruction
+
+- Les paramètres sont sauvegardés dans la configuration ; écrivez `网络请求序号` ou `网络请求序号_备注` dans la macro.
+- Exemple : `网络请求1_读取本地服务`.
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "网络请求",
+  "config": {
+    "Method": "GET",
+    "Url": "https://example.com",
+    "TimeoutMs": 5000,
+    "TimeoutAction": "停止"
+  }
+}
+```
+
+Les variables HTTPResultStatusVar/HTTPResultResponseVar/HTTPResultErrorVar sauvegardent respectivement le code de statut, le corps et l'erreur. Un statut non 2xx ne signifie pas nécessairement un succès métier.
+
+---

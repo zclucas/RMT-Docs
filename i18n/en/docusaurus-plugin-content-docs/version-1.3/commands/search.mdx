@@ -1,0 +1,82 @@
+---
+title: "7 Search"
+sidebar_position: 8
+---
+Category: Search / Image Recognition
+
+![Search Configuration Interface](/img/1.3/MacroCMD/Search.png)
+
+### 📌 Function
+1. **Screen Search**: Search for images, colors, or text within a specified area on the screen.
+2. **Branch Execution**: Execute a segment of commands separately when found or not found (leave blank to only search without branching).
+3. **Independent Entry**: "Search" handles single-target matching (one or all); "Search Combo" handles multi-target combinations. Both support matching images, colors, and text within screens and windows.
+
+### Search Mode
+
+- **Match One**: Match one target position, execute mouse actions, and save X, Y coordinates.
+- **Match All**: Return all matching coordinates for the same target, writing them to a coordinate array in search order; clear the array if not found.
+
+When searching by image, open the image editor from the pencil icon in the top-right corner of the preview. Select tools on the left and adjust parameters at the top. When cropping, you can apply the selection area using the checkmark in the canvas top-right corner; before switching tools, you may choose to apply or discard the incomplete crop. The multi-point and super multi-point tools on the left allow selecting points separately. The original image displays two sets of points as blue circles and purple squares. Clearing the currently used point set restores the original image match. Clicking OK writes back the current target.
+For multi-target conditions, please use the independent "Search Combo" command, configure conditions separately in the target list, and set a minimum hit count.
+
+New single-target commands use `搜索序号`, and new multi-target commands use `搜索Combo序号`. Old Search Pro, Search All, and multi-target data previously saved in "Search" can continue to be edited and executed; when opened, select the corresponding editor based on the actual mode.
+
+### 🧩 Type Descriptions
+
+| Search Targets | Input Methods |
+| --- | --- |
+| **Screen Image** | Match target images within the specified range. Images can be selected as local files or captured on the spot using F2. |
+| **Screen Color** | Search for a specified color within the range. Colors can be entered manually as HEX or captured using F3 from the current mouse position. |
+| **Screen Text** | Match text within the range, supporting regular expressions. |
+
+### ⚙️ Configuration Parameters
+1. **Search Scope**: Enter four integer screen coordinates in the editor. The starting point must be to the upper-left of or coincide with the ending point. The scope must accommodate the asset for image search, and must include width and height for OCR. Scope supports variable coordinates; specific behavior is subject to validation by the current editor.
+2. **Search Target**: Select a local file or screenshot for images; enter HEX for colors or use F3 to pick a color; enter text directly (supports regular expressions and variable references). Text search can select an OCR model, defaulting to the global setting.
+3. **Mouse Action**: Define the mouse action after finding the target: No Action / Move to Target / Move to Target and Click Once / Move to Target and Click Twice.
+4. **Branch Commands**: Both the "After Found" and "Not Found" command sections can be left empty. Leaving them empty means the search completes and continues with the main flow.
+5. **Notes**: Write notes after the command sequence number; these are for identification only and do not affect the search.
+
+### 💡 Special Note
+
+> 💡 **Add Interval Before Branch**
+> After finding the target, perform the mouse action first, then execute the "After Found" branch. When the target program responds slowly, add an interval at the beginning of the branch to avoid performing the next step immediately after clicking.
+
+1. **Matching Method**: Image and color search compare pixel features; text search performs OCR first, then matches text. You may need to reselect the image if the target size, scaling, or background changes.
+2. **Text supports regular expressions**: Text search can match using regular expressions.
+3. **Scope and Assets**: Smaller scope and smaller images result in faster speeds. When taking screenshots, capture only the feature parts and exclude backgrounds that may change (recommended 32×32 or 48×48).
+4. **DLL load failure**: When an image or text search prompts a DLL failure, refer to "Troubleshooting and Countermeasures" or perform file verification and plugin completion in the Tools page.
+5. **Missing images**: When prompted that an image does not exist, if the software directory has changed, perform "Configuration Calibration" in Configuration Management.
+6. **Unified search capabilities**: Current search supports screen or window selection, search count and interval, success/failure and coordinate saving; matching all results are received via coordinate arrays. "Search Pro" and "Search All" are legacy names for compatibility; use "Search" or "Search Combo" when creating new ones.
+
+### ⌨️ Keyboard Shortcuts
+1. **F1**: Enable box selection scope (deactivates after left-click release).
+2. **F2**: Take a screenshot as search image assets and automatically select the search scope based on the image position and size.
+3. **F3**: Select the current mouse position color value as the asset for color search.
+4. **Position color picker**: More precisely determine coordinates and pick colors.
+5. **Scope preview**: Click coordinate tags to toggle preview; drag preview borders to fill in the scope.
+
+### 🧾 Command Format
+- This command's parameters are saved in the configuration; macros only write the sequence number.
+- Format: `搜索序号`, with notes as `搜索序号_备注`
+- Example: `搜索1`, `搜索1_找血条`
+### MCP Generation Example
+
+```json
+{
+  "kind": "搜索",
+  "config": {
+    "SearchType": "屏幕文本",
+    "SearchText": "按钮",
+    "StartPosX": 0,
+    "StartPosY": 0,
+    "EndPosX": 640,
+    "EndPosY": 480,
+    "SearchCount": 1,
+    "MouseActionType": "无动作"
+  }
+}
+```
+
+SearchText is a regular expression. MouseActionType=NoAction prevents mouse movement. Using All saves the result array to AllSaveName.
+
+---

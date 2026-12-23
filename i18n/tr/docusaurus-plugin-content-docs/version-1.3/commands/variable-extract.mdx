@@ -1,0 +1,85 @@
+---
+title: "13 Değişken ayıklama"
+sidebar_position: 14
+---
+Sınıflandırma: Değişken/Veri
+
+![Değişken Çıkarma Ayarları Arayüzü](/img/1.3/MacroCMD/Extract.png)
+
+### 📌 Özellikler
+1. **Metin Çıkarma**: Önce ekrandan, panodan veya pencereden bir paragraf metin alın, ardından şablona göre rakamları veya metni çıkarın ve değişkene yazın.
+2. **Tekrar Dene**: Tanıma başarısız olduğunda veya şablon uymadığında, sayı ve aralıklarla tekrar deneyebilirsiniz.
+
+### 🧩 Type Descriptions
+
+| Kaynak | Çıkarma Yöntemi |
+| --- | --- |
+| **Ekran** | Ekrandaki dikdörtgen alana OCR uygulayın, ardından şablona göre çıkarın. |
+| **Panodan** | Ekranı tanıma yapmayın, doğrudan panodaki mevcut metinden çıkarın. |
+| **Pencere** | Belirtilen pencere alanına OCR yapma işlemi tamamlandıktan sonra veri çekme. Pencere arka planda çalışabilir, en ön planda olmasına gerek yoktur. |
+
+### ⚙️ Parametre Ayarları
+1. **Veri Kaynağı**: Ekran / Panoya / Pencere.
+2. **Metin Çekme**: Sağ taraftaki düzenleme butonuna tıklayarak şablonu düzenleyin. Boş bırakıldığında ilk değişken tüm metni alır. "Satır sonu desteği" seçeneği işaretlenirse satır sonları korunur ve satır arası eşleşme yapılır; işaretlenmezse satır satır eşleşme yapılır ve çıktı tüm satırlar birleştirilir. `&x` sayıyı, `&c` metni çeker. Şablondaki `{变量名}` önce değiştirilip ardından eşleşme yapılır.
+3. **Çekme Sıklığı / Aradaki Süre**: Sadece ekran ve pencere gösterimi için geçerlidir. Başarılı çekilmezse tekrar denenecektir, başarıya ulaşılana veya sayı tükenene kadar. Süre "Her Çekim İçin Süre Dalgalanması" ayarından etkilenir.
+4. **Pencere Bilgisi**: Sadece pencere çekiminde kullanılır. İşlemci (handle) girilebilir veya `标题⎖类名⎖进程名` eşleşmesi ile bulunabilir. Birden fazla pencere eşleşirse, her pencere için ayrı ayrı işlem yapılır.
+5. **OCR Modeli**: Ekran ve pencere çekimlerinde her zaman küresel OCR ayarları kullanılır.
+6. **Çekme Alanı**: Ekran çekiminde ekran koordinatları, pencere çekiminde müşteri alanı koordinatları kullanılır. F1 tuşu ile seçim yapılabilir.
+7. **Sonuç Kaydı**: Varsayılan olarak var1 gösterilir. Editörde "+" işaretine tıklayarak çekilen içerikler sırayla girilir, maksimum 6 öğe. Onaylandıktan sonra sırayla ilgili değişkenler gösterilir. Başarılı çekimde aynı isimli değişkenler üzerine yazılır, başarısız çekimde mevcut değerler korunur.
+8. **Nota** : Komut zincirinin seri numarasının arkasına yazılır, sadece tanımlama için kullanılır.
+
+### 💡 Önemli Notlar
+
+> 💡 **Başarısız Olabilir**
+> OCR karakteri yanlış okursa veya tanıma sonucu şablona uymuyorsa, bu çekme başarısız olur ve çekilen değer yazılmaz.
+
+1. **Başarısız olduğunda değişken nasıl yazılır** :
+   - Değişken henüz yoksa ve bu başarısız olursa : Bu değişkeni oluşturun, değeri `0` olsun
+   - Değişken zaten varsa ve bu başarısız olursa : Eski değeri değiştirme
+   - Çekme başarılı olursa : Bu çekilen değeri yazın
+2. **Şablon Örneği** :
+   - `&x` : İlk sayıyı çıkarır
+   - `&c` : İlk metin parçasını çıkarır
+   - `HP：&x` : `HP：3,000` içerisinden `3000` çıkarır
+   - `坐标(&x,&x)` : `坐标(10.5,8.6)` içerisinden iki sayı çıkarır
+   - `{Title}：&x` : Eğer `Title` değişkeni şu an `血量` ise, `血量：20.5` ile eşleştirip değeri çıkarır
+3. **Sonsuz Sayı** : Başarılı olana kadar sürekli çeker; durdurma veya sonlandırma işlemi bunu keser.
+
+### ⌨️ Kısayol Tuşları
+1. **F1** : Sol tıkla çekme alanını seçin.
+
+### 🧾 Komut formatı
+- Bu komut parametreleri ayarlarda saklanır; makroda sadece seri numarası yazılır.
+- Format : `变量提取序号`, not varsa `变量提取序号_备注`
+- Örnek : `变量提取1`, `变量提取1_读血量`
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "变量提取",
+  "config": {
+    "ExtractType": "剪切板",
+    "ExtractStr": "HP：&x",
+    "VariableArr": [
+      "HP",
+      "var2",
+      "var3",
+      "var4",
+      "var5",
+      "var6"
+    ],
+    "ToggleArr": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
+```
+
+Şablonlarda &x ile sayılar, &c ile metinler çıkarılır; dizilerde altı öğe korunur.
+
+---

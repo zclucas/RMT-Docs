@@ -1,0 +1,39 @@
+---
+title: "39 Comentario"
+sidebar_position: 40
+---
+Categoría: Otros
+
+![Interfaz de configuración de comentarios](/img/1.3/MacroCMD/Comment.png)
+
+### 📌 Funcionalidad
+1. **Añadir notas**: Insertar un texto para lectura en el flujo de comandos, facilitando la lectura futura.
+2. **Solo para lectura**: Al llegar a este comando, no se ejecuta ninguna acción ni se modifican las variables; se continúa directamente con el siguiente.
+
+### ⚙️ Parámetros de configuración
+1. **Contenido del comentario**: Se pueden escribir varias líneas, pero no dejar solo espacios en blanco. La cadena de comandos solo conserva un resumen de hasta 20 caracteres; cuando hay más, se añade `...`. El editor y el árbol de comandos leen el texto completo.
+
+### 💡 Notas especiales
+
+> 💡 **Y las notas de los comandos**
+> Las notas después de otros números de comando son solo el nombre de ese comando; el comentario ocupa una posición independiente y está destinado exclusivamente a escribir instrucciones.
+
+1. **No es saltar comandos**: El menú contextual «Saltar comando» marcará un comando ejecutable con `🚫`, lo que significa que está temporalmente deshabilitado. Los comentarios no tienen ninguna acción, por lo que no es necesario saltarlos.
+
+### 🧾 Formato de la instrucción
+- Formato: `注释序号_内容摘要`
+- Ejemplo: `注释1_下面开始吃药`
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "注释",
+  "config": {
+    "Content": "说明文字"
+  }
+}
+```
+
+Los comentarios no ejecutan operaciones.
+
+---

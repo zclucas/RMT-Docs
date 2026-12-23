@@ -1,0 +1,17 @@
+---
+title: "📊 Status abfragen"
+sidebar_position: 17
+---
+Prüfen Sie den Status von Makro `n` auf Registerkarte `m`.
+
+```bat
+rmt -status 1-2
+```
+
+| Rückgabewert | Bedeutung |
+|--------|------|
+| `0` | Inaktiv, läuft aktuell nicht. |
+| `1` | Läufts. |
+| `2` | Pausiert. |
+
+> Andere Software kann diesen Zahlenwert im Standardausgang lesen. Bei Erfolg ist der Ausgabecode `0`. Bei nicht existierenden Tabs oder Makros ist der Ausgabecode `1`.

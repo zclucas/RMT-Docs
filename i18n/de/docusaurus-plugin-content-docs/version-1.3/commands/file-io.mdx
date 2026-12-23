@@ -1,0 +1,100 @@
+---
+title: "34 Dateien"
+sidebar_position: 35
+---
+Kategorie: Erweiterung
+
+![Text lesen und schreiben in der Dateiverwaltung](/img/1.3/MacroCMD/FileIO.png)
+
+### 📌 Funktionen
+Wählen Sie Kategorie und Aktion, geben Sie dann den Pfad ein. Der Pfad unterstützt `{变量名}`. Excel-Workbooks verwenden die separate Anweisung «Excel».
+
+| Kategorie | Verfügbare Aktionen |
+| --- | --- |
+| Dateilese- und -schreiboperationen | Lesen oder Schreiben von Text, unterstützt die Verarbeitung nach Zeilen. |
+| Dateibetrieb | Erstellen von Dateien basierend auf dem Dateinamen, Kopieren, Verschieben, Umbenennen und in den Papierkorb verschieben. |
+| Ordnerbetrieb | Erstellen, Kopieren, Verschieben, Umbenennen und in den Papierkorb verschieben sowie eine Liste abrufen. |
+| Dateiformateninformationen | Abrufen der Existenz, des Dateinamens, des Stammnamens, des Dateinamens, des Verzeichnispfads, der Dateigröße, der Erstellungszeit, der Änderungszeit und der Zugriffszeit. |
+| Dateikomprimierung | Ein einzelnes Dateiformat oder ein gesamtes Ordnerformat in ein ZIP-Archiv komprimieren oder ein ZIP-Archiv in einen neuen Ordner entpacken. |
+
+### Liste abrufen
+
+Wählen Sie in «Ordnerbetrieb» eine der folgenden Aktionen aus, geben Sie Verzeichnis und Ergebnis-Array-Name ein. «Suchbereich» ist standardmäßig auf «Aktuelles Verzeichnis» festgelegt. Nach Auswahl von «Aktuelles Verzeichnis und Unterverzeichnisse» werden alle Ebenen rekursiv durchsucht, wobei der Inhalt verlinkter Verzeichnisse übersprungen wird. Array-Elemente sind vollständige Pfade, leere Verzeichnisse liefern ein leeres Array.
+
+| Operation | Rückgabehalt |
+| --- | --- |
+| Dateiliste abrufen | Nur Dateien |
+| Ordnerliste abrufen | Nur Ordner |
+| Alle Dateiliste abrufen | Dateien und Ordner, ohne das Startverzeichnis selbst |
+
+Zum Beispiel enthält das Verzeichnis `a.txt` und das Verzeichnis `图片`, das `b.png` enthält. Bei der Auswahl von «Alle Dateien auflisten» werden standardmäßig zwei Einträge zurückgegeben; nach der Auswahl von «Aktuelles Verzeichnis und Unterverzeichnisse» werden drei Einträge zurückgegeben.
+
+### Pfad und Ergebnis
+
+- Dateibedienungen, Ordnerbedienungen, Dateibestimmungen und Dateikomprimierungen verwenden absolute Pfade. Bei Kopieren und Verschieben muss der Zielpfad in den endgültigen Dateinamen oder Ordnernamen geschrieben werden. Bei der Umbenennung wird nur der neue Name eingegeben; wenn der Dateinamensendebehalt erhalten bleiben muss, muss dieser ebenfalls angegeben werden.
+- Bei der Erstellung von Dateien folgt «Dateinamensendebehalt» standardmäßig dem Pfad. Nach der Auswahl eines spezifischen Endbehalts wird der Dateinamensendebehalt nach der Variablenausdehnung ergänzt oder ersetzt. Beispiel: Bei der Auswahl von xlsx wird das am Pfadende befindliche «Bericht.txt» zu «Bericht.xlsx».
+- txt, csv, md, log, ini erstellen leere Dateien; json, xml, html erstellen Grundstrukturen. xlsx, xls, docx, doc, pptx, ppt werden von der entsprechenden Microsoft Office-Anwendung auf dem lokalen System erstellt. Bei der Nachverfolgung des Pfads werden nicht aufgeführte Endbehalte leere Dateien erstellen.
+- Unterstützung für Erstellen, Kopieren, Verschieben, Umbenennen, Komprimieren und Entpacken mit „Namenkonfliktbehandlung". Standardmäßig fragt Windows nach Überschreiben oder Überspringen. Bei Auswahl von „Pop-up" zeigt RMT Operation, Pfad, Dateigröße und Änderungszeit an und bietet drei Buttons: Überschreiben, Überspringen, Automatische Umbenennung. Die Dateigröße wird auf 1024-Potenzen gerundet und automatisch als B, KB, MB oder GB angezeigt. Schließen des Fensters gilt als Überspringen.
+- „Überschreiben" ersetzt das Ziel direkt. Bei Verzeichnissen werden identische Ordner zusammengeführt, identische Dateien ersetzt, andere Inhalte bleiben erhalten. „Überspringen" ändert nichts am Ziel. „Automatische Umbenennung" behält das Ziel bei und versucht nacheinander Namen wie „Bericht (1).txt", „Bericht (2).txt" usw.
+- Bei Komprimierung wird der neue Pfad für die ZIP-Datei angegeben; bei Entpacken der neue Verzeichnis-Pfad. Komprimieren und Entpacken verwenden Windows PowerShell.
+- Dateiinformationen werden in eine einzelne Variable zurückgegeben. Existenz gibt 1 oder 0 zurück, Dateigröße in Bytes, Zeitformat `yyyyMMddHHmmss`. Beispiel: Für `a.txt` ist der Stammname `a`, die Erweiterung `txt`.
+
+### 🧩 Dateilese- und Schreibmodi
+
+| Leseschreibmodus | Dateiverhalten |
+| --- | --- |
+| **Inhalt vollständig lesen** | Liest die gesamte Datei in eine Variable. |
+| **Zeilenweise lesen** | Liest ab einer angegebenen Zeile alle folgenden Zeilen in ein Array. |
+| **Bestimmte Zeile lesen** | Liest den Inhalt einer bestimmten Zeile in eine Variable. |
+| **Über schreiben** | Inhalt löschen und schreiben. |
+| **Anhängen** | Am Ende des Dateis anhängen, ohne automatische Zeilenumbruch. |
+| **Anhängen - Zeile** | Zuerst Zeilenumbruch, dann Inhalt anhängen. |
+| **In eine bestimmte Zeile schreiben** | Eine bestimmte Zeile überschreiben; bei zu wenigen Zeilen leere Zeilen einfügen. |
+| **Zeilennummer automatisch erhöhen** | Von einer bestimmten Zeile nach unten nach leeren Zeilen suchen und schreiben; falls nötig, eine neue Zeile am Ende hinzufügen. |
+
+### ⚙️ Dateilese- und Schreibparameter
+1. **Pfad**: Pfad direkt eingeben oder mit `{变量名}` zusammenfügen. Beim Lesen muss eine vorhandene Datei existieren; beim Schreiben kann eine neue Datei erstellt werden.
+2. **Kodierung**: Textkodierung der Datei, standardmäßig UTF-8, muss mit der tatsächlichen Dateikodierung übereinstimmen.
+3. **Lese-/Schreibmodus**: Zeilenweise Lesen und automatische Zeilennummernerhöhung beginnen bei der «Startzeilennummer»; bei einer bestimmten Zeile wird nur die entsprechende Zeile gelesen oder geschrieben. Die Zeilennummern beginnen bei 1.
+4. **Schreibinhalt**: `{变量名}` oder `{ε数组名}` können eingefügt werden und werden bei der Ausführung ersetzt.
+5. **Ergebnisvariable / Ergebnisarray**: Beim Zeilenweisen Lesen wird standardmäßig das Array `ResArr` gespeichert; beim Lesen des gesamten Inhalts oder einer bestimmten Zeilennummer wird standardmäßig die Variable `Content` gespeichert.
+6. **Hinweis**: Zur besseren Erkennbarkeit der Befehle.
+
+### 💡 Wichtige Hinweise
+- Beim Überschreiben wird der ursprüngliche Inhalt gelöscht; vor der Ausführung wird der Zielpfad geprüft.
+- Bei Zeilenweise Schreiben werden bei Überschreitung des Dateiendes leere Zeilen eingefügt. Die automatische Zeilennummernerhöhung sucht ab der angegebenen Zeilennummer die erste leere Zeile.
+- Die Parameter für Textdateien und Excel unterscheiden sich; Excel-Operationen in alten Konfigurationen sollten über den Eintrag «Excel» bearbeitet werden.
+
+### 🧾 Befehlsformat
+- Verwenden Sie die ursprünglichen Konfigurationsbuttons; in der Makro schreiben Sie `文件读写序号` oder `文件读写序号_备注`.
+- Beispiel: `文件读写1`, `文件读写1_读配置`
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "文件读写",
+  "config": {
+    "FilePath": "C:\\Example\\input.txt",
+    "OperType": "读取文件",
+    "OperMode": "读取全部内容",
+    "SaveName": "Text"
+  }
+}
+```
+
+`OperType` kann das Lesen einer Datei, das Schreiben einer Datei, Datei-Operationen, Ordner-Operationen, Datei-Informationen oder Dateikomprimierung auswählen. `OperMode` wird aus der entsprechenden Kategorie ausgewählt. Zum Beispiel kann die folgende Konfiguration verwendet werden, um Dateien und Ordnerpfade rekursiv in einem Verzeichnis zu sammeln.
+
+```json
+{
+  "kind": "文件管理",
+  "config": {
+    "OperType": "文件夹操作",
+    "OperMode": "获取所有文件列表",
+    "FilePath": "C:\\Example",
+    "IncludeSubdirs": 1,
+    "SaveName": "ResArr"
+  }
+}
+```
+
+---

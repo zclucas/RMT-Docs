@@ -1,0 +1,46 @@
+---
+title: "38 Traduci"
+sidebar_position: 39
+---
+Categoria: Estensioni
+
+Prima di aggiungere un comando di traduzione, viene controllato se sono disponibili i metodi: modello di traduzione scaricato con tutti i componenti pronti, modello AI locale configurato e disponibile, o AI online configurato; se è soddisfatta almeno una condizione, non viene mostrato alcun avviso; se mancano tutti, appare una finestra di dialogo che indica dove scaricare e configurare. L'esecuzione effettiva dell'engine segue comunque le impostazioni del modulo di traduzione.
+
+In «Impostazioni → Estensioni → Modulo di traduzione» seleziona uniformemente modello, dispositivo e mantieni il glossario; dopo aver applicato e salvato, tutti i comandi di traduzione leggeranno questa configurazione all'esecuzione. È possibile scegliere localmente Index-Translate 2B, 9B o il canale AI; il dispositivo è valido solo per i modelli locali. Il canale AI utilizza le configurazioni dell'interfaccia «Assistente AI» nella stessa categoria; questo modulo include anche le impostazioni del modello e dei permessi.
+
+Il glossario può essere alternato tra "Modifica Mappatura" e "Modifica Testo". Il metodo di mappatura aggiunge una volta alla volta il testo originale e la traduzione; il metodo testo richiede di inserire una riga `key=value` per ogni voce, supporta il copia-incolla in blocco e la modifica, e sincronizza il contenuto corrente durante l'alternanza. Le righe vuote vengono ignorate; errori di formato, campi o traduzioni vuoti, o campi duplicati mostrano la riga corrispondente e conservano la bozza. L'uguale nei campi deve essere scritto come `\=`, il nuovo come `\n`, e il backslash come `\\`; la traduzione può contenere direttamente l'uguale. Annullare la modifica non salva la bozza.
+
+La traduzione delle comandi conserva la lingua di destinazione, le note, il contenuto e la variabile di risultato, eliminando la selezione separata di sorgente, modello, dispositivo e glossario. Il contenuto supporta la costruzione di testo e `{变量}`, ad esempio `你好，{姓名}`; la lettura del buffer può essere riempita con `{运行时剪切板}`. Le vecchie configurazioni di sorgente possono ancora essere eseguite; all'apertura della modifica vengono convertite in riferimenti al contenuto. Dopo aver selezionato "Personalizzato" per la lingua di destinazione, è possibile inserire il nome della lingua.
+
+Quando si seleziona il canale AI, l'editor mostra il modulo di timeout generico, dove è possibile impostare il numero di millisecondi di timeout (supporta le variabili), fermare, ignorare, tenti limitati o tenti illimitati, nonché la variabile di stato di timeout. Il timeout finale viene scritto in `1`, il successo in `0`; quando la macro termina, la richiesta e i tenti vengono annullati. I limiti dei modelli locali sono configurati nel modulo di traduzione.
+
+### ⚙️ Parametri della Comanda
+
+- **Lingua di Destinazione**: predefinito Cinese Simplesso, opzionalmente lingue comuni o nomi di lingue personalizzate.
+- **Contenuto**: Inserire direttamente il testo originale o utilizzare la costruzione di testo; durante l'esecuzione sostituire `{变量}`; per il testo del buffer di taglio inserire `{运行时剪切板}`.
+- **Variabile di risultato**: Predefinito `TransRes`, riceve la traduzione; non vengono più elencati separatamente le variabili di errore.
+- **Tempo di scadenza**: Visualizzato solo nel canale AI, predefinito `30000` millisecondi, 1 tentativo di ripetizione, variabile di stato `OverState`; il limite temporale per l'inferenza locale è configurato nel modulo di traduzione.
+- **Note**: Utilizzato esclusivamente per l'identificazione dei comandi, non influenza il contenuto della traduzione.
+
+L'esecuzione dei pulsanti nella barra del titolo o `Alt+L` permette di provare la traduzione e visualizzare il testo tradotto e il tempo di esecuzione.
+
+### 🧾 Formato comando
+
+`翻译序号[_备注]`, ad esempio `翻译1_翻译剪贴板`.
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "翻译",
+  "config": {
+    "Source": "固定文本",
+    "Text": "早上好",
+    "Target": "英语",
+    "ResultVar": "Translation"
+  }
+}
+```
+
+L'Engine utilizza le impostazioni globali; Source usa testo fisso o contenuto, non indovinare il nome del modello.
+
+---

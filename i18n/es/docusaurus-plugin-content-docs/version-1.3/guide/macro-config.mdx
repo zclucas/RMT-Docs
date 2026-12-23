@@ -1,0 +1,23 @@
+---
+title: "🎯 Configuración de macros"
+sidebar_position: 5
+---
+Se usa para definir la forma de activación y el comportamiento de ejecución de una macro individual:
+
+| Parámetros | Descripción |
+|------|------|
+| 📝 **Nombre de la macro** | Descripción del uso de la macro para facilitar su gestión y mantenimiento. |
+| ⌨️ **Edición de la tecla de activación** | Abra la interfaz de configuración de la tecla de activación para realizar una configuración visual. |
+| 🖼️ **Edición de la tecla de activación (Rueda / Macro de interfaz)** | Abra la configuración de los iconos en el sector o en los botones de la interfaz. |
+| ⏰ **Edición de la tecla de activación (Programada)** | Abra la interfaz de configuración programada. |
+| 🎯 **Tipo de activación** | Configure la tecla y el método de activación de la macro:<br/>• **Presión**: Se activa al presionar; puede activarse repetidamente sin soltar.<br/>• **Soltar**: Se activa al soltar.<br/>• **Mantener**: Se activa mientras se mantiene presionada; se detiene al soltar.<br/>• **Interruptor**: Se inicia al primera activación y se detiene al segunda activación.<br/>• **Mantener pulsado**: Se activa después de mantener pulsada la tecla durante un tiempo especificado.<br/>• **Doble clic**: Se activa tras hacer doble clic en la tecla de activación. |
+| 🔁 **Número de repeticiones** | Configure el número de veces que se ejecutará la macro repetidamente (se puede seleccionar «Infinito» en la lista desplegable). |
+| 🎹 **Configuración de la macro · Tipo de tecla** | • **AHK Send**: Método universal, adecuado para aplicaciones de oficina y la mayoría de los juegos (con permisos de administrador puede funcionar en más juegos).<br/>• **keybd_event**: Método de interfaz del sistema, adecuado para programas antiguos o juegos (requiere permisos de administrador).<br/>• **AHI**: Llama el controlador Interception para simular pulsaciones (requiere permisos de administrador e instalación de Interception)<br/>⚠️ *keybd_event, AHI y VIIPER* pueden usarse como pulsaciones de activación para macros; no las active manualmente para evitar bucles infinitos |
+| 🔊 **Configuración de macro · Sonido de inicio** | • **Ninguno**: No reproduce el sonido de aviso<br/>• **Aviso al activar**: Reproduce el aviso al activar; si se activa en bucle, se repite el aviso múltiples veces<br/>• **Aviso de inicio en bucle**: Reproduce el aviso al activar; no se repite el aviso si se activa en bucle |
+| 🔊 **Configuración de macro · Sonido de fin** | • **Ninguno**: No reproduce el sonido de aviso<br/>• **Aviso al finalizar**: Reproduce el aviso al finalizar la macro; si se ejecuta en bucle, se repite el aviso múltiples veces<br/>• **Aviso de fin en bucle**: Reproduce el aviso al finalizar; no se repite el aviso si la ejecución en bucle termina |
+| ✏️ **Edición de comandos de macro** | Abre el editor de comandos de macro para editar el contenido de la macro. |
+| 📋 **Copiar** | Copia el contenido de la macro actual para pegarlo y usarlo en un módulo. |
+| 🚫 **Deshabilitar** | Deshabilita la configuración de macro actual; no participará en la activación ni la ejecución. |
+| 🗑️ **Eliminar** | Elimina la configuración de macro actual (no se puede recuperar). |
+
+---

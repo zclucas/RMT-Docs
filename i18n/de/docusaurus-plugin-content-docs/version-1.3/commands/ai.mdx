@@ -1,0 +1,42 @@
+---
+title: "35 KI-Entscheidung"
+sidebar_position: 36
+---
+Kategorie: Erweiterung
+
+![Konfigurationsinterface für AI-Bestimmung (Bildtext und Auswahloptionen)](/img/1.3/MacroCMD/AiDecision.png)
+
+Unter «Erweiterung → AI-Bestimmung» wird basierend auf einer Frage eine Auswahloption gewählt, und der Wert dieser Option wird in die «Ergebnisvariable» geschrieben. Nach dem Eingeben der API-URL, des API-Schlüssels und des Modells in den AI-Einstellungen kann die Anweisung eine Anfrage starten. Die veröffentlichte Version fordert vor dem Öffnen des Editors zur Ergänzung fehlender Konfigurationen auf.
+
+Während des Betriebs wird das lokale Datum bereitgestellt. «Nur Frage» dient zur direkten Bestimmung; «Aktives Fenster» liefert zusätzlich den Titel und Informationen zum aktuellen Prozess.
+
+- «Bildtext» und «Fenstertext» werden zunächst lokal mit OCR erkannt, und der erkannte Text wird dem AI vorgelegt.
+- «Bildinhalt» und «Fenstereinhalt» übermitteln direkt den Screenshot des ausgewählten Bereichs an den AI, was ein Modell mit Bild-Eingabeunterstützung erfordert.
+- Unter der Fragestellung können Start- und Endkoordinaten eingegeben werden. Klicken Sie auf die Koordinatenetikette links, um den Rahmen vorzuschaufen und zu verschieben; klicken Sie auf das Auswahl-Button rechts in der Titelleiste, um den Bereich neu auszuwählen. Für Fenstermodus muss «Fensterverbindung» eingestellt werden; die Koordinaten werden vom oberen linken Eck des Kundenbereichs des Zielfensters aus berechnet.
+
+Fügen Sie unter dem Auswahlbereich mit dem Pluszeichen Optionen hinzu; die Liste ist scrollbar. Pro Zeile werden «Optionname» und «Speicherwert» separat eingegeben. Wenn der Speicherwert leer gelassen wird, wird der Ergebnisvariable der Optionname verwendet. «Sonstiges» kann als Fallback-Option konfiguriert werden. Eine ungültige Nummer als Rückgabe des Modells wird als Fehlschlag ausgeführt.
+
+Zum Beispiel: Geben Sie die Frage «Welcher Tag ist heute?» ein, setzen Sie die Speicherverteile für «Montag», «Dienstag» und «Sonntag» auf `1`, `2` und `3` und verwenden Sie den Standardwert `AiRes` für das Ergebnisvariable.
+
+Die in der Abbildung angezeigte Zeitüberschreitung ist ein Beispielwert. Die KI-Erweiterung wartet standardmäßig maximal 60000 Millisekunden pro Anfrage ab; eine Einstellung von 1 bis 3600000 Millisekunden ist möglich. Eine Zeitüberschreitung und einen Zeitüberschreitungsstatusvariable können eingestellt werden; standardmäßig wird 1 Mal versucht und der endgültige Zeitüberschreitungsstatus wird in `OverState` geschrieben (Zeitüberschreitung ist `1`, keine Zeitüberschreitung ist `0`). Wenn die Zeitüberschreitungseinstellung auf «Ignorieren» gesetzt ist, wird das Ergebnisvariable geleert und die Makro-Ausführung fortgesetzt.
+
+### 🧾 Befehlsformat
+
+- In Makros `AI判断序号` oder `AI判断序号_备注` schreiben, z. B. `AI判断1_识别当前界面`.
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "AI判断",
+  "config": {
+    "Source": "仅问题",
+    "Question": "3大于2吗？",
+    "Options": "是|yes\n否|no",
+    "ResultVar": "Decision"
+  }
+}
+```
+
+Optionen pro Zeile|Rückgabewerte, mindestens zwei Zeilen. Visuelle Quellen benötigen ein visuelles Modell; ein Fehler bedeutet nicht «Nein». Nur basierend auf festem Text oder einer von dem Benutzer gegebenen Frage ist Source=«Nur Frage»; wenn es keinen festen Text gibt, wählen Sie auch keine Bildschirmtexte.
+
+---

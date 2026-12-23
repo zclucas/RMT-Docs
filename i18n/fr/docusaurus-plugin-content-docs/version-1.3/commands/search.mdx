@@ -1,0 +1,82 @@
+---
+title: "7 Recherche"
+sidebar_position: 8
+---
+Catégorie : Recherche / Reconnaissance d'image
+
+![Interface de configuration de recherche](/img/1.3/MacroCMD/Search.png)
+
+### 📌 Fonctionnalités
+1. **Recherche d'écran** : Recherche d'une image, d'une couleur ou d'un texte dans une zone spécifiée sur l'écran.
+2. **Exécution conditionnelle** : Exécutez une série d'instructions séparément selon que la cible a été trouvée ou non (laissez vide pour ne rechercher que sans branchement).
+3. **Entrée indépendante** : « Recherche » gère la correspondance d'une seule cible (une ou toutes) ; « Recherche Combo » gère des combinaisons de plusieurs cibles. Les deux modes prennent en charge la correspondance d'images, de couleurs et de textes dans les écrans et les fenêtres.
+
+### Modes de recherche
+
+- **Correspondance unique** : Correspond à une position de cible, peut exécuter une action de souris et sauvegarde les coordonnées X et Y.
+- **Correspondance complète** : Retourne toutes les coordonnées de correspondance pour la même cible ; les coordonnées sont écrites dans un tableau d'ordonnées selon l'ordre de recherche ; si aucune correspondance n'est trouvée, le tableau est vidé.
+
+Lors de la recherche d'images, ouvrez l'éditeur d'images via le crayon en haut à droite de l'aperçu. Sélectionnez les outils dans la colonne de gauche et ajustez les paramètres en haut. Pour la recadrage, cliquez sur la coche en haut à droite du canevas pour appliquer la sélection ; avant de changer d'outil, vous pouvez choisir d'appliquer ou d'abandonner la recadrage en cours. Les outils de sélection multiple et de sélection multiple avancée sur la gauche permettent de sélectionner des points séparément. Les points de l'image originale sont affichés en points bleus et en carrés violets pour deux groupes de points. Vous pouvez effacer le groupe de points actuellement utilisé pour restaurer la correspondance de l'image originale. Cliquez sur OK pour écrire en retour la cible actuelle.
+Pour les conditions multi-cibles, veuillez utiliser une commande indépendante « Recherche Combo », configurez les conditions séparément dans la liste des cibles et définissez au moins le nombre de hits.
+
+Les commandes de nouvelle cible unique utilisent `搜索序号`, les nouvelles commandes multi-cibles utilisent `搜索Combo序号`. Les anciennes données de recherche Pro, recherche All et les données multi-cibles enregistrées précédemment dans « Recherche » peuvent continuer à être éditées et exécutées ; lors de l'ouverture, sélectionnez l'éditeur correspondant selon le mode réel.
+
+### 🧩 Explications de type
+
+| Recherche de cibles | Méthode d'entrée |
+| --- | --- |
+| **Image d'écran** | Correspondre à l'image de cible dans la plage. L'image peut être un fichier local ou une capture d'écran en direct via F2. |
+| **Couleur d'écran** | Recherchez la couleur spécifiée dans la plage. La couleur peut être saisie manuellement en HEX ou obtenue via F3 à partir de la position actuelle de la souris. |
+| **Texte d'écran** | Correspondre au texte dans la plage, supporte les expressions régulières. |
+
+### ⚙️ Paramètres de configuration
+1. **Plage de recherche** : Saisissez quatre coordonnées d'écran entières dans l'éditeur. Le point de départ doit se trouver en haut à gauche du point de fin ou être identique. La plage doit contenir au moins le matériau lors de la recherche d'image, et doit disposer d'une zone de largeur et de hauteur pour la reconnaissance optique de caractères. La plage prend en charge les coordonnées variables ; la validation finale dépend de l'éditeur actuel.
+2. **Cible de recherche** : L'image peut être un fichier local ou une capture d'écran ; la couleur peut être saisie en HEX ou obtenue via F3 ; le texte peut être saisi directement (prise en charge des expressions régulières, possibilité de faire référence à des variables). La recherche de texte peut sélectionner un modèle OCR, par défaut suivant les paramètres globaux.
+3. **Action de la souris** : Une fois trouvé, spécifiez l'action à effectuer sur la souris : aucune action / déplacement vers la cible / déplacement vers la cible et clic unique / déplacement vers la cible et clic double.
+4. **Instructions de branchement** : Les deux segments d'instructions « Après avoir trouvé » et « Après n'avoir pas trouvé » peuvent être laissés vides. Un vide indique que la recherche terminée, la suite du flux principal se poursuit immédiatement.
+5. **Note** : À écrire après le numéro de séquence de la chaîne d'instructions, utilisé uniquement pour l'identification, sans impact sur la recherche.
+
+### 💡 Notes importantes
+
+> 💡 **Ajouter un intervalle avant le branchement**
+> Après avoir trouvé, la souris effectue d'abord l'action de la souris, puis exécute la branche « Après avoir trouvé ». Lorsque le programme cible réagit lentement, il est nécessaire d'ajouter un intervalle au début de la branche pour éviter d'exécuter immédiatement l'étape suivante après le clic.
+
+1. **Méthode de correspondance** : La recherche d'image et la recherche de couleur comparent les caractéristiques pixel, tandis que la recherche de texte effectue d'abord une reconnaissance optique de caractères avant de correspondre le texte. En cas de changement de taille de l'objectif, de mise à l'échelle ou de fond, il peut être nécessaire de réselecter l'image.
+2. **Supporte les expressions régulières** : La recherche de texte peut correspondre à des expressions régulières.
+3. **Zone et éléments** : Plus la zone est petite et plus l'image est petite, plus la vitesse est rapide. Pour les captures d'écran, ne capturez que la partie caractéristique, sans le fond qui peut changer (recommandé 32×32 ou 48×48).
+4. **Échec du chargement de la DLL** : En cas d'erreur DLL lors de la recherche d'image ou de texte, consultez la section « Problèmes et solutions » ou effectuez une vérification et une réparation des plugins via la page Outils.
+5. **Image perdue** : En cas d'erreur indiquant que l'image n'existe pas, si le répertoire du logiciel a changé, effectuez une « Calibration de configuration » dans la gestion des configurations.
+6. **Capacité de recherche unifiée** : La recherche actuelle prend en charge l'écran ou la fenêtre, le nombre de recherches et les intervalles, ainsi que la sauvegarde des succès/échecs et des coordonnées. Les résultats complets sont reçus via un tableau d'arrays de coordonnées. « Rechercher Pro » et « Rechercher Tout » sont des noms de configuration anciens pour la compatibilité ; lors de la création de nouveaux éléments, utilisez « Rechercher » ou « Rechercher Combo ».
+
+### ⌨️ Raccourcis clavier
+1. **F1** : Activer la sélection de zone (désactivé après relâchement du clic gauche).
+2. **F2** : Utiliser la capture d'écran comme élément de recherche et sélectionner automatiquement la zone de recherche selon la position et la taille de l'image.
+3. **F3** : Sélectionner la valeur de couleur du positionnement actuel de la souris comme élément pour la recherche de couleur.
+4. **Prise de couleur de positionnement** : Déterminer plus précisément les coordonnées et sélectionner la couleur.
+5. **Aperçu de la zone** : Cliquer sur l'étiquette de coordonnées pour basculer l'aperçu ; glisser le bord de l'aperçu pour remplir la zone.
+
+### 🧾 Format de l'instruction
+- Les paramètres de cette commande sont sauvegardés dans la configuration ; dans la macro, écrivez uniquement le numéro de série.
+- Format : `搜索序号`, avec note : `搜索序号_备注`
+- Exemple : `搜索1`, `搜索1_找血条`
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "搜索",
+  "config": {
+    "SearchType": "屏幕文本",
+    "SearchText": "按钮",
+    "StartPosX": 0,
+    "StartPosY": 0,
+    "EndPosX": 640,
+    "EndPosY": 480,
+    "SearchCount": 1,
+    "MouseActionType": "无动作"
+  }
+}
+```
+
+SearchText est une expression régulière. MouseActionType=Sans action empêche le déplacement de la souris. Rechercher All utilise AllSaveName pour sauvegarder le tableau de résultats.
+
+---

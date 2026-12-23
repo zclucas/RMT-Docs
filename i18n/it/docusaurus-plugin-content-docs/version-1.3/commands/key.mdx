@@ -1,0 +1,98 @@
+---
+title: "1 Chiave"
+sidebar_position: 2
+---
+Categoria: Tastiera e mouse / Manette
+
+![Interfaccia di configurazione del tasto](/img/1.3/MacroCMD/Key.png)
+
+### 📌 Funzionalità
+1. **Premi / Rilasci / Click**: Esegue l'azione corrispondente sui tasti selezionati nell'interfaccia.
+2. **Tasto combinato**: È possibile selezionare più tasti. Durante l'esecuzione, vengono premuti tutti i tasti selezionati nell'ordine in cui sono stati selezionati; durante il rilascio, vengono sollevati nell'ordine inverso.
+
+### 🧩 Descrizione dei tipi
+
+| Azione | Metodo di esecuzione |
+| --- | --- |
+| **Premi** | Dopo aver premuto il tasto specificato, continua immediatamente alla riga successiva (istantaneo, questa riga non consuma tempo). |
+| **Rilasci** | Dopo aver rilasciato il tasto specificato, continua immediatamente alla riga successiva (istantaneo). |
+| **Click** | Prende prima, aspetta il "tempo di click" e poi rilascia; può essere ripetuto più volte consecutivamente. |
+
+### ⚙️ Parametri di configurazione
+1. **Tipo di operazione**: Predefinito "Schermo", invia l'input in base al tipo di tasto impostato nella macro. Selezionando "Finestra di destinazione", si può scegliere una finestra tramite "Modifica" o ereditare la finestra legata dalla macro, e si può aggiungere una nota.
+2. **Operazione del tasto**: Premi / Rilasci / Click. Solo quando è selezionato "Click", le tre voci sottostanti sono attive.
+3. **Tempo di click**: Il tempo trascorso dal prelievo al rilascio (millisecondi). Se omesso, il valore predefinito è `100`.
+4. **Numero di click**: Quante volte cliccare consecutivamente. Se omesso, il valore predefinito è `1`.
+5. **Intervalo tra le ripetizioni**: Tempo di attesa tra due clic. Il nuovo editor precompila `200` millisecondi; se un comando esistente omette questa sezione, l'esecuzione è `0`. Inserisci un intero non negativo per i clic multipli.
+
+### 💡 Note importanti
+
+> 💡 **Pair Release**
+> Dopo «Premi», è consigliabile aggiungere un altro «Rilasci». Premere senza rilasciare e premere di nuovo potrebbe rendere i successivi clic inefficaci (input bloccato).
+
+1. **Instant**: Premi e rilasci vengono eseguiti immediatamente; il comando corrente non attende.
+2. **Ripetizione**: Per ripetere esplicitamente i comandi «Premi» e «Rilasci», usa «Clicca» e imposta il numero di ripetizioni. «Premi» invia solo l'evento di pressione.
+3. **Clic e Tenuta**: Il tempo di clic controlla l'intervallo tra pressione e rilascio. Il programma target decide autonomamente come riconoscere un clic singolo o una tenuta.
+4. **Tempo di clic**: Il tempo effettivo occupato da questo comando ≈ (Tempo di clic + Intervallo tra le ripetizioni) × Numero di clic − Intervallo tra le ripetizioni. Dopo l'ultimo rilascio non viene più attesa l'"Intervallo tra le ripetizioni".
+5. **Fluttuante**: Il tempo di clic è influenzato dall'impostazione «Fluttuazione tempo clic (%)»; l'intervallo tra le ripetizioni è influenzato da «Fluttuazione intervallo tra le ripetizioni (%)». Premi e rilasci sono istantanei e non sono influenzati dalla fluttuazione del tempo di clic. Questi due parametri non sono «Fluttuazione intervallo comando».
+6. **Fine del rilascio**: Si riferisce al **tipo di attivazione** della macro (premi / rilasci / doppio clic / tieni premuto / interruttore), non all'azione di premere / rilasciare / clic di questo comando specifico. Quando il tipo di attivazione è "premi", "rilasci", "doppio clic" o "tieni premuto", la macro **termina la normale esecuzione senza** rilasciare automaticamente i tasti ancora premuti. Il rilascio viene eseguito solo se la macro viene interrotta o se il tipo di attivazione è **interruttore** e la macro termina. Pertanto, "premi senza rilasciare" sembra funzionare correttamente nelle macro a interruttore, ma con altri tipi di attivazione si rischia di bloccare i tasti.
+7. **Tipo di tasto per la modalità schermo**: Determinato dalle impostazioni della macro nella sezione "Impostazioni della macro".
+   - **AHK Send**: Generico, adatto per l'ufficio e per la maggior parte dei giochi (con permessi di amministratore può funzionare in più giochi).
+   - **keybd_event**: Interfaccia di sistema, adatto per software vecchi o giochi (richiede permessi di amministratore).
+   - **AHI**: Utilizza il driver Interception (richiede permessi di amministratore e l'installazione di Interception).
+   - **VIIPER**: Invia input tastiera e mouse tramite dispositivo USB virtuale; richiede l'installazione di usbip-win2 e l'avvio del servizio VIIPER.
+   Quando la cronologia note viene attivata ma non funziona nei giochi, seleziona prima l'avvio come "Amministratore", poi modifica il tipo di tasto di questa macro, non il tempo di clic di questo comando specifico.
+8. **Tieni premuto mentre premi**: La macro tiene già un tasto premuto; se viene eseguita nuovamente una "Premi", il comportamento è determinato dall'impostazione "Tieni premuto mentre premi": rilascia automaticamente (predefinito, rilascia prima di premere), ignora la doppia pressione o permette la doppia pressione.
+9. **Auto-trigger**: I tasti simulati da keybd_event o AHI possono essere usati come tasti di trigger per la macro. Il tasto di trigger non deve essere lo stesso del tasto generato da questo comando, altrimenti si creerebbe un loop infinito auto-triggerante.
+10. **Tempo di click consigliato**: Si consiglia non meno di **100ms**; al di sotto di **30ms** i comandi successivi potrebbero essere persi. Se non si cerca la velocità massima, aggiungi un intervallo dopo il click per maggiore stabilità.
+11. **Gamepad**: Usa questo comando per tastiera e mouse. Per gamepad virtuali usa il comando "Gamepad".
+
+### Modalità finestra di destinazione
+
+Invia messaggi di tastiera alla finestra corrispondente, supportando combinazioni di tasti, click, premuti e rilasci. La modalità finestra di destinazione nasconde il mouse, la rotella, i tasti multimedia e i tasti di sistema. Alcuni giochi e programmi potrebbero ignorare i messaggi di tastiera della finestra. Dopo aver usato "Premi", invia al medesimo finestra il corrispondente "Rilascia".
+
+La finestra di destinazione viene salvata con l'`按键序号`, con possibilità di aggiungere note, ad esempio `按键1_记事本回车`. I parametri vengono salvati in `KeyDataFile.toml`. Durante l'aggiornamento da 1.2.2 o 1.3F6, i vecchi "Tasti in background" vengono convertiti in questa modalità.
+
+### Rilevamento tasti tastiera
+1. Clicca sul campo di input nell'interfaccia.
+2. Premete il tasto o la combinazione di tasti da simulare.
+3. Clicca su "OK": il software selezionerà automaticamente il tasto corrispondente, senza doverlo cercare manualmente nell'elenco.
+
+### 🧾 Formato comando
+- Premere: `按键_按键名_按下`
+- Rilasciare: `按键_按键名_松开`
+- Cliccare: `按键_按键名_点击_点击时间_点击次数_每次间隔`
+- Multi-tasto: i nomi dei tasti sono collegati con `⎖`, ad esempio `按键_Ctrl⎖a_点击_100`
+- Esempio: `按键_a_按下`, `按键_a_点击_100`, `按键_a_点击_100_10_200`. Le vecchie numerazioni per i tasti della schermata sono da riscrivere in formato inline.
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "按键",
+  "config": {
+    "KeyName": "b",
+    "KeyType": "点击",
+    "Count": 3,
+    "HoldTime": 80,
+    "IntervalTime": 200
+  }
+}
+```
+
+Le combinazioni per la modalità Schermata sono collegate con `⎖`; per la modalità Finestra di destinazione utilizzare `KeyArr`. Quando si esegue direttamente `execute_instruction`, è possibile passare l'`hwnd` restituito dall'elenco delle finestre per inviare messaggi di tastiera a quella finestra.
+
+Esempio di modalità finestra di destinazione. È possibile inserire note in options.remark.
+
+```json
+{
+  "kind": "按键",
+  "config": {
+    "OperationType": "目标窗口",
+    "FrontStr": "记事本⎖⎖",
+    "Type": "点击",
+    "KeyArr": ["Enter"]
+  }
+}
+```
+
+---

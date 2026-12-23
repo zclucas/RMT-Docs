@@ -1,0 +1,227 @@
+---
+title: "Examples"
+sidebar_position: 3
+---
+### 1️⃣. Key Trigger Repeater
+
+**Function Description**: When you press the trigger key, RMT software will assist you in quickly and continuously clicking the key.
+
+**Operation Steps**:
+
+1. In the "Macro" tab, click "New Macro" in the "Trigger Macro" module, and select "Keyboard/Mouse" as the trigger source.
+2. Set Trigger Key: Click the `Edit` button in the Trigger Key editor, select the trigger key (e.g., `F6`) in the new window, then click `OK`.
+3. Open the Macro Editor, select "Key", and check A. Set the key action to "Click", duration to 100 ms, count to 10, and interval to 200 ms. Confirm the key and macro editor windows in sequence.
+![Trigger Macro Configuration Illustration](/img/1.3/Quickly/KeyMacro.png)
+ ***Illustration: Trigger Macro Editing Interface***
+
+![Final Key Configuration Interface](/img/1.3/Quickly/MultiplyClickSet.png)
+***Illustration: Legacy Key Layout, current field is "Click Count".***
+4. Click the `Apply & Save` button in the bottom-left corner of the main interface.
+
+**Configuration Effect**: When the trigger key `F6` is pressed, the software will assist in pressing the `A` key `10` times, with each key press lasting `100ms`, a `200ms` interval between each press, and a total command duration of `2800ms`.
+
+---
+
+### 2️⃣. Shortcut Trigger Macro
+
+**Function Description**: The macro triggers only when a specific combination of keys is pressed simultaneously.
+
+**Operation Steps**:
+
+1. In the "Macro" tab, click "New Macro" in the "Trigger Macro" module, and select "Keyboard/Mouse" as the trigger source.
+2. Set Trigger Keys: In the `Trigger Key` editing interface, check the key combination you want, for example `Ctrl + Alt + A`.
+![Trigger Key Configuration Interface](/img/1.3/Quickly/ComTriggerSet.png)
+***Diagram: Trigger Key Configuration Interface***
+
+3. Set Macro Commands: In the `Macro commands` editing interface → click `Output` in the Command options → enter `Output Content` in `RMT` → click the `OK` button in the Output editing interface → click the `OK` button in the Macro Command editing interface.
+![Final Key Configuration Interface](/img/1.3/Quickly/OutputSet.png)
+***Diagram: Output Command Configuration Interface***
+
+4. Click the `Apply & Save` button in the bottom-left corner of the main interface.
+
+**Configuration Effect**: When the trigger key `Ctrl + Alt + A` is pressed, the software assists in outputting the `RMT` text.
+
+---
+
+### 3️⃣. Key Trigger Shortcut
+
+**Function Description**: Press a key to automatically execute a group of combined key actions, such as pressing `F9` to automatically send `Ctrl + V`.
+
+**Operation Steps**:
+
+1. In the "Macro" tab, click "New Macro" in the "Trigger Macro" module, and select "Keyboard/Mouse" as the trigger source.
+2. Set Trigger Key: Click the `Trigger Key` button, select the trigger key in the new window, for example `F9`.
+3. Set macro command: In the `Macro commands` editing interface → click `Key` in the command options → click `Ctrl` → click `V` → click OK → click the `OK` button in the macro command editing interface.
+![Final Configuration Interface](/img/1.3/Quickly/ComMacro.png)
+***Diagram: Combination key configuration interface***
+
+4. Click the `Apply & Save` button in the bottom-left corner of the main interface.
+
+**Configuration effect**: When the trigger key `F9` is pressed, the software assists in pressing `Ctrl + V`.
+
+---
+
+### 4️⃣. Command Recording (Macro Recorder)
+
+**Function Description**: Automatically records your keyboard and mouse operations to generate macro commands.
+
+**Operation Steps**:
+
+1. Open the Macro Editor: Main Interface → Macro Edit Button
+2. Start Recording: Macro Edit Interface → Check `Record`
+3. Perform the actions you wish to record (key presses, clicks, etc.) anywhere.
+4. End Recording: Edit Interface → Uncheck `Record` (The recorded command is automatically filled into the command box and copied to the clipboard).
+![Command Recording Illustration](/img/1.3/Quickly/RecordSet.png)
+***Diagram: Command Recording Interface***
+
+5. Click the `OK` button in the Macro Command Edit Interface.
+6. Set the Trigger Key: Click the `Trigger Key` button, select a trigger key in the new window, for example `F9`.
+7. Click the `Apply & Save` button in the bottom-left corner of the main interface.
+
+**Effect Configuration**: When the trigger key `F9` is pressed, the recorded content is automatically executed.
+📌 The Recorder is suitable for quickly setting up workflow operations, which can later be manually fine-tuned.
+
+---
+
+### 5️⃣. String Macro
+
+**Function Description**:
+- When a series of set strings are entered, the macro triggers.
+- For example, input strings like `wasd、word、aa、aaaa`, etc.
+- The difference between String Macro and Key Macro is: String Macro triggers based on entered strings, while Key Macro triggers based on key states.
+
+**Operation Steps**:
+1. In the "Macro" tab, find the "Trigger Macro" module.
+2. Click "Add Macro", set the trigger source to "String".
+3. Set Trigger Key: Click the `Trigger Key` button, then click `A` twice in the new window.
+![Final Key Configuration Interface](/img/1.3/Quickly/StrTriggerSet.png)
+***Diagram: String Macro Trigger Key Configuration Interface***
+
+3. Configure macro command: Click `Macro commands` button → In command options, click `Run` → In target, enter `notepad.exe` → Click `OK` in the editor interface → Click `OK` in the macro command editor interface.
+![Final Key Configuration Interface](/img/1.3/Quickly/RunSet.png)
+***Diagram: Run Command Configuration Interface***
+
+4. Click the `Apply & Save` button in the bottom-left corner of the main interface.
+
+**Configuration Effect**: When you double-click `A`, the software assists in opening notepad.exe.
+
+---
+
+### 6️⃣. Scheduled Macro (Trigger at specified time)
+
+**Function Description**: When the specified time is reached, the macro triggers.
+
+**Operation Steps**:
+
+1. In the "Macro" tab, under the "Trigger Macro" module, click "Add Macro", and set the trigger source to "Scheduled".
+2. Click the "Scheduled" button, select "One-time", and set the start time to two minutes from now. For repeated execution, select "Periodic Trigger" and set the interval, or choose "On Software Startup".
+3. Set end time and task duration as needed. Fixed duration is calculated from the moment each trigger occurs; the current run stops only when the time expires. You can view the next trigger time in the editor before saving.
+![Final Key Configuration Interface](/img/1.3/Quickly/TimingSet.png)
+***Diagram: Scheduled Macro Time Configuration Interface***
+
+4. Click "Macro Command", add a "Prompt", select "Software Popup", enter the text to display, and save the macro command.
+![Final Key Configuration Interface](/img/1.3/Quickly/TimingOutputSet.png)
+***Diagram: Output Command Configuration Interface***
+
+5. Click "Apply and Save" in the bottom-left corner of the main interface.
+
+**Configuration Effect**: When the set time is reached, the software popup displays the specified text content.
+
+---
+
+### 7️⃣. Search Image (Image Recognition)
+
+**Function Description**: Find a specific image on the screen and execute a click action upon finding it. (This key implementation achieves Bilibili likes)
+
+**Operation Steps**:
+1. In the "Macro" tab, click "New Macro" in the "Trigger Macro" module, and select "Keyboard/Mouse" as the trigger source.
+2. Set Trigger Key: Click the `Trigger Key` button, select a trigger key in the new window, for example `F7`.
+3. Set Macro Command: In the `Macro commands` editing interface → click `Search` in the command options.
+4. Open UP's Bilibili video: https://www.bilibili.com/video/BV1oWVRzaEzk
+5. Set Image: Click the `Screenshot` button, capture the image you want to recognize; only the recognizable features need to be included.
+![Screenshot](/img/1.3/Quickly/Star.png)
+***Diagram: Screenshot content (you must take the screenshot yourself due to differences in monitor color and scaling)***
+
+6. Set Search Area (Optional): Press `F1` and then use the `鼠标左键` to drag and select a rectangular area.
+7. Set Click: Check "Move mouse to target after finding and click".
+![Final Search Configuration Interface](/img/1.3/Quickly/SearchSetting.png)
+ ***Diagram: Search Command Configuration Interface***
+
+8. Confirm Settings: Click the `OK` button in the search editing interface → click the `OK` button in the macro command editing interface.
+9. Click the `Apply & Save` button in the bottom-left corner of the main interface.
+
+**Configuration Effect**: When the trigger key `F7` is pressed, the software automatically finds the like icon and moves to it to click.
+
+📌 Note: Images cannot be scaled; an image size of 48x48 yields the best recognition results. Reducing the search area lowers performance consumption and increases search speed.
+
+---
+
+### 8️⃣. Search Color
+
+**Function Description**: Search for a specific color within a designated screen area (useful for detecting UI states).
+
+**Operation Steps**:
+
+1. In the "Macro" tab, click "New Macro" in the "Trigger Macro" module, and select "Keyboard/Mouse" as the trigger source.
+2. Set Trigger Key: Click the `Trigger Key` button, select a trigger key in the new window, for example `F6`.
+3. Set Macro Command: In the `Macro commands` editing interface → click `Search` in the command options.
+4. Set Search Type: Select Color for the search type.
+5. Pick Color: Move the mouse to the color pick location and press `F3` to complete the color pick; the color text box will automatically fill in the color value.
+6. Set Command After Found: Configure any command.
+7. Set Command After Not Found: Configure any command.
+![Final Search Configuration Interface](/img/1.3/Quickly/SearchColorSet.png)
+***Diagram: Search Command Configuration Interface***
+
+8. Confirm settings: Click the `OK` button in the Output Edit interface → Click the `OK` button in the Macro Command Edit interface.
+9. Click the `Apply & Save` button on the left side of the main interface to complete the setup.
+
+**Configuration Effect**: When the trigger key `F6` is pressed, if the software finds the color, it executes the command after found; otherwise, it executes the command after not found.
+
+📌 Note: Reducing the search scope can lower performance consumption and increase search speed. If the search scope is not limited, any occurrence of this color on the screen will trigger the action, which may be unwanted.
+
+---
+
+### 9️⃣. Search Text (OCR Recognition)
+
+**Function Description**: Recognize text content on the screen and execute conditional operations based on it.
+
+**Operation Steps**:
+
+1. In the "Macro" tab, click "New Macro" in the "Trigger Macro" module, and select "Keyboard/Mouse" as the trigger source.
+2. Set Trigger Key: Click the `Trigger Key` button, select a trigger key in the new window, for example `F3`.
+3. Set Macro Command: In the `Macro commands` editing interface → click `Search` in the command options.
+4. Set Search Type: Select Text for the search type.
+5. Set Text: Enter the search text in the text editing box (e.g., Test Text).
+6. Set Search Area (Optional): Press `F1` and then use the `鼠标左键` to drag and select a rectangular area.
+7. Set Command After Found: Configure any command.
+8. Set Command After Not Found: Configure any command.
+![Final Search Configuration Interface](/img/1.3/Quickly/SearchTextSet.png)
+***Diagram: Search Command Configuration Interface***
+
+9. Confirm Settings: Click the `OK` button in the search editing interface → then click the `OK` button in the macro command editing interface.
+10. Click the `Apply & Save` button in the main interface on the left side.
+
+**Configuration Effect**: When the trigger key `F3` is pressed, the software assists in identifying the text and executes the command after found; otherwise, it executes the command after not found.
+
+---
+
+### 🔟. Move
+
+**Function Description**: Move the mouse to a specified coordinate. For absolute movement, enter screen coordinates; for relative movement, enter the offset from the current pointer. Use "Mouse" when coordinate variables, click after movement, window coordinate reference, or simulated trajectory are required. Use "Incremental Movement" for in-game camera rotation. See the command manual for details.
+
+**Operation Steps**:
+
+1. In the "Macro" tab, click "New Macro" in the "Trigger Macro" module, and select "Keyboard/Mouse" as the trigger source.
+2. Set trigger key: Click the `Trigger Key` button, select a trigger key in the new window, for example `F4`.
+3. Set macro command: Click the `Macro commands` button → click `Move` in the command options.
+4. Set move coordinates: Modify `X coordinate` and `Y coordinate`.
+5. Set move speed: Modify the move speed (100 means instant teleport).
+![Final Move Configuration Interface](/img/1.3/Quickly/MoveSet.png)
+***Diagram: Move command configuration interface***
+
+6. Click the `OK` button in the move editing interface → click the `OK` button in the macro command editing interface.
+7. Click the `Apply & Save` button on the left side of the main interface.
+
+**Effect Configuration**: When the trigger key `F4` is pressed, the software assists the mouse in moving to the desktop coordinates (100, 100).
+
+---

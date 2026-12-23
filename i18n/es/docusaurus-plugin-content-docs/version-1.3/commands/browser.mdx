@@ -1,0 +1,81 @@
+---
+title: "33 Navegador"
+sidebar_position: 34
+---
+Categoría: Extension
+
+Los comandos del navegador se dividen en siete grupos: páginas, información de elementos, interacción con elementos, modificación de valores de elementos, simulación de teclado y ratón, condiciones de espera y herramientas de página. Los nombres de operación a continuación coinciden con el editor actual; los formatos de paginación antigua, entrada, limpieza, selección de casillas, captura de pantalla, etc., se utilizan únicamente para compatibilidad con macros existentes.
+
+### ⚙️ Abrir URL y CDP
+
+«Pestaña web → Abrir URL» permite seleccionar el navegador detectado, el navegador predeterminado o una ruta personalizada, y escribir la URL; el modo de apertura puede ser predeterminado, nueva ventana o modo incógnito. **CDP predeterminado no marcado**: se abre como un navegador normal; si está marcado, se abre o se reutiliza una sesión CDP independiente de RMT para usar comandos como elementos, ratón/teclado y herramientas de página. CDP es el protocolo de depuración del navegador; el estado de inicio de sesión en una sesión independiente puede diferir del navegador habitual.
+
+Los pasos que requieren CDP solo son válidos para los navegadores abiertos marcando CDP con este comando; no autorizan ni toman el control de ventanas normales. La sugerencia de CDP del editor muestra un enlace para ver la explicación. Los parámetros de URL y texto pueden usar `{变量}`, y las rutas personalizadas deben apuntar al programa del navegador.
+
+### 🧩 Web
+
+- **Abrir URL**: escribir el navegador, la URL, el modo de apertura y la configuración de CDP; si se usa un navegador personalizado, se requiere la ruta del programa.
+- **Información de pestaña**: seleccionar el origen, guardar el ID de pestaña, la URL, el título o el estado de carga; si no se rellena, omitir la salida. En Chrome y Edge normales, la URL y el título se pueden leer directamente; el ID de pestaña, el estado de carga y la coincidencia de elementos requieren CDP.
+- **Pestaña actual**: seleccionar actualizar, retroceder, avanzar, cerrar o borrar caché; borrar caché requiere CDP.
+- **Cambiar pestaña**: Seleccione el objetivo mediante ID de pestaña, URL, título, expresión regular de URL, expresión regular de título o coincidencia de elementos.
+- **Cerrar pestaña**: Además de los métodos de coincidencia anteriores, también se puede seleccionar la pestaña actual; el modo de cierre es por coincidencia de pestaña o no coincidencia de pestaña. El cierre de la pestaña actual puede realizarse mediante operaciones de navegador estándar; para otros métodos de localización se requiere un sesión disponible.
+
+Ya no se requiere el uso de «número de página antiguo» o la inserción individual de «obtener ID de página actual»; para reutilizar un ID, guarde la «información de la pestaña» en una variable y luego refiérase a ella en los valores de coincidencia posteriores.
+
+### 📋 Información del elemento
+
+- **Información del elemento**: Localice mediante CSS/XPath, guarde si existe `Res`, el valor del elemento `ElValue` y la referencia del elemento `TargetEl`; el ID de pestaña, el estado del elemento y el HTML son salidas opcionales. El estado del elemento es JSON, que contiene `exists`, `visible` y `enabled`; los valores se leen según el tipo de elemento como texto, estado de selección, número de opción o proporción.
+- **Ubicación de elementos/tamaño**: Guarda las coordenadas X/Y del centro de pantalla, X/Y de la ventana, ancho y alto. Las variables predeterminadas son `ElX`, `ElY`, `PageX`, `PageY`, `ElWidth`, `ElHeight`. Las coordenadas de ventana se basan en la esquina superior izquierda de la zona de cliente del navegador, en píxeles físicos, requiriendo una ventana del navegador visible. Dejar vacío no guarda nada.
+
+Al seleccionar una variable de referencia de elemento desde el cuadro de opciones, el tipo de selector se adopta automáticamente desde su CSS/XPath de origen y se bloquea; al cambiar a un selector directo, vuelve a ser opcional. Al seleccionar, haga clic en el elemento destacado para confirmar, presione Esc para cancelar.
+
+### 🖱️ Interacción con elementos y modificación de valores de elementos
+
+El tipo de operación de **Interacción con elementos** es clic izquierdo, doble clic, clic largo, clic derecho, doble clic, clic largo, y pasar el ratón, enfocar, hacer scroll hacia el objetivo. Solo el clic largo muestra la duración, predeterminado `500` milisegundos, soporta `{变量}`. Este grupo localiza la pestaña mediante una coincidencia única de elementos, no mostrando la pestaña objetivo, la variable de resultado ni el módulo de tiempo de espera.
+
+**Modificar valor de elemento**: el valor se determina automáticamente según el elemento. El texto puede ser de varias líneas y soporta la construcción de texto; dejarlo vacío lo limpia. El estado usa `0/1`. Los menús desplegables usan los índices de opción que comienzan en `1`. Los controles de rango usan una proporción de `0～1`. En los campos de entrada numérica se introduce el valor real. El estado expandido tiene un valor predeterminado de `1`. Tras la selección, se muestra la descripción del elemento; solo se muestra la opción de tipo de valor si no se puede determinar el tipo. Durante la ejecución se realiza una verificación nuevamente, sin listar por separado el contenido de entrada anterior, la configuración de opciones, el resultado o los parámetros de tiempo de espera.
+
+### ⌨️ Simulación de teclado y ratón
+
+- **Arrastrar el ratón**: el punto de inicio está fijado mediante la coincidencia de elementos; el punto final puede ser un movimiento relativo, un movimiento absoluto en pantalla, un movimiento absoluto en ventana o una coincidencia de elementos. El desplazamiento relativo se basa en el centro del elemento de inicio, las coordenadas de pantalla usan la pantalla como origen y las coordenadas de ventana usan la zona del cliente del navegador como origen. Selecciona el tipo de tecla: izquierda/derecha/central.
+- **Rueda del ratón**: primero localiza según la pestaña actual, ID, URL, título, expresión regular o coincidencia de elementos. Si no se usa la coincidencia de elementos, se especifica la posición de desplazamiento en la zona del cliente del navegador con las coordenadas X/Y, y luego se introducen los desplazamientos de desplazamiento horizontal y vertical.
+- **Hacer clic en la tecla / Mantener la tecla presionada / Soltar la tecla**: tras coincidir el objetivo, se ejecuta la tecla o combinación de teclas seleccionada. El selector de teclas permite elegir directamente una tecla. «Hacer clic» muestra el tiempo de clic; el valor predeterminado es `100` milisegundos: primero se presiona en orden, luego se suelta en orden inverso. «Mantener presionado» y «Soltar» pueden configurarse en pasos separados.
+
+Las coordenadas, desplazamientos y duraciones soportan variables. Al hacer coincidencia con un elemento, oculta las coordenadas de posicionamiento que no son necesarias; para la localización de botones de teclas que no coinciden con elementos se utilizan las coordenadas de la ventana. El botón "Recopilar coordenadas" de la barra de título F1 puede recopiar coordenadas según el formulario actual; para las ventanas normales no compatibles se mostrará un mensaje solicitando CDP. El punto de inicio del arrastre de vista previa está fijo; el punto final de coordenadas se puede arrastrar para ajustar, y el punto final de elementos solo sirve para la vista previa.
+
+### ⏳ Condiciones de espera
+
+Seleccione la pestaña donde se encuentra el elemento mediante coincidencia CSS/XPath. Opciones disponibles: aparecer, desaparecer, visible, invisible, disponible, deshabilitado, cambio de valor, valor cumple condición, valor no cumple condición. Si coinciden múltiples pestañas, se mostrará un error; el cambio de valor se basa en la ejecución de esta regla. Las condiciones de valor en varias líneas se pueden agregar o eliminar, combinando con "Y" o "O"; el valor actual se representa con `{运行时元素值}`.
+
+La espera utiliza el módulo de tiempo de espera genérico, con un valor predeterminado de `5000` milisegundos, 1 intento de reintentos y la variable de estado `OverState`; al final, el tiempo de espera se escribe como `1` y el éxito como `0`. Solo se utiliza esta configuración para las operaciones del módulo de espera que se muestran realmente en el formulario; la lectura e interacción de elementos comunes no se reintentan automáticamente debido a los parámetros de espera.
+
+### 🛠️ Herramientas de página
+
+JS, Cookie y Storage se localizan mediante métodos de coincidencia explícitos, soportando la pestaña actual, ID, URL, título, regular y coincidencia de elementos.
+
+- **JS**: Escriba el script JS; la variable de resultado predeterminada es `JSResult`; si no hay valor de retorno, se guarda una cadena vacía.
+- **Cookie**: El comportamiento puede ser leer, leer todos, establecer, establecer todos o borrar. Utilice campo y valor individualmente; se puede configurar dominio y ruta. Leer todos devuelve un array JSON de las cookies disponibles en la página actual. Borrar actúa sobre las cookies de la sesión del navegador actual.
+- **Storage**: Ofrece los mismos cinco comportamientos; primero seleccione Local o Session. Leer todos devuelve un objeto JSON de pares clave-valor. Local guarda a largo plazo por sitio y se comparte entre pestañas del mismo origen; Session guarda por sitio y pestaña, y generalmente se elimina al cerrar la pestaña.
+
+Solo Leer y Leer todos muestran variables de resultado, predeterminadamente `CookieResult` y `StorageResult` respectivamente; Establecer / Establecer todos / Borrar no muestran resultados. El establecimiento en lotes conserva los otros elementos no proporcionados y soporta JSON directo o la referencia a variables de resultado de lectura.
+
+Ejemplo de Cookie: `[{"name":"theme","value":"dark","path":"/"}]`; Ejemplo de Storage: `{"theme":"dark","language":"zh"}`, donde el valor debe ser texto. Escriba `{CookieResult}` o `{StorageResult}` para reutilizar los resultados de Leer todos.
+
+### 🧾 Formato de la instrucción
+
+`浏览器序号[_备注]`, por ejemplo `浏览器1_打开工作网页`. Flujo recomendado: Abrir URL y marcar CDP → Esperar a que el elemento esté disponible → Modificar valor del elemento / Interacción con el elemento → Leer resultados de información del elemento.
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "浏览器",
+  "config": {
+    "ActionType": "打开网址",
+    "Url": "https://example.com"
+  }
+}
+```
+
+Depende del puente de navegador real; los Selectores deben provenir de la ubicación real en una página existente.
+
+---

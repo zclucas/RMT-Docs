@@ -1,0 +1,14 @@
+---
+title: "5. Verschachtelte Makro-Container"
+sidebar_position: 6
+---
+Die folgenden Container können im Auswahler ausgeklappt werden. Die Schritte in Containern verwenden dieselbe Feld-Whitelist; Bindungen speichern den vollständigen verschachtelten Pfad.
+
+| Befehl | Ausklappbarer Inhalt |
+|---|---|
+| Wenn | Wahr-Äszweig, Falsch-Äszweig |
+| Wenn Pro | Äszweig 1 bis N, Standard-Äszweig |
+| Schleife | Schleifenkörper |
+| Suche / Suche Pro / Suche Combo / Kombisuche / Suche Multi | Wahr-Äszweig, Falsch-Äszweig |
+
+Maximal 5 Ebenen verschachtelt. Wenn Schritte oder Container bearbeitet oder gelöscht werden, kann der ursprüngliche Bindungspfad ungültig werden; ungültige Pfade melden eine Warnung und dürfen nicht in den alten Ort geschrieben werden. Referenzen auf Unter-Makros in Makro-Operationen sind instabil, daher werden deren Ziel-Makros nicht rekursiv ausgeführt.

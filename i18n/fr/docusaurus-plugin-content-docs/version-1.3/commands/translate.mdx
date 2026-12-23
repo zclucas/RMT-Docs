@@ -1,0 +1,46 @@
+---
+title: "38 Traduire"
+sidebar_position: 39
+---
+Catégorie : Extension
+
+Avant l'ajout d'une commande de traduction, le système vérifie les méthodes disponibles : modèle de traduction téléchargé et composants complets, modèle IA local configuré et disponible, IA en ligne configurée. Si l'une de ces conditions est remplie, aucun message n'est affiché ; si toutes sont manquantes, une fenêtre modale indique les emplacements de téléchargement et de configuration. Le moteur d'exécution réel respecte toujours les paramètres du module de traduction.
+
+Dans « Paramètres → Extensions → Module de traduction », sélectionnez uniformément le modèle, l'appareil et maintenez le glossaire, puis appliquez et sauvegardez. Toutes les commandes de traduction utiliseront ces configurations lors de l'exécution. Vous pouvez choisir localement Index-Translate 2B, 9B ou le canal IA. L'appareil est valide uniquement pour les modèles locaux. Le canal IA utilise la configuration de l'interface « Assistant IA » de la même catégorie ; ce module contient également les paramètres de modèle et d'autorisation.
+
+Le glossaire permet de basculer entre l'édition « Mapping » et l'édition « Texte ». La méthode de mapping ajoute les originaux et traductions une par une ; la méthode texte remplit chaque ligne avec une `key=value`, supportant la copie, la colle et la modification en lot, avec synchronisation du contenu actuel lors du basculement. Les lignes vides sont ignorées. Les erreurs de format, les champs ou traductions vides, et les champs dupliqués déclenchent une alerte sur la ligne concernée tout en conservant le brouillon. Les égalités dans les champs utilisent `\=`, les retours à la ligne `\n`, et les barres obliques `\\` ; les traductions peuvent contenir directement des égalités. L'annulation de l'édition ne sauvegarde pas le brouillon.
+
+La traduction des commandes conserve la langue cible, les notes, le contenu et les variables de résultat, supprimant le choix séparé de la source, du modèle, du périphérique et du glossaire. Le contenu supporte la construction de texte et `{变量}`, par exemple `你好，{姓名}` ; la lecture du presse-papier permet de remplir `{运行时剪切板}`. Les anciennes configurations de source restent exécutables et sont converties en références de contenu lors de l'ouverture de l'édition. Après avoir sélectionné « Personnalisé » pour la langue cible, le nom de la langue peut être saisi.
+
+Lors de l'utilisation d'un canal IA, l'éditeur affiche le module de délai général, permettant de définir la durée de délai en millisecondes (supportant les variables), ainsi que les options d'arrêt, d'ignorance, de réessai limité ou illimité, et la variable de statut de délai. Le délai final s'écrit `1` en cas d'échec et `0` en cas de succès ; la macro annule la demande et les réessais lors de sa terminaison. Les délais des modèles locaux sont configurés dans le module de traduction.
+
+### ⚙️ Paramètres de commande
+
+- **Langue cible** : Par défaut, le chinois simplifié ; les langues courantes ou un nom de langue personnalisé peuvent être sélectionnés.
+- **Contenu** : Saisir directement le texte source ou le construire avec du texte ; remplacer `{变量}` à l'exécution ; lire le presse-papier pour saisir `{运行时剪切板}`.
+- **Variable de résultat** : Par défaut `TransRes`, reçoit la traduction ; aucune variable d'erreur n'est plus listée séparément.
+- **Délai d'expiration** : Affiché uniquement dans le canal IA, par défaut `30000` ms, tentative de réessai 1 fois, variable d'état `OverState` ; la limite de temps pour l'inférence locale est configurée dans le module de traduction.
+- **Remarque** : Utilisé uniquement pour l'identification de la commande, sans impact sur le contenu de la traduction.
+
+L'exécution des boutons de la barre de titre ou `Alt+L` permet de traduire à l'essai et de visualiser la traduction ainsi que le temps d'exécution.
+
+### 🧾 Format de l'instruction
+
+`翻译序号[_备注]`, par exemple `翻译1_翻译剪贴板`.
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "翻译",
+  "config": {
+    "Source": "固定文本",
+    "Text": "早上好",
+    "Target": "英语",
+    "ResultVar": "Translation"
+  }
+}
+```
+
+L'Engine conserve les paramètres globaux ; Source utilise un texte fixe ou du contenu, sans deviner le nom du modèle.
+
+---

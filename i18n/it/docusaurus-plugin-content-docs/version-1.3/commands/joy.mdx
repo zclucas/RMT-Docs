@@ -1,0 +1,52 @@
+---
+title: "2 Joystick"
+sidebar_position: 3
+---
+Categoria: Tastiera e mouse / Manette
+
+![Interfaccia configurazione gamepad](/img/1.3/MacroCMD/Joy.png)
+
+### 📌 Funzionalità
+1. **Pulsante / Tasti direzionali**: Clicca su un pulsante o un tasto direzionale nel diagramma del gamepad per eseguire un'azione di pressione, rilascio o click. È possibile combinare più pulsanti.
+2. **Joystick / Asse trigger**: Clicca sul disco del joystick o sulla barra dell'asse trigger per impostare il valore dell'asse e mantenerlo, fino a quando non viene sovrascritto da un successivo comando per lo stesso asse (un valore di 0 riporta l'asse al centro).
+
+### 🧩 Descrizione dei tipi
+
+| Tipi di input | Valori e azioni |
+| --- | --- |
+| **Pressione / Rilascio / Click** | Identico al comando «Pulsante», ma agisce solo sui pulsanti e sui tasti direzionali del gamepad. |
+| **Valore asse** | Le gamme degli assi LX/LY, RX/RY sono `-100 ~ 100` (0 al centro). I due assi del controller reale sono saturati indipendentemente, ma il vettore sintetico è limitato a forma circolare (raggio circa 125), quindi può apparire `LX:100_LY:67`, ma non `LX:100_LY:100`. La gamma dei trigger LT/RT è `0 ~ 100`. |
+
+### 💡 Note importanti
+1. Prima di iniziare, è necessario installare **ViGEmBus.exe** nella cartella `Plugins/ViGEm/installer/`, altrimenti i comandi del gamepad non verranno inviati.
+2. Il **Tipo di gamepad per le macro** (opzione interfacce Xbox / PS5, compatibile con la configurazione DS4 precedente) determina quale gamepad virtuale il gioco riceve realmente; la **Mappatura del gamepad** modifica solo come vengono mostrati i nomi dei pulsanti nell'interfaccia (ad esempio, se A o ×), ma non cambia l'output effettivo.
+3. L'uscita del gamepad passa tramite il controller virtuale ViGEm, non tramite il canale tastiera AHK/AHI.
+4. I tasti del gamepad scritti nelle istruzioni «Tasto» nelle vecchie macro possono ancora essere eseguiti; dopo la ri-editazione verranno salvati come istruzioni «Gamepad».
+5. Dopo aver aperto l'editor, premendo un tasto reale del gamepad o muovendo un joystick selezionerà automaticamente e scriverà il valore corrispondente.
+6. Un'unica istruzione può impostare contemporaneamente valori degli assi e operare i pulsanti. Durante l'esecuzione, vengono prima impostati gli assi, poi i pulsanti vengono gestiti secondo il metodo selezionato. La durata del click e l'intervallo tra i click sono espressi in millisecondi.
+7. Per salvare valori intermedi come `LT:50`, disattiva nelle impostazioni «Conversione tasti LT/RT» o «Conversione tasti L2/R2». In modalità pulsante, il ri-salvamento converte i valori di asse positivi in pulsanti trigger; durante la pressione viene inviato il valore a scala completa.
+
+### 🧾 Formato comando
+- Pulsante: `手柄_A_点击_点击时间_点击次数_每次间隔`. Tempo e intervallo sono in millisecondi; se l'ultima sezione è omessa, l'intervallo è 0.
+- Combinazione: `手柄_A+B_按下`
+- Direzione: `手柄_上_按下`
+- Joystick: `手柄_LX:80`, `手柄_LX:80_LY:20`
+- Trigger: `手柄_LT:50`
+- Esempio: `手柄_A_点击_100`, `手柄_LB_按下`, `手柄_RT:100`
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "手柄",
+  "config": {
+    "KeyName": "JoyA",
+    "KeyType": "点击",
+    "Count": 1,
+    "HoldTime": 100
+  }
+}
+```
+
+Riutilizza i campi nativi dei tasti del gamepad, KeyName=JoyA/JoyB, ecc.; per generate_rmt_instruction imposta kind=gamepad e config come nell'esempio; per simulare un asse, imposta IsAxis=1 e KeyName=JoyAxisLX, ecc., mentre AxisValue deve essere un valore numerico.
+
+---

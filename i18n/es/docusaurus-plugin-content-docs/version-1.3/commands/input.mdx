@@ -1,0 +1,59 @@
+---
+title: "9 Input"
+sidebar_position: 10
+---
+Categoría: Entrada/Salida
+
+![Interfaz de configuración de ventana de entrada](/img/1.3/MacroCMD/Input.png)
+
+![Ventana de entrada en tiempo de ejecución y botón de entrada de voz](/img/1.3/MacroCMD/InputVoice.png)
+
+![Interfaz de configuración de selección de archivo](/img/1.3/MacroCMD/InputFile.png)
+
+### 📌 Funcionalidad
+Espera la entrada del usuario cuando la macro llegue a este punto, guardando texto, resultados de selección o rutas de archivo en variables.
+
+### 🧩 Explicación de tipos
+
+| Método de interacción | Contenido escrito en la variable |
+| --- | --- |
+| **Ventana emergente** | Muestra un cuadro de diálogo para ingresar texto, escribiendo el contenido del usuario en una variable. Ideal para situaciones que requieren escribir, como preguntar por cantidades o nombres. |
+| **Estado** | Muestra dos botones: Verdadero / Falso. Si se elige Verdadero, se escribe `1`; si se elige Falso, se escribe `0`. Ideal para realizar una pregunta de sí/no. |
+| **Selección simple** | Selecciona una opción de la lista y guarda el texto seleccionado. Compatible con la configuración antigua de "Seleccionar". |
+| **Seleccionar archivo** | Abre la ventana de selección de archivos del sistema y guarda la ruta completa del archivo seleccionado. Al cancelar, se mantiene el valor original de la variable de resultado. |
+| **Seleccionar carpeta** | Abre la ventana de selección de carpetas del sistema y guarda la ruta completa de la carpeta seleccionada. Al cancelar, se mantiene el valor original de la variable de resultado. |
+| **Selección múltiple** | Selecciona varias opciones de la lista y guarda el texto seleccionado unido por comas. |
+
+### ⚙️ Parámetros de configuración
+1. **Mensaje**: Texto que se muestra al usuario. "Seleccionar archivo" y "Seleccionar carpeta" se utilizan como título de ventana.
+2. **Durante la interacción**: Al seleccionar "Pausar todas las macros", se cierra la ventana y se reanudan las demás macros.
+3. **Guardar variable**: Recibe texto, ruta o valor de estado ingresados por el usuario.
+4. **Valor por defecto**: Contenido inicial para Ventana emergente, Selección simple y Selección múltiple.
+5. **Nota**: Se escribe después del número de secuencia de comandos para facilitar su identificación.
+6. **Opciones**: En Selección simple y Selección múltiple, las opciones se separan con saltos de línea, comas chinas o comas inglesas. El resultado guarda el texto de las opciones.
+
+### 💡 Notas especiales
+- El «ventana emergente» admite entrada por voz. Mantenga presionado el atajo de entrada de voz para hablar; al soltar, se añadirá el resultado reconocido al cuadro de entrada. Por defecto no está asignado un atajo de entrada de voz; puede configurarlo en «Configuración → Atajos → Herramientas». Pulse Enter para confirmar y Shift+Enter para nueva línea.
+- Los «Continuar» y «Continuar y cancelar» en macros antiguas siguen siendo funcionales. Para pasos de confirmación manual en nuevas macros, utilice el tipo «Confirmar» de «Esperar».
+- La entrada de comandos no tiene límite de tiempo y espera a que el usuario complete la operación; al cancelar la selección de archivos o carpetas, se conserva el valor original de la variable de resultado.
+
+### 🧾 Formato de la instrucción
+- Los parámetros de este comando se guardan en la configuración; en la macro solo escriba el número de serie.
+- Formato: `输入序号`; con nota, `输入序号_备注`.
+- Ejemplo: `输入1`, `输入1_问数量`.
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "输入",
+  "config": {
+    "Type": "弹窗",
+    "Prompt": "请输入内容",
+    "SaveName": "Answer"
+  }
+}
+```
+
+El texto de ayuda utiliza Prompt; no hay campo Title.
+
+---

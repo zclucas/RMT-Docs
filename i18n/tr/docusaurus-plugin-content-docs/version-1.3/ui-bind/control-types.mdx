@@ -1,0 +1,14 @@
+---
+title: "1. Kontroller ve Değer Türleri"
+sidebar_position: 2
+---
+| Değer Türü / Hedef | Kullanılabilir Kontroller | Doğrulama ve Davranış |
+|---|---|---|
+| Tam Sayı (`int`) | Giriş Kutusu | Sadece tam sayı kabul eder ve alanın belirtilen aralığını doğrular |
+| Metin (`text`) | Giriş Kutusu | En fazla 500 karakter; varsayılan olarak makro ayırıcı ve `_` reddedilir, ayırıcının açıkça izin verildiği alanlar hariç |
+| Sıralı Liste (`enum`) | Aşağıya Kaydırma Menüsü | Sadece önceden belirlenen değerler seçilebilir; mevcut alan beyaz listesinde RMT komutları bulunur |
+| Boolean (`bool`) | Onay Kutusu | Mevcut adımda kullanılan "Yapılacak mı" anahtarı |
+| Herhangi bir alan | Sadece Okunabilir Metin | Sadece değeri gösterir, alana yazmaz |
+| Makro Tetikle (İşlem Elemanı) | Buton | Seçilen makroya bağlanır, belirli bir adımın parametrelerine bağlamaz |
+
+Sadece okunabilir metin, desteklenen alanları gösterebilir için kullanılabilir. Alan değer türü, ona karşılık gelen düzenlenebilir kontrollerle değiştirilemez.

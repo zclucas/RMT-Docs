@@ -1,0 +1,18 @@
+---
+title: "🌙 Exécution en arrière-plan"
+sidebar_position: 5
+---
+Lance RMT en mode silencieux sans afficher l'interface principale ; le logiciel reste actif dans la zone de notification.
+
+```bat
+rmt -min
+```
+
+| Projet | Description |
+|------|------|
+| 🪟 **Interface** | Ne lance pas la fenêtre principale. |
+| 🔗 **Combinaison** | Peut être combiné avec d'autres commandes, par exemple `rmt -min -run 1-2` : lance RMT en arrière-plan et exécute la macro numéro 2 de la page 1. |
+
+> Lorsqu'un instance existe, l'exécution isolée de `rmt -min` demande de fermer l'interface principale. Lorsqu'il est combiné avec une commande d'opération, l'instance existante ne fait que cette action. Le lanceur appelle `-min` immédiatement et retourne, le code de sortie 0 ne peut pas être utilisé pour déterminer si l'instance est prête.
+
+---

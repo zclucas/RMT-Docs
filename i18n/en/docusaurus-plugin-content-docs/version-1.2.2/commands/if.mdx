@@ -1,0 +1,39 @@
+---
+title: "13 If"
+sidebar_position: 14
+---
+**Command Interface**  
+![Configuration Interface](/img/1.2.2/MacroCMD/If.png)
+
+## Function Description
+Execute the corresponding branch instruction based on the logical result.
+
+## Judgment Types
+1. **Greater Than**: The value on the left is greater than the value on the right.
+2. **Greater Than or Equal To**: The value on the left is greater than or equal to the value on the right.
+3. **Equal**: The value on the left is equal to the value on the right.
+4. **Less Than or Equal To**: The value on the left is less than or equal to the value on the right.
+5. **Less Than**: The value on the left is less than the value on the right.
+6. **String Contains**: The string on the left contains the string on the right.
+7. **Variable Exists**: The variable on the left exists.
+8. **Regular Expression**: The variable or value on the left matches the regular expression on the right.
+
+## Logical Relationships
+1. **And**: The result is true only if all judgments are true; otherwise, the result is false.
+2. **OR**: If at least one condition is true, the result is true; otherwise, it is false.
+
+## Branch Commands
+- **Found Target** → Execute the command after finding the target (optional).
+- **Target Not Found** → Execute the command after the target is not found (optional).
+
+## Flow Control
+**None**: Perform no flow control operations.
+**Loop-Skip Current Iteration**: Skip the current loop iteration, immediately ending it.
+**Loop-Break**: Exit the upper-level loop.
+**Branch-Break**: Exit the upper-level branch.
+
+## Result Saving
+**Toggle**: If unchecked, do not save the result.
+**Select/Enter**: Enter the variable name for the result's corresponding true or false value.
+
+> Command Order: Result Saving → Branch Commands → Flow Control

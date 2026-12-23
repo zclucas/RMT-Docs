@@ -1,0 +1,69 @@
+---
+title: "4 Fare"
+sidebar_position: 5
+---
+Kategori: Klavye/Fare / El kontrol cihazı
+
+![Mouse Configuration Interface](/img/1.3/MacroCMD/MovePro.png)
+
+### 📌 Özellikler
+Move the mouse by coordinates, and after arrival, you can click, double-click, or hold down the left button to drag. Supports variable coordinates, window coordinate reference, and realistic trajectory.
+
+The old "Background Mouse" has been merged into the mouse command; select background operations via the current interface. The old "Incremental Move" entry has been hidden; original configurations continue to execute based on relative movement and count; no need to create old commands.
+
+### 🧩 Type Descriptions
+
+| Coordinate Reference | Positioning Method |
+| --- | --- |
+| **Screen Reference** | When moving absolutely, position by screen coordinates; when moving relatively, use the current pointer position as the starting point. |
+| **Window Reference** | Calculate the target point by adding offset to the top-left corner of the selected window, using absolute movement. |
+
+### ⚙️ Parametre Ayarları
+1. **Operation Type**: Screen, Foreground Window, or Background Window. Window operations require filling in the target window; the new version defaults to taking points from the client area, while the old window reference retains the outer frame origin.
+2. **X / Y koordinatları**: Sayı veya değişken girilebilir; anlamı koordinat referansı, hareket yöntemi ve fare hareketi tarafından belirlenir. Mutlak sürükleme durumunda "Başlangıç Noktası" olarak gösterilir.
+3. **Bitiş Noktası**: Sadece mutlak hareketin "A'dan B'ye Sürükleme" modunda görünür; sayı ve değişkenleri destekler. Normal "Sürükleme" için sadece hedef nokta veya kaydırma miktarı girilmelidir.
+4. **Hareket Yöntemi**: Mutlak veya nispi hareket; pencere referansında mutlak hareket kullanılır.
+5. **Fare Nesnesi ve Hareket**: Sol, sağ, orta buton, tekerlek veya imleç seçilir; ardından tıklama, basılı tutma, bırakma, kaydırma, hareket veya sürükleme gibi hareketler seçilir; tıklama için tekrar sayısı, süre ve aralık ayarlanabilir.
+   - **Sürükleme**: Mevcut imleç konumundan sol butonu basılı tutarak hedef noktaya veya X / Y kaydırma miktarına göre sürüklenir, ardından bırakılır.
+   - **A'dan B'ye Sürükleme**: Başlangıç noktasına gidilir, ardından sol butonu basılı tutarak bitiş noktasına sürüklenir.
+6. **Hareket Hızı**: 0~100 arası; değer ne kadar yüksekse o kadar hızlıdır, 100 anlık ulaşım anlamına gelir.
+7. **Gerçekçi İz**: Aktif edildiğinde elin izine daha yakın bir şekilde hareket edilir.
+8. **Not**: Komutların tanımlanmasında yardımcı olur, çalışma davranışını değiştirmez.
+
+### 💡 Önemli Notlar
+- Ekran ve ön planda pencere hareketleri gerçek imleci hareket ettirir; arka planda çalışmak için "Arka Plan Penceresi" seçeneğini "Birim Fare Düzenleyici"'nde seçin ve pencere mesajları aracılığıyla çalıştırın; bu gerçek imleci hareket ettirmez.
+- Taşımalar, tıklamalar ve sürükleme işlemlerinin basılı ve serbest bırakılma anları, makro ayarlarındaki tuş türüne göre ayarlanır; standart, AHI veya VIIPER gibi gönderim yöntemlerini destekler.
+- Gerçekçi iz özelliği aktif olduğunda fare hareketi "Taşımak" olarak kilitleyir ve "Taşımak Yöntemi" ile "Fare Hareketi" ayarları daha fazla değiştirilemez; seçili kutuyu kaldırınca tekrar seçilebilir hale gelir. AHI tuş türünde standart izle taşıma yapılırsa gerçekçi iz kullanılmaz.
+- Koordinatlar, ayarlardaki koordinat dalgalanmasından etkilenir; pencere referansında hedef pencere bulunamıyor veya koordinat henüz değeri alınamayan bir değişken olduğunda bu komut çalışmaz.
+- Sürükleme işlemi bittiğinde sol tuş otomatik olarak serbest bırakılır; işlem sırasında hata oluşursa veya işlem kesilirse de sol tuş serbest bırakılır, böylece tuşun sürekli basılı kalması önlenir.
+- AHI ve VIIPER modlarında, göreli hareket tamamlandığında kısa bir gecikme süresi sonra tıklama yapılır.
+- Eski sürüm Taşımak Pro ve Artısal Taşımak yapılandırması hala uyumludur; Artısal Taşımak girişi gizlenmiştir, düzenleme sonrası göreli taşımaya ve sayıya birleştirilir; mevcut arayüz artık ekran özelliklerine göre birden fazla koordinat seti tanımlamamaktadır.
+
+### ⌨️ Kısayol Tuşları
+- **F1**: Mevcut fare koordinatlarını alır. Göreli hareket durumunda, doldurulmuş koordinatlar göreli değerlere dönüştürülür; sürükleme sırasında başlangıç veya bitiş koordinat kutularına odaklanılır, ardından ilgili nokta koordinatları alınır.
+- **Başlık Önizleme Butonu**: Komut önizlemesini değiştirir; ekran üzerinde tema renklerine uygun yol oklarını sürekli gösterir. Butonu tekrar tıkladığınızda veya editörü kapattığınızda kapanır. Okun parlama anındaki imleç konumu başlangıç noktası olarak alınır; başlangıçtan bitiş noktasına doğru sürüklenir. Pencere referansı hedef pencerenin sol üst köşesine hizlanır. Değişken koordinatlar kullanıldığında önizleme yapılamaz; önce sayısal değerlere dönüştürmeniz gerektiği uyarısı gösterilir. Hedef pencere referans altında bulunamazsa da uyarı gösterilir. Önizleme sadece çizgi çizer, fareyi gerçek bir şekilde hareket ettirmez.
+
+### 🧾 Komut formatı
+- Parametreler yapılandırma dosyasında saklanır; makrolarda seri numarası yazılır.
+- Format: `鼠标序号` veya `鼠标序号_备注`
+- Örnek: `鼠标1`, `鼠标1_点按钮`
+- Eski isimler `移动Pro序号` ve `鼠标移动Pro序号` hala tanımlanır ve çalıştırılabilir; yeni isimlere geçilmesi önerilir.
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "鼠标",
+  "config": {
+    "ActionType": "移动后单击",
+    "MouseObject": "左键",
+    "PosVarX": "200",
+    "PosVarY": "300",
+    "MouseMoveMode": "绝对移动",
+    "RefMode": "屏幕"
+  }
+}
+```
+
+ActionType fare alt eylemi olarak, kind fare türüdür; OperationType ekran, ön plan pencere veya arka plan penceresi olarak seçilir; WindowOrigin pencere koordinat orijinini belirler; eski yapılandırma dış çerçeve anlamını korur.
+
+---

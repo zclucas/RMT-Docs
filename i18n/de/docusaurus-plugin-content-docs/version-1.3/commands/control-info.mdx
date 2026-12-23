@@ -1,0 +1,51 @@
+---
+title: "26 Steuerelementinformationen"
+sidebar_position: 27
+---
+Kategorie: Prozess/Fenster
+
+Durch Windows UI Automation werden Desktop-Steuerungselemente abgefragt, auch Excel-Zellen sind unterstützt. Wählen Sie „Basisinformationen" oder „Steuerungselement-Position/Breite/Höhe", jede Anweisung führt nur die ausgewählte Operation aus, ohne Timeout, Wiederholungen oder Fehler-Variable bereitzustellen.
+
+### ⚙️ Zielsteuerungselement
+
+Klicken Sie auf den Positionsbestimmung-Button, um zum Zielsteuerungselement-Präview-Hervorhebung zu wechseln, drücken Sie Enter zum Bestätigen oder Esc zum Abbrechen; mit dem Details-Button können Sie den Selector anzeigen. Sie können auch bereits gespeicherte Steuerungselement-Variablen aus dem Dropdown-Menü auswählen. Bei der Ausführung wird neu positioniert; die Nummer in der Pfadliste ähnlicher Steuerungselemente ändert sich mit dem Hinzufügen, Entfernen oder Neuordnen des Zielinterfaces, wenn mehrere Fenster übereinstimmen, sollten Titelbedingungen hinzugefügt werden.
+
+### 📋 Basisinformationen
+
+| UI-Parameter | Ausgabe und Standardwerte |
+| --- | --- |
+| **Existierende Variablen** | Standard `Res`, bei Erfolg `1` schreiben, bei Nicht-Erfolg `0`; bezieht sich nicht auf die Sichtbarkeit oder Interaktivität eines Steuerelements. |
+| **Steuerelement-Wert-Variablen** | Standard `ConValue`, speichert aktuellen Text, Status, Option-Index oder Bereichsverhältnis; bleibt leer, wenn kein Lesezugriff möglich ist. |
+| **Steuerelement-Variablen** | Standard `TargetCon`, speichert eine Zielreferenz für nachfolgende Steuerelement-Befehle; wird bei Nicht-Erfolg gelöscht. |
+| **Handle-ID-Variablen** | Optional, Eingabeaufforderung `ConHwnd`; speichert das eigene Fenster-Handle des Steuerelements; bei fehlendem eigenem Handle wird `0` gespeichert. |
+| **Steuerelement-Status** | Optional, Eingabeaufforderung `ConState`; gibt Status wie «interaktiv-sichtbar», «nicht-interaktiv-sichtbar» etc. zurück; bei Nicht-Erfolg wird «unsichtbar» zurückgegeben. |
+
+Bei leerer Ausgabevariable wird nichts gespeichert; der Hinweistext ist keine bereits eingefügte Variable. Das Nicht-Finden eines Steuerelements ist ein Detektionsresultat; bei existierender Variable wird `0` geschrieben, alle anderen Ausgaben werden auf die Standardwerte zurückgesetzt.
+
+**Bedeutung von Steuerelementwerten**: Checkboxen oder Toggle-Schalter geben **`0/1`** zurück; dreizuständige Halb-Checkboxen geben **`0.5`** zurück; Radiobuttons geben **`0/1`** zurück; ausklappbare Steuerelemente geben **`0`** (geklappt) bzw. **`1`** (geöffnet) zurück; Dropdown-Menüs geben die Optionnummer ab **`1`** zurück, wobei **`0`** für die nicht ausgewählte Option steht; Bereichssteuerungen geben das Verhältnis **`0～1`** zurück. Textfelder lesen den aktuellen Text aus; normale Buttons oder Labels können ihren Namenstext ausgelesen werden. Leerer Text ist ein gültiger Wert; Layout-Container oder Steuerelemente, für die das entsprechende Interface nicht bereitgestellt wurde, können möglicherweise nicht ausgelesen werden.
+
+### 📋 Position/Größe von Steuerelementen
+
+Koordinaten X/Y für den Bildschirm, Koordinaten X/Y für das Fenster, Variablen für die Breite und Höhe einzeln konfigurieren. Standardnamen sind `ConX`, `ConY`, `ConWinX`, `ConWinY`, `ConWidth`, `ConHeight`. Koordinaten werden am Zentrum des Steuerelements ermittelt und auf die nächste ganze Zahl abgerundet; Fensterkoordinaten haben die obere linke Ecke des Kundenbereichs des zugehörigen Hauptfensters als Ursprung und werden in physikalischen Pixeln angegeben. Leer lassen, um zu überspringen; Ausgabevariablen dürfen nicht übereinstimmen.
+
+Diese Aktion scrollt nicht und fokussiert nicht das Steuerelement; bei fehlendem oder ungültigem Rechteck wird ein Fehler angezeigt; konfigurierte Positionen und Größen werden auf `0` gesetzt. Excel-Bereiche werden über das gesamte Gebiet berechnet; Grundinformationen werden aus der oberen linken Zelle gelesen; wenn das Ziel in einem unsichtbaren Arbeitsblatt oder Tab befindet, kann keine gültige Bildschirmposition gelesen werden.
+
+### 🧾 Befehlsformat
+
+`控件信息序号[_备注]`, z. B. `控件信息1_读取保存按钮`. Die Titelleiste oder der Ausführen-Button oder `Alt+L` können zum Testlauf und zur Anzeige der Ausgabe verwendet werden. Bei der Neubearbeitung alter Lese-Steuerungswerte-Operationen werden diese in «Grundlegende Informationen» integriert und nicht mehr separat aufgeführt.
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "控件信息",
+  "config": {
+    "ActionType": "检测控件存在",
+    "Selector": "{\"version\":1,\"exe\":\"notepad.exe\",\"windowClass\":\"Notepad\",\"titleContains\":\"记事本\",\"path\":[{\"type\":50004,\"index\":1,\"id\":\"\",\"name\":\"文本编辑器\",\"class\":\"Edit\"}]}",
+    "ResultVar": "Exists"
+  }
+}
+```
+
+Selector ist das vollständige JSON, das bei der Auswahl einer Steuerung oder einer Steuerungsliste zurückgegeben wird; Annahmen wie name= sind nicht unterstützt. Dieses Beispiel zeigt nur die Struktur; die tatsächliche Ausführung erfordert zuerst die Auswahl.
+
+---

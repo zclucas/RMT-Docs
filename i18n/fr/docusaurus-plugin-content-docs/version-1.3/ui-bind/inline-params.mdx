@@ -1,0 +1,17 @@
+---
+title: "2. Paramètres en ligne"
+sidebar_position: 3
+---
+Les paramètres en ligne sont écrits directement dans le texte de l'étape de la macro. Seuls les paramètres réellement présents dans l'étape et autorisés à être liés sont listés ; les paramètres manquants ne sont pas complétés automatiquement.
+
+| Instruction | Paramètres | Type / Plage | Description |
+|---|---|---|---|
+| Délai | 2e segment : Durée | Entier `0–3600000` | Si la valeur actuelle est un entier pur, la validation est effectuée sur l'entier |
+| Délai | 2e segment : Durée ~ Limite | Texte | `N~M` : Traitement du segment entier comme texte |
+| Touche | 2e segment : Nom de touche | Texte | Les noms de touches spéciaux enregistrés peuvent contenir `_` |
+| Touche | 4e segment : Durée de clic | Entier `0–60000` | Si la valeur actuelle n'est pas un entier pur, le traitement est effectué sur le texte |
+| Touche | 5e segment : Nombre de clics | Entier `1–9999` | Si la valeur actuelle n'est pas un entier pur, le traitement est effectué sur le texte |
+| Touche | 6. Intervalle par intervalle | Entier `0–60000` | Si la valeur actuelle n'est pas un entier pur, le traitement est effectué sur le texte |
+| Autres étapes en ligne | Les paramètres réels à partir du paragraphe 2 | Texte | Les étiquettes s'affichent sous la forme « Paragraphe N » |
+
+Le paragraphe 3 « Action » des touches et le paragraphe 3 utilisé comme note dans l'intervalle / la touche ne sont pas disponibles pour la liaison. Le texte en ligne ne peut pas par défaut contenir `_`, des virgules, des virgules chinoises, des retours à la ligne ou `⫶`, afin de ne pas détruire la structure des étapes et des paramètres.

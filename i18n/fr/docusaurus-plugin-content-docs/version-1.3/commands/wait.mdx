@@ -1,0 +1,98 @@
+---
+title: "18  Attendez."
+sidebar_position: 19
+---
+Catégorie : Flux
+
+![Interface de configuration d'attente (condition de variable)](/img/1.3/MacroCMD/Wait.png)
+
+### 📌 Fonctionnalités
+Vérifie en boucle la condition spécifiée et exécute la prochaine commande une fois la condition remplie. Idéale pour attendre le changement d'une fenêtre, d'un fichier ou de l'état d'une interface, évitant ainsi de deviner le temps de fin avec un intervalle fixe.
+
+### 🧩 Explications de type
+
+| Objet d'attente | Condition de fin |
+| --- | --- |
+| **Variable** | Permet de comparer la valeur d'une variable, de vérifier son existence, et de combiner plusieurs conditions avec « ET » ou « OU ». |
+| **Bouton** | Attente de la pression ou du relâchement d'une touche du clavier, de la souris ou du manette, avec possibilité de configurer la détection de plusieurs touches. |
+| **Changement d'écran** | Attendre un changement d'écran. |
+| **Souris** | Attendre un déplacement de la souris ou l'arrêt du déplacement de la souris. |
+| **Fichier** | Attendre l'existence, la suppression ou le changement d'un fichier. |
+| **Pressé-papier** | Attendre la mise à jour du presse-papier du système ; la répétition d'une copie de contenu identique peut également déclencher cette action. |
+| **Processus** | Attendre l'existence ou la fermeture d'un processus selon son nom ou son PID ; les deux méthodes permettent de faire référence à des variables. |
+| **Fenêtre** | Attendre l'existence d'une fenêtre, son activation, un changement d'écran, de taille, de position, sa fermeture ou son minimisation. |
+| **Heure** | Prendre en charge des valeurs fixes ou aléatoires en millisecondes, une durée, un moment et une horodatage. Les valeurs aléatoires en millisecondes peuvent être définies par une plage minimale et maximale ou faire référence à des variables. Les horodatages utilisent uniformément des millisecondes et sont compatibles avec les anciennes valeurs en secondes. Par défaut, l'attente d'un horodatage préremplit un délai d'une minute, et l'attente d'une plage d'horodatage préremplit la plage de 06:00 à 18:00 du jour actuel. |
+| **OK** | Afficher un message d'information et attendre que l'utilisateur valide, annule ou met en pause la macro. |
+
+### ⚙️ Paramètres de configuration
+
+> 💡 **Délai d'expiration et variables d'état**
+> Sous « Temps », l'option « Attendre » ne dispose pas de délai d'expiration ni d'écriture dans la variable d'état d'expiration. Les « Jugements de plage » et les autres conditions d'attente peuvent définir un délai d'expiration ; par défaut, chaque tentative dure 5000 ms, avec un délai d'environ 500 ms avant la réessai. Sélectionner « Sans limite » ou entrer 0 cache le traitement du délai d'expiration. Le traitement du délai d'expiration réessaie par défaut 1 fois, mais peut également s'arrêter, ignorer, réessayer 2 fois ou réessayer indéfiniment. Une fois les réessais limités épuisés, la macro actuelle s'arrête. La variable d'état est par défaut `OverState` ; en cas de délai d'expiration final, elle écrit `1`, sinon `0`.
+
+1. **Objet d'attente** : Sélectionner d'abord l'objet, puis la condition correspondante.
+2. **Paramètres de condition** : Saisir le nom de variable et la valeur attendue, la touche, le nom du processus, les informations de la fenêtre, le chemin du fichier ou la date selon le type.
+3. **Zone de détection** : Pour les changements d'écran, utiliser les coordonnées de début et de fin. Activer ou désactiver l'aperçu en cliquant sur l'étiquette de coordonnées ; glisser les bords ou les coins pour ajuster les coordonnées, ou cliquer sur l'icône en haut à droite pour redéfinir la zone.
+4. **Remarques** : Saisir dans la première ligne pour faciliter l'identification de l'usage d'attente.
+5. **Conditions de variable** : Dans « Relation de condition », sélectionner « Toutes les conditions doivent être vraies » ou « Au moins une condition doit être vraie ». La liste peut afficher simultanément cinq conditions ; cliquez sur l'icône d'ajout en bas pour en ajouter d'autres. Lors de la vérification de l'existence d'une variable, saisir le nom complet \{变量名}.
+6. **Intervalle de détection** : Valeur par défaut `500` ms, utilisée pour la vérification des conditions ordinaires. Le temps d'attente unique pour une touche est d'environ 16 ms.
+7. **Sélection de la touche** : Dans la boîte de touche, choisir clavier ou manette sur la droite. Lors d'une poussée diagonale du joystick, utiliser « Comparaison de direction » pour déterminer séparément les seuils positifs et négatifs.
+
+![Interface de configuration d'attente (condition de touche)](/img/1.3/MacroCMD/WaitKey.png)
+
+### 💡 Notes importantes
+- Les conditions de type changement se basent sur l'état exécuté au moment de cette ligne et attendent le changement qui se produira ensuite.
+- « Attendre le relâchement de la touche » nécessite d'abord de détecter la pression. Pour les touches déjà enfoncées à l'exécution, on peut directement attendre leur relâchement.
+- La souris reste par défaut immobile pendant 500 ms avant de continuer.
+- Par défaut, l'intervalle d'attente se termine lorsque l'intervalle est atteint ; cochez « Continuer hors de l'intervalle » pour modifier ce comportement afin qu'il attende hors de l'intervalle.
+- Les intervalles de temps peuvent traverser minuit, par exemple de `22:00:00` à `06:00:00`.
+
+### 🧾 Format de l'instruction
+- Les paramètres sont sauvegardés dans la configuration ; écrivez `等待序号` ou `等待序号_备注` dans la macro.
+- Exemple : `等待1`, `等待1_等待下载完成`
+
+### Confirmer l'attente
+
+![Interface de configuration de la confirmation d'attente](/img/1.3/MacroCMD/WaitConfirm.png)
+
+Dans l'éditeur « Attente », sélectionnez le type « Confirmation ».
+
+#### 📌 Description fonctionnelle
+Affiche une notification demandant à l'utilisateur de continuer, de terminer ou de mettre en pause la macro. Idéalement utilisé pour une vérification manuelle avant une étape critique, ou pour configurer une action après un délai d'expiration.
+
+#### 🧩 Description des types
+1. **Continuer** : Affiche une interface de confirmation pour permettre la poursuite de l'exécution.
+2. **Continuer / Terminer / Mettre en pause** : Fournit les opérations de continuation, de terminaison et de mise en pause.
+
+#### ⚙️ Analyse des paramètres
+1. **Message** : Texte d'information affiché à l'utilisateur, pouvant faire référence à des variables.
+2. **Pendant l'interaction** : Met en pause uniquement la macro actuelle, ou met en pause toutes les macros pendant l'interaction.
+3. **Délai d'expiration** : Utilise le délai d'expiration, le traitement de délai d'expiration et l'état de délai d'expiration de l'instruction d'attente.
+4. **Portée de terminaison / mise en pause** : Spécifie séparément si les opérations de bouton s'appliquent à la macro actuelle ou à toutes les macros.
+5. **Remarque** : facilite l'identification de cette étape de vérification manuelle.
+
+#### 💡 Note importante
+- Après avoir cliqué sur Continuer, l'exécution est rétablie ; en cas d'arrêt ou de mise en pause, le traitement suit la plage configurée.
+- En pause pendant l'interaction, toutes les macros sont suspendues ; à la reprise, les macros concernées sont rétablies. L'arrêt ou la pause opère selon la plage sélectionnée.
+- Utilisez « Entrée » lorsque l'utilisateur doit saisir du texte ou des options ; cette commande gère la confirmation et le contrôle d'exécution.
+
+#### 🧾 Format de commande
+- Les macros nouvellement sauvegardées utilisent `等待序号`, par exemple `等待1_确认提交`.
+- Les `等待确定序号` dans les anciennes macros fonctionnent toujours ; après réédition et sauvegarde, elles sont converties en commandes d'attente.
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "等待",
+  "config": {
+    "WaitType": "等待时间",
+    "TimeConfig": {
+      "Param1": "250",
+      "Param2": "毫秒"
+    }
+  }
+}
+```
+
+TimeConfig est un objet imbriqué ; le temps d'attente s'écrit en Param1 (nombre de millisecondes) et Param2=millisecondes.
+
+---

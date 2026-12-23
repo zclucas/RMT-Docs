@@ -1,0 +1,56 @@
+---
+title: "19 Döngü"
+sidebar_position: 20
+---
+Sınıflandırma: Akış
+
+![Döngü ayarları ekranı](/img/1.3/MacroCMD/Loop.png)
+
+### 📌 Özellikler
+1. **Tekrarlı Çalıştırma**: Belirli sayıda tekrar, döngü içindeki komut bloğunu tekrar tekrar çalıştırır.
+2. **Koşul Kontrolü**: Her döngü turunun başında koşulu kontrol edip, bu turun çalıştırılmasını veya döngüden çıkışını belirleyebilirsiniz.
+
+### 🧩 Type Descriptions
+
+| Koşul türü | Bu turda çalıştırılacak mı |
+| --- | --- |
+| **Hayır** | Koşul yok, sadece "Döngü Sayısı"na göre çalıştırılır. Sayı dolduğu durda durulur. |
+| **Devam Koşulu** | Her turda önce kontrol edilir. Koşul sağlanırsa döngü gövdesi çalıştırılır; sağlanmazsa döngüden çıkarılır. |
+| **Durdurma Koşulu** | Her turda önce kontrol edilir. Koşul sağlanırsa hemen döngüden çıkarılır ve bu turdaki döngü gövdesi çalıştırılmaz. |
+
+### ⚙️ Parametre Ayarları
+1. **Döngü Sayısı**: Döngü gövdesinin en fazla kaç tur çalıştırılacağını ayarlayın. Sayı, değişken seçimi veya "Sonsuz" seçeneği ile doldurulabilir. Koşul koşulu sağlanmadığında döngü erken durdurulabilir.
+2. **Döngü Koşulu**: Yok / Devam Koşulu / Durdurma Koşulu. İstediğiniz kadar ekleyebilirsiniz. Karşılaştırma yöntemi ve "Eğer" ile aynıdır.
+3. **Mantık İlişkisi**: Birden fazla koşul varsa, "VE" (hepsi sağlanmalı) veya "VEYA" (en az biri sağlanmalı) mantığıyla bağlayabilirsiniz.
+4. **Döngü Gövdesi**: Her turda çalıştırılacak komut kombinasyonu.
+5. **Not**: Komut dizisi numarasının arkasına yazılır ve sadece tanımlama için kullanılır.
+
+### 💡 Önemli Notlar
+
+> 💡 **Döngü Sayısı Değişkeni**
+> Döngü gövdesi "Döngü Sayısı" sistem değişkenini okuyabilir. İlk turda değeri `1`'dir. Her tur başlamadan önce bu değişken güncellenir, ardından koşul kontrol edilir.
+
+1. **Atla**: Döngü gövdesine "Macro İşlemi" ekleyin, atla eylemini seçin ve doğrudan mevcut makroya uygulanır. "Döngü - Bu Turu Atla" bir sonraki tura geçer, "Döngü - Tamamını Atla" ise en yakın döngü seviyesini sonlandırır. Koşul kontrolü gerektiğinde, bu işlemi "Eğer / Eğer Pro" şubesine yerleştirin.
+2. **Dış Döngü ile Birlikte**: Makro ayarlarındaki "Döngü Sayısı", tüm makronun baştan kaç kez çalıştırılacağını belirtir; bu komut ise makronun içindeki bir alt döngüdür.
+3. **Duraklatma / İptal**: Döngü çalışırken duraklatılabilir veya iptal edilebilir.
+4. **Değer Alma Başarısızlığı**: Döngü, gerekli değişkenin değeri alınamadığında sonlanır. Değişkenin var olup olmadığını kontrol etmek için "Değişken Var" seçeneğini seçebilirsiniz.
+
+### 🧾 Komut formatı
+- Bu komut parametreleri ayarlarda saklanır; makroda sadece seri numarası yazılır.
+- Format: `循环序号`, not varsa `循环序号_备注`
+- Örnek: `循环1`, `循环1_点十次`
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "循环",
+  "config": {
+    "LoopCount": "3",
+    "LoopBody": "间隔_50"
+  }
+}
+```
+
+Sabit sayı config.LoopCount ile; basit döngü gövdesi için config.LoopBody yerel dizisi kullanılabilir (örnek: _50). Karmaşık döngü gövdesi için üst düzey loop_commands komut dizisi kullanılmalı; body_type/body_config icat edilmemelidir.
+
+---

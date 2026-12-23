@@ -222,6 +222,11 @@ body {
   margin: 1rem 0;
 }
 
+/* 图片已独占一行，避免图注前再多出一行。 */
+.theme-doc-markdown img + br {
+  display: none;
+}
+
 /* 左侧目录 */
 .theme-doc-sidebar-container {
   background: rgba(255, 255, 255, 0.8);

@@ -1,0 +1,19 @@
+---
+title: "Bildaufnahme/-Suche fehlgeschlagen (OpenCV)"
+sidebar_position: 8
+---
+Bei der Ausführung von Befehlen zum Bildfang oder beim Suchen von Bildern wird OpenCV nicht verfügbar, das Laden der DLL fehlschlägt, oder es werden keine Bilder in `Images\TempShot` gefunden.
+
+**Ursache:**
+- Das Paket wurde nicht vollständig entpackt oder OpenCV von der Antivirensoftware gelöscht (`Plugins/OpenCV`)
+- Die Testversion (Version mit F) stimmt nicht mit den offiziellen Ressourcen überein
+- Der fehlgeschlagene Bildfang wurde fälschlicherweise als Bedarf zur Änderung der Einstellung „Bildfangmethode" interpretiert (der Bildfang nutzt diese Einstellung nicht)
+
+**Lösung**
+- Einstellungen → Dateiüberprüfung ausführen, um das OpenCV-Plugin zu reparieren
+- Das vollständige Paket von der GitHub-/GitCode-Release-Version erneut herunterladen
+- Beim Bildfang in `Setting\<当前方案>\Images\TempShot` suchen; wenn keine Schreibrechte im Installationsverzeichnis angegeben sind, im temporären Benutzerverzeichnis `RMT_TempShot` suchen
+- Bildfang mit Tool-Shortcut oder RMT-Befehl „Bildfang" erst durchführen, wenn Fehlermeldungen auftreten, dann in den Einstellungen zwischen Microsoft / RMT / SC wechseln
+
+---
+- Für weitere Fragen wenden Sie sich bitte an den Benutzer-Chat oder stellen Sie auf GitHub ein Issue, um weitere Unterstützung zu erhalten.

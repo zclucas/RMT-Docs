@@ -1,0 +1,100 @@
+---
+title: "34 Gest. file"
+sidebar_position: 35
+---
+Categoria: Estensioni
+
+![Testo e scrittura di file nella gestione macro](/img/1.3/MacroCMD/FileIO.png)
+
+### 📌 Funzionalità
+Seleziona categoria e operazione, poi inserisci il percorso. Il percorso supporta `{变量名}`. I fogli di calcolo Excel utilizzano il comando separato «Excel».
+
+| Categoria | Operazioni disponibili |
+| --- | --- |
+| Lettura e scrittura di file | Lettura o scrittura di testo, supporta il trattamento per righe. |
+| Operazioni sui file | Crea file in base all'estensione, copia, sposta, rinomina, sposta nella Cestino. |
+| Operazioni sulle cartelle | Crea, copia, sposta, rinomina, sposta nella Cestino, e ottieni l'elenco. |
+| Informazioni sui file | Ottieni l'esistenza, il nome del file, il nome principale, l'estensione, il percorso, la dimensione, l'orario di creazione, l'orario di modifica e l'orario di accesso. |
+| Compressione file | Comprimi un singolo file o un'intera cartella in ZIP, oppure estrai ZIP in una nuova cartella. |
+
+### Ottieni elenco
+
+In «Operazioni sulle cartelle» seleziona una delle seguenti operazioni, inserisci il percorso e il nome dell'array di risultato. «Intervallo di ricerca» è preimpostato su «Cartella corrente». Selezionando «Cartella corrente e sottocartelle» viene eseguita una ricerca ricorsiva su tutti i livelli, saltando il contenuto interno delle cartelle collegate. Gli elementi dell'array sono percorsi completi; le cartelle vuote restituiscono un array vuoto.
+
+| Azione | Contenuto restituito |
+| --- | --- |
+| Ottieni elenco file | Solo file |
+| Ottieni elenco cartelle | Solo cartelle |
+| Ottieni elenco di tutti i file | File e cartelle, esclusa la cartella di partenza |
+
+Ad esempio, se il contenitore include il file `a.txt` e la cartella `图片`, quest'ultima contiene `b.png`. La selezione di «Ottieni elenco di tutti i file» restituisce di default due voci; dopo aver selezionato «Corrente e sottocartelle», vengono restituite tre voci.
+
+### Percorsi e risultati
+
+- Le operazioni di file, le operazioni di cartella, le informazioni sui file e la compressione dei file utilizzano percorsi assoluti. Durante il copia e il spostamento, il percorso di destinazione deve essere specificato come nome di file o nome di cartella finale. Durante il rinomina, inserire solo il nuovo nome; se il file deve mantenere l'estensione, includerla.
+- Durante la creazione di file, «Estensione file» segue di default il percorso. Selezionando un'estensione specifica, l'estensione del nome file verrà completata o sostituita dopo l'espansione delle variabili. Ad esempio, selezionando xlsx, «Rapporto.txt» in fine percorso diventerà «Rapporto.xlsx».
+- Vengono creati file vuoti per txt, csv, md, log, ini; per json, xml, html viene creata una struttura di base. Per xlsx, xls, docx, doc, pptx, ppt, viene utilizzato l'applicativo Microsoft Office corrispondente sul sistema. Quando si segue il percorso, se l'estensione non è elencata, viene creato un file vuoto.
+- Supporta la creazione, copia, spostamento, rinomina, compressione e decompressione con gestione dei nomi duplicati. Di default, Windows chiede di sovrascrivere o saltare. Selezionando «Finestra», RMT mostra l'operazione, il percorso, la dimensione del file e l'orario di modifica, fornendo tre pulsanti: Sovrascrivi, Salta, Rinomina automaticamente. La dimensione del file è arrotondata a potenze di 1024 e viene mostrata automaticamente come B, KB, MB o GB. Chiudere la finestra equivale a saltare.
+- «Sovrascrivi» sostituisce direttamente il file di destinazione; per le cartelle, fonde le cartelle con lo stesso nome e sostituisce i file con lo stesso nome, mantenendo il resto del contenuto. «Salta» non modifica il file di destinazione. «Rinomina automaticamente» mantiene il file di destinazione originale e prova sequenzialmente nomi come «Report (1).txt», «Report (2).txt», ecc.
+- Durante la compressione, inserisci il percorso del nuovo file ZIP come destinazione; durante la decompressione, inserisci il percorso della nuova cartella. Le operazioni di compressione e decompressione utilizzano Windows PowerShell.
+- Le informazioni sul file vengono restituite in una singola variabile. L'esistenza del file restituisce 1 o 0, la dimensione del file è in byte, il formato dell'orario è `yyyyMMddHHmmss`. Ad esempio, per `a.txt`, il nome principale è `a` e l'estensione è `txt`.
+
+### 🧩 Modalità di lettura e scrittura dei file
+
+| Modalità di lettura e scrittura | Comportamento del file |
+| --- | --- |
+| **Leggi tutto il contenuto** | Legge l'intero file in una variabile. |
+| **Leggi riga per riga** | Legge le righe successive a quella specificata in un array. |
+| **Leggi riga specifica** | Legge il contenuto di una riga specifica in una variabile. |
+| **Scrittura sovrascrittura** | Scrivi dopo aver cancellato il contenuto originale. |
+| **Scrittura di appendice** | Inserito alla fine del file senza cambio automatico di riga. |
+| **Scrittura di appendice - riga** | Cambio di riga prima, poi inserimento del contenuto. |
+| **Scrittura in riga specifica** | Modifica una riga; se il numero di righe è insufficiente, aggiungi righe vuote. |
+| **Incremento automatico del numero di riga** | Cerca una riga vuota partendo dalla riga specifica verso il basso per l'inserimento; se necessario, aggiungi una nuova riga alla fine. |
+
+### ⚙️ Parametri di lettura e scrittura del file
+1. **Percorso**: Puoi inserire direttamente il percorso o costruirlo usando `{变量名}`. La lettura richiede un file esistente; la scrittura può creare un file.
+2. **Codifica**: Codifica testuale del file, predefinita UTF-8; deve corrispondere alla codifica effettiva del file.
+3. **Modalità di lettura/scrittura**: La lettura riga per riga e l'incremento automatico del numero di riga partono dalla «numero di riga di partenza»; la riga specifica riguarda solo la riga corrispondente al «numero di riga specificato». I numeri di riga partono da 1.
+4. **Contenuto di scrittura**: Puoi inserire `{变量名}` o `{ε数组名}`; verranno sostituiti all'esecuzione.
+5. **Variabile di risultato / Array di risultato**: La lettura riga per riga salva di default nell'array `ResArr`; la lettura di tutto il contenuto o di righe specifiche salva di default nella variabile `Content`.
+6. **Note**: per facilitare l'identificazione del comando.
+
+### 💡 Note importanti
+- La scrittura di sovrascrittura cancella il contenuto originale; viene controllato il percorso di destinazione prima dell'esecuzione.
+- Durante la scrittura riga per riga, se il numero di riga di destinazione supera la fine del file, vengono aggiunte righe vuote. L'incremento automatico del numero di riga cerca la prima riga vuota partendo dalla riga specificata.
+- I parametri per i file di testo differiscono da quelli di Excel; le operazioni su Excel nelle vecchie configurazioni devono essere modificate tramite l'ingresso «Excel».
+
+### 🧾 Formato comando
+- Utilizza i tasti della configurazione originale, inserendo nella macro `文件读写序号` o `文件读写序号_备注`.
+- Esempio: `文件读写1`, `文件读写1_读配置`
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "文件读写",
+  "config": {
+    "FilePath": "C:\\Example\\input.txt",
+    "OperType": "读取文件",
+    "OperMode": "读取全部内容",
+    "SaveName": "Text"
+  }
+}
+```
+
+`OperType` può selezionare: leggere file, scrivere file, operazioni file, operazioni cartella, informazioni file, compressione file. `OperMode` seleziona un'operazione dalla categoria corrispondente. Ad esempio, per raccogliere ricorsivamente i percorsi completi di file e cartelle in una directory, utilizza la seguente configurazione.
+
+```json
+{
+  "kind": "文件管理",
+  "config": {
+    "OperType": "文件夹操作",
+    "OperMode": "获取所有文件列表",
+    "FilePath": "C:\\Example",
+    "IncludeSubdirs": 1,
+    "SaveName": "ResArr"
+  }
+}
+```
+
+---

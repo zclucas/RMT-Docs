@@ -1,0 +1,17 @@
+---
+title: "6. Campi non supportati"
+sidebar_position: 7
+---
+I seguenti comandi o dati non sono attualmente nella lista bianca dei campi. Non appariranno automaticamente nel selettore solo perché l'oggetto dati possiede le relative proprietà.
+
+| Comando / Campo | Motivo della non disponibilità |
+|---|---|
+| Tempo | `SubMode` corrisponde a diversi modi; campi con lo stesso nome hanno significati diversi |
+| Commenti | Non vengono eseguiti; la binding cambia solo il testo visualizzato |
+| Se / Se Pro: campo condizione | Il tipo di confronto e il valore delle variabili supportano la sintassi dei pattern e gli indici di array; il contenitore di rami può comunque essere espanso |
+| Calcolo / Elaborazione testo / Array / Gestione file | I campi sono correlati al tipo di operazione e alla struttura dell'array; non esiste ancora una specifica per campo singolo |
+| Cattura immagine / Nodo grafico / Nodo di inizio grafico | Utilizza oggetti di percorso o array di nodi; un singolo campo non è sufficiente per esprimere una configurazione completa |
+| Gestione finestre | I parametri sono accoppiati ai tipi di azione come spostamento, ridimensionamento e chiusura |
+| Mouse in background / Tasti (finestra target) / Timing / Rilevamento tasti / Rilevamento gamepad | Le strutture dati e il semantico di scrittura non sono ancora inclusi nella whitelist |
+| Campo target per le operazioni macro | Binding per tipo macro e ID target; deve essere selezionato nell'editor delle operazioni macro |
+| Dati di campionamento per il rilevamento multi-punto all'interno della ricerca | Appartiene ai dati di array; l'editing di un singolo campo potrebbe distruggere la struttura di campionamento |

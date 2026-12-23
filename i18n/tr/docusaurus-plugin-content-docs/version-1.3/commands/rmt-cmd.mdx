@@ -1,0 +1,54 @@
+---
+title: "29 RMT Komut"
+sidebar_position: 30
+---
+Kategori: Düzenleme
+
+![RMT komut yapılandırma arayüzü](/img/1.3/MacroCMD/rabit.png)
+
+### 📌 Özellikler
+1. **Yazılım yeteneklerini çağırma**: Yazılımın kendi fonksiyonlarını çağırır; örneğin ekran görüntüsü alma, makro izleyici, menü tekerleği veya uyku modu.
+2. **Sistem Girişini Ayarla**: Fare, klavyeyi etkinleştirme veya devre dışı bırakma, fare hızlandırma ayarlarını açma/kapama. Bu tür işlemlerin çoğu yönetici izni gerektirir.
+
+### 🧩 Type Descriptions
+
+| Komut Kategorisi | İşlem Yöntemi |
+| --- | --- |
+| **Görsel Materyaller** | Ekran görüntüsü alma (`Images\ScreenShot` klasörüne kaydetme), ekran görüntüsünden metin çıkarma (tanıma sonuçları panoya kopyalama). |
+| **Giriş Kontrolü** | Fare, klavye veya her ikisini de etkinleştirme/devre dışı bırakma; fare hızlandırma etkinleştirme/devre dışı bırakma. Yönetici izni gerektirir, aksi takdirde işlemler çalışmaz. |
+| **Makro Kontrolü** | Tezgahın gösterimi veya kapatılması, yüzen pencere arayüzünün açılması, arayüz penceresinin kapatılması, modül devre dışı bırakılması veya etkinleştirilmesi, diğer makroların durdurulması, tüm makroların yeniden başlatılması veya tüm makroların sonlandırılması. |
+| **Geliştirme** | Değişken izleme açma/kapama, makro izleyicisi açma/kapama. |
+| **Yazılımın Kendisi** | Uyku moduna geçme, yeniden yükleme, yazılımı kapatma. |
+
+### ⚙️ Parametre Ayarları
+1. **Komut Kategorisi**: Önce kategoriyi filtrele, ardından «İşlem Yöntemi»nden işlemi seç. «Tümü» seçeneği tüm işlemleri görüntülemek için kullanılır.
+2. **Tezgah Sırası**: Sadece «Tezgah Göster» işlemi için gerekli, gösterilecek tezgahı seçin.
+3. **Modül**: «Modülü Devre Dışı Bırak» veya «Modülü Etkinleştir» işlemlerinde hedef modülü belirtin.
+
+### 💡 Önemli Notlar
+
+> ⚠️ **Klavye-Fareyi Devre Dışı Bırakma**
+> Geri dönüş yöntemi mutlaka önceden hazırlanmalıdır (sonradan bir etkinleştirme komutu çalıştırma veya sıcak tuşu hazırlama), aksi takdirde cihazdaki klavye ve fare engellenir.
+
+1. **Uyku Modu**: Tüm makroları anında sonlandır ve yazılım işlevlerini devre dışı bırak; ana arayüzdeki uyku modu ile aynı işlevi görür.
+2. **Tüm Makroları Durdur**: Durdurulduktan sonra geri getirilemez; yeniden tetiklenmelidir.
+3. **Yeniden Yükle**: Kaydedilmiş yapılandırmayı yeniden yükler. Henüz "Uygula ve Kaydet" tıklanmamış değişiklikler kaybedilir.
+
+### 🧾 Komut formatı
+- Yeni oluşturulduğunda `RMT指令序号_动作备注` olarak kaydedilir, örneğin `RMT指令1_开启宏监视器`.
+- `RMT指令_类别_指令` formatıyla uyumludur. Eski "Menüyü Göster" komutu `RMT指令_宏控制_显示菜单_序号` olarak yazılabilir; No bırakılırsa ilk komut açılır.
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "RMT指令",
+  "config": {
+    "Category": "全部",
+    "CmdStr": "恢复所有宏"
+  }
+}
+```
+
+CmdStr mevcut bir RMT aksiyonu olmalıdır; mevcut makrolu aksiyonu durdurmak için değil, hedef makrolu durdurmak için makrolu işlem kullanılmalıdır.
+
+---

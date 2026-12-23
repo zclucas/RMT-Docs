@@ -1,0 +1,59 @@
+---
+title: "10 aus"
+sidebar_position: 11
+---
+Kategorie: Eingabe/Ausgabe
+
+![Ausgabenkonfigurationsinterface](/img/1.3/MacroCMD/Output.png)
+
+### 📌 Funktionen
+1. **Ausgabeninformationen**: Text an das Zielprogramm senden, als Tooltip anzeigen, im Makro-Monitor anzeigen oder in die Zwischenablage kopieren.
+2. **Variablen ersetzen**: Variablen und Arrays im Inhalt werden bei der Ausführung zuerst durch den aktuellen Wert ersetzt und dann ausgegeben.
+
+### 🧩 Typen-Erklärung
+
+| Ausgabenart | Ziel |
+| --- | --- |
+| **Inhalt senden** | Mit AHK `SendText` Zeichen für Zeichen an den aktuellen Fokus senden, ähnlich wie beim Tippen auf der Tastatur. |
+| **Inhalt einfügen** | Inhalt zuerst in die Zwischenablage kopieren und dann mit Strg+V einfügen. Bei ineffektiver Sendung im Spiel kann diese Option verwendet werden. |
+| **Tooltip anzeigen** | Text an einer bestimmten Position anzeigen; Größe passt sich dem Inhalt an, kann verschoben werden. Nach Beendigung des Makros wird es geschlossen. |
+| **Makro-Monitor** | Inhalt wird oben im Monitor für 5 Sekunden fest angezeigt; neue Ausgaben ersetzen den Inhalt und das Timer wird neu gestartet. |
+| **In die Zwischenablage kopieren** | Nur in die Zwischenablage geschrieben; keine Drücke von Ctrl+V, keine Pop-up-Fenster. |
+
+### ⚙️ Konfigurationsparameter
+1. **Ausgabetyp**: Wählen Sie den Ausgabe-Modus aus der obigen Tabelle.
+2. **Ausgabeninhalt**: Der zu sendende Text. `{变量名}` wird durch den aktuellen Wert dieser Variable ersetzt, `{ε数组名}` wird zu den Array-Inhalten erweitert.
+3. **Hinweis**: Wird hinter der Seriennummer des Befehls geschrieben und dient ausschließlich zur Kennzeichnung.
+4. **Anzeigeposition**: «Schwebender Modus» erlaubt Fensteranker, Bildschirmanker oder benutzerdefinierte Positionen. Fensteranker folgen dem Ziel-Fenster.
+
+### 💡 Wichtige Hinweise
+
+> 💡 **Senden und Einfügen**
+> Beide Modi wirken auf den aktuellen Fokus. Beim Einfügen wird die Zwischenablage überschrieben; das Einfügen wird übersprungen, wenn der Inhalt leer ist oder das Schreiben fehlschlägt.
+
+- **Vordergrund-Anzeige**: Öffnet den Monitor direkt, deckt den Inhalt oben für 5 Sekunden ab, nimmt keinen Platz im Fluss-Layout ein und scrollt nicht mit dem Fluss; neue Nachrichten ersetzen alte und starten das Timer neu.
+- **Status-Flügel-Fenster**: Der Punkt in der Titelleiste wird ausgeblendet; beim Klicken wird das Fenster ausgeblendet, der Ort kann verschoben werden. Beide Monitore verwenden das ursprüngliche Kaninchen-Icon mit einem runden Nummernschild unten rechts: Variablen sind `{x}`, der Monitor wechselt zwischen Bereit, Lauf, Pause und Schlaf.
+- **Protokolle aufzeichnen**: Einstellungen → Protokolle: Der „Makro-Monitor" protokolliert den normalen Ablauf; „Makro-Monitor oben" protokolliert separat die obenstehenden Nachrichten, standardmäßig aktiviert. Jede Nachricht wird nur einmal protokolliert. Die Dateinamen lauten `YYYY-MM-DD.log`; täglich werden nur der aktuelle Tag, wöchentlich nur die aktuelle Woche gespeichert, nie alle Daten. System- und Geschäftsprotokolle werden separat nach Datum in `Log/System` bzw. `Log/Business` gespeichert.
+- **Protokolle anzeigen**: Im Protokollzentrum zuerst das Datum auswählen, dann alle, Debug, Info, Warnung, Fehler, Makro-Monitor oder Makro-Monitor oben auswählen, automatische Aktualisierung; Optionen zum Löschen und Exportieren verfügbar, alte Dateien können über „Alte Protokolle" eingesehen werden.
+- **Tastenanzeige**: Der Monitor probiert alle 50 Millisekunden die aktuell im System gedrückten Tasten ab, maximal 8 Tasten; schnelles Drücken kann zu Auslassungen führen; Hintergrundnachrichten und Tastendrucke im Browser ändern den Systemzustand nicht zwingend.
+- **Variablen-Monitor**: Standardmäßig obenstehend, Inhalt durchdringend; unter Einstellungen → Oberfläche → Variablen-Monitor kann nach Aktivieren von „Interaktion" auf Doppelklick hin Variablen bearbeitet werden, die Titelleiste ist immer bedienbar.
+
+### 🧾 Befehlsformat
+- Die Parameter dieses Befehls werden in der Konfiguration gespeichert; im Makro schreiben Sie nur die Seriennummer.
+- Format: `输出序号`, bei Anmerkungen `输出序号_备注`
+- Beispiel: `输出1`, `输出1_打招呼`
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "输出",
+  "config": {
+    "OutputType": "宏监视器",
+    "Text": "完成"
+  }
+}
+```
+
+OutputType: Auswahl für Senden, Einfügen, Fließfenster anzeigen, Makro-Monitor oder in die Zwischenablage kopieren. Für Software-Dialogfenster bitte die Anweisungsanweisung verwenden.
+
+---

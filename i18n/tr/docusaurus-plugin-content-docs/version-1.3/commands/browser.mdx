@@ -1,0 +1,81 @@
+---
+title: "33 Tarayıcı"
+sidebar_position: 34
+---
+Kategori: Genişletme
+
+Tarayıcı komutları, web sayfası, element bilgisi, element etkileşimi, element değeri değiştirme, klavye-fare simülasyonu, bekleme koşulu ve sayfa aracı olmak üzere yedi gruba ayrılır. Aşağıdaki işlemler mevcut editörle eşleşir; eski sayfa bölümleri, giriş, temizleme, işaretleme, ekran görüntüsü gibi formatlar sadece mevcut makrolarla uyumluluk için kullanılır.
+
+### ⚙️ Web sitesi ve CDP açma
+
+"Web sitesi → Web sitesi açma" seçimi, algılanan tarayıcıyı, varsayılan tarayıcıyı veya özel bir yolu seçerek web sitesini girme imkanı sunar. Açılma modu varsayılan, yeni sekme veya gizli sekme olarak ayarlanabilir. **CDP varsayılan olarak işaretlenmemelidir**: işaretlenmediğinde normal tarayıcı gibi açılır; işaretlendiğinde RMT'nin bağımsız CDP oturumu açılır veya yeniden kullanılır ve element, fare/tuş ve sayfa araçları gibi komutlar için kullanılır. CDP, tarayıcı debug protokolüdür; bağımsız oturumun kimlik bilgileri, günlük tarayıcıdan farklı olabilir.
+
+CDP gerektiren adımlar, yalnızca bu komutla CDP ile açılan tarayıcılarda geçerlidir; normal pencereler otomatik olarak yetkilendirilmez veya yönetilmez. Editörün CDP uyarısını tıklayarak açıklama görüntülenebilir. Web sitesi ve metin parametreleri `{变量}` kullanılabilir; özel yol tarayıcı programına işaret etmelidir.
+
+### 🧩 Web sitesi
+
+- **Web sitesi açma**: Tarayıcı, web sitesi, açılma modu ve CDP ayarlarını girin; özel tarayıcı kullanıldığında program yolu gereklidir.
+- **Sekme bilgisi**: Kaynak seçin, sekme ID'si, web sitesi, başlık veya yükleme durumunu kaydedin; boş bırakılırsa çıktı atlanır. Normal Chrome ve Edge için web sitesi/başlık doğrudan okunabilir; sekme ID'si, yükleme durumu ve element eşleşmesi CDP gerektirir.
+- **Mevcut sekme**: Yeniden yükleme, geri, ileri, kapat veya önbelleği temizle seçeneklerinden birini seçin; önbelleği temizlemek CDP gerektirir.
+- **Sekme Değiştirme**: Hedefi, sekme ID'si, URL, başlık, URL düzeni veya başlık düzeni ile eşleştirme veya element eşleştirme ile seçin.
+- **Sekme Kapatma**: Yukarıda belirtilen eşleştirme yöntemlerinin yanı sıra mevcut sekme de seçilebilir; kapatma yöntemi eşleştirme veya eşleştirme olmayan sekme ile yapılır. Mevcut sekme kapatmak için normal tarayıcı işlemlerini kullanın; diğer konumlandırma yöntemleri oturum kullanılabilir olmalıdır.
+
+Eski "Sayfa Numarası" veya ayrı olarak "Mevcut Sayfa ID'sini Al" kullanımı artık gereklilik değildir; ID'yi yeniden kullanmak için "Sekme Bilgisi"ni değişkene kaydedin ve ardından eşleştirme değerlerinde atıfta bulunun.
+
+### 📋 Element Bilgileri
+
+- **Element Bilgileri**: CSS/XPath ile konumlandırma yapın; `Res`'in var olup olmadığını, element değerini `ElValue` ve element referansını `TargetEl` olarak kaydedin; sekme ID'si, element durumu ve HTML seçici opsiyonel çıktıdır. Element durumu JSON formatındadır ve `exists`, `visible`, `enabled` içerir; değerler element türüne göre metin, işaretli durum, seçenek sırası veya oran olarak okunur.
+- **Element Konumu/Genişlik-Yükseklik**: Elementin merkez noktasının ekran X/Y, pencere X/Y, genişlik ve yükseklik değerlerini kaydeder. Varsayılan değişkenler `ElX`, `ElY`, `PageX`, `PageY`, `ElWidth`, `ElHeight`'dir. Pencere koordinatları tarayıcı müşteri alanının sol üst köşesini başlangıç noktası olarak alır, birim fiziksel pikseldir ve tarayılabilir bir tarayıcı penceresi gereklidir. Boş bırakılırsa kayıt yapılmaz.
+
+Aşağıdaki kutudan element referans değişkenini seçerken, seçici tipi otomatik olarak kaynağı CSS/XPath olarak alınır ve kilitleyilir; doğrudan seçici kullanılırsa kilitleme kaldırılır. Seçim yaparken parlayan elementi tıklayarak onaylarsınız, Esc ile iptal edersiniz.
+
+### 🖱️ Element Etkileşimi ve Element Değerini Düzenleme
+
+**Element Etkileşimi** işlem türü sol tıkla tıklama, çift tıklama, uzun süreli tıklama, sağ tıkla tıklama, çift tıklama, uzun süreli tıklama ve üzerine gelme, odaklanma, hedefe kaydırma olarak tanımlanır. Sadece uzun süreli tıklama süresi gösterilir, varsayılan `500` milisaniyedir ve `{变量}` desteklenir. Bu grup, eşleşen tek bir elementle sayfa etiketini konumlandırır, hedef sayfa etiketini, sonuç değişkenini ve zaman aşımı modülünü göstermez.
+
+**Element değerlerini değiştirme**: Element otomatik olarak girilen değeri belirler: metin çok satır destekler ve metin yapımını destekler; boş bırakılırsa temizler; durum `0/1` kullanır; açılır menüde `1`'den başlayan seçenek numaraları kullanılır; aralık kontrolleri `0～1` oranı kullanır; sayısal giriş kutusu gerçek değeri içerir. Genişletme durumu varsayılan olarak `1`'dir. Eleman seçildikten sonra eleman açıklaması gösterilir; sadece tip belirlenemiyorsa değer tipi seçimi gösterilir; çalıştırma sırasında yeniden doğrulanır; eski giriş içeriği, seçenek ayarları, sonuç veya zaman aşımı parametreleri ayrı ayrı listelenmez.
+
+### ⌨️ Klavye ve Fare Simülasyonu
+
+- **Fare sürükleme**: Başlangıç noktası element eşleşmesi ile sabittir; bitiş noktası nispeten hareket, mutlak hareket-ekran, mutlak hareket-pencere veya element eşleşmesi ile seçilebilir. Nispeten kaydırma başlangıç elemanının merkezini referans alır; ekran koordinatları ekranın başlangıcını referans alır; pencere koordinatları tarayıcı müşteri alanının başlangıcını referans alır. Tuş türü sol/orta/sağ tuş seçimi ile belirlenir.
+- **Fare tekerleği**: Önce mevcut sekme, ID, URL, başlık, düzenli ifade veya element eşleşmesi ile konumlandırılır. Element eşleşmesi kullanılmadığında tarayıcı müşteri alanı X/Y koordinatları ile kaydırma konumu belirtilir; ardından yatay ve dikey kaydırma kaydırma miktarı girilir.
+- **Tuşa basma/Tuşa basılı tutma/Tuşa bırakma**: Hedef eşleştiğinde seçilen tuş veya tuş kombinasyonu çalıştırılır; tuş seçici doğrudan tuş seçilmesine izin verir. "Tıkla" tuş basma süresini gösterir; varsayılan `100` milisaniyedir; önce sırayla basılır, ardından ters sırayla bırakılır; "Bas" ve "Bırak" ayrı ayrı yapılandırılabilir.
+
+Koordinat, kaydırma ve süre değişkenleri destekler. Element eşleşmesi sırasında gizlenmiş konum koordinatları doldurulmaya gerek yoktur; element eşleşmesi olmayan tuş konumlandırması pencere koordinatlarını kullanır. F1 / Başlık çubuğu seçme butonu, mevcut formda koordinatları toplayabilir; desteklenmeyen normal pencereler CDP gereksinimini bildirir. Sürükleme önizlemesinin başlangıç noktası sabittir, koordinat son noktası sürükleyerek ayarlanabilir, element son noktası sadece önizleme amaçlıdır.
+
+### ⏳ Bekleme Koşulları
+
+CSS/XPath ile elementin bulunduğu sekme eşleşir; belirsiz, yok, görünür, görünmez, kullanılabilir, kullanılamaz, değer değişimi, değer koşulu sağlanıyor, değer koşulu sağlanmıyor seçeneklerinden birini seçebilirsiniz. Birden fazla sekme eşleşirse hata oluşur; değer değişimi bu komutun çalıştırıldığı anda referans alınır. Çoklu satır değer koşulları eklenebilir veya silinebilir, "ve / veya" kombinasyonu ile kullanılır, mevcut değer `{运行时元素值}` olarak kullanılır.
+
+Bekleme, genel zaman aşımı modülünü kullanır; varsayılan `5000` milisaniye, 1 kez yeniden deneme, durum değişkeni `OverState`; nihai zaman aşımı `1` yazılır, başarı `0` yazılır. Sadece formda gerçek olarak zaman aşımı modülünün işlemleri gösterildiğinde bu yapılandırma kullanılır; normal element okuma ve etkileşim zaman aşımı parametreleri nedeniyle otomatik olarak yeniden denemeye tabi değildir.
+
+### 🛠️ Sayfa Araçları
+
+JS, Cookie ve Storage açık eşleşme yöntemleri ile sekme konumlandırılır; mevcut sekme, ID, URL, başlık, düzenli ifade ve element eşleşmesini destekler.
+
+- **JS**: JS scripti girilir, varsayılan sonuç değişkeni `JSResult`; dönüşüm yoksa boş string kaydedilir.
+- **Cookie** : Davranış olarak Oku, Tümünü Oku, Ayarla, Tümünü Ayarla, Temizle seçeneklerinden birini seçin. Tek bir kullanım için alan ve değer kullanılır; alan ve yol ayarlanabilir. Tümünü Oku, mevcut web sitesinde kullanılabilir Cookie'lerin JSON dizisini döndürür. Temizle, mevcut tarayıcı oturumundaki Cookie'leri temizler.
+- **Storage** : Aynı beş davranışı sağlar; önce Local veya Session seçin. Tümünü Oku, anahtar-değer JSON nesnesi döndürür. Local, web sitesi için uzun süreli saklar ve aynı kaynaklı sekme arasında paylaşır; Session, web sitesi ve sekme için saklar ve sekme kapatıldığında genellikle temizlenir.
+
+Sadece Oku ve Tümünü Oku sonuç değişkeni gösterir; varsayılan olarak sırasıyla `CookieResult` ve `StorageResult`'dir. Ayarla / Tümünü Ayarla / Temizle sonuç göstermez. Toplu ayarlama, sağlanmamış diğer öğeleri korur; doğrudan JSON veya okunan sonuç değişkenini referans almayı destekler.
+
+Cookie örneği: `[{"name":"theme","value":"dark","path":"/"}]` ; Storage örneği: `{"theme":"dark","language":"zh"}` , değer metin olmalıdır. `{CookieResult}` veya `{StorageResult}` girerek Tümünü Oku sonuçlarını yeniden kullanabilirsiniz.
+
+### 🧾 Komut formatı
+
+`浏览器序号[_备注]`, örneğin `浏览器1_打开工作网页`. Önerilen akış: URL'yi açın ve CDP'yi işaretleyin → Elementin kullanılabilir olmasını bekleyin → Element değerini değiştirin veya elementle etkileşime geçin → Element bilgilerini okuyun.
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "浏览器",
+  "config": {
+    "ActionType": "打开网址",
+    "Url": "https://example.com"
+  }
+}
+```
+
+Gerçek tarayıcı köprüsüne bağımlıdır; Selector, mevcut sayfadan alınmış gerçek konumlardan olmalıdır.
+
+---

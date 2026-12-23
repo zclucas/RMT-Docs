@@ -1,0 +1,32 @@
+---
+title: "3. Champ des commandes séquentielles"
+sidebar_position: 4
+---
+Les champs des instructions séquentielles sont stockés dans les objets de données d'instruction correspondants. La limite de longueur pour les champs de texte est de 500 caractères ; « Séparateur autorisé » indique que ce champ peut contenir des séparateurs de macro ainsi que le caractère `_`.
+
+| Type d'instruction | Champ (chemin de stockage) | Type / Plage | Contrôles candidats | Conditions et notes |
+|---|---|---|---|---|
+| Variable | Contenu d'affectation (`VariableArr.1`) | Texte | Champ de saisie | Seule la première case de variable est ouverte |
+| Variable | Valeur minimale aléatoire (`MinVariableArr.1`) | Entier `0–999999999` | Champ de saisie |  |
+| Variable | Valeur maximale aléatoire (`MaxVariableArr.1`) | Entier `0–999999999` | Champ de saisie |  |
+| Boucle | Nombre d'itérations (`LoopCount`) | Entier `-1–999999` | Champ de saisie | `-1` indique une boucle infinie |
+| Exécution | Cible (`Target`) | Texte | Champ de saisie |  |
+| Attendre | Nombre de millisecondes de délai (`TimeoutMs`) | Entier `0–4294967295` | Champ de saisie | `0` signifie aucune limite de temps |
+| Attendre | Paramètre principal (`Param1`) | Texte | Champ de saisie | Le sens dépend du mode d'attente |
+| Recherche / Recherche Pro / Recherche Combo / Recherche Combinée / Recherche Multi | Similitude (`Similar`) | Entier `50–100` | Champ de saisie | Type de recherche uniquement par image |
+| Recherche / Recherche Pro / Recherche Combo / Recherche Combinée / Recherche Multi | Texte à rechercher (`SearchText`) | Texte | Champ de saisie | Type de recherche uniquement par texte ; séparateurs autorisés |
+| Recherche / Recherche Pro / Recherche Combo / Recherche Combinée / Recherche Multi | Nombre de recherches (`SearchCount`) | Entier `-1–9999` | Champ de saisie | `-1` signifie infini |
+| Recherche / Recherche Pro / Recherche Combo / Recherche Combinée / Recherche Multi | Intervalle de recherche (`SearchInterval`) | Entier `0–60000` | Champ de saisie |  |
+| Sortie | Contenu de la sortie (`Text`) | Texte | Champ de saisie | Séparateurs autorisés |
+| Déplacement de la souris / Déplacement | Cible X (`PosX`) | Entier `0–65535` | Champ de saisie |  |
+| Déplacement de la souris / Déplacement | Cible Y (`PosY`) | Entier `0–65535` | Champ de saisie |  |
+| Déplacement de la souris / Déplacement | Vitesse de déplacement (`Speed`) | Entier `0–100` | Champ de saisie |  |
+| Déplacement incrémental | Déplacement horizontal (`DeltaX`) | Texte | Champ de saisie | Supporte `{变量}` ; séparateurs autorisés |
+| Déplacement incrémental | Déplacement vertical (`DeltaY`) | Texte | Champ de saisie | Supporte `{变量}` ; séparateurs autorisés |
+| Déplacement incrémental | Nombre de décalages (`Count`) | Texte | Champ de saisie | Supporte `{变量}` ; séparateurs autorisés |
+| Déplacement incrémental | Intervalle par exécution (`Interval`) | Texte | Champ de saisie | Supporte `{变量}` ; séparateurs autorisés |
+| Compte à rebours | Durée en secondes (`Seconds`) | Entier `1–86400` | Champ de saisie |  |
+| Commande RMT | Commande (`CmdStr`) | Énumération, 27 éléments au total | Liste déroulante | Valeurs par défaut identiques à l'éditeur de commandes RMT |
+| Commande RMT | Numéro de menu (`MenuIndex`) | Entier `1–99` | Champ de saisie | N'a de sens d'exécution que lors de l'affichage du menu |
+
+Le champ de recherche filtre selon le `SearchType` de l'objet de données : la similarité ne s'applique qu'à la recherche d'images, la recherche de texte ne s'applique qu'aux textes ; le nombre de recherches et l'intervalle de recherche restent toujours optionnels. Les anciens objets de données ne possédant pas de `SearchType`, le sélecteur conserve ces candidats pour éviter une occultation accidentelle des champs.

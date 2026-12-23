@@ -1,0 +1,43 @@
+---
+title: "25 Operazioni di finestra"
+sidebar_position: 26
+---
+Categoria: processo/fine finestra
+
+![Interfaccia di configurazione per l'operazione della finestra](/img/1.3/MacroCMD/WindowAdjust.png)
+
+Utilizza lo stesso vincolo finestra utilizzato da «Informazioni finestra», selezionando l'operazione su tutte, la prima o l'ultima finestra corrispondente. Quando si usa il titolo, il nome della classe o il nome del processo per corrispondere, vengono considerate solo le finestre visibili.
+
+
+| Tipo di operazione | Azioni eseguibili |
+| --- | --- |
+| **Operazione finestra** | Attiva o chiude la finestra. |
+| **Sposta finestra** | Imposta coordinate schermo assolute, sposta in modo relativo in base a un offset, o centra la finestra nella zona di lavoro dello schermo su cui si trova. Lo spostamento relativo supporta i numeri negativi, ad esempio `X=-20` sposta la finestra di 20 pixel verso sinistra. |
+| **Modifica dimensioni** | Modifica solo larghezza e altezza, o modifica contemporaneamente posizione e dimensioni. Larghezza e altezza includono la barra del titolo e i bordi. |
+| **Stato visualizzazione** | Massimizza, minimizza o ripristina. |
+| **Blocco in primo piano e passaggio del mouse** | Può essere attivato, disattivato o il suo stato può essere alterato. |
+| **Modifica titolo e visibilità** | Supporta le variabili; l'intervallo di visibilità è da 0 a 100. |
+
+> ⚠️ **Termina processo**
+> Se selezionato, termina il processo a cui appartiene la finestra corrispondente; anche le altre finestre di quel processo verranno chiuse.
+
+### 🧾 Formato comando
+
+- Scrivi `窗口操作序号` nel macro, ad esempio `窗口操作1_居中`. Gli `调整窗口序号` e `窗口管理序号` nei macro precedenti vengono convertiti automaticamente durante l'aggiornamento della configurazione.
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "窗口操作",
+  "config": {
+    "SearchValue": "记事本⎖⎖",
+    "ActionType": "移动窗口",
+    "PosX": 50,
+    "PosY": 80
+  }
+}
+```
+
+Il vincolo finestra è lo stesso delle informazioni finestra; seleziona un'operazione già esistente per ActionType.
+
+---

@@ -1,0 +1,59 @@
+---
+title: "10 Fuori."
+sidebar_position: 11
+---
+Categoria: Input/Output
+
+![Interfaccia di configurazione dell'output](/img/1.3/MacroCMD/Output.png)
+
+### 📌 Funzionalità
+1. **Informazioni di output**: Invia testo al programma target, mostra come popup, nel monitor macro o negli appunti.
+2. **Sostituzione delle variabili**: Le variabili e gli array contenuti vengono sostituiti con i loro valori attuali prima dell'output.
+
+### 🧩 Descrizione dei tipi
+
+| Metodi di output | Destinazione |
+| --- | --- |
+| **Contenuto da inviare** | Invia carattere per carattere al punto di focus corrente usando `SendText` di AHK, come se si digitasse sulla tastiera. |
+| **Contenuto da incollare** | Scrive prima il contenuto negli appunti, poi incolla con Ctrl+V. Utilizza questa opzione se l'invio nel gioco non funziona. |
+| **Visualizzazione come popup** | Mostra il testo in una posizione specificata, con dimensioni che si adattano al contenuto e trascinabile. Chiude al termine dell'esecuzione del macro. |
+| **Monitor macro** | Il contenuto viene visualizzato in modo fisso nella parte superiore del monitor per 5 secondi; un nuovo output lo sostituisce e riavvia il timer. |
+| **Copia negli appunti** | Scrive solo negli appunti, non preme Ctrl+V e non mostra finestre di dialogo. |
+
+### ⚙️ Parametri di configurazione
+1. **Tipo di output**: seleziona il metodo di output dalla tabella sopra.
+2. **Contenuto dell'output**: il testo da inviare. `{变量名}` viene sostituito con il valore corrente di quella variabile, `{ε数组名}` viene espanso con il contenuto dell'array.
+3. **Note**: Scritte dopo il numero di sequenza della stringa di istruzioni, servono solo per l'identificazione.
+4. **Posizione di visualizzazione**: «Visualizzazione fluttuante» consente di scegliere un ancoraggio finestra, schermo o posizione personalizzata. L'ancoraggio finestra segue la finestra di destinazione.
+
+### 💡 Note importanti
+
+> 💡 **Invio e incollamento**
+> Entrambi i metodi agiscono sul focus corrente. L'incollamento sovrascrive gli appunti; se il contenuto è vuoto o l'invio fallisce, l'incollamento viene saltato.
+
+- **Output a tutto schermo**: apre direttamente il monitor macro, sovrapponendo il contenuto nella parte superiore per 5 secondi senza occupare la disposizione a scorrimento e senza seguire lo scorrimento; i nuovi messaggi sostituiscono quelli vecchi e riavviano il timer.
+- **Finestra di stato**: il punto nella barra del titolo viene nascosto; cliccando la finestra fluttuante si espande e può essere trascinata per salvare la posizione. Entrambi i monitor utilizzano l'icona originale del coniglio con un cerchio rotondo in basso a destra come indicatore: per le variabili `{x}`, il monitor macro cambia stato in base a pronto, in esecuzione, in pausa o in sospensione.
+- **Registra i log**: Impostazioni → nella sezione Log, il "Monitor Macro" registra il flusso normale; "Monitor Macro in primo piano" registra in modo indipendente i messaggi in primo piano, opzione predefinita selezionata. Ogni messaggio viene registrato una sola volta. Il nome del file è `YYYY-MM-DD.log`; vengono conservati solo i log del giorno corrente e quelli della settimana corrente, mai l'intero storico. I log di sistema e di business vengono salvati separatamente per data in `Log/System` e `Log/Business`.
+- **Visualizza i log**: Nel centro log seleziona prima la data, poi tutto, debug, informazioni, avvisi, errori, Monitor Macro o Monitor Macro in primo piano, aggiornamento automatico; disponibili le opzioni per cancellare e esportare, i file precedenti sono consultabili tramite "Log versione precedente".
+- **Visualizza le chiavi**: Il monitor campionato ogni 50 millisecondi le chiavi attualmente premute dal sistema, fino a 8; premute rapide potrebbero non essere visualizzate; i messaggi in background e le chiavi all'interno del browser potrebbero non modificare lo stato del sistema.
+- **Monitor variabili**: Predefinito in primo piano, contenuto con visualizzazione trasparente; in Impostazioni → Interfaccia → Monitor variabili, dopo aver selezionato "Interazione", è possibile doppio clic per modificare le variabili; la barra del titolo è sempre operativa.
+
+### 🧾 Formato comando
+- I parametri di questo comando vengono salvati nella configurazione; nella macro scrivere solo il numero di serie.
+- Formato: `输出序号`, con nota `输出序号_备注`.
+- Esempio: `输出1`, `输出1_打招呼`.
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "输出",
+  "config": {
+    "OutputType": "宏监视器",
+    "Text": "完成"
+  }
+}
+```
+
+OutputType seleziona contenuto da inviare, contenuto da incollare, visualizzazione fluttuante, Monitor Macro o copia negli appunti. Per le finestte popup del software utilizza il comando di avviso.
+
+---

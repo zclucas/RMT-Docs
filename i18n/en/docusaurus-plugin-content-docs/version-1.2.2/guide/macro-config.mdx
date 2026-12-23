@@ -1,0 +1,21 @@
+---
+title: "🎯 Macro Configuration"
+sidebar_position: 5
+---
+Used to define the trigger method and execution behavior for individual macros:
+
+| Parameters | Description |
+|------|------|
+| 📝 **Macro Name** | Describes the macro's purpose for easier management and maintenance. |
+| ⌨️ **Trigger Key Editing** | Opens the trigger key settings interface for visual configuration. |
+| 🖼️ **Trigger Key Editing (Menu Macro / UI Macro)** | Open the icon settings on a sector or interface button. |
+| ⏰ **Trigger Key Editing (Scheduled)** | Open the scheduled settings interface. |
+| 🎯 **Trigger Type** | Set the macro trigger key and method:<br/>• **Press**: Triggers on press; can be repeated while held down<br/>• **Release**: Triggers on release<br/>• **Hold**: Triggers continuously while held; stops when released<br/>• **Toggle**: Starts on first trigger; stops on subsequent trigger<br/>• **Long Press**: Triggers after holding for a specified duration<br/>• **Double Click**: Triggers after double-clicking the key |
+| 🔁 **Loop Count** | Set the number of times the macro repeats (can select "Infinite" from the dropdown). |
+| 🎹 **Macro Settings · Key Type** | • **AHK Send**: General method, suitable for office software and most games (requires administrator privileges for more games)<br/>• **keybd_event**: System interface method, suitable for legacy software or games (requires administrator privileges)<br/>• **Logitech**: Calls Logitech driver to simulate keypress (requires administrator privileges and uses G HUB version 2022.2.1154 or earlier)<br/>• **AHI**: Calls Interception driver to simulate keypress (requires administrator privileges and installation of Interception)<br/>⚠️ *keybd_event, Logitech, and AHI keys can serve as macro trigger keys; do not use self-triggered keys to cause infinite loops* |
+| 🔊 **Macro Settings · Start Beep** | • **None**: No beep is played<br/>• **Trigger Beep**: Beeps when triggered; multiple beeps occur for repeated triggers<br/>• **First Loop Beep**: Beeps on initial trigger; no beeps for subsequent loop triggers |
+| 🔊 **Macro Settings · End Beep** | • **None**: No beep is played<br/>• **End Beep**: Beeps when the macro ends; multiple beeps occur for repeated executions<br/>• **Loop End Beep**: Beeps when the macro ends; no beeps after the loop completes |
+| ✏️ **Macro Command Editing** | Open the macro command editor to edit macro content. |
+| 📋 **Copy** | Copy the current macro content for pasting and use in modules. |
+| 🚫 **Disable** | Disable the current macro configuration so it does not participate in triggering or execution. |
+| 🗑️ **Delete** | Delete the current macro configuration (cannot be recovered). |

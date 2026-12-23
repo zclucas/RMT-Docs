@@ -1,0 +1,17 @@
+---
+title: "在指令碼中讀取結果"
+sidebar_position: 18
+---
+在 PowerShell 中可以分別讀取標準輸出和退出碼。下面的例子在宏暫停時顯示提示，查詢失敗時顯示若夢兔返回的原因。
+
+```powershell
+$status = rmt -status 1-2
+$code = $LASTEXITCODE
+if ($code -ne 0) {
+    Write-Error "查询失败（退出码 $code）：$status"
+} elseif ($status -eq '2') {
+    Write-Output '宏已暂停'
+}
+```
+
+在 CMD 的批處理檔案中使用 `call rmt.cmd -status 1-2`，下一行用 `%ERRORLEVEL%` 取得退出碼。讀取變數時，空標準輸出且退出碼為 0 表示變數存在、值為空。

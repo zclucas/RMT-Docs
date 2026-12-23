@@ -1,0 +1,45 @@
+---
+title: "30 Çalıştır"
+sidebar_position: 31
+---
+Kategori: Düzenleme
+
+![Çalıştırma Yapılandırma Arayüzü](/img/1.3/MacroCMD/Run.png)
+
+### 📌 Özellikler
+1. **Hedef**: Dosya, işlem, script çalıştırın veya sistemin varsayılan yöntemiyle web adresini açın.
+2. **Gelişmiş Ayarlar**: Sonunu beklemek, pencere gösterim yöntemini ayarlamak veya standart giriş/çıkışı okumak/yazmak gerektiğinde editördeki "Gelişmiş" kutucuğunu işaretleyin. Eski "Çalıştır Pro" özelliği burada birleştirildi.
+
+### ⚙️ Parametre Ayarları
+1. **Hedef**: Yolu, web adresini veya komut satırını girin. İçindeki `{变量名}` önce değiştirilip ardından çalıştırılır; yolda boşluk varsa yolu çift tırnak içinde tutun.
+2. **Not**: Bu komutu tanımlamak için kullanılır.
+3. **Çalışma Modu**: Gelişmiş ayarlar "Bekleme Bekleme" "Bekleme + Geri Dönüş Kodu" "Bekleme Bekleme + Giriş" "Bekleme + Giriş Çıktı" seçeneklerini destekler.
+4. **Pencere Modu**: Arka Planda (Gizli) / Varsayılan / Küçültülmüş / Maksimize Edilmiş.
+5. **Standart Giriş**: Sadece "Bekleme Bekleme + Giriş" ve "Bekleme + Giriş Çıktı" kullanılır; içerik tanımlanmış `{变量名}` referansları alabilir.
+6. **Sonuç Değişkeni**: "Bekleme + Geri Dönüş Kodu" çıkış kodunu yazar; "Bekleme + Giriş Çıktı" ise çıkış kodu, standart çıktı ve standart hatayı sırayla yazar.
+7. **Kodlama**: "Bekleme Bekleme + Giriş" giriş kodlamasını ayarlar; "Bekleme + Giriş Çıktı" giriş, çıktı ve hata akışları için ayrı kodlama ayarlamayı destekler ve hedef programla tutarlı olmalıdır.
+
+### 💡 Önemli Notlar
+- "Bekleme Bekleme" modunda hedef işlem hemen devam eder; bekleme modunda hedef işlem bittiğinde devam eder.
+- Hedef boşsa veya değişken değiştirme sonrası hala boşsa, bu komut başarısız olur ve program başlatılmaz.
+- Eski ayarlardaki "Pro Çalıştır" komutu hala uyumludur, benzer komutlar yeniden oluşturulmaya gerek yoktur.
+
+### 🧾 Komut formatı
+- Parametreler ayarlarda saklanır; makrolarda sadece seri numarası ve isteğe bağlı not yazılır.
+- Örnek: `运行1`, `运行1_打开记事本`; eski `运行Pro1` formatını da destekler.
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "运行",
+  "config": {
+    "Target": "C:\\Windows\\System32\\notepad.exe",
+    "Mode": "不等待",
+    "Option": "默认"
+  }
+}
+```
+
+Hedef hedef yolu; Mod Bekleme Bekleme Bekleme + Geri Dönüş Kodu vb.
+
+---

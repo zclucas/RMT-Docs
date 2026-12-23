@@ -1,0 +1,18 @@
+---
+title: "🌙 Ejecución en segundo plano"
+sidebar_position: 5
+---
+Inicia RMT en silencio sin mostrar la ventana principal; el software permanece en el bandejo para continuar funcionando.
+
+```bat
+rmt -min
+```
+
+| Proyecto | Descripción |
+|------|------|
+| 🪟 **Interfaz** | No abre la ventana principal. |
+| 🔗 **Uso conjunto** | Se puede combinar con otros comandos, por ejemplo `rmt -min -run 1-2`: inicia en segundo plano y ejecuta la macro número 2 de la página 1. |
+
+> Si ya existe una instancia, ejecutar `rmt -min` por separado solicita cerrar la ventana principal. Al usarse junto con comandos de operación, la instancia existente solo ejecuta dicha acción. El lanzador devuelve inmediatamente después de llamar `-min` por separado; el código de salida 0 no puede usarse para determinar si la instancia está lista.
+
+---

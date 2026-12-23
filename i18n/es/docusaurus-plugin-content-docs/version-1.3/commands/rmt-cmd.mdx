@@ -1,0 +1,54 @@
+---
+title: "29 RMT Inst"
+sidebar_position: 30
+---
+Categoría: Control
+
+![Interfaz de configuración de comandos RMT](/img/1.3/MacroCMD/rabit.png)
+
+### 📌 Funcionalidad
+1. **Llamar a las capacidades del software**: Invocar funciones propias del software, como capturar imágenes, el monitor de macros, el menú de rueda y la suspensión.
+2. **Activar entrada del sistema**: Habilitar o deshabilitar el ratón o el teclado, o alternar la aceleración del ratón. La mayoría de estas operaciones requieren permisos de administrador.
+
+### 🧩 Explicación de tipos
+
+| Categoría de comandos | Método de operación |
+| --- | --- |
+| **Imágenes** | Captura de pantalla (guardada en `Images\ScreenShot`), extraer texto de la captura de pantalla (el resultado de reconocimiento se coloca en el portapapeles). |
+| **Control de entrada** | Habilitar / deshabilitar el ratón, el teclado o ambos simultáneamente; habilitar / deshabilitar la aceleración del ratón. Requieren permisos de administrador, de lo contrario no tendrán efecto. |
+| **Control de macros** | Mostrar u ocultar el dial, abrir la interfaz flotante, cerrar la ventana de la interfaz, deshabilitar o habilitar un módulo, pausar otras macros, restaurar todas las macros o terminar todas las macros. |
+| **Depuración** | Activar / desactivar el monitor de variables, activar / desactivar el monitor de macros. |
+| **Software en sí** | Poner en suspensión, recargar, cerrar el software. |
+
+### ⚙️ Parámetros de configuración
+1. **Categoría de comandos**: Primero filtrar por categoría, luego seleccionar la acción desde «Método de operación». Seleccionar «Todos» permite ver todas las acciones.
+2. **Número de dial**: Solo necesario para «Mostrar dial», seleccionar el dial que desea mostrar.
+3. **Módulo**: Especifique el módulo objetivo al seleccionar «Deshabilitar módulo» o «Habilitar módulo».
+
+### 💡 Notas especiales
+
+> ⚠️ **Bloquear teclado y ratón**
+> Asegúrese de tener preparada una forma de restauración (ejecutar después un comando de habilitación o preparar un atajo de teclado), de lo contrario el teclado y el ratón de este equipo quedarán bloqueados.
+
+1. **Poner en suspensión**: Terminar inmediatamente todas las macros y deshabilitar las funciones del software; esto es lo mismo que la suspensión en la interfaz principal.
+2. **Terminar todas las macros**: Una vez detenido, no se puede restaurar; solo se puede reiniciar.
+3. **Recargar**: Recarga la configuración guardada previamente. Los cambios sin marcar «Aplicar y guardar» se perderán.
+
+### 🧾 Formato de la instrucción
+- Al crear, guardar como `RMT指令序号_动作备注`, por ejemplo `RMT指令1_开启宏监视器`.
+- Compatible con `RMT指令_类别_指令`. El antiguo «Mostrar menú» se puede escribir como `RMT指令_宏控制_显示菜单_序号`; si se omite la serie, se abre el primero.
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "RMT指令",
+  "config": {
+    "Category": "全部",
+    "CmdStr": "恢复所有宏"
+  }
+}
+```
+
+CmdStr debe ser una acción RMT existente; para detener una macro objetivo sin detener la acción de la macro actual, utilice la operación de macro.
+
+---

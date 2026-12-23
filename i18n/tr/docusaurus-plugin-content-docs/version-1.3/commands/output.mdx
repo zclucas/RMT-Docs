@@ -1,0 +1,59 @@
+---
+title: "10 Çıktı"
+sidebar_position: 11
+---
+Kategori: Giriş/Çıktı
+
+![Çıktı Yapılandırma Arayüzü](/img/1.3/MacroCMD/Output.png)
+
+### 📌 Özellikler
+1. **Çıktı Bilgisi**: Metni hedef programa gönderir, süzgeçte gösterir, makro izleyicisine yollar veya panoya kopyalar.
+2. **Değişken Değiştirme**: İçerideki değişkenler ve diziler çalıştırma aşamasında mevcut değerlerle önceden değiştirilir, ardından çıktıya yazılır.
+
+### 🧩 Type Descriptions
+
+| Çıktı Yöntemi | Hedef |
+| --- | --- |
+| **Gönderilecek İçerik** | AHK `SendText` komutuyla odaklanmış noktaya harf harf gönderir, klavyede yazı yazmak gibidir. |
+| **Yapıştırma İçeriği** | İçeriği önce panoya kopyalar, ardından Ctrl+V ile yapıştırır. Oyun içinde gönderme işleminin başarısız olduğu durumlarda bu yöntemi kullanabilirsiniz. |
+| **Süzgeçte Gösterme** | Belirli bir konumda metni gösterir, boyutu içeriğe göre otomatik ayarlanır, sürükleyebilirsiniz. Makro çalışması bittiğinde kapatılır. |
+| **Makro İzleyicisi** | İçerik, üstte sabit olarak 5 saniye boyunca görüntülenir; yeni çıktı eskiyi değiştirir ve zamanlayıcı sıfırlanır. |
+| **Panoya kopyala** | Sadece panoya yazılır; Ctrl+V basılmaz, tıklama penceresi açılmaz. |
+
+### ⚙️ Parametre Ayarları
+1. **Çıktı türü**: Yukarıdaki tablodan çıktı yöntemini seçin.
+2. **Çıktı içeriği**: Gönderilecek metin. `{变量名}` o değişmenin mevcut değerine dönüştürülür, `{ε数组名}` ise dizinin içeriğini açar.
+3. **Not**: Komut dizisi numarasının arkasına yazılır; sadece tanımlama için kullanılır.
+4. **Görüntüleme konumu**: "Yüzen gösterim" seçeneği ile pencere, ekran veya özel bir konumda sabitlenebilir. Pencere konumu, hedef pencereye eşlik eder.
+
+### 💡 Önemli Notlar
+
+> 💡 **Gönderme ve yapıştırma**
+> Her iki yöntem de mevcut odak noktasına etki eder. Yapıştırma, panoyu temizler; içerik boşsa veya yazma başarısızsa yapıştırma atlanır.
+
+- **Üstte tutma**: Makro izleyicisini doğrudan açın; içerik alanının üstünde 5 saniye boyunca üstte tutun; akış düzenini kaplamaz ve akışla kaymaz; yeni mesajlar eski mesajları değiştirir ve zamanlayıcıyı sıfırlar.
+- **Durum yüzen penceresi**: Başlık çubuğundaki nokta kapatılır; yüzen pencereye tıklanınca açılır, konum kaydırılabilir. Her iki izleyici de orijinal "Kongre" simgesini ve sağ altta yuvarlak bir köşe işaretini kullanır; değişken `{x}`'dir, izleyici hazır, çalışıyor, duraklatılmış veya uyku moduna geçişte simgeyi günceller.
+- **Günlük kayıtları kaydetme**: Ayarlar → Günlük kayıtlar bölümündeki "Makro İzleyici", standart iş akışını kaydeder; "Makro İzleyici'yi en üste taşı" seçeneği, bağımsız olarak en üst mesajları kaydeder ve varsayılan olarak işaretlenmiştir. Aynı mesaj sadece bir kez kaydedilir. Dosya adı `YYYY-MM-DD.log` şeklindedir; günlük kayıtlar sadece o gün, haftalık kayıtlar sadece o hafta saklanır, tüm kayıtlar asla saklanmaz. Sistem ve iş günlükleri sırasıyla `Log/System` ve `Log/Business` klasörlerine göre tarihe göre ayrılmıştır.
+- **Günlük kayıtlarını görüntüleme**: Günlük kayıtlar merkezinde önce tarih seçilir, ardından tüm, ayar, bilgi, uyarı, hata, Makro İzleyici veya Makro İzleyici'yi en üste taşı seçeneklerinden birine seçilir ve otomatik olarak güncellenir; temizleme ve dışa aktarma seçenekleri de mevcuttur; eski dosyalar "Eski günlük kayıtlar" ile görüntülenir.
+- **Tuş gösterimi**: İzleyici her 50 milisaniyede bir sistemin şu anda basılı tuttuğu tuşları (maksimum 8 tane) örnekleme yapar; hızlıca basılı tutma durumlarında ekranda görünmeyebilir; arka plan mesajları ve tarayıcı içindeki tuşlar sistem durumunu değiştirmeyebilir.
+- **Değişken İzleyici**: Varsayılan olarak en üste taşınır ve içerik alanı üzerinden erişilebilir; Ayarlar → Arayüz → Değişken İzleyici bölümünde "Etkileşim" seçeneği işaretlendiğinde değişken çift tıklanarak düzenlenebilir, başlık çubuğu her zaman işlenebilir.
+
+### 🧾 Komut formatı
+- Bu komut parametreleri ayarlarda saklanır; makroda sadece seri numarası yazılır.
+- Format: `输出序号`, not varsa `输出序号_备注`
+- Örnek: `输出1`, `输出1_打招呼`
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "输出",
+  "config": {
+    "OutputType": "宏监视器",
+    "Text": "完成"
+  }
+}
+```
+
+OutputType gönderme içeriği, yapıştırma içeriği, süs gösterimi, Makro İzleyici veya panoya kopyalama seçeneklerinden birini seçer. Yazılım pencere açılışları için uyarı komutu kullanın.
+
+---

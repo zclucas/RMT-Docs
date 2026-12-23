@@ -1,0 +1,61 @@
+---
+title: "5 Controllo chiave"
+sidebar_position: 6
+---
+Categoria: Tastiera e mouse / Manette
+
+![Interfaccia di configurazione del rilevamento tasti](/img/1.3/MacroCMD/KeyListen.png)
+
+### 📌 Funzionalità
+1. **Leggi lo stato del tasto**: rileva se uno o più tasti di tastiera o mouse sono attualmente premuti.
+2. **Scrivi una variabile**: quando la condizione di rilevamento è soddisfatta, scrivi `1`, altrimenti scrivi `0`. Questa istruzione non preme alcun tasto da sola.
+3. **Esclude gamepad**: per i tasti del gamepad utilizza l'istruzione «Rilevamento gamepad».
+
+### 🧩 Descrizione dei tipi
+
+| Modalità di rilevamento | Condizione per scrivere 1 |
+| --- | --- |
+| **Premuti contemporaneamente** | I tasti selezionati devono essere tutti premuti affinché il risultato sia `1`. |
+| **Almeno uno premuto** | Se almeno un tasto tra quelli selezionati è premuto, il risultato è `1`. |
+
+### ⚙️ Parametri di configurazione
+1. **Tasto**: Per determinare quali tasti della tastiera o del mouse rilevare, è possibile selezionare più opzioni. La disposizione è identica a quella dell'istruzione «Tasto».
+2. **Modalità di rilevamento**: Premuto simultaneamente / Almeno uno premuto.
+3. **Tipo rilevamento**:
+   - **Stato fisico**: Conta sia la pressione reale del dito sia quella simulata da driver come AHI. Le simulazioni normali come AHK Send generalmente non sono considerate fisiche.
+   - **Stato logico**: Legge lo stato del tasto riportato dal sistema, che può includere tasti simulati normali. Le messaggi di tasto inviati in background alle finestre non modificano lo stato globale dei tasti.
+4. **Variabile di risultato**: Utilizzata per memorizzare `1` o `0`.
+5. **Nota**: Scritta dopo il numero di sequenza della stringa di comando, serve solo per l'identificazione.
+
+### 💡 Note importanti
+
+> 💡 **Rilevamento immediato**
+> Ogni esecuzione legge lo stato una sola volta. Per attendere una pressione, un rilascio o un input istantaneo come una rotella, utilizzare il tipo «Tasto» dell'istruzione «Aspetta».
+
+1. **In combinazione con l'istruzione Tasto**: Questa istruzione legge solo lo stato, non preme né rilascia alcun tasto.
+2. **In combinazione con Se**: Assegnando la variabile di risultato a «Se», è possibile seguire rami diversi in base a «se ora un tasto è premuto».
+3. **Nessun tasto selezionato**: Se la lista dei tasti è vuota, questa riga non scrive nella variabile.
+
+### 🧾 Formato comando
+- I parametri di questo comando vengono salvati nella configurazione; nella macro scrivere solo il numero di serie.
+- Formato: `按键检测序号`, con nota `按键检测序号_备注`.
+- Esempio: `按键检测1`, `按键检测1_是否按住Shift`
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "按键检测",
+  "config": {
+    "KeyArr": [
+      "b"
+    ],
+    "StateType": "物理状态",
+    "CheckType": "同时按下",
+    "VarName": "Pressed"
+  }
+}
+```
+
+KeyArr è un array di nomi tasti, VarName salva il risultato della rilevazione.
+
+---

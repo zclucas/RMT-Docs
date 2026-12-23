@@ -1,0 +1,17 @@
+---
+title: "▶️ Avvia la macro specificata"
+sidebar_position: 6
+---
+Avvia la macro `n` della scheda `m`.
+
+```bat
+rmt -run 1-2
+```
+
+| Progetto | Descrizione |
+|------|------|
+| 📍 **Parametri** | `m-n`. `1-2` indica la seconda macro della prima scheda. |
+| ✅ **Riuscito** | Il codice di uscita `0` indica che la richiesta di attivazione è stata elaborata. Il comando viene quindi restituito; lo stato della macro può essere verificato con `-status`. |
+| 🚫 **Disabilita** | Se questa macro o il modulo in cui si trova è disabilitato, non verrà avviata e verrà restituito «Questa macro è disabilitata». |
+
+---

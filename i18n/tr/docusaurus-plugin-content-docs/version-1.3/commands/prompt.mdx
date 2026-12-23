@@ -1,0 +1,44 @@
+---
+title: "11 İpucu"
+sidebar_position: 12
+---
+Kategori: Giriş/Çıktı
+
+![İpucu Yapılandırma Arayüzü (Bölge Vurgulama)](/img/1.3/MacroCMD/Prompt.png)
+
+Makro editöründe «Giriş/Çıktı» kategorisinden «İpucu» seçilir, ardından ipucu türü seçilir. İpucu içeriği `{变量名}` ve `{ε数组名}` formatında desteklenir. Koordinat ve süre gibi sayısal alanlar da değişken referans edebilir.
+
+| Tip | İşlem ve Parametreler |
+| --- | --- |
+| **Yazılım Penceresi** | İpucu içeriği gösterilir, makro çalışmaya devam eder. Elde edilmiş onay gerektiren durumlarda «Bekle → Onayla» kullanılır. |
+| **Ses** | Sistem bildirim sesini, sistem sesini veya özelleştirilmiş ses seçin. Bildirim sesleri, geçerli Windows ses planına göre boş ve tekrarlayan öğeleri filtreler. Sistem sesleri "Ses metni"ni okur. Özelleştirilmiş sesler varsayılan olarak arka planda çalar; bitmesini bekleyip beklemeyeceğini seçebilir veya sistemin varsayılan oynatıcısına bırakabilirsiniz. |
+| **Geçici Bildirim** | Fareye yakın metin veya resim gösterin. Kaynak olarak Panoya seçilebilir; gösterim süresi girilir. |
+| **Yazılım Balonu** | Seçilen ekranın sağ alt köşesinde metin gösterin. Ana ekran, ikincil ekran veya özelleştirilmiş ekran numarası seçilebilir; gösterim süresi ve bildirim sesi ayarlanabilir. |
+| **Serbest Yapıştırma** | Metin veya resmi masaüstüne yapıştırın. Sürükleyebilir, tekerlek ile büyütebilir veya çift tıklayarak kapatabilirsiniz. İsim girerek aynı isimli yapıştırmaları değiştirebilirsiniz; "Kapat" boş bırakıldığında en son yapıştırılan kapatılır, "Tümünü Kapat" ise hepsini kapatır. |
+| **Alan Vurgulama** | "Göster" başlığı başlangıç ve bitiş koordinatlarını, süreyi ve açıklamayı ayarlar ve turuncu geçişli bir çerçeve gösterir. Aynı isimli seçimler eski seçimi değiştirir ve zamanlamayı yeniden başlatır. "Kapat" başlığına göre isimle kapatılır; boş bırakıldığında en son gösterilen seçim kapatılır. |
+| **Ekran Kenarı Işıklandırma** | Ana ekran, ikincil ekran, tüm ekranlar veya özelleştirilmiş ekran numarası seçilebilir. Birden fazla numara virgülle ayrılır. Işıklandırma rengi kenardan içeri doğru gradyan olarak solunur ve ekran genişliğinin veya yüksekliğinin %10'unda tamamen şeffaf hale gelir. Renk, tek seferlik süre ve tekrar sayısı ayarlanabilir; başlık çubuğu renk seçici ile renk geri yüklenebilir. |
+| **Süre Sayacı** | 「Süre」ve «Zaman» ayarlanırken sırasıyla dakika ve saniye seçeneğiyle aşağı yukarı menüden seçilir. «Zaman damgası» seçeneğiyle değişken seçilebilir veya doğrudan girilir. Gösterim sırasında isim girilebilir; aynı isim veya aynı koordineli geri sayım yerini değiştirir. «Kapat» seçeneği isimle arama yapar; isim boş bırakıldığında X/Y ile aranır. «Tümünü Kapat» tüm geri sayımları kapatır. |
+
+- «Alan Vurgulama» F1 tuşuna basılı tutularak sürükle ile seçim yapılabilir. Başlangıç veya bitiş koordinatlarının yanındaki etikete tıklayarak aralığı önizleyebilir ve önizleme kutusunun kenarlarını veya köşelerini sürükleyerek ayarlayabilirsiniz. İkincil ekran ana ekranın solunda veya üstünde yer alıyorsa negatif sayı girilebilir.
+- Dosya kaynağı mutlak yol veya RMT çalışma dizinine göre olan yolla da kullanılabilir. Bu makroyu çalıştıran bilgisayarın ilgili dosyaya erişebilmesi gerekir.
+- Yapılandırma güncellendiğinde, eski sürüm çıktısındaki yazılımsal pencere açılışları, geçici uyarılar, sistem sesleri, eski sürüm serbest yapıştırma ve geri sayım adımları otomatik olarak «Uyarı» bölümüne taşınır.
+- Serbest yapıştırmanın «Fare Konumu» ayarı, yapıştırma anındaki fare imleci merkez noktası olarak kabul edilir. «Sabit Konum» veya geri sayımda F1 tuşuna basılı tutularak mevcut fare koordinatları doğrudan kaydedilir; başlık çubuğundaki seçim butonuna tıklanınca ekranda tıklama ile nokta alınabilir. Kesim tabanındaki resmi yapıştırmak için işlemi «Resim» olarak seçin ve içerik kaynağını «Kesim Tabanı» olarak seçin.
+- Komut formatı `提示序号` şeklindedir; örneğin `提示1_标出匹配区域`.
+
+![Uyarı Yapılandırma Arayüzü (Geri Sayım)](/img/1.3/MacroCMD/CountDown.png)
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "提示",
+  "config": {
+    "Type": "临时提示",
+    "Text": "完成",
+    "Duration": 800
+  }
+}
+```
+
+Duration birim milisaniyedir; geçici uyarı, çıktıya bağlı olmayan bir yazılımsal penceredir.
+
+---

@@ -1,0 +1,45 @@
+---
+title: "30 Lauf"
+sidebar_position: 31
+---
+Kategorie: Steuerung
+
+![Ausführungskonfigurationsinterface](/img/1.3/MacroCMD/Run.png)
+
+### 📌 Funktionen
+1. **Ziel öffnen**: Datei ausführen, Prozess starten, Skript ausführen oder mit der Systemstandardmethode eine URL öffnen.
+2. **Erweiterte Einstellungen**: Wenn Sie auf „Abwarten bis zum Ende", „Fensteranzeigeart festlegen" oder „Standardeingabe/-ausgabe lesen/schreiben" zugreifen müssen, aktivieren Sie in der Editor-Box „Erweitert". Die Funktion „Ausführen Pro" wurde hier zusammengeführt.
+
+### ⚙️ Konfigurationsparameter
+1. **Ziel**: Pfad, URL oder Befehlszeile eingeben. `{变量名}`-Platzhalter im Inhalt werden zuerst ersetzt und dann ausgeführt; Pfade mit Leerzeichen müssen in doppelte Anführungszeichen gesetzt werden.
+2. **Bemerkung**: Dient zur Identifizierung dieses Befehls.
+3. **Ausführungsmodus**: Erweiterte Einstellungen unterstützen „Warten nicht", „Warten + Rückgabewert", „Warten nicht + Eingabe" und „Warten + Eingabe/Ausgabe".
+4. **Fenstermodus**: Hintergrund (versteckt) / Standard / Minimieren / Maximieren.
+5. **Standard-Eingabe**: Wird nur bei „Warten nicht + Eingabe" und „Warten + Eingabe/Ausgabe" verwendet; der Inhalt kann definierte `{变量名}` referenzieren.
+6. **Ergebnisvariable**: Bei „Warten + Rückgabewert" wird der Exit-Code geschrieben; bei „Warten + Eingabe/Ausgabe" werden Exit-Code, Standardausgabe und Standardfehler nacheinander geschrieben.
+7. **Kodierung**: Bei „Warten nicht + Eingabe" wird die Eingabe-Kodierung festgelegt; bei „Warten + Eingabe/Ausgabe" können Eingabe-, Ausgabe- und Fehlerstrom-Kodierungen separat festgelegt werden und müssen mit dem Zielprogramm übereinstimmen.
+
+### 💡 Wichtige Hinweise
+- Bei „Warten nicht" wird sofort nach dem Start der nächste Befehl ausgeführt; im Wartemodus wird nach dem Ende des Zielprozesses fortgefahren.
+- Wenn das Ziel leer ist oder nach Variabenersatz immer noch leer ist, wird dieser Befehl fehlschlagen und das Programm wird nicht gestartet.
+- Die „Pro-Ausführung"-Befehle in alten Konfigurationen bleiben kompatibel; es müssen keine ähnlichen Befehle separat erstellt werden.
+
+### 🧾 Befehlsformat
+- Parameter werden in der Konfiguration gespeichert; in der Makro werden nur die Seriennummer und optionaler Kommentar angegeben.
+- Beispiel: `运行1`, `运行1_打开记事本`; kompatibel mit dem alten Format `运行Pro1`.
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "运行",
+  "config": {
+    "Target": "C:\\Windows\\System32\\notepad.exe",
+    "Mode": "不等待",
+    "Option": "默认"
+  }
+}
+```
+
+Ziel ist der Pfad zum Ziel; Mode ist „Warten nicht"/„Warten + Rückgabewert" usw.
+
+---

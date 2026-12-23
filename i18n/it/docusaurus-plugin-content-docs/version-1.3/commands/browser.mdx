@@ -1,0 +1,81 @@
+---
+title: "33 Browser"
+sidebar_position: 34
+---
+Categoria: Estensioni
+
+I comandi del browser sono suddivisi in sette gruppi: pagina, informazioni elemento, interazione elemento, modifica valore elemento, simulazione tastiera e mouse, attesa condizione, strumenti pagina. I nomi delle operazioni riportati di seguito sono coerenti con l'editor corrente; i formati delle vecchie pagine, input, cancellazione, selezione, screenshot, ecc. sono utilizzati solo per la compatibilità con le macro esistenti.
+
+### ⚙️ Apri URL e CDP
+
+«Web → Apri URL» consente di selezionare il browser rilevato, il browser predefinito o un percorso personalizzato, di inserire l'URL e di scegliere il metodo di apertura (predefinito, nuova finestra, modalità incognito). **CDP non è selezionato di default**: quando disattivato, il browser si apre come un browser normale; quando selezionato, si apre o riutilizza una sessione CDP indipendente di RMT, destinata all'uso di comandi come elementi, mouse/tastiera e strumenti della pagina. CDP è il protocollo di debug del browser; lo stato di autenticazione di una sessione indipendente può differire da quello del browser quotidiano.
+
+Le operazioni che richiedono CDP sono valide solo per i browser aperti tramite questo comando con CDP selezionato e non autorizzano né prendono il controllo delle finestre normali. Il suggerimento CDP dell'editor può essere cliccato per visualizzare le istruzioni. I parametri URL e testo possono utilizzare `{变量}`; i percorsi personalizzati devono puntare al programma del browser.
+
+### 🧩 Web
+
+- **Apri URL**: inserisci browser, URL, metodo di apertura e configurazione CDP; per i browser personalizzati è necessario il percorso del programma.
+- **Informazioni scheda**: seleziona la fonte, salva l'ID della scheda, l'URL, il titolo o lo stato di caricamento; se non sono inseriti, l'output viene saltato. Per Chrome e Edge normali, URL e titolo possono essere letti direttamente; ID della scheda, stato di caricamento e corrispondenza degli elementi richiedono CDP.
+- **Scheda corrente**: seleziona aggiornamento, indietro, avanti, chiusura o cancellazione della cache; la cancellazione della cache richiede CDP.
+- **Cambia scheda**: seleziona il target in base all'ID della scheda, all'URL, al titolo, alla regex dell'URL, alla regex del titolo o all'elemento corrispondente.
+- **Chiudi scheda**: oltre ai metodi di corrispondenza sopra elencati, è possibile selezionare la scheda corrente; il metodo di chiusura può essere basato sulla corrispondenza della scheda o sulla non corrispondenza. La chiusura della scheda corrente può essere eseguita tramite operazioni normali del browser, mentre altre localizzazioni richiedono l'uso di una sessione.
+
+Non è più richiesto l'uso dell'antico «numero di pagina» o l'inserimento separato di «recupera l'ID della pagina corrente»; per riutilizzare un ID, salva l'«informazione sulla scheda» in una variabile e poi fai riferimento a essa nei valori di corrispondenza successivi.
+
+### 📋 Informazioni sull'elemento
+
+- **Informazioni sull'elemento**: localizza in base a CSS/XPath, salva la presenza di `Res`, il valore dell'elemento `ElValue` e il riferimento all'elemento `TargetEl`; l'ID della scheda, lo stato dell'elemento e l'HTML sono output opzionali. Lo stato dell'elemento è in formato JSON e include `exists`, `visible`, `enabled`; il valore viene letto in base al tipo di elemento come testo, stato di selezione, numero di opzione o rapporto.
+- **Posizione/Dimensioni elemento**: Salva le coordinate X/Y del centro dell'elemento, le coordinate X/Y della finestra, larghezza e altezza. Le variabili predefinite sono `ElX`, `ElY`, `PageX`, `PageY`, `ElWidth`, `ElHeight`. Le coordinate della finestra sono riferite all'angolo in alto a sinistra della zona cliente del browser, in unità di pixel fisici; è necessario che la finestra del browser sia visibile. Se lasciato vuoto, non viene salvato.
+
+Quando si seleziona una variabile di riferimento elemento dal menu a tendina, il tipo di selettore viene automaticamente impostato su quello del CSS/XPath di origine e bloccato; se si utilizza un selettore diretto, questa opzione diventa nuovamente opzionale. Durante la selezione, fare clic sull'elemento evidenziato per confermare, premere Esc per annullare.
+
+### 🖱️ Interazione elemento e modifica valore elemento
+
+I tipi di **interazione elemento** sono: clic sinistro singolo, doppio clic, clic sinistro prolungato, clic destro singolo, doppio clic, clic destro prolungato, e passare sopra, focalizzare, scorrere fino al target. Solo il clic prolungato mostra la durata, predefinita `500` millisecondi, supporta `{变量}`. Questo gruppo localizza le schede tramite l'etichetta di un elemento corrispondente in modo univoco, non mostra la scheda target, la variabile di risultato e il modulo di timeout.
+
+**Modifica valore elemento**: l'input viene determinato automaticamente in base all'elemento: il testo può essere multiriga e supporta la costruzione del testo; lasciare vuoto cancella; lo stato usa `0/1`; le caselle a discesa usano i numeri di opzione partendo da `1`; i controlli di intervallo usano il rapporto `0～1`; nei campi di inserimento numerico inserire il valore effettivo. Lo stato espanso ha valore predefinito `1`. Dopo l'acquisizione viene mostrata la descrizione dell'elemento; il tipo di selezione del valore viene mostrato solo quando non è possibile determinare il tipo. Durante l'esecuzione viene effettuata una nuova verifica; non vengono elencati separatamente il contenuto di input precedente, le impostazioni delle opzioni, i risultati o i parametri di timeout.
+
+### ⌨️ Simulazione tastiera e mouse
+
+- **Trascinamento mouse**: il punto di partenza è fissato tramite corrispondenza elemento; la fine può essere un movimento relativo, un movimento assoluto - schermo, un movimento assoluto - finestra o corrispondenza elemento. Lo spostamento relativo ha come riferimento il centro dell'elemento di partenza; le coordinate schermo hanno lo schermo come origine; le coordinate finestra hanno l'area del cliente del browser come origine. Selezionare il tipo di tasto sinistro / destro / centrale.
+- **Ruota mouse**: prima posizionare tramite scheda corrente, ID, URL, titolo, regolare o corrispondenza elemento. Se non si usa la corrispondenza elemento, specificare la posizione di scorrimento usando le coordinate X/Y dell'area del cliente del browser, poi inserire lo spostamento orizzontale e verticale.
+- **Clicca tasto / Prema tasto / Rilascia tasto**: dopo aver corrisposto il target, esegui il tasto selezionato o la combinazione di tasti; il selettore di tasti può selezionare direttamente il tasto. «Clicca» mostra il tempo di clic, valore predefinito `100` millisecondi: prima premere in ordine, poi rilasciare in ordine inverso; premere / rilasciare possono essere configurati separatamente.
+
+Coordinate, offset e durata supportano le variabili. Durante l'element matching, le coordinate di posizionamento non necessarie vengono nascoste; per il posizionamento dei tasti non associati a elementi vengono utilizzate le coordinate della finestra. Il pulsante "Prendi coordinate dalla barra dei titoli" (F1) può acquisire le coordinate della forma corrente; per le finestre normali non supportate viene mostrato il messaggio CDP richiesto. Il punto di partenza per il preview trascinabile è fisso, il punto di fine coordinate può essere modificato trascinando, mentre il punto di fine elemento è limitato al preview.
+
+### ⏳ Condizioni di attesa
+
+Seleziona la scheda in cui risiede l'elemento corrispondente a CSS/XPath. Le opzioni disponibili sono: apparizione, scomparsa, visibilità, invisibilità, disponibilità, disabilitazione, cambiamento di valore, soddisfa condizione di valore, non soddisfa condizione di valore. Se vengono trovate più schede corrispondenti, viene generato un errore; il cambiamento di valore viene calcolato rispetto all'esecuzione della presente riga. Le condizioni di valore multi-riga possono essere aggiunte o rimosse, combinate con "E" o "O"; il valore corrente viene rappresentato da `{运行时元素值}`.
+
+L'attesa utilizza il modulo di timeout generico, con valori predefiniti di `5000` millisecondi, 1 tentativo di recupero e variabile di stato `OverState`; in caso di timeout finale viene scritto `1`, in caso di successo viene scritto `0`. Questa configurazione viene applicata solo alle operazioni del modulo di attesa effettivamente visualizzate nella forma; la lettura e l'interazione con gli elementi normali non vengono ripetute automaticamente in base ai parametri di attesa.
+
+### 🛠️ Strumenti pagina
+
+JS, Cookie e Storage vengono localizzati tramite metodi di corrispondenza espliciti, supportando la scheda corrente, ID, URL, titolo, espressioni regolari e corrispondenza elementi.
+
+- **JS**: Inserisci lo script JS, con variabile di risultato predefinita `JSResult`; in assenza di un valore di ritorno viene salvato una stringa vuota.
+- **Cookie**: Le azioni sono leggere, leggere tutto, impostare, impostare tutto, cancellare. Per ogni singola azione vengono utilizzati campo e valore; è possibile configurare dominio e percorso. "Leggere tutto" restituisce un array JSON dei cookie disponibili nella pagina corrente; "Cancellare" agisce sui cookie della sessione corrente del browser.
+- **Storage**: Fornisce ugualmente cinque azioni; selezionare prima Local o Session. "Leggere tutto" restituisce un oggetto JSON chiave-valore; Local salva a lungo termine per sito e condivide tra schede dello stesso dominio, mentre Session salva per sito e scheda, venendo solitamente cancellato al chiusura della scheda.
+
+Solo "Leggere" e "Leggere tutto" mostrano variabili di risultato, preimpostate rispettivamente su `CookieResult` e `StorageResult`; "Impostare"/"Impostare tutto"/"Cancellare" non mostrano risultati. L'impostazione in lotte mantiene gli altri elementi non forniti, supportando JSON diretto o il riferimento a variabili di risultato di lettura.
+
+Esempio Cookie: `[{"name":"theme","value":"dark","path":"/"}]`; Esempio Storage: `{"theme":"dark","language":"zh"}`, i valori devono essere testo. Inserire `{CookieResult}` o `{StorageResult}` permette di riutilizzare i risultati di "Leggere tutto".
+
+### 🧾 Formato comando
+
+`浏览器序号[_备注]`, ad esempio `浏览器1_打开工作网页`. Procedura consigliata: Apri URL e seleziona CDP → Aspetta che l'elemento sia disponibile → Modifica valore dell'elemento / interagisci con l'elemento → Leggi il risultato delle informazioni dell'elemento.
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "浏览器",
+  "config": {
+    "ActionType": "打开网址",
+    "Url": "https://example.com"
+  }
+}
+```
+
+Dipende dal bridge browser reale; i Selector devono provenire dalla posizione reale di elementi esistenti nella pagina.
+
+---

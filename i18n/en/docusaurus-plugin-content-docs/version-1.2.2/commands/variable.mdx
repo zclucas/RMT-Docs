@@ -1,0 +1,35 @@
+---
+title: "11 Variable"
+sidebar_position: 12
+---
+**Command Interface**  
+![Configuration Interface](/img/1.2.2/MacroCMD/Variable.png)
+
+## Function Description
+System variables including creating variables, character variables, random value variables, variable value copy, deleting variables, real-time handle retrieval, real-time coordinate retrieval, etc.
+
+## Special Notes
+1. All created variables are global variables
+2. System variables cannot be assigned (operations are invalid)
+
+## Command Options
+1. **Ignore if variable exists**: If the variable already exists, ignore operations on it
+
+## Operation Types
+1. **Number**: Assign a value to the variable
+2. **Random number**: Generate a random number between the minimum and maximum values and assign it to the variable
+3. **Character**: Assign a character to the variable
+4. **System**: Retrieve built-in system variables
+5. **Delete**: Delete the variable; the command is invalid if the variable does not exist
+
+## System variables
+**Loop count**: If a **Loop** command exists above this command, this variable represents the number of times the loop body executes
+**Macro loop count**: Configures the total number of times the macro executes
+**Handle ID**: Real-time retrieval of the current mouse window handle ID
+**Current mouse color**: Real-time retrieval of the color under the current mouse pointer (e.g., EEFF44)
+**Current mouse X coordinate**: Real-time retrieval of the current mouse X coordinate
+**Current mouse Y coordinate**: Real-time retrieval of the current mouse Y coordinate
+**Current date**: Real-time retrieval of the current date (e.g., 2026-04-12)
+**Current time**: Real-time retrieval of the current time (e.g., 19:46)
+**Current time seconds**: Real-time retrieval of the current time (seconds) (e.g., 19:46:58)
+**Current seconds**: Real-time retrieval of the current seconds (e.g., 58)

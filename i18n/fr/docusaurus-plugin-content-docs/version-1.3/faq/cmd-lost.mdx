@@ -1,0 +1,18 @@
+---
+title: "Ordre perdu"
+sidebar_position: 9
+---
+Lorsque l'exécution des commandes macro est trop serrée, certaines commandes peuvent ne pas être reconnues ou exécutées par le système.
+Cause : Le système a besoin de temps pour traiter les commandes ; si aucun intervalle raisonnable n'est laissé entre elles, les commandes suivantes peuvent être perdues.
+### Solution
+Ajouter un **intervalle** approprié entre les commandes améliore significativement la stabilité de l'exécution des macros.
+### Recommandations
+| Scénarios | Valeurs recommandées / Méthodes |
+|------|-------------|
+| Durée de clic de la touche macro (de l'appui au relâchement) | Recommandé : **100 ms** |
+| Durée de clic de la touche macro (minimum non recommandé) | En dessous de **30 ms**, risque de perte |
+| Action de clic sur le bouton de recherche (sous réserve que cela n'affecte pas le fonctionnement) | Ajouter un **intervalle** de **500 ms** ou plus pour éviter que la lenteur de réponse du bouton n'interfère avec les commandes suivantes. |
+| Fin de la macro (sous réserve que cela n'affecte pas le fonctionnement) | Ajouter un **intervalle** de **200 ms** aide à éviter les anomalies d'état. |
+| Habitudes générales | Lorsque l'on ne vise pas la vitesse extrême, insérer plusieurs **100 ms** est une bonne habitude. |
+> Note : Augmenter légèrement les intervalles n'affecte pas significativement l'expérience d'utilisation, mais améliore considérablement la fiabilité des macros.
+---

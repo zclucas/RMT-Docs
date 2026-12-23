@@ -1,0 +1,62 @@
+---
+title: "28 Ctrl"
+sidebar_position: 29
+---
+Categoria: Regolazione
+
+![Interfaccia di configurazione Azioni macro](/img/1.3/MacroCMD/MacroAction.png)
+
+### 📌 Funzionalità
+1. **Ripristina macro**: Collega i comandi di un'altra macro al flusso corrente per eseguirli successivamente, oppure avvia una macro separata che esegue in parallelo.
+2. **Gestisci macro**: Metti in pausa, riprendi o termina una macro già specificata.
+
+### 🧩 Descrizione dei tipi
+
+| Azione | Metodo di esecuzione |
+| --- | --- |
+| **Ciclo - Salta questo turno** | Salta i comandi rimanenti del turno corrente del livello di ciclo più recente. Disponibile solo per la "Macro corrente". |
+| **Ciclo - Salta** | Termina l'ultimo ciclo corrente e continua a eseguire i comandi successivi. Disponibile solo per la «Macro corrente». |
+| **Salto di ramo** | Esci dal ramo corrente e continua il flusso esterno. Quando usato a livello superiore, termina i comandi rimanenti della corrente iterazione. Disponibile solo per la «Macro corrente». |
+| **Chiamata** | Esegui i comandi della macro target; dopo il completamento, riprendi il flusso corrente. È possibile impostare il «Numero di chiamate». |
+| **Attivazione** | Avvia la macro target in modo indipendente, facendo eseguire contemporaneamente alla macro corrente (occupando un ulteriore thread di esecuzione). |
+| **Pausa** | Metti in pausa la macro target specificata. Se la target non è attualmente in esecuzione, questa voce non ha effetto. |
+| **Riprendi pausa** | Riprendi la macro target specificata che era in pausa. Se la target non è attualmente in stato di pausa, questa voce non ha effetto. |
+| **Terminazione** | Termina la macro target specificata, sia che sia in esecuzione che in pausa. Se la target non è né in esecuzione né in pausa, questa voce non ha effetto. |
+
+### ⚙️ Parametri di configurazione
+1. **Metodo di operazione**: all'aggiunta, la scelta predefinita è «Chiamata» con un numero di chiamate pari a 1. Il tipo di modulo elenca solo gli obiettivi supportati da questa operazione. Quando si seleziona «Chiamata» o «Attivazione», vengono mostrati i relativi avvisi.
+2. **Gruppo**: predefinito «Tutti». Dopo aver selezionato un gruppo, il numero di sequenza della macro elenca solo le macro che soddisfano il tipo di modulo all'interno di quel gruppo. Durante una modifica successiva, i dati vengono ripristinati in base al gruppo in cui si trova la macro target.
+3. **Tipo di modulo**: le operazioni di chiamata, pausa e terminazione supportano la macro corrente, la macro target, la macro ruota e la macro finestra fluttuante. Per le nuove operazioni di attivazione e riprendi pausa, non è possibile selezionare la macro corrente; le combinazioni salvate nella versione 1.2.2 rimangono utilizzabili. La sostituzione dei tasti non può essere un obiettivo.
+4. **Numero macro**: Quando si crea una nuova macro, viene selezionata di default la prima macro disponibile; durante l'editing viene mantenuto il target originale. Dopo l'espansione è possibile cercare per numero, nome macro, modulo o trigger key; più parole chiave sono separate da spazi. Cliccando sul titolo del modulo è possibile ripiegare o espandere. Selezione con ↑ ↓, conferma con Enter, annulla con Esc. Dopo il salvataggio si può localizzare tramite ID elemento; anche se il target cambia posizione, rimane individuabile.
+5. **Numero di invocazioni**: Visualizzato solo durante «Invoca». Inserisci un intero non negativo o una variabile; 0 indica saltare. Evita di invocare direttamente se stesso nel testo del target.
+6. **Note**: scritte dopo il numero di sequenza dell'istruzione, servono solo per l'identificazione.
+
+### 💡 Note importanti
+
+> 💡 **Invocazione e Trigger**
+> L'invocazione viene eseguita in sequenza nel flusso corrente. Il trigger avvia una macro in parallelo.
+
+1. **Macro corrente**: Quando il tipo di modulo è impostato su «Macro corrente», le sezioni Gruppo e Numero macro sono disabilitate. Le tre opzioni di salto mostrano solo note e metodi di operazione. Tornando a «Termina», il tipo di modulo esterno viene ripristinato e si può nuovamente selezionare un target.
+2. **Sottomacro**: Nel modulo «Trigger macro», imposta la fonte del trigger dell'elemento su «Macro». L'elemento non ha una propria scorciatoia da tastiera; può essere invocato o triggerato da altre macro.
+3. **Importazione e fusione**: Seleziona sia la macro invocante che quella target; dopo l'importazione vengono rimappate al target di importazione. Quando si incolla singolarmente una macro proveniente da altre configurazioni o sessioni, è necessario selezionare nuovamente il target.
+4. **Salto versione precedente**: Durante l'aggiornamento della configurazione, «Salto» viene convertito nell'operazione corrispondente di «Macro corrente» all'interno di «Operazione macro».
+
+### 🧾 Formato comando
+- I parametri di questo comando vengono salvati nella configurazione; nella macro scrivere solo il numero di serie.
+- Formato: `宏操作序号`, con nota `宏操作序号_备注`
+- Esempio: `宏操作1`, `宏操作1_插入登录`
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "宏操作",
+  "config": {
+    "CallType": "暂停",
+    "MacroType": "当前宏"
+  }
+}
+```
+
+Quando si esegue la macro corrente, impostare MacroType su "Macro corrente"; non è necessario inserire MacroSerial. Per eseguire altre macro, utilizzare l'ID macro corrispondente dal modulo e dalla configurazione effettiva. Evitare l'inserimento reciproco che causerebbe una ricorsione.
+
+---

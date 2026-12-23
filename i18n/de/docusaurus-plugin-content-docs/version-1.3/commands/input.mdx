@@ -1,0 +1,59 @@
+---
+title: "9 Input"
+sidebar_position: 10
+---
+Kategorie: Eingabe/Ausgabe
+
+![Konfigurationsinterface für Eingabe-Dialogfenster](/img/1.3/MacroCMD/Input.png)
+
+![Eingabe-Dialogfenster zur Laufzeit und Spracheingabeknopf](/img/1.3/MacroCMD/InputVoice.png)
+
+![Konfigurationsinterface für Dateiauswahl](/img/1.3/MacroCMD/InputFile.png)
+
+### 📌 Funktionen
+Warten Sie beim Ausführen der Makro auf die Eingabe des Benutzers und speichern Sie Text, Auswahlresultate oder Dateipfade in Variablen.
+
+### 🧩 Typen-Erklärung
+
+| Interaktionsart | Inhalt, der in die Variable geschrieben wird |
+| --- | --- |
+| **Pop-up** | Öffnet ein Eingabefeld und schreibt den vom Benutzer eingegebenen Inhalt in eine Variable. Geeignet für Fälle, in denen man tippen muss, z. B. bei der Eingabe von Mengen oder Namen. |
+| **Status** | Öffnet zwei Buttons für „Wahr" / „Falsch". Bei „Wahr" wird `1` geschrieben, bei „Falsch" wird `0` geschrieben. Geeignet für eine Ja/Nein-Abfrage. |
+| **Auswahl** | Wählt einen Eintrag aus der Liste aus und speichert den gewählten Text. Kompatibel mit der alten Konfiguration „Auswahl". |
+| **Datei auswählen** | Öffnet das systemweite Dateiauswahl-Fenster und speichert den vollständigen Pfad der ausgewählten Datei. Bei Abbruch wird der ursprüngliche Wert der Ergebnisvariable beibehalten. |
+| **Verzeichnis auswählen** | Öffnet das systemweite Verzeichnisauswahl-Fenster und speichert den vollständigen Pfad des ausgewählten Verzeichnisses. Bei Abbruch wird der ursprüngliche Wert der Ergebnisvariable beibehalten. |
+| **Mehrfachauswahl** | Wählt mehrere Einträge aus der Liste aus und speichert den gewählten Text als durch Kommas getrennte Liste. |
+
+### ⚙️ Konfigurationsparameter
+1. **Hinweis**: Der Text, der dem Benutzer angezeigt wird. „Datei auswählen" und „Verzeichnis auswählen" werden als Fensterüberschrift verwendet.
+2. **Während der Interaktion**: Bei der Auswahl von „Alle Makros pausieren" werden andere Makros nach dem Schließen des Fensters wiederhergestellt.
+3. **Variable speichern**: Nimmt den vom Benutzer eingegebenen Text, Pfad oder Statuswert entgegen.
+4. **Standardwert**: Der Anfangsinhalt für Pop-ups, Auswahlen und Mehrfachauswahlen.
+5. **Anmerkung**: Nach der Sequenznummer des Befehls geschrieben, um eine bessere Erkennbarkeit zu gewährleisten.
+6. **Optionen**: Bei Auswahlen und Mehrfachauswahlen können Zeilenumbrüche, chinesische Kommas oder englische Kommas als Trennzeichen verwendet werden. Das Ergebnis speichert den Text der Optionen.
+
+### 💡 Wichtige Hinweise
+- Das Kontextmenü unterstützt die Eingabe per Sprache. Halten Sie die Sprach-Eingabe-Taste gedrückt, um zu sprechen; beim Loslassen wird das Ergebnis dem Eingabefeld hinzugefügt. Die Sprach-Eingabe-Taste ist standardmäßig nicht gebunden und kann unter «Einstellungen → Tastenkürzel → Werkzeuge» konfiguriert werden. Bestätigen Sie mit Enter, wechseln Sie mit Shift+Enter zur neuen Zeile.
+- In alten Makros können «Fortsetzen» und «Fortsetzen & Abbrechen» weiterhin ausgeführt werden. Neue Schritte zur manuellen Bestätigung können dem Typ «Bestätigen» der «Warten»-Anweisung zugewiesen werden.
+- Für Eingabebefehle wird keine Zeitbegrenzung gesetzt; der Benutzer hat Zeit, um die Aktion abzuschließen. Bei der Abfrage von Dateien oder Verzeichnissen wird der ursprüngliche Wert der Ergebnisvariable beibehalten.
+
+### 🧾 Befehlsformat
+- Die Parameter dieses Befehls werden in der Konfiguration gespeichert; im Makro schreiben Sie nur die Seriennummer.
+- Format: `输入序号`; mit Anmerkung: `输入序号_备注`
+- Beispiel: `输入1`, `输入1_问数量`
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "输入",
+  "config": {
+    "Type": "弹窗",
+    "Prompt": "请输入内容",
+    "SaveName": "Answer"
+  }
+}
+```
+
+- Der Hinweistext verwendet den Prompt; es gibt kein Title-Feld.
+
+---

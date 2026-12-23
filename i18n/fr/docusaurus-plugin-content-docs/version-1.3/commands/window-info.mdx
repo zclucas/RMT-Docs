@@ -1,0 +1,47 @@
+---
+title: "24 Informations sur la fenêtre"
+sidebar_position: 25
+---
+Catégorie : Processus/Fenêtre
+
+![Interface de configuration des informations de fenêtre](/img/1.3/MacroCMD/WindowManage.png)
+
+Recherchez la fenêtre via la liaison de fenêtre et écrivez les résultats de recherche dans une variable ou un tableau. Les liaisons peuvent correspondre par titre, nom de classe et nom de processus, ou faire référence à une variable. Cliquez sur le bouton Éditer à côté de la liaison pour sélectionner la fenêtre avec la souris.
+
+
+### 📋 Résultats de recherche
+
+| Type de recherche | Contenu écrit |
+| --- | --- |
+| **Position et dimensions** | Retourne les coordonnées X et Y de l'angle supérieur gauche de la fenêtre sur l'écran, ainsi que la taille incluant la barre de titre et le cadre. Les champs de résultat vides sont ignorés. |
+| **Titre, classe et identifiant de fenêtre** | Retourne respectivement le titre de la fenêtre, le nom de classe et l'identifiant de fenêtre. |
+| **Informations sur le processus** | Retourne le nom du processus, l'ID de processus (PID) et le chemin du programme. |
+| **État de la fenêtre** | Retourne l'état de présence, d'activation, de minimisation, de maximisation, de mise en avant, de visibilité et de pénétration de la souris. L'état des interrupteurs est représenté par `0` ou `1`, la visibilité est comprise entre 0 et 100. |
+| **Liste des fenêtres correspondantes** | Retourne un tableau de poignées de fenêtre ; un tableau vide est retourné si aucune fenêtre n'est correspondante. |
+
+Permet de sélectionner la première ou la dernière fenêtre correspondante, ou toutes les fenêtres correspondantes. L'ordre est déterminé par l'ordre de superposition des fenêtres. Les fenêtres cachées sont ignorées lors de la correspondance par titre, classe ou nom de processus.
+
+> 💡 **Vérifier l'existence d'une fenêtre**
+> Sélectionnez « État de la fenêtre ». Si aucune fenêtre n'est correspondante, « Présence » retourne `0`. Si la variable de résultat est laissée vide, l'élément est sauté.
+
+### 🧾 Format de l'instruction
+
+- Écrivez `窗口信息序号` dans le macro, par exemple `窗口信息1_查询窗口位置`.
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "窗口信息",
+  "config": {
+    "SearchValue": "记事本⎖⎖",
+    "ActionType": "标题类名句柄",
+    "ResultVar1": "Title",
+    "ResultVar2": "Class",
+    "ResultVar3": "Hwnd"
+  }
+}
+```
+
+Titre, nom de classe et poignée sont respectivement écrits dans `ResultVar1`, `ResultVar2` et `ResultVar3`. Les informations de fenêtre et les opérations de fenêtre sont toutes liées à `SearchValue`. Si la poignée est connue, entrez une chaîne décimale, par exemple `"123"` ; plusieurs poignées sont séparées par un `|`. Pour rechercher par titre, utilisez `标题⎖类名⎖进程名` (titre, classe, processus). Conservez les champs vides. Pour une fenêtre intitulée 123, saisissez `"123⎖⎖"`.
+
+---

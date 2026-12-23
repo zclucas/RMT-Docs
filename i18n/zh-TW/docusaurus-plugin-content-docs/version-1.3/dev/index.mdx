@@ -1,0 +1,371 @@
+---
+title: "開發指南"
+sidebar_position: 1
+---
+本文面向參與 RMT（若夢兔）開發的貢獻者，介紹原始碼入口、模組職責、新增指令流程及驗證與釋出方式。具體函式簽名、資源分類和工作流引數以當前原始碼為準。
+
+## 開始開發與提交 PR
+
+1. 從最新的 `Dev` 分支建立功能或修復分支，修改前閱讀專案根目錄的 `AGENTS.md`。
+2. 先查詢現有實現，確認不會重複新增功能；調整相關邏輯時清理過時或重複實現。
+3. 按改動範圍完成原始碼執行、編譯或功能驗證，在 PR 中說明變更目的、影響範圍和驗證結果。
+4. **PR 的目標分支（base）必須選擇 `Dev`，不能提交到 `master`。** 建立 PR 後再次檢查目標分支。
+
+版本號以 `RMT.ahk` 中的 `RMT_VERSION` 為準。功能新增、最佳化和修復記錄寫入 `Docs/Web/更新日志.md` 對應版本章節，按版本倒序排列；條目簡潔，避免展開實現細節。
+
+## 開發環境與目錄
+
+- Windows：主程式使用 AutoHotkey v2，介面基於 AHK-XAML / WPF。
+- AutoHotkey v2 與 Ahk2Exe：原始碼執行需要 v2 直譯器；編譯需要 Ahk2Exe 和對應架構的基礎程式。構建指令碼預設查詢 `C:\Program Files\AutoHotkey`。
+- .NET Framework 4.8 或更高版本：介面與相關元件的執行環境，啟動時由預檢邏輯檢查。
+- Node.js：重新生成離線幫助文件時使用。
+- 外掛 DLL、模型及驅動：按實際使用的功能準備，依賴和下載規則參見 `Main/SelfCheck.ahk` 與資源策略檔案。使用 x64 或 x86 時應匹配對應的二進位制元件，具體功能還受外掛支援架構限制。
+
+主要目錄：
+
+- `RMT.ahk`：主程式入口與版本號。
+- `Main/`：資料模型、觸發、排程、執行時及主視窗。
+- `Main/Shared/`：主程式與 Worker 共用的配置、指令資料及執行時邏輯。
+- `Main/Util/`：宏執行、配置讀寫、輸入模擬、辨識、網路等工具。
+- `Gui/`：指令編輯器、配置視窗及其他業務介面。
+- `Thread/`：Worker、更新程式及其他輔助程序入口。
+- `Plugins/`：外掛封裝、二進位制依賴及部分外掛原始碼。
+- `Lang/`：語言文字與國旗資源；簡體中文文字內建於原始碼。
+- `Images/`、`Audio/`：介面圖片與提示音。
+- `Images/Avatars/`：內嵌貢獻者頭像與第三方專案 Logo，來源及完整清單見 [圖片資源](https://github.com/zclucas/RMT/blob/Dev/Docs/Web/图片资源.md)。
+- `Setting/`：執行時使用者配置，當前主要使用 TOML；舊格式由相容邏輯遷移。
+- `Log/`、`Cache/`：程式執行日誌與快取。
+- `Scripts/`：正式維護的構建、打包、翻譯檢查指令碼及資源策略。
+- `.github/`：CI、釋出工作流及其輔助指令碼。
+- `Docs/`：GitHub 多語言 README；`Docs/Web/` 包含幫助文件、生成器及生成的 `index.html`。
+- `ReleaseX64/`、`ReleaseX86/`：打包時自動生成的臨時發行目錄，無需預先保留。
+- `Test/`：臨時驗證內容，已加入 `.gitignore`。
+
+測試指令碼、夾具、參考網頁、介面原型、截圖及測試輸出統一放在 `Test/` 下，按用途使用 `Test/scripts/`、`Test/reference/`、`Test/output/` 等子目錄。不要強制加入 Git，也不要混入正式原始碼、文件或打包資源。
+
+## 啟動與宏執行
+
+### 主程式啟動
+
+`RMT.ahk`：程式啟動入口（環境預檢、配置載入、介面初始化與觸發服務啟動）。
+
+主要啟動順序：
+
+1. 檢查啟動目錄和更新恢復狀態，透過 `EnsureSingleInstance()` 處理已有例項及命令轉發。
+2. 註冊命令列入口，執行 `RuntimePrecheck()`、字型檢查和 XAML 宿主預熱。
+3. 呼叫 `InitFilePath()`、`LoadCurMacroSetting()`、`HandleOpenArg()`，準備路徑、當前配置及啟動引數。
+4. 註冊原生下拉框滾輪保護，再呼叫 `InitData()`、`InitUI()`、`SetEditData()`。
+5. 呼叫 `PluginInit()` 初始化外掛與 Worker 池；必須在當前配置載入後執行，Worker 會讀取配置。
+6. 啟動定時排程器、網路觸發和語音觸發，再呼叫 `BindKey()` 註冊熱鍵。
+7. 啟動命令佇列監聽，等待主視窗就緒後執行啟動命令及延遲檢查。
+
+`SelfCheckMissingFiles()` 不是當前入口中固定執行的第一步；檔案檢查與按需補齊應沿實際呼叫入口排查。
+
+### 宏執行路徑
+
+```text
+热键 / 热字串 / 定时 / 网络 / 语音等触发
+    ↓
+各触发模块与任务分发
+    ├─ 主进程执行
+    └─ WorkPool → Thread/Work.exe 执行
+           ↓
+RunMacroTrigger（触发初始化、循环与收尾）
+    ↓
+RunMacroBodyOnce（线性宏体）/ GraphMacroUtil（流程图）
+    ↓
+ExecuteMacroCmdOnce → MacroCommandActions → 各指令处理函数
+```
+
+介面中的“多執行緒”透過獨立 Worker 程序實現並行執行。主程式與 Worker 透過共享記憶體、環形緩衝區及訊息通知協作，不能把主程序中的全域性物件當作跨程序共享狀態。
+
+## 核心模組
+
+以下檔名相對於所屬目錄。簡單模組用一行說明；涉及執行邊界或多檔案協作的模組另作補充。
+
+### 載入入口與資料模型（`Main/`）
+
+- `AssetUtil.ahk`：主程式與 Worker 的共享載入入口（引入執行工具、共享模組及 IPC 訊息編號）。
+- `GlobalUtil.ahk`：主程式模組引用與全域性初始化（載入 GUI、觸發服務及主程序物件）。
+- `MainGlobalUtil.ahk`：主程序專屬初始化與輔助邏輯。
+- `DataClass.Ahk`：配置、宏表條目及各類指令的資料模型。
+- `SelfCheck.ahk`：執行依賴檢查與缺失資源補齊。
+
+共享執行邏輯透過 `AssetUtil.ahk` 引入；主視窗、控制元件操作及僅主程序使用的初始化放在主程式載入鏈中。新增共享函式時，應檢查 `Thread/Work.ahk` 的引用鏈，避免 Worker 引用主程式專屬函式。
+
+### 共享模組（`Main/Shared/`）
+
+- `MainSettings.ahk`：通用設定讀取、預設值與 `InitDataFilePaths()` 路徑登記。
+- `RuntimeStartup.ahk`：執行資料初始化及指令檔案、資料類對映。
+- `MacroTableStorage.ahk`：宏表、模組及條目的 TOML 讀寫。
+- `MacroTableRuntime.ahk`：宏表執行狀態與按鍵回收。
+- `CommandData.ahk`：指令拆分、引數資料讀寫與顯示標記。
+- `VariableResolution.ahk`：變數解析與條件求值。
+- `WindowBinding.ahk`：視窗繫結相關共享邏輯。
+- `Hotkeys.ahk`：熱鍵相關共享工具。
+- `ThemeSettings.ahk`：主題配置相關邏輯。
+- `OfficialLanguages.ahk`：官方語言與語言檔案登記。
+
+### 執行與工具（`Main/Util/`）
+
+- `MacroUtil.ahk`：宏觸發、宏體執行及單條指令分發。
+- `GraphMacroUtil.ahk`：流程圖宏執行。
+- `MacroClipboardUtil.ahk`：宏複製、貼上及匯入匯出。
+- `SerialUtil.ahk`：指令序列號分配與登記。
+- `ConfigUtil.ahk`、`TomlUtil.ahk`：配置訪問與 TOML 讀寫封裝。
+- `JsonUtil.ahk`：JSON 解析與序列化。
+- `InputUtil.ahk`：輸入指令及相關輸入處理。
+- `TextOpsUtil.ahk`：文字處理指令執行。
+- `SearchUtil.ahk`、`SearchAllUtil.ahk`：圖像搜尋與多結果搜尋。
+- `SearchImageAssetUtil.ahk`：搜尋指令圖片資源管理。
+- `CompareUtil.ahk`、`ExpressUtil.ahk`：條件比較與表示式計算。
+- `FileIOUtil.ahk`、`ExcelUtil.ahk`：檔案與 Excel 讀寫。
+- `HttpRequestUtil.ahk`、`BrowserUtil.ahk`：網路請求與瀏覽器自動化。
+- `WindowControlUtil.ahk`、`ProcessManageUtil.ahk`：視窗控制元件自動化與程序管理。
+- `AiDecisionUtil.ahk`、`YoloUtil.ahk`、`TranslateCommand.ahk`：AI 判斷、YOLO 與翻譯指令。
+- `PressKeyUtil.ahk`、`HumanMouse.ahk`：底層按鍵模擬與人類化滑鼠移動。
+- `SharedMemory.ahk`、`RingBuffer.ahk`：程序通訊使用的共享記憶體與環形緩衝區。
+- `ShmVariableMap.ahk`：主程式與 Worker 的共享變數對映。
+- `PluginUtil.ahk`：外掛初始化與載入。
+- `LangUtil.ahk`：語言文字查詢與切換。
+- `LogUtil.ahk`、`ErrorHandler.ahk`：日誌記錄與全域性錯誤處理。
+- `RmtCmdUtil.ahk`：命令列、單例項與命令佇列相關邏輯。
+- `RmtUpdate.ahk`、`RmtDownloadManager.ahk`：程式更新與後臺下載管理。
+- `Gdip_All.ahk`：GDI+ 圖像處理封裝。
+- `XamlText.ahk`：XAML 文字轉義工具。
+
+`MacroUtil.ahk` 的主要入口：
+
+- `RunMacroTrigger()`：管理一次觸發的初始化、迴圈、前後鉤子與收尾。
+- `RunMacroBodyOnce()`：執行一段線性宏體，條件分支和迴圈體也會使用。
+- `ExecuteMacroCmdOnce()`：執行單條指令，線性宏和流程圖節點共用。
+- `MacroCommandActions()`：集中登記指令名稱與處理函式，執行時和靜態檢查共用。
+
+相容邏輯分為兩類：`FixCompatUtil.ahk` 負責舊配置目錄、檔案的遷移，僅主程式載入；`CompatDataUtil.ahk` 負責執行時資料的舊欄位補齊，供主程式與 Worker 共用。涉及舊配置時同時檢查對應版本的 `Compatv*.ahk`，不要在 Worker 中執行遷移寫盤。
+
+### 觸發、排程與其他模組（`Main/`）
+
+- `WorkPool.ahk`：Worker 程序池（程序建立、任務排隊、分發與通訊）。
+- `BindUtil.ahk`：全域性熱鍵、熱字串註冊與觸發路由。
+- `TimingScheduler.ahk`：定時宏排程。
+- `NetworkUtil.ahk`：網路觸發服務。
+- `GestureUtil.ahk`、`GestureTouchpad.ahk`：手勢與觸控板相關邏輯。
+- `VariableUtil.ahk`：宏變數登記與相關處理。
+- `RecordUtil.ahk`：鍵盤與滑鼠宏錄製。
+- `RecordJoyUtil.ahk`：手柄宏錄製。
+- `JoyMacro.ahk`：手柄輸入與宏支援。
+- `TriggerKeyData.ahk`：按下、鬆開、長按、雙擊等觸發狀態管理。
+- `WindowHotkeyManager.ahk`：視窗熱鍵管理器（為指定視窗繫結熱鍵）。
+- `FolderPackager.ahk`：配置匯出使用的資料夾打包工具。
+- `UIUtil.ahk`：主程式 UI 控制元件引用、視窗就緒協調及介面輔助邏輯。
+- `VirtualListHost.ahk`：主視窗虛擬列表宿主。
+
+## 介面模組（`Gui/` 與 `Main/MainWindow/`）
+
+- `Main/MainWindowXaml.ahk`：主視窗入口（構造、視窗生命週期與頁籤切換）。
+- `Main/MainWindow/`：主視窗按側欄、AI 會話、宏列表、設定與靜態頁面拆分的方法。
+- `Gui/MacroEditGui.ahk`：線性宏編輯器入口。
+- `Gui/MacroEditor/`：指令目錄、樹互動、編輯、撤銷與除錯方法。
+- `Gui/MacroEditModel.ahk`：宏編輯器樹模型。
+- `Gui/ImageProcessGui.ahk`：樣本對齊和摳圖處理。
+- `Gui/ImageEditor/`：畫布、選點、遮罩、擦除及樣本對齊方法。
+- `Gui/MacroGraph/`：流程圖編輯器的資料、節點、連線、事件、佈局與編輯功能。
+
+主視窗、宏編輯器和圖片編輯器透過類內 `#Include` 將拆分的方法編譯進原類，不能把這些方法檔案當成獨立指令碼執行。語法檢查與執行應從 `RMT.ahk` 或相應 Worker 入口進入。
+
+常見修改位置：
+
+- AI 訊息顯示：`Main/MainWindow/AiMessageMarkup.ahk`。
+- 宏列表模板：`Main/MainWindow/MacroListTemplates.ahk`。
+- 指令入口與子編輯器登記：`Gui/MacroEditor/CommandCatalog.ahk`。
+- 斷點與單步除錯：`Gui/MacroEditor/Debugger.ahk`。
+- 圖片樣本對齊：`Gui/ImageEditor/SampleAlignmentQueue.ahk`（排程）、`SampleAlignmentWorkers.ahk`（通訊）、`SampleAlignmentMatching.ahk`（匹配）。
+
+指令編輯器通常以 `*Gui.ahk` 命名，例如 `KeyGui.ahk`（按鍵）、`RunGui.ahk`（執行）、`RunProGui.ahk`（執行 Pro）、`SearchGui.ahk`（搜尋）、`HttpRequestGui.ahk`（網路請求）、`YoloGui.ahk`（YOLO）。配置與工具視窗包括 `SettingMgrGui.ahk`（配置管理）、`TriggerKeyGui.ahk`（觸發鍵設定）、`TimingGui.ahk`（定時設定）及 `VarListenGui.ahk`（變數監聽）。完整編輯器列表以 `CommandCatalog.ahk` 及實際引用為準。
+
+### XAML 表單約定
+
+- 新增單行輸入框使用 `Style="{StaticResource RmtSingleLineTextBox}"`，文字起點與普通下拉框對齊。
+- 新增多行輸入框使用 `Style="{StaticResource RmtMultiLineTextBox}"`，文字頂部留白比原指令編輯器多行輸入框少 6 DIP；保留已有輸入框佈局。
+- 使用 AHK 構建控制元件時，透過 `.Style("{StaticResource RmtSingleLineTextBox}")` 或 `.Style("{StaticResource RmtMultiLineTextBox}")` 引用。
+- 新增或調整指令表單時，每列標籤按 5 箇中文字加 1 個全形冒號預留寬度，隨字號變化；標籤簡寫到 5 個字以內，輸入控制元件緊接標籤列，同列起點對齊。
+- 懸停提示用於補充用法、取值或限制。
+- 拼接 XAML 文字時可使用 `EscapeXamlXml()`；換行、屬性值及標記擴充套件仍需按使用上下文處理。
+
+主題顏色配置參見 `Gui/THEME_COLORS.md`。
+
+## 日誌
+
+軟體內的執行時日誌只有一條寫入路徑：`Main/Util/LogUtil.ahk` 的 `RMTLog(级别, 通道, 来源, 消息)`。不要為某個模組單獨 `FileAppend` 一份日誌檔案，也不要讓外掛、C# 元件各自寫自己的日誌；新增日誌先確認能否歸入現有通道。
+
+### 通道
+
+每個通道一個目錄，每天一個檔案，`Log/<通道>/<YYYY-MM-DD>.log`：
+
+| 通道 | 目錄 | 內容 | 預設級別 |
+| --- | --- | --- | --- |
+| `system` | `Log/System` | 軟體執行、熱鍵、啟動與退出 | 警告以上 |
+| `ui` | `Log/Ui` | 主窗、編輯器、彈窗、氣泡等介面 | 錯誤 |
+| `macro` | `Log/Macro` | 宏執行流水（每條指令），獨立通道，可對使用者開放 | 關閉 |
+| `network` | `Log/Network` | 網路觸發請求與監聽狀態 | 資訊以上 |
+| `config` | `Log/Config` | 配置讀寫與匯入 | 警告以上 |
+| `plugin` | `Log/Plugin` | 外掛初始化、原生元件、介面引擎 | 警告以上 |
+| `diag` | `Log/Diagnostic` | 抓圖、搜尋、滑鼠移動、視窗診斷等排查細節 | 警告以上 |
+
+宏監視器保留使用者自定義的目錄與開關，行格式和級別與其他通道完全一致（`monitor` / `pinned`）。
+
+### 分級與寫入
+
+- 級別只有 `debug` / `info` / `warn` / `error`，級別表示「該級別及以上」寫入，通道級別在「設定 → 日誌」按通道配置。
+- 行格式固定為 `[来源] [pid] [时间戳] [级别] 消息`；多行內容（異常棧）跟隨在頭部行之後，不加字首。
+- 常用封裝：`RMTLogSys`（軟體執行）、`RMTLogUi`、`RMTLogBusiness`（宏執行）、`RMTLogNetwork`、`RMTLogConfig`、`RMTLogPlugin`、`RMTLogDiag`。診斷類入口（`JoyDebugLog`、`ShotDebugLog`、`SearchDebugLog`、`MouseMoveLog`、`XamlUiDiag` 等）已統一轉發到對應通道，新增程式碼直接呼叫它們即可。
+- 需要崩潰前留下痕跡時用 `RMTLogDiag` / `RMTLogNow`（寫入後立即落盤）；其餘情況由緩衝與定時器非同步落盤。
+- `warn` / `error` 會按「警告氣泡」「錯誤中心」開關通知，宏執行與診斷通道只在檔案裡記錄，不彈提示。
+- 通道檔案自動保留 7 天。
+
+### 不屬於日誌的產物
+
+編譯日誌、打包記錄、引擎崩潰轉儲、狀態轉儲、失敗現場的 XAML 等是構建或排查產物，不是日誌：統一放 `Cache/Build`（AHK 側 `RMTLogBuildDir()`，引擎側環境變數 `RMT_XAML_BUILD_DIR`），失敗原因另寫一條日誌到對應通道。編譯與打包日誌不上報日誌中心。
+
+### 日誌中心與 C# 元件
+
+`Gui/LogCenterGui.ahk` 按「通道 + 日期 + 級別」讀取所有通道，支援清空與匯出。C# 元件透過環境變數 `RMT_LOG_DIR` 取得日誌根目錄，行格式必須與 AHK 側一致（見 `XAML_AHK_Bridge.cs`、`Discourse.cs`）。
+
+## Worker 與外掛
+
+### Worker（`Thread/`）
+
+- `Work.ahk`：Worker 入口，編譯為 `Work.exe`，執行並行宏及部分輔助任務。
+- `WorkUtil.ahk`：Worker 初始化、任務處理與通訊工具。
+- `WorkGlobalUtil.ahk`：Worker 全域性狀態與初始化。
+- `Update.ahk`：獨立更新程式入口，編譯為 `Update.exe`。
+
+普通宏 Worker 不建立業務對話方塊，互動請求交由主程序顯示並回傳結果。修改通訊協議、共享結構或執行程式碼時，必須同步驗證主程式與重新編譯的 Worker，避免舊二進位制與新原始碼混用。
+
+### 外掛（`Plugins/`，部分列舉）
+
+- `AHK-XAML/`：XAML / WPF 介面宿主與控制元件封裝。
+- `OpenCV/`：圖像辨識與匹配。
+- `RapidOcr/`、`TesseractOcr/`：OCR 引擎及模型支援。
+- `ViGEm/`：透過 ViGEmBus 模擬虛擬手柄。
+- `VIIPER/`：虛擬輸入裝置外掛。
+- `AhiDriver/`：基於驅動的鍵鼠輸入支援。
+- `ScreenCapture/`：截圖輔助程式。
+- `CLR/`、`RMT/`：.NET 呼叫與 C# 輔助元件。
+- `YOLO/`：模型推理與檢測支援。
+- `Translate/`：本地翻譯推理支援。
+- `ShmVar/`：共享變數元件。
+- `RMTMcps/`：MCP 相關整合。
+
+外掛的開發、構建及架構限制優先檢視各自的 README。不要依據目錄存在就認定依賴已經齊全；模型、執行庫或驅動可能需要額外準備。
+
+## 新增指令流程
+
+以下以需要獨立配置資料的“示例”指令為例。先選擇結構相近的現有指令作為參考，並檢查是否可複用已有能力。
+
+1. **定義資料模型。** 在 `Main/DataClass.Ahk` 新增資料類，定義預設欄位及 `SerialStr` 等必要屬性。`SerialStr` 標識一條已儲存的指令配置，不是指令型別本身；透過 `GetCMDSerialStr("示例")` 分配，避免手工拼接序號。
+2. **登記儲存與型別。** 在 `Main/Shared/MainSettings.ahk` 的 `InitDataFilePaths()` 中登記配置檔路徑，再在 `Main/Shared/RuntimeStartup.ahk` 的 `InitData()` 中補充 `DataFileMap` 和 `DataClassMap`。指令型別、配置檔與資料類要對應，主程式與 Worker 共用這套對映。
+3. **實現編輯器。** 在 `Gui/` 新增編輯器，透過 `GetMacroCMDData()` 與 `SaveMacroCMDData()` 讀取、儲存引數，遵循現有編輯器的新增、編輯、確認與取消介面。新增輸入控制元件遵守上述 XAML 約定。
+4. **登記編輯入口。** 在 `Gui/MacroEditGui.ahk` 引入編輯器；在 `Gui/MacroEditor/CommandCatalog.ahk` 中補齊指令名稱、圖示和 `SubGuiConfig` 等登記項。按實際需要檢查樹節點、流程圖、複製匯出和變數登記是否也需適配。
+5. **實現執行邏輯。** 在 `Main/Util/MacroUtil.ahk` 的 `MacroCommandActions()` 中新增 `"示例", OnExample` 對映，實現對應處理函式。複雜邏輯可拆到獨立工具檔案，並透過共享載入入口引入，確保主程式與 Worker 都能呼叫。
+6. **補齊相容與文件。** 為舊資料缺失欄位提供預設值；確需遷移檔案時走主程序相容入口。同步指令手冊、翻譯和當前版本更新日誌。新增資源時登記打包分類及下載策略。
+7. **驗證完整鏈路。** 檢查新增、儲存、再次編輯、取消、執行及匯入匯出；涉及變數、迴圈、流程圖或 Worker 時分別驗證相應路徑。含等待或耗時操作的指令還需檢查暫停、終止和超時行為。
+
+內聯引數指令或複用現有資料類的指令不一定需要獨立配置檔，應沿用同類實現；不要機械地為每個指令新增檔案。
+
+### 指令說明同步
+
+`Docs/Web/指令手册.md` 按 `Gui/MacroEditGui.ahk` 的 `CmdCategory` 順序，每個可見指令入口單獨一節，分類標記、名稱與面板對應。引數以當前編輯器的可見欄位、資料預設值和執行分支共同核對；舊操作只保留相容說明，避免與新建選項混列。幫助按鈕使用 `#指令手册/指令名`，不依賴章節編號。
+
+修改後執行 `node Docs/Web/JS/SingleHtml.js`，生成軟體實際開啟的 `Docs/Web/index.html`。生成器會校驗指令章節數量、順序和分類，漏項、重複或分類不一致時停止生成。舊編號和舊名稱仍由路由別名相容。打包時使用這一份離線頁面，發行目錄的 `Docs/index.html` 也應同步更新。
+
+## 執行、構建與驗證
+
+### 原始碼執行與編譯
+
+使用 AutoHotkey v2 執行專案根目錄的 `RMT.ahk`。預設建議使用 x64，使用其他架構時檢查外掛相容性。
+
+在專案根目錄執行：
+
+```powershell
+# 编译 x64 主程序、Worker，并刷新更新程序
+.\Scripts\Build.ps1
+
+# 仅重编 Worker（同时刷新更新程序）
+.\Scripts\Build.ps1 work
+
+# 编译 x86 主程序与 Worker，并刷新更新程序
+.\Scripts\Build.ps1 x86
+```
+
+主程式輸出到根目錄 `RMT.exe`，Worker 輸出到 `Thread/Work.exe`。指令碼可能結束本專案中佔用輸出檔案的執行例項，編譯前先儲存編輯內容。不要把 `clean` 當作普通編譯引數：它會清理指定資料，不帶範圍時清理 `Log/` 與 `Setting/`。
+
+修改 `Work.ahk` 引用的指令執行邏輯、資料結構或通訊程式碼後，需要重新編譯 Worker。臨時將多執行緒設為 0 可輔助排查主程序執行，但不能代替 Worker 驗證。
+
+若手工使用 Ahk2Exe，原始檔選擇 `Thread/Work.ahk`，Base 選擇所需架構的 AutoHotkey v2 基礎程式，圖示使用 `Images/Soft/rabit.ico`。臨時編譯輸出放在 `Test/output/`，確認成功後再替換正式 Worker。
+
+### 翻譯與幫助文件
+
+```powershell
+# 检查所有语言文件，不自动修复
+.\Scripts\CheckTranslations.ps1
+
+# 严格检查，发现问题时返回失败状态
+.\Scripts\CheckTranslations.ps1 -Strict
+
+# 根据 Markdown 重新生成离线帮助
+node Docs/Web/JS/SingleHtml.js
+```
+
+語言登記在 `Main/Shared/OfficialLanguages.ahk`，當前包括簡體中文、繁體中文、英語、西班牙語、法語、德語、義大利語和土耳其語。新增或修改介面文字時同步相應語言鍵；翻譯檢查指令碼的 `-Fix` 會修改語言檔案，使用後檢查差異。
+
+幫助內容修改 `Docs/Web/` 下的 Markdown 原始檔，再由生成器嵌入圖片及指令碼，輸出 `Docs/Web/index.html`。生成後開啟幫助頁，檢查章節跳轉、搜尋及修改內容。原始碼模式使用 `Docs/Web/index.html`，發行版使用 `Docs/index.html`，知識庫同步到 `Docs/Knowledge/`。打包同時將當前 Markdown 使用者手冊和 README 放入 `Docs/Knowledge/Manual/`，供內建 AI 檢索。
+
+### 提交前驗證
+
+根據實際改動選擇檢查範圍，並在 PR 中記錄結果：
+
+- 執行邏輯：覆蓋正常輸入、無效引數、變數替換及相關執行模式。
+- GUI：檢查開啟、儲存、取消、字號變化、主題及佈局對齊。
+- 配置：檢查儲存後重新載入；涉及舊資料時驗證遷移與預設值。
+- Worker：重編後驗證任務執行、停止及主程序互動。
+- 文件：重建幫助頁並檢查內容與導航。
+
+當前 PR CI 執行 x64 主程式與 Worker、x64/x86 更新程式的編譯及 AHK 編碼檢查；透過編譯不代表已完成執行時功能驗證。AHK 檔案的編碼、BOM 與 CRLF 規則以 `.github/scripts/check-encoding.ps1` 為準。
+
+## 打包與資源釋出
+
+### 打包入口
+
+`Scripts/PackRMT.ps1`：編譯、翻譯檢查、幫助文件生成與發行包打包入口。
+
+```powershell
+.\Scripts\PackRMT.ps1
+```
+
+預設互動選擇發行包型別；非互動引數、輸出目錄及 CI 選項參見指令碼頭部。`Scripts/Build.ps1` 用於開發編譯，不生成完整發行包。
+
+### 資源分類與校驗
+
+資源分類以 `Scripts/ResourceLayout.json` 為準，客戶端下載策略以 `Scripts/AssetDownloadPolicy.json` 為準：
+
+- 版本標籤：語言、介面圖示、主程式配套元件和介面引擎。其中 `RMT.zip` 包含內建 MCP、幫助頁和 `Docs/Knowledge`。`Docs/MyKnowledge` 與 `Cache/AI` 不參與打包、校驗或升級覆蓋。
+- `Common`：音訊、手柄、圖像、OCR、語音、YOLO、翻譯等共享外掛及模型。
+- `Patch`：VC++、DirectX、.NET、字型、系統補丁與離線執行環境。
+
+每個版本與架構的 `A-Assets.json` 記錄資源名稱、分類、位置、大小、SHA-256 及壓縮包內容。版本清單鎖定該版本依賴；共享區更新不能改變舊版本所需的內容。Audio、ViGEm 使用共用包，其他架構相關共享包按策略使用 `_x64.zip`、`_x86.zip`；共用包釋出前應確認兩種架構的內容一致。
+
+客戶端下載優先查當前版本附件，再按清單查詢 `Common` 或 `Patch`。只有兩站明確返回 404 時才按規則回退，網路錯誤和校驗失敗不能視為資源不存在。下載內容必須透過清單校驗；相容舊清單名的規則以下載器實現為準。
+
+### 釋出與維護邊界
+
+GitHub 與 GitCode 的資源釋出由 `.github/scripts/resource_layout.py` 及 `.github/workflows/` 中的釋出、補齊和共享資源維護工作流協同處理：
+
+- 共享資源變化前，先歸檔仍被舊版本依賴的原檔案並驗證兩站下載，成功後再替換共享檔案。ZIP 內容比較以內部檔案內容為準，避免僅因時間戳變化重複歸檔。
+- 正式版本及未辨識標籤預設受保護，只允許增加資源，不能覆蓋原檔案、刪除附件或刪除重建標籤；清單隻能追加，不能修改已有依賴記錄。明確的 F 測試版標籤按工作流規則維護。
+- 更新 `Common` / `Patch` 使用“更新共享或修補資源”工作流，提供新資源地址、目標附件名及 SHA-256，不直接覆蓋共享附件。
+- 自動釋出、補齊、遷移與共享資源維護共用 `rmt-resource-publication` 併發組。釋出中斷後應沿用已鎖定依賴，不得用舊構建回滾共享區。
+- 新增資源必須先登記分類和架構策略，並檢查所需的 x64/x86 下載包。共享檔案缺失時，先確認有效快照或恢復原雜湊檔案，不能繞過校驗繼續釋出。
+- 標籤重排、清單改名、資源清理及歷史恢復屬於專門維護操作，按當前工作流的引數與保護規則執行；不要將歷史的一次性遷移步驟作為日常釋出流程。
+
+釋出前檢查工作流、版本號、資源清單及兩站結果；具體維護選項以當前工作流定義為準。

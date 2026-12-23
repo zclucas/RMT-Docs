@@ -1,0 +1,61 @@
+---
+title: "5 Verificación de llaves"
+sidebar_position: 6
+---
+Categoría: Teclado/Ratón/Controlador
+
+![Configuración de interfaz de detección de botones](/img/1.3/MacroCMD/KeyListen.png)
+
+### 📌 Funcionalidad
+1. **Leer estado del botón**: Detectar si uno o varios botones de teclado o ratón están actualmente presionados.
+2. **Escribir variable**: Escribir `1` si se cumple la condición de detección, de lo contrario escribir `0`. Esta instrucción no presionará ningún botón por sí misma.
+3. **Sin mando**: Para los botones del mando, utilice la instrucción «Detección de mando».
+
+### 🧩 Explicación de tipos
+
+| Modo de detección | Condición para escribir 1 |
+| --- | --- |
+| **Presionar simultáneamente** | El resultado será `1` solo si todos los botones marcados están presionados. |
+| **Al menos uno presionado** | El resultado será `1` si al menos uno de los botones marcados está presionado. |
+
+### ⚙️ Parámetros de configuración
+1. **Botón**: Seleccione los botones de teclado o ratón a detectar; puede hacer múltiples selecciones. La configuración es la misma que la instrucción «Botón».
+2. **Modo de detección**: Presionar simultáneamente / Al menos uno presionado.
+3. **Tipo de detección**:
+   - **Estado físico**: Se considera presionado tanto si lo está haciendo físicamente con el dedo como si lo simula un controlador como AHI. La simulación normal mediante AHK Send generalmente no se considera física.
+   - **Estado lógico**: Lee el estado del botón reportado por el sistema, lo cual puede incluir botones simulados normalmente. Las mensajes de fondo de teclado enviados a la ventana no cambian el estado global del teclado.
+4. **Variable de resultado**: Se utiliza para almacenar `1` o `0`.
+5. **Notas**: Se escriben después del número de secuencia de la instrucción y solo sirven para identificación.
+
+### 💡 Notas especiales
+
+> 💡 **Detección inmediata**
+> Se lee el estado una sola vez por cada ejecución. Para esperar un botón presionado, soltado, o una entrada instantánea como un desplazamiento con la rueda, utilice el tipo «Botón» de la instrucción «Esperar».
+
+1. **Y Botón**: Esta instrucción solo lee el estado y no presiona ni suelta ningún botón.
+2. **Con Condición**: Puede pasar la variable de resultado a «Condición» para evaluarla y así tomar diferentes ramas según si «ahora hay algún botón presionado».
+3. **Botones no seleccionados**: Si la lista de botones está vacía, esta línea no escribirá la variable.
+
+### 🧾 Formato de la instrucción
+- Los parámetros de este comando se guardan en la configuración; en la macro solo escriba el número de serie.
+- Formato: `按键检测序号`, con nota como `按键检测序号_备注`.
+- Ejemplo: `按键检测1`, `按键检测1_是否按住Shift`
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "按键检测",
+  "config": {
+    "KeyArr": [
+      "b"
+    ],
+    "StateType": "物理状态",
+    "CheckType": "同时按下",
+    "VarName": "Pressed"
+  }
+}
+```
+
+KeyArr es un array de nombres de teclas, VarName guarda el resultado de la detección.
+
+---

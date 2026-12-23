@@ -1,0 +1,49 @@
+---
+title: "Temel Kullanım Kılavuzu"
+sidebar_position: 2
+---
+En temel düzenleyici kullanım yöntemleri burada açıklanmaktadır.
+
+### Ana Arayüz Durum Çubuğu
+
+- CPU ve GPU, "Tam Sistem / RMT" olarak gösterilir; GPU en yoğun motoru kullanır. Veri toplama yapılamıyorsa "Kullanılamıyor" gösterilir.
+- Bellek, toplam kullanılan miktar, toplam kapasite ve RMT çalışma kümesini gösterir; paylaşılan bellek tekrar sayılabilir.
+- RMT ana işlemci, Worker, XAML sunucusu, WebView2 işlemcisi ve kayıtlı iç asistanları içerir; makro çalıştırılan hedef programları içermez. Bazı senkron başlatılan kurulum veya derleme asistanları henüz dahil edilmemiştir; ana işlemci beklerken RMT toplamı "Kullanılamıyor" olarak gösterilir.
+- CPU, GPU veya bellek öğesine üzerine gelindiğinde, tam sistem ve RMT içinde en yüksek kullanım oranına sahip ilk 8 işlemci üstte görüntülenir. Detaylar asenkron örnekleme yapar ve durum çubuğu toplamından biraz farklı olabilir.
+- Ağ hızı, tüm ağ kartlarının (sanal ağ kartları dahil) yukarı ve aşağı yönlü toplamını gösterir; yönlendirilen trafiği tekrar sayabilir.
+- İndirme butonuna tıklayarak İndirme Yönetimi açılabilir; Bildirim butonuna tıklayarak bu çalışmanın son 200 uyarısını ve uyarısını görüntüleyebilirsiniz; açıldıktan sonra "okundu" olarak işaretlenir veya temizlenebilir. İlerleme bildirimleri bildirimlere dahil edilmez.
+
+### 🌳 Ağaç Düzenleyici
+
+**Özellik Açıklaması**: Ağaç düzenleyici, RMT (Rüya Yapan Kovan) komutlarını düzenleyen arayüzdür; bu arayüz üzerinden makrolar oluşturulabilir ve düzenlenebilir.
+
+> Zaman çizelgesi özelliği henüz tamamlanmamıştır ve varsayılan olarak kapalıdır. Bağımsız makro editöründeki mantık ağaç modunda, "Kod Önizleme" butonunun sağındaki "Zaman Çizelgesi" butonuna tıklayarak açabilirsiniz; tekrar tıklamakla kapatabilirsiniz. Editör son seçimi hatırlar.
+
+- Sol taraftaki buton, yeni makro komutu eklemek için kullanılır.
+  - Sol tık ile komutun sonuna yeni bir komut eklenir.
+  - Sol sürükleme ile komut belirtilen konuma eklenir. (Önerilen yöntem)
+- Sağ taraftaki düzenleme arayüzü, makro komutlarını yeniden düzenlemek ve ayarlamak için kullanılır.
+  - Sağ tık ile menü açılır ve işlem yapılır.
+  - Sol tık ile komut parametreleri yeniden düzenlenir.
+  - Sol sürükleme ile komut sırası değiştirilir.
+  - `Shift` tuşuna basılı tutarak birden fazla komutu seçin.
+  - `Ctrl` tuşuna basılı tutarak seçim iptal edin veya seçimi kaldırın.
+  - `Ctrl C`, komutu kopyalayın.
+  - `Ctrl V`, komutu yapıştırın.
+  - `Delete`, komutu silin.
+- "Debug" butonuna tıklayarak bağımsız araç çubuğunu açın; Devam Et, Atla, Adım Al, Adım At, Farenin üzerine çalıştır veya Durdur komutlarını çalıştırın. Araç çubuğunun sol ucunu sürükleyerek editörden dışarı taşıyabilirsiniz.
+- Tek bir makronun ileri ayarlarında "Çalışmadan Önce" veya "Çalıştıktan Sonra" butonlarına tıklayarak sırasıyla başlatma ve temizleme için makro dizilerini düzenleyebilirsiniz. Makro döngüsü birden fazla tur çalıştığında, çalışma öncesi ve sonrası dizileri her biri bir kez çalışır.
+
+**Dikkat**: `Paylaşımlı kopya` özelliğini kullanmak veya sağ tık menüsünü düzenlemek isterseniz, bu ayarları [Ayarlar] > [Sağ Tık Menüsü Ayarları] bölümünden yapılandırabilirsiniz.
+
+### 🕸️ Grafik Düğüm Editörü
+
+**İşlev Açıklaması**: Grafik Düğüm Editörü, RMT yazılımının komutlarını düzenleme arayüzüdür. Bu arayüz aracılığıyla makrolar oluşturulabilir ve düzenlenebilir.
+
+- Sağ tık ile düğüm ekleme, kanvas sürükleme ve menü açma yapılabilir.
+- Sol tık ile düğümleri sürükleyerek konum ayarı yapılabilir.
+- Düğümün uzatılan çizgisi ile diğer düğümlere bağlanabilir veya yeni düğüm oluşturulabilir.
+- `Ctrl` tuşuna basılı tutarak düğüm seçimini iptal edin veya seçin.
+- `Ctrl C`, düğümü kopyalamak için kullanın.
+- `Ctrl V`, düğümü yapıştırmak için kullanın.
+- `Delete`, düğümü silmek için kullanın.

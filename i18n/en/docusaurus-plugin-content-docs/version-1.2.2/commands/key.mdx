@@ -1,0 +1,33 @@
+---
+title: "2 Key"
+sidebar_position: 3
+---
+**Command Interface**  
+![Configuration Interface](/img/1.2.2/MacroCMD/Key.png)  
+
+## Function Description
+Executes **Press**, **Release**, or **Click** actions on the checked keys.
+
+## Special Notes
+1. Pressing and releasing is non-consumptive; it can be understood as an instant command.
+2. Commanding "press A" does not mean continuously and uninterruptedly inputting A (physically holding A on a keyboard involves system processing that repeatedly releases and then presses).
+3. After pressing, it is recommended to pair it with a release; if not released and pressed again, subsequent command inputs may become invalid (stuck key).
+4. A click time less than 200ms is treated as a click, while greater than 250ms is treated as a long press.
+5. Time consumed by a click: (Click Time + Interval per Repeat) * Click Count - Interval per Repeat.
+
+## Gamepad Key Explanation
+Before use, install **ViGEmBus.exe** located in the Joy directory; otherwise, gamepad functions will not take effect.
+
+## Keyboard Key Detection
+1. Click the input box.
+2. Press the target key/combination key.
+3. Click the "OK" button to automatically check the corresponding key.
+
+## Parameter Parsing
+1. **Type**: Press / Release / Click (only the Click operation can configure the following parameters).
+2. **Click Duration**: Time from press to release.
+3. **Click Count**: Number of consecutive clicks.
+4. **Interval per Click**: Time interval between release and the next press.
+
+## Command Format
+`按键_按键名_按键类型_点击时间_点击次数_每次间隔`

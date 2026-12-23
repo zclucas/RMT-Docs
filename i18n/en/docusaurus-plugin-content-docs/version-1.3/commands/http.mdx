@@ -1,0 +1,63 @@
+---
+title: "37 HTTP Request"
+sidebar_position: 38
+---
+Category: Extension
+
+![Network Request Configuration Interface](/img/1.3/MacroCMD/HttpRequest.png)
+
+Send requests to HTTP/HTTPS services, suitable for webhooks, local services, and configuration reading. Supports GET, POST, PUT, DELETE; GET does not send a Body.
+
+
+### ⚙️ Configuration Parameters
+
+| Request Configuration | Behavior |
+| --- | --- |
+| **URL / Header / Body** | URL, request header values, and Body support `{变量名}` for replacement at execution. Each line in the Header should be filled as `名称: 值`. |
+| **Body Type** | JSON, form, raw text. JSON and raw text are sent based on the replaced content; each line in the form is filled as `名称=值`, where both name and value are automatically UTF-8 URL encoded, and duplicate field names are allowed. |
+| **Content-Type** | Automatically set by Body type; explicit values in Header take precedence. |
+| **Timeout** | Total time limit per attempt, in milliseconds, default 5000, range 1～3600000. |
+| **Timeout handling** | Options include stop, ignore, retry once, retry twice, or infinite retry, default is retry once. After a request timeout (including HTTP 408, 504), retries are spaced by approximately 500 milliseconds; after finite retries are exhausted, the current macro stops. POST retries may result in duplicate submissions. |
+| **Timeout status** | Default write to `OverState`. Final timeout writes `1`, no timeout writes `0`. |
+| **Status code variable / Response body variable / Error body variable** | Default writes to `HTTP状态码`, `HTTP响应体`, `HTTP错误信息`. Status code is `0` if no response is received. HTTP error responses still save the body; the error body variable records the HTTP error status or request failure information, and is empty if there is no error. |
+| **Redirect** | Returns original 3xx, does not follow automatically to avoid forwarding authentication headers to other hosts. HTTPS uses system certificate validation. |
+
+### 🧪 Request Example
+
+For example, set POST, URL to your own webhook, and fill in the Header with:
+
+```text
+Authorization: Bearer {服务密钥}
+```
+
+JSON Body：
+
+```json
+{"text":"{识别结果}"}
+```
+
+Subsequently, use "If" to check if the `HTTP状态码` is 200, then use "Variable Extraction" to process the `HTTP响应体`. JSON variable substitution does not automatically escape; if variables contain quotes or newlines, you must first construct valid JSON. You can also reference the entire Body as `{请求JSON}` or switch to an automatically encoded form.
+
+It is recommended to input the key at runtime via variables. Variable references do not write the actual value back to this command, but if the key is still written in other commands or variable initial values, it may still be included when exporting the configuration. When the macro is aborted, any pending request waiting will be cancelled; actions already received by the server cannot be withdrawn.
+
+### 🧾 Command Format
+
+- Parameters are saved in the configuration; write `网络请求序号` or `网络请求序号_备注` in the macro.
+- Example: `网络请求1_读取本地服务`.
+### MCP Generation Example
+
+```json
+{
+  "kind": "网络请求",
+  "config": {
+    "Method": "GET",
+    "Url": "https://example.com",
+    "TimeoutMs": 5000,
+    "TimeoutAction": "停止"
+  }
+}
+```
+
+HTTP result StatusVar/ResponseVar/ErrorVar respectively save the status code, body, and error. Non-2xx does not necessarily indicate business success.
+
+---

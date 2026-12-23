@@ -1,0 +1,18 @@
+---
+title: "🌙 Im Hintergrund ausführen"
+sidebar_position: 5
+---
+RMT im Stillen starten, ohne das Hauptfenster anzuzeigen; die Software bleibt im Systemtray und arbeitet weiter.
+
+```bat
+rmt -min
+```
+
+| Projekt | Beschreibung |
+|------|------|
+| 🪟 **Schnittstelle** | Hauptfenster nicht öffnen. |
+| 🔗 **Verknüpfung** | Kann mit anderen Befehlen kombiniert werden, z. B. `rmt -min -run 1-2`: Im Hintergrund starten und die 2. Makro auf Seite 1 ausführen. |
+
+> Bei vorhandenen Instanzen führt `rmt -min` allein zur Schließung des Hauptfensters. Bei Kombination mit Operationsbefehlen wird nur dieser Befehl ausgeführt; bestehende Instanzen bleiben erhalten. Der Launcher ruft `-min` auf und gibt sofort zurück; der Exit-Code 0 kann nicht verwendet werden, um die Bereitschaft einer Instanz zu prüfen.
+
+---

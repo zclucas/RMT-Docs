@@ -1,0 +1,19 @@
+---
+title: "抓圖 / 搜圖失敗（OpenCV）"
+sidebar_position: 8
+---
+抓圖指令或搜尋圖片時報 OpenCV 不可用、dll 載入失敗，或抓完 `Images\TempShot` 裡沒有圖。
+
+**原因：**
+- 未解壓完整、防毒刪了 `Plugins/OpenCV`
+- 測試版（版本號帶 F）和正式資源對不上
+- 把「抓圖」失敗當成要改設定裡的「截圖方式」（抓圖不走這項）
+
+**解決方法：**
+- 設定 → 檔案校驗，補齊 OpenCV 外掛
+- 從 GitHub / GitCode 發行版重新下載完整包
+- 抓圖看 `Setting\<当前方案>\Images\TempShot`；安裝目錄沒寫許可權時看使用者臨時目錄 `RMT_TempShot`
+- 工具熱鍵截圖、RMT指令「截圖」報錯，才去設定裡換微軟 / RMT / SC
+
+---
+- 如有其他問題，請前往使用者交流群或 GitHub 提交 issue 獲取進一步幫助。

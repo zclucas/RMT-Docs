@@ -1,0 +1,17 @@
+---
+title: "Ergebnis im Skript lesen"
+sidebar_position: 18
+---
+In PowerShell können Standardausgabe und Exitcode separat gelesen werden. Das folgende Beispiel zeigt einen Hinweis, wenn die Makro-Pause abgebrochen wird, und den Grund, warum RMT die Abfrage fehlgeschlagen hat.
+
+```powershell
+$status = rmt -status 1-2
+$code = $LASTEXITCODE
+if ($code -ne 0) {
+    Write-Error "查询失败（退出码 $code）：$status"
+} elseif ($status -eq '2') {
+    Write-Output '宏已暂停'
+}
+```
+
+In einer Batch-Datei unter CMD mit `call rmt.cmd -status 1-2` verwenden, und den Exitcode in der nächsten Zeile mit `%ERRORLEVEL%` abrufen. Wenn bei der Variablenabfrage die Standardausgabe leer ist und der Exitcode 0 beträgt, existiert die Variable und hat einen leeren Wert.

@@ -1,0 +1,13 @@
+---
+title: "Laufzeitfehler 2"
+sidebar_position: 3
+---
+Fehlermeldung beim Starten der RMT-Anwendung
+![Fehlerbild](/img/1.3/Question/Init.png) ![Fehlerbild](/img/1.3/Question/Init1.png)
+
+**Ursache:**
+Die RMT-Dateien befinden sich in einem geschützten Verzeichnis, wodurch RMT beim Start keine Berechtigung hat, Verzeichnisse zu erstellen oder auf seine Konfigurationsdateien zuzugreifen.
+**Lösung**
+- Wechseln Sie den Speicherort der RMT-Dateien.
+- Entfernen Sie die Schutzbeschränkungen für die betreffenden Dateien: Windows-Sicherheitszentrum -> Virus- und Bedrohungsschutz -> Verwaltungseinstellungen -> Zugriffsbeschränkungen für Ordner -> Geschützte Ordner, finden Sie das entsprechende Verzeichnis und entfernen Sie es.
+---

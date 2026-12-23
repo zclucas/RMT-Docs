@@ -1,0 +1,92 @@
+---
+title: "20 Wenn"
+sidebar_position: 21
+---
+Kategorie: Workflow
+
+![Konfigurationsinterface für Wenn](/img/1.3/MacroCMD/If.png)
+
+### 📌 Funktionen
+1. **Bedingte Verzweigung**: Führt die Anweisung aus, die dem Ergebnis der Bewertung entspricht («Wahr» oder «Falsch»). Beide Abschnitte können leer bleiben; es wird nur geprüft, aber keine Verzweigung ausgeführt.
+2. **Bedingter Sprung**: Fügen Sie im entsprechenden Zweig eine «Makro-Operation» hinzu, wählen Sie die Sprungaktion aus, die direkt auf das aktuelle Makro wirkt.
+
+### 🧩 Typen-Erklärung
+
+| Vergleichsmethode | Bewertungsinhalt |
+| --- | --- |
+| **Größer / Größer oder gleich / Gleich / Ungleich / Kleiner oder gleich / Kleiner** | Vergleicht die Werte auf beiden Seiten. |
+| **Zeicheninhalt** | Enthält der Text auf der linken Seite den Text auf der rechten Seite? |
+| **Variable existiert** | Ist der Variablenname auf der linken Seite aktuell vorhanden? |
+| **Reguläre Ausdrucksmatchung** | Prüft, ob der linke Wert dem regulären Ausdruck auf der rechten Seite entspricht, z. B. `^OK` für Texte, die mit `OK` beginnen. |
+
+### ⚙️ Konfigurationsparameter
+1. **Bedingung**: Standardmäßig eine Bedingung vorhanden; mit dem Plus-Button hinzufügen, mit dem Löschen-Button entfernen. Beide Seiten verweisen auf `{变量名}`; ohne Klammern steht Text oder Zahl.
+2. **Logische Beziehung**: „UND" bedeutet, alle Bedingungen müssen erfüllt sein; „ODER" bedeutet, mindestens eine Bedingung muss erfüllt sein.
+3. **Befehlszweig**: Sowohl der Abschnitt „Nach Erfolgen" als auch der Abschnitt „Nach Nicht-Erfolg" können leer gelassen werden.
+4. **Ergebnisspeicherung**: Wenn aktiviert, werden die konfigurierten **Wahrheitswert** oder **Falschwert** basierend auf dem Prüfergebnis in die angegebene Variable geschrieben. Beide Werte können benutzerdefiniert werden, z. B. **`通过`** und **`拒绝`**.
+5. **Hinmerkung**: Wird hinter der Seriennummer des Befehls geschrieben und dient ausschließlich zur Kennzeichnung.
+
+### 💡 Wichtige Hinweise
+
+> 💡 **Variablenwert**
+> Bei fehlenden Variablen wird die aktuelle Bedingung standardmäßig abgebrochen; weder wird ein Ergebnis gespeichert noch wird ein Zweig ausgeführt. Mit „Variable existiert" kann ein fehlender Variablenwert als ein auswertbares Ergebnis für einen Zweig verwendet werden.
+>
+> `{A} 等于 {B}` vergleicht Variablenwerte; `{A} 等于 B` vergleicht die Variable A mit dem Text „B"; `{A} 大于 10` vergleicht Zahlenwerte. Systemvariablen werden als `{❖运行时坐标X}` geschrieben. Die Kandidatenliste zeigt nur den Namen an; nach der Auswahl wird der verknüpfte Wert mit Klammern eingefügt. Schleifenbedingungen und „Wenn"-Befehle verwenden dieselbe Regel.
+>
+> Beim Upgrade von 1.2.2 werden zuerst die in dieser Konfiguration definierten Variablen abgetastet: Existierende Namen werden mit Klammern ergänzt, nicht definierte Namen bleiben als Text erhalten, Zahlenwerte bleiben unverändert.
+
+1. **Ausführungsreihenfolge**: Zuerst das Ergebnisvariable schreiben, dann die entsprechenden Befehle in der jeweiligen Verzweigung ausführen. Verzweigungen können das gerade gespeicherte Ergebnis verwenden; Sprünge wirken, wenn sie ausgeführt werden.
+2. **Befehl „Sprung"**:
+   - **Schleife – Diese Runde verlassen**: Die verbleibenden Befehle in der aktuellen Schleifenrunde sofort beenden und zur nächsten Runde übergehen.
+   - **Schleife – Verlassen**: Die aktuelle Ebene des Befehls „Schleife" verlassen. Befindet man sich nicht in einer Schleife, wird die äußere Schleife der gesamten Makro beendet.
+   - **Verzweigung verlassen**: Die verbleibenden Befehle der aktuellen Verzweigung überspringen und zur nächsten Ebene zurückkehren. Bei Verwendung auf der obersten Ebene werden die verbleibenden Befehle der aktuellen Runde beendet.
+3. **Und If Pro**: Dieser Befehl bietet zwei Pfade basierend auf Bedingungen (Wahr/Falsch). Wenn mehrere verschiedene Verzweigungen nach Priorität abgearbeitet werden müssen, wird „If Pro" verwendet.
+
+### 🧾 Befehlsformat
+- Die Parameter dieses Befehls werden in der Konfiguration gespeichert; im Makro schreiben Sie nur die Seriennummer.
+- Format: `如果序号`, mit Anmerkung: `如果序号_备注`
+- Beispiel: `如果1`, `如果1_血量不足`
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "如果",
+  "config": {
+    "ToggleArr": [
+      1
+    ],
+    "NameArr": [
+      "{Value}"
+    ],
+    "CompareTypeArr": [
+      "大于"
+    ],
+    "VariableArr": [
+      "5"
+    ],
+    "ConditionOperandsVersion": 1,
+    "TrueMacro": [
+      {
+        "type": "输出",
+        "config": {
+          "OutputType": "宏监视器",
+          "Text": "满足"
+        }
+      }
+    ],
+    "FalseMacro": [
+      {
+        "type": "输出",
+        "config": {
+          "OutputType": "宏监视器",
+          "Text": "不满足"
+        }
+      }
+    ]
+  }
+}
+```
+
+Vergleich von Arraylängen; Variablen in NameArr mit \{名称}, VariableArr als rechte Seite. TrueMacro/FalseMacro können Array von Befehlsobjekten sein; MCP generiert Aufzeichnungen und füllt Sequenznummern zurück; erfinden Sie keine Felder oder verwenden Sie keine Verzweigungskontrollaktionen als Popups.
+
+---

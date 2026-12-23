@@ -1,0 +1,61 @@
+---
+title: "6 Oyun Kumandası Kontrolü"
+sidebar_position: 7
+---
+Kategori: Klavye/Fare / El kontrol cihazı
+
+![El kontrol cihazı ayar arayüzü](/img/1.3/MacroCMD/JoyListen.png)
+
+### 📌 Özellikler
+1. **El kontrol cihazı durumunu okuma**: El kontrol cihazı butonları, yön tuşları, jöystick veya tetiklerin şu anda basılı olup olmadığını / ayarlanmış eksen değerine ulaşıp ulaşımadığını kontrol edin.
+2. **Değişken yazma**: Algılama koşulu sağlandığında `1` yazın, aksi halde `0` yazın. Bu komut herhangi bir el kontrol cihazı hareketi üretmez.
+3. **Tuş seçme yöntemi**: «El kontrol cihazı» komutu ile aynıdır; el kontrol cihazı üzerinde tuş kombinasyonlarına tıklayın, jöystick'ü sürükleyerek algılama eksen değerlerini ayarlayın; ayrıca gerçek el kontrol cihazı butonlarına tıklayarak veya jöystick'i hareket ettirerek otomatik olarak seçebilirsiniz.
+
+### 🧩 Type Descriptions
+
+| Algılanacak nesne | Eşleştirme kuralı |
+| --- | --- |
+| **Buton** | Aynı anda basılı / Bir tane basılı. Buton ve jöystick aynı anda algılanamaz. |
+| **Jöystick** | Ayarlanmış değerden büyük / Büyük eşit / Eşit / Küçük eşit / Ayarlanmış değerden küçük. Tüm eksenler aynı karşılaştırma yöntemiyle ayarlanmış değere göre değerlendirilir; hepsi sağlanırsa `1` olur. |
+
+### ⚙️ Parametre Ayarları
+1. **El kontrol cihazı tuşu**: Algılama yapmak istediğiniz butonu ve yön tuşunu el kontrol cihazı üzerinde seçin; jöystick'i veya tetiği sürükleyerek algılama eksen değerlerini ayarlayın.
+2. **Algılama modu**: Butonlar için aynı anda basılı / Bir tane basılı; jöystick için ayarlanmış değere göre karşılaştırma yöntemi.
+3. **Algılama türü**:
+   - **Fiziksel durum**: Gerçek el kontrol cihazındaki basılma durumu.
+   - **Mantık Durumu**: Sistem tarafından açığa çıkan oyun kontrolcüsü buton durumlarını okur. Sanal oyun kontrolcünün okunabilmesi, sistem ve sürücüye bağlıdır.
+4. **Sonuç Değişkeni**: `1` veya `0` değerlerini saklamak için kullanılır.
+
+### 💡 Önemli Notlar
+
+> 💡 **Tırnak Eşiği**
+> Tırnak ortalamasını karşılaştırmak için ayarlar bölümündeki «LT, RT tuşlandırma» veya «L2, R2 tuşlandırma» seçeneklerini kapatın.
+
+1. **Oyun Kontrolcüsü Komutu**: Bu komut sadece durumu okur, ViGEm üzerinden çıktı üretmez.
+2. **Eğer ile Birlikte**: Sonuç değişkenini «Eğer» komutuna vererek, «Şu anda bu oyun kontrolcüsü tuşuna basılı mı?» sorusuna göre farklı dallara yönlendirme yapabilirsiniz.
+3. **Seçilmemiş Oyun Kontrolcüsü Tuşu**: Liste boş olduğunda, bu satır değişkene yazmaz.
+4. **Eksen ve Yön Tuşları**: Eksen karşılaştırması ve yön tuşları, oyun kontrolcüsünün anlık değerlerini okur. Fiziksel/Manevi seçenekleri, genellikle butonları etkiler. Yön tuşu «Yön Yok» seçeneği, yön tuşu olan bir oyun kontrolcüsüne ihtiyaç duyar; oyun kontrolcüsü bağlı değilse sonuç `0` olur.
+
+### 🧾 Komut formatı
+- Bu komut parametreleri ayarlarda saklanır; makroda sadece seri numarası yazılır.
+- Format: `手柄检测序号`, not varsa `手柄检测序号_备注`
+- Örnek: `手柄检测1`, `手柄检测1_是否按住A`
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "手柄检测",
+  "config": {
+    "KeyArr": [
+      "A"
+    ],
+    "StateType": "物理状态",
+    "CheckType": "同时按下",
+    "VarName": "Pressed"
+  }
+}
+```
+
+Butonlar kısa isimlerle A/B/X/Y kullanılır; simülasyon eksenleri LX gibi kısaltmalarla kullanılır.
+
+---

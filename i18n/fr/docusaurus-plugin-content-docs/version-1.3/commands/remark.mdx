@@ -1,0 +1,39 @@
+---
+title: "39  Commentaire"
+sidebar_position: 40
+---
+Catégorie : Autres
+
+![Interface de configuration des commentaires](/img/1.3/MacroCMD/Comment.png)
+
+### 📌 Fonctionnalités
+1. **Ajouter une note** : Insérer un texte destiné à la lecture dans le flux d'instructions pour faciliter la compréhension future.
+2. **À titre indicatif uniquement** : Exécuter aucune action ni ne modifier les variables lorsque cette instruction est atteinte ; passer directement à la suivante.
+
+### ⚙️ Paramètres de configuration
+1. **Contenu du commentaire** : Peut s'étendre sur plusieurs lignes, mais ne peut pas être vide. La chaîne d'instructions ne conserve qu'un résumé de 20 caractères maximum ; le reste est complété par `...`. L'éditeur et l'arbre d'instructions lisent le texte complet.
+
+### 💡 Notes importantes
+
+> 💡 **Par rapport aux notes d'instructions**
+> Les notes situées après le numéro d'instruction d'autres commandes ne sont que des noms pour cette ligne spécifique ; le commentaire occupe une ligne dédiée et sert uniquement à rédiger des explications.
+
+1. **Ce n'est pas un saut d'instruction** : Le menu contextuel « Sauter l'instruction » marque une instruction exécutable avec `🚫`, ce qui la désactive temporairement. Le commentaire ne contient aucune action, il n'est donc pas nécessaire de le sauter.
+
+### 🧾 Format de l'instruction
+- Format : `注释序号_内容摘要`
+- Exemple : `注释1_下面开始吃药`
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "注释",
+  "config": {
+    "Content": "说明文字"
+  }
+}
+```
+
+Le commentaire n'exécute aucune opération.
+
+---

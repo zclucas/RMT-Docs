@@ -1,0 +1,21 @@
+---
+title: "🚀 Riferimento dei comandi"
+sidebar_position: 1
+---
+La presente pagina corrisponde uno ad uno, in ordine di classificazione e visualizzazione, alle 39 voci di comando dell'editor macro corrente. Le informazioni sui controlli e le operazioni sui controlli sono descritte separatamente; le funzionalità vecchie integrate sono conservate solo nelle note di compatibilità relative ai comandi corrispondenti.
+
+I titoli delle sezioni corrispondono all'interfaccia e descrivono l'utilità, il tipo, i parametri e le precauzioni operative dei comandi. I comandi con numero di serie salvano i parametri nella configurazione; le note servono esclusivamente per l'identificazione. Alcuni formati di comandi inline delle versioni precedenti sono ancora compatibili; per i nuovi comandi si consiglia di configurarli tramite l'editor.
+
+**Note automatiche**: per i comandi che includono output, avvisi, estrazione variabili, elaborazione testo, mouse in background, tasti (finestra di destinazione), informazioni finestra, operazioni finestra, rilevamento tasti, rilevamento controller, operazioni controlli e processi, se la nota è vuota viene generata una sintesi in base alla configurazione corrente. Si rispettano le impostazioni «Nessuna generazione / Generazione automatica / Sovrascrittura della generazione»: la generazione automatica conserva le note manoscritte e aggiorna le note automatiche originali; la sovrascrittura sostituisce le note manoscritte. Le note descrivono solo la configurazione e non eseguono operazioni né analizzano i valori delle variabili. Il rilevamento tasti e il rilevamento controller dispongono di caselle di input note indipendenti che vengono ripristinate separatamente dai parametri dei tasti al riapertura.
+
+### Operazioni MCP e AI
+
+Per far operare l'AI sul computer, prima consultare le capacità esistenti con `list_instructions`, poi eseguire e leggere i risultati con `execute_instruction`. Le operazioni uniche non necessitano di salvare macro; si genera una configurazione macro solo quando l'utente richiede di mantenere un processo di automazione.
+
+Per generare una singola configurazione, chiamare prima `rmt_instruction_schema(kind)`, poi `generate_rmt_instruction(kind, config, options)`. Gli esempi MCP per ogni sezione rappresentano i parametri di tale strumento: `config` contiene i campi nativi, `options` contiene campi strutturati come rami e obiettivi di ricerca; omettere i valori predefiniti non modificati. MCP assegna automaticamente i codici di sequenza e verifica le istruzioni annidate; in caso di fallimento della verifica, restituisce la causa e un esempio di correzione, senza consegnare configurazioni non valide.
+
+`validation.valid` indica che la configurazione è staticamente valida, non che l'operazione è stata eseguita. Anche dopo l'esecuzione, è necessario verificare finestre, variabili, file o valori di ritorno; non trovare un obiettivo, un timeout o un codice di stato non di successo non possono essere considerati completi. Modelli globali, plugin e motore devono essere pronti prima dell'esecuzione.
+
+Quando si verifica che un comando non abbia la capacità corrispondente, ad esempio per sintetizzare un nuovo audio, il modalità di accesso completo può invocare `implement_missing_capability` per integrare l'implementazione. Prima di eseguire lo script e verificare il file di output, specificare i comandi controllati e le lacune di capacità; correggere prima eventuali errori di parametro o dipendenze mancanti nei comandi esistenti. Questo ingresso supporta timeout e annullamento, rispettando le attuali autorizzazioni di scrittura. Lo script legge i percorsi di output già verificati tramite variabili d'ambiente come `RMT_OUTPUT_1`, `RMT_OUTPUT_2`, ecc. (Python utilizza `os.environ`, PowerShell utilizza `$env:RMT_OUTPUT_1`), evitando errori di escape nella scrittura manuale dei percorsi Windows; mantiene la directory e il nome file specificati dall'utente.
+
+---

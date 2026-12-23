@@ -1,0 +1,69 @@
+---
+title: "4 Souris"
+sidebar_position: 5
+---
+Catégorie : Clavier/Souris/Manette
+
+![Mouse Configuration Interface](/img/1.3/MacroCMD/MovePro.png)
+
+### 📌 Fonctionnalités
+Move the mouse by coordinates, and after arrival, click, double-click, or hold the left button to drag. Supports variable coordinates, window coordinate reference, and realistic trajectory.
+
+The old "Background Mouse" has been merged into the mouse command; select background operations via the current interface. The old "Incremental Move" entry has been hidden; original configurations continue to execute based on relative movement and count; no need to create old commands.
+
+### 🧩 Explications de type
+
+| Coordinate Reference | Positioning Method |
+| --- | --- |
+| **Screen Reference** | When moving absolutely, position by screen coordinates; when moving relatively, use the current pointer position as the starting point. |
+| **Window Reference** | Calculate the target point by adding an offset to the top-left corner of the selected window, using absolute movement. |
+
+### ⚙️ Paramètres de configuration
+1. **Operation Type**: Screen, Foreground Window, or Background Window. Window operations require filling in the target window; the new version defaults to taking points from the client area, while the old window reference retains the outer frame origin.
+2. **Coordonnées X / Y** : peut contenir une valeur ou une variable ; le sens est déterminé par la référence de coordonnées, le mode de déplacement et l'action de la souris. En déplacement absolu, cela s'affiche comme « Point de départ ».
+3. **Point de fin** : n'est affiché que dans le « Glisser-déplacer A vers B » du déplacement absolu ; prend en valeur et variable. Pour un « Glisser-déplacer » normal, il suffit de saisir le point cible ou la décalage.
+4. **Mode de déplacement** : déplacement absolu ou relatif ; sous la référence de fenêtre, le déplacement absolu est utilisé par défaut.
+5. **Objet de la souris et action** : sélectionnez d'abord le bouton gauche, droit, milieu, la molette ou le curseur, puis l'action de clic, maintien, relâchement, défilement, déplacement ou glisser-déplacer ; le clic peut définir le nombre de fois, la durée et l'intervalle.
+   - **Glisser-déplacer** : maintenez le bouton gauche à partir de la position actuelle du curseur, glissez jusqu'au point cible ou déplacez selon la décalage X / Y, puis relâchez.
+   - **Glisser-déplacer A vers B** : déplacez d'abord au point de départ, puis maintenez le bouton gauche et glissez jusqu'au point de fin.
+6. **Vitesse de déplacement** : 0～100, plus c'est élevé, plus c'est rapide, 100 signifie une arrivée instantanée.
+7. **Trajectoire réaliste** : une fois activé, le déplacement suit une trajectoire plus proche de celle d'une main humaine.
+8. **Note** : aide à identifier l'instruction sans modifier le comportement d'exécution.
+
+### 💡 Notes importantes
+- Les opérations de déplacement de la souris et de la fenêtre au premier plan manipulent le curseur réel ; les opérations en arrière-plan sont effectuées dans l'éditeur de souris unifié en sélectionnant « Fenêtre en arrière-plan », exécutées via des messages de fenêtre sans déplacer le curseur réel.
+- Le pressage et le relâchement du clic, ainsi que le déplacement et le glisser-déplacer, suivent le type de bouton défini dans les paramètres de la macro, supportant des méthodes d'envoi telles que Standard, AHI ou VIIPER.
+- Une fois l'option « Trajectoire réaliste » activée, les actions de la souris sont verrouillées sur « Déplacer », et les paramètres « Méthode de déplacement » et « Action de la souris » ne peuvent plus être modifiés ; ils réapparaissent comme options disponibles si l'option est désactivée. Sous le type de bouton AHI, le déplacement par trajectoire standard ne fait pas appel à la trajectoire réaliste.
+- Les coordonnées sont affectées par la dérive de coordonnées définie dans les paramètres ; si la fenêtre cible n'est pas trouvée dans le contexte de la fenêtre ou si la coordonnée correspond à une variable dont la valeur n'a pas encore été obtenue, cette commande n'est pas exécutée.
+- Le bouton gauche est automatiquement relâché à la fin du glisser-déplacer ; il est également relâché en cas d'erreur ou d'interruption pendant l'opération, évitant ainsi qu'il reste enfoncé.
+- En mode AHI ou VIIPER, un court délai est appliqué après la fin du déplacement relatif avant le clic suivant.
+- La compatibilité avec la version précédente « Déplacer Pro » et la configuration « Déplacement incrémental » est maintenue ; l'entrée de « Déplacement incrémental » est masquée, et après édition, elle est fusionnée avec le déplacement relatif et le nombre de répétitions ; l'interface actuelle ne configure plus plusieurs ensembles de coordonnées selon les spécifications d'écran.
+
+### ⌨️ Raccourcis clavier
+- **F1** : Récupère les coordonnées actuelles de la souris. En déplacement relatif, la coordonnée déjà remplie est convertie en décalage ; lors du glisser-déplacer, la fenêtre de coordonnées de départ ou d'arrivée est d'abord focalisée, puis la position correspondante est récupérée.
+- **Bouton de prévisualisation de la barre de titre** : Basculer la prévisualisation des commandes, affichant en continu sur l'écran des flèches de chemin avec la palette de couleurs du thème ; la désactiver en cliquant à nouveau ou en fermant l'éditeur. Utiliser la position du curseur lorsque le bouton est allumé comme point de départ, puis glisser pour afficher le point de départ jusqu'au point d'arrivée ; l'alignement de la fenêtre est basé sur le coin supérieur gauche de la fenêtre cible. Les coordonnées variables ne peuvent pas être prévisualisées et une notification indiquera de les remplacer par des valeurs numériques ; une notification sera également affichée si la fenêtre cible n'est pas trouvée sous la base de la fenêtre. La prévisualisation ne dessine que des lignes et ne déplace pas réellement la souris.
+
+### 🧾 Format de l'instruction
+- Les paramètres sont sauvegardés dans la configuration, le numéro de série est écrit dans la macro.
+- Format : `鼠标序号` ou `鼠标序号_备注`
+- Exemple : `鼠标1`, `鼠标1_点按钮`
+- Les anciens noms `移动Pro序号` et `鼠标移动Pro序号` sont toujours reconnus et exécutés, il est recommandé d'utiliser les nouveaux noms.
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "鼠标",
+  "config": {
+    "ActionType": "移动后单击",
+    "MouseObject": "左键",
+    "PosVarX": "200",
+    "PosVarY": "300",
+    "MouseMoveMode": "绝对移动",
+    "RefMode": "屏幕"
+  }
+}
+```
+
+ActionType est une sous-action de souris, kind est souris ; OperationType sélectionnez Écran, Fenêtre au premier plan ou Fenêtre en arrière-plan, WindowOrigin détermine l'origine des coordonnées de la fenêtre, les anciennes configurations conservent le sens sémantique du cadre.
+
+---

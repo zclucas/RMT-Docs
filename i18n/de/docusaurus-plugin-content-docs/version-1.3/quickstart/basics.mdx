@@ -1,0 +1,49 @@
+---
+title: "Grundlagen der Verwendung"
+sidebar_position: 2
+---
+Hier wird die grundlegendste Art der Editor-Benutzung vorgestellt.
+
+### Statusleiste der Hauptansicht
+
+- CPU und GPU werden als „Gesamtanlage / RMT" angezeigt; für GPU wird der am meisten ausgelastete Engine ermittelt. Bei fehlender Erfassung wird „Nicht verfügbar" angezeigt.
+- Der Speicher zeigt den von der Gesamtanlage bereits verwendeten Speicher, die Gesamtfreigabe sowie den RMT-Working-Set an; geteilter Speicher kann mehrfach gezählt werden.
+- RMT umfasst den Hauptprozess, Worker, XAML-Host, dessen WebView2-Prozesse und registrierte interne Assistenten, aber nicht die Zielprogramme, für die die Makros ausgeführt werden; einige synchron startende Installationen oder Kompilierungsassistenten sind noch nicht erfasst; während des Wartens des Hauptprozesses wird die Gesamtanzeige von RMT als „Nicht verfügbar" angezeigt.
+- Beim Mausüberfahren über CPU-, GPU- oder Speicher-Elemente können die von der Gesamtanlage und den 8 am meisten ausgelasteten Prozessen von RMT internen Prozessen oben angezeigt werden; die Details werden asynchron abgetastet und können sich leicht von der Gesamtanzeige in der Statusleiste unterscheiden.
+- Die Netzwerkrate ist die Summe von Upload- und Download-Raten aller Netzwerkkarten der Gesamtanlage, einschließlich virtueller Netzwerkkarten; umgeleiteter Verkehr kann mehrfach gezählt werden.
+- Klicken Sie auf „Herunterladen", um das Download-Management zu öffnen; klicken Sie auf „Benachrichtigung", um die letzten 200 Hinweise und Warnungen dieser Laufzeit anzuzeigen; nach dem Öffnen werden sie als gelesen markiert oder können gelöscht werden; Fortschrittsnachrichten werden nicht in die Benachrichtigungen aufgenommen.
+
+### 🌳 Baum-Editor
+
+**Funktionsbeschreibung**: Der Baum-Editor ist die Schnittstelle zum Bearbeiten von RMT-Befehlen (RMT); über diese Schnittstelle können Makros erstellt und bearbeitet werden.
+
+> Die Timeline-Funktion ist noch nicht vollständig und ist standardmäßig deaktiviert. Im Logikbaum-Modus des separaten Makro-Editors können Sie die Timeline durch Klicken auf den Button „Timeline" rechts neben „Code-Vorschau" aktivieren; ein erneutes Klicken deaktiviert sie. Der Editor speichert die letzte Auswahl.
+
+- Der linke Button dient zum Hinzufügen von Makro-Befehlen.
+  - Eine linke Mausklick fügt einen Befehl am Ende hinzu.
+  - Ein linke Mauszug in eine Position fügt einen Befehl an dieser Stelle hinzu. (Empfohlen)
+- Das rechte Bearbeitungsinterface dient zur Bearbeitung und Anpassung von Makro-Befehlen.
+  - Ein rechter Mausklick öffnet ein Menü für Aktionen.
+  - Ein linker Mausklick ermöglicht die Neubearbeitung der Parameter dieses Befehls.
+  - Ein linke Mauszug erlaubt die Änderung der Reihenfolge der Befehle.
+  - Halten Sie `Shift` gedrückt, um mehrere Befehle auszuwählen.
+  - Halten Sie `Ctrl` gedrückt, um eine Auswahl aufzuheben oder eine Auswahl zu bestätigen.
+  - `Ctrl C` kopiert einen Befehl.
+  - `Ctrl V` fügt einen Befehl ein.
+  - `Delete` löscht einen Befehl.
+- Klicken Sie auf „Debug", um eine separate Leiste zu öffnen, mit der Sie Fortsetzen, überspringen, in den nächsten Befehl gehen, aus dem nächsten Befehl gehen, bis zum Cursor ausführen oder beenden können. Die Leiste kann an ihrem linken Ende gezogen werden, um sie außerhalb des Editors zu platzieren.
+- Klicken Sie in den fortgeschrittenen Einstellungen eines einzelnen Makros auf „Vor Ausführung" oder „Nach Ausführung", um die für Initialisierung und Bereinigung verwendeten Makro-Strings separat zu bearbeiten. Bei mehreren Durchläufen eines Makro-Loops werden die vor- und nachfolgenden Strings jeweils einmal ausgeführt.
+
+**Hinweis**: Wenn Sie die Funktion `Gemeinsame Kopie` verwenden möchten oder das Kontextmenü der rechten Maustaste bearbeiten wollen, können Sie dies unter [Einstellungen] > [Rechtsklick-Menü-Einstellungen] konfigurieren.
+
+### 🕸️ Graphik-Node-Editor
+
+**Funktionsbeschreibung**: Der Graphik-Node-Editor ist die Schnittstelle für die Bearbeitung von Befehlen in RMT. Über diese Schnittstelle können Sie Makros erstellen und bearbeiten.
+
+- Mit der rechten Maustaste können Sie neue Knoten hinzufügen, das Canvas verschieben und das Menü öffnen.
+- Mit der linken Maustaste können Sie Knoten verschieben, um deren Position anzupassen.
+- Ziehen Sie Linien von Knoten, um andere Knoten zu verbinden oder neue Knoten zu erstellen.
+- Halten Sie `Ctrl` gedrückt, um die Auswahl eines Knotens aufzuheben oder einen Knoten auszuwählen.
+- `Ctrl C`, um einen Knoten zu kopieren.
+- `Ctrl V`, um einen Knoten zu fügen.
+- `Delete`, um einen Knoten zu löschen.

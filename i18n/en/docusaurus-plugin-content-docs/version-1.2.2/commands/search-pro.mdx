@@ -1,0 +1,65 @@
+---
+title: "4 Search Pro"
+sidebar_position: 5
+---
+**Command Interface**
+![Configuration Interface](/img/1.2.2/MacroCMD/SearchPro.png)  
+
+## Function Description
+1. This function searches rather than recognizes; therefore, source material must match the target closely for a successful search.
+2. Screen Search: Search for **images, colors, or text** on the screen, and execute different branch commands based on the search results.
+3. Window Search: Search for **images, colors, or text** within windows matching the specified window information, and execute different branch commands based on the search results.
+4. PRO: Supports saving results to variables. Also supports saving the target center point coordinates to a variable upon finding the target.
+5. Searching for Pro and Searching commands are fundamentally the same; the Search command simplifies configuration, making it easier for beginners to get started.
+
+## Special Notes
+1. When the search count is unlimited, it will continuously search until the target image appears, then execute the branch instruction where the result is true (instructions with a false result cannot be triggered).
+2. Time consumed by the Search Pro command: (Retrieval Time + Interval) × Actual Search Count - Interval.
+3. Recommended screenshot size (32*32px); for text search, recommend multi-text search.
+
+## Coordinate Picker
+Allows for more precise coordinate determination and color picking.
+
+## Window Information
+This configuration is used to lock the target window: Handle ID, Title + Window Class + Process Name.
+When multiple windows match, **mouse actions** will be processed on multiple windows.
+
+## Basic Parameters
+- **Similarity**: The match degree between the searched element and the material (higher values mean stricter matching).
+- **Search Count**: Attempts multiple times until found or the count is exhausted.
+- **Search Area**: A rectangular region defined by start and end coordinates.
+- **Search Interval**: The interval between each search (only effective when count > 1).
+
+## Mouse Actions
+- **Move Speed**: The speed of the mouse moving to the target (100 represents instant movement).
+- **Click Count**: Number of clicks after moving.
+
+## Image Recognition Model
+1. **OpenCV Model** (Recommended) (64-bit only):
+   - Similarity 0~94: Grayscale recognition (very fast, no color correction).
+   - Similarity 95~100: Image + color recognition (fast).
+2. **RMT Image Recognition**: Uses AHK's default `ImageSearch` interface (slow).
+
+## Text Recognition Models
+- **Chinese Model**: Recognizes Chinese, English, and numbers (large character set, slightly slower).
+  - Character set file: `Plugins\RapidOcr\ch_models\ppocr_keys_v1.txt`
+- **English Model**: Recognizes English and numbers (small character set, slightly faster).
+  - Character set file: `Plugins\RapidOcr\en_models\ppocr_keys_v1.txt`
+
+> ⚠️ If specific text is missing in `ppocr_keys_v1.txt`, manually add it to the top of the file.
+
+## Search Text
+- **Input Text**: Text to search within the scope (supports regular expressions).
+- **Variable Value**: The value of a variable within the scope.
+
+## Branch Commands
+- **Found Target** → Execute the command after finding the target (optional).
+- **Target Not Found** → Execute the command after the target is not found (optional).
+
+## Result Saving
+- **Search Success**: Saves the true value to the variable.
+- **Search Failure**: Saves the false value to the variable.
+
+## Target Point Save
+- **Search Success**: Saves the global coordinates of the target point to a variable.
+- **Search Failure**: Performs no action.

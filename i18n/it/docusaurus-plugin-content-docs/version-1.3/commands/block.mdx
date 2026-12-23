@@ -1,0 +1,33 @@
+---
+title: "40 Sezione"
+sidebar_position: 41
+---
+Categoria: Altro
+
+Le sezioni vengono eseguite internamente nell'ordine originale. È possibile impostare note, descrizioni e colori, oppure nidificare sezioni. Il piegamento influisce solo sulla visualizzazione; per sospendere l'esecuzione di un'intera sezione utilizzare "Salta comando".
+
+Le sezioni contengono direttamente i comandi. Cliccando con il tasto destro sulla prima riga di una sezione è possibile aggiungere o incollare comandi. Trascinando la prima riga nella parte superiore si posiziona la sezione prima del blocco, nella parte inferiore viene inserita dentro il blocco.
+
+Durante la creazione o l'imballaggio, il colore viene selezionato automaticamente in base alle sezioni circostanti. Doppio clic sulla prima riga di una sezione per modificare note e descrizioni e selezionare di nuovo tra 12 colori.
+
+Selezionare comandi dello stesso livello consecutivi nell'albero logico e cliccare con il tasto destro per scegliere "Imballa in sezione". Cliccando con il tasto destro sulla prima riga di una singola sezione non saltata e non vuota, scegliere "Rimuovi sezione"; i comandi interni torneranno nell'ordine originale al livello superiore.
+
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "区块注释",
+  "config": {},
+  "options": {
+    "title": "说明区块",
+    "body_commands": [
+      {
+        "type": "interval",
+        "ms": 50
+      }
+    ]
+  }
+}
+```
+
+body_commands è un array di comandi eseguiti in sequenza all'interno della sezione. Per la compatibilità con le configurazioni precedenti, l'esempio MCP mantiene il nome del tipo "Commento sezione".

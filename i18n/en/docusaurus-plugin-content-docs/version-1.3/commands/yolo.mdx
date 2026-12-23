@@ -1,0 +1,170 @@
+---
+title: "36 YOLO"
+sidebar_position: 37
+---
+Category: Extension
+
+### 📌 Function
+1. **Identify Target**: Take a screenshot of the screen or window area, or read an image file, and pass it to the YOLO model for inference to obtain the target's position, category, and confidence score.
+2. **Task Follows Model**: Whatever task the model performs, the command parameters and outputs switch to the corresponding set—bounding boxes for detection, mask occupancy for instance segmentation, keypoints for pose estimation, angles for rotated boxes, probability rankings for classification, coverage and centroid for semantic segmentation, and distance for depth estimation. No need to select a task within the command.
+3. **Execution and Results**: When matching a single target, you can move or click; when matching all targets, you can save a coordinate array. Both modes support setting branches for found and not-found scenarios.
+
+### ⚙️ Parameters and Outputs for Each Task
+
+| Task | Parameters unique to this task | Output variables |
+|---|---|---|
+| Object Detection | Similarity | Search results and target coordinates, or quantity and coordinate array |
+| Instance Segmentation | Same as above + **Mask Lower Bound** | Same as Object Detection |
+| Pose Estimation | Object Detection parameters + **Keypoint Threshold**, **Click Anchor** | Same as Object Detection |
+| Rotated Box | Same as Object Detection | Same as Object Detection |
+| Image Classification | Similarity, **Top-K** | Category, Similarity, Result |
+| Semantic Segmentation | **Coverage Lower Bound** | Same as Object Detection, select targets based on coverage |
+| Depth estimation | **Sampling points** | Distance, result |
+
+Each YOLO command and YOLO monitor can independently select a model; devices are centrally managed by settings. The table above lists screen and window outputs; image detection only requires filling in the quantity variable. Classification and depth models do not have bounding boxes; retain their respective outputs.
+
+### ⚙️ Parameter description
+
+- **Search type**: Select "Image", "Screen target", or "Window target". Image paths can reference variables to directly read files, count filtered targets, and do not click. Windows are searched based on target window settings, using the first non-minimized matching window.
+- **Match one**: After finding a match, write 1; simultaneously save X and Y coordinates. If all attempts fail, write 0 and retain original coordinates.
+- **Match all**: Save coordinate arrays in search order; each element is `[X, Y]`. You may also save the hit count. If not found, the array is empty and the count is 0. This mode does not execute mouse actions.
+- **Search count**: Default is 1. Multiple or infinite searches can be configured with a retry interval in milliseconds. Retries end immediately upon a hit; the found branch executes only once. The not-found branch executes only after exhausting a finite number of attempts. Infinite searches can be stopped by terminating the macro.
+- **Backward Compatibility**: Unedited old configurations retain their original actions and outputs. When re-saving target detection commands, verify mouse actions, results, and coordinate variables; old click offsets, JSON results, and error variables are no longer used in the new layout.
+
+1. **Model**: Select the model in the command dropdown. "Settings → Extensions → YOLO" provides options for model training, export, and import. Old commands without a specified model default to the original settings. After switching task types, verify command parameters and output variables.
+2. **Target Recognition**: Default is "All". YOLO26n categorizes 80 targets into 12 classes; hover to view targets within a class. Custom models display target names from the model individually, allowing multiple selections. Check "All" or uncheck the last item to restore all categories. Depth estimation does not show this option.
+3. **Device**: Select the inference device in "Settings → Extensions → YOLO". Default is "Auto", which prioritizes DirectML GPUs with larger dedicated VRAM, falling back to CPU if loading or inference fails. You may also specify available GPUs or CPU. This setting does not affect model training.
+4. **Similarity (%)**: Drag the slider to select 1～100, default 40. Selecting 80 retains only candidates with a model score of 0.8 or higher. The 0.25 in old commands displays as 25; model scores and classification outputs are still recorded as 0～1.
+5. **Target Overlap**: Set separately for each command and monitor, range 0%～100%, default 80%. When the Intersection over Union (IoU) of overlapping bounding boxes for similar targets exceeds the threshold, retain the box with the higher score. Lower the value when there are many duplicate boxes; raise it when dense targets are missed. Hover over the question mark to the right of the slider for details.
+6. **Maximum Target Count**: In "Settings → Extensions → YOLO", set the maximum number of targets retained per detection cycle, ranging from 1 to 100 (default: 10). Only the monitor displays recognition results with red bounding boxes; no boxes are drawn when executing commands.
+7. **Category Matching**: First filter by checked categories during detection, then select targets. The classification model filters only within the returned Top-K results. Please re-open commands and verify categories after changing the model.
+8. **Mask Lower Bound**: For instance segmentation. The lower bound of the mask area proportion relative to the image, `0~1`. Small target mask fragments from distant objects are easily false positives; entering `0.01` keeps only targets occupying more than 1% of the image.
+9. **Keypoint Threshold**: For pose estimation. Treat keypoints as unseen if their confidence is below this value, `0~1`.
+10. **Click Anchor**: Pose mode. Use the Nth keypoint as the click position; `-1` indicates the box center. COCO 17-point model: `0` nose, `1` left eye, `2` right eye, `5` left shoulder, `6` right shoulder, `9` left wrist, `10` right wrist. Enter `0` to target the head; automatically reverts to the box center if keypoint data is unreliable.
+11. **Top-K**: Classification mode. Retain the top N candidates; `1~20`.
+12. **Coverage Threshold**: Semantic segmentation mode. Do not output if the pixel ratio for a class falls below this value; `0~1`. Default is `0.005`.
+13. **Sample Point**: Depth mode. Enter screen coordinates `X`, `Y` (one pair per box); the output will be the distance to this point, suitable for crosshair ranging. Leaving it blank returns the average distance for the entire region.
+14. **Search Range**: New commands default to (0, 0) and the main screen dimensions. Start and end coordinates can be entered as integers, variables, or selected via the title bar buttons. Variables resolve at execution time. For numeric coordinates, clicking the coordinate label previews the range and allows dragging the border to adjust it. Leaving it blank detects the entire desktop or window client area. In window mode, the top-left corner of the client area is the origin, and selections are automatically converted. Sample points must fall within the defined region.
+15. **Match one**: By default, new commands select the target with the highest similarity. Semantic segmentation sorts by coverage; legacy commands retain their original selection rules.
+16. **Mouse actions**: Options include no action, move only, move and left-click, move and right-click. Screen targets can have a move speed set; click count can be entered for clicks. Window targets send background mouse messages using client area coordinates.
+
+### 💡 Special Note
+
+> 💡 **Legacy command and directly called JSON result examples**
+> Object detection / Instance segmentation / Pose (pose has multiple keypoints, segmentation has multiple maskRatio)
+> ```json
+> {"task":"detect","count":1,"items":[
+>   {"cls":0,"name":"person","conf":0.91,"box":[120,80,240,400],
+>    "cx":180,"cy":240,"w":120,"h":320,"anchor":[180,240]}
+> ]}
+> ```
+>
+> Bounding box: includes an additional angle (radians)
+> ```json
+> {"task":"obb","count":1,"items":[{"cls":0,"name":"ship","conf":0.88,"cx":300,"cy":200,
+>   "w":120,"h":40,"angle":0.35,"box":[250,180,350,220],"anchor":[300,200]}]}
+> ```
+>
+> Image classification: count has no meaning; only probability ranking matters
+> ```json
+> {"task":"classify","top1":{"cls":3,"name":"cat","conf":0.97},
+>  "probs":[{"cls":3,"name":"cat","conf":0.97},{"cls":5,"name":"dog","conf":0.02}]}
+> ```
+>
+> Semantic segmentation: coverage per class, pixel count, bounding box, and centroid
+> ```json
+> {"task":"semantic","count":1,"items":[
+>   {"cls":0,"name":"road","ratio":0.25,"area":76800,"box":[0,360,640,480],
+>    "cx":320,"cy":420,"anchor":[320,420]}
+> ]}
+> ```
+>
+> Depth: unit is meters; points are only returned if sampling points are specified
+> ```json
+> {"task":"depth","depth":{"min":0.4,"max":3.2,"mean":1.8,
+>   "point":1.6,"pointX":320,"pointY":240}}
+> ```
+> Screen targets return absolute screen coordinates; window targets return client area coordinates. Window clicks are sent via background messages; some programs may not respond.
+
+**Main Interface Bottom Bar → YOLO Monitor (located to the left of the Variable Monitor)**: By default, the main screen matches all targets with a similarity threshold of 40%. Drag the slider to adjust similarity and target overlap. For small figures in group photos, use F1 to select the photo individually to improve recognition accuracy. You can switch to a window to select the model and recognition targets. Start and end coordinates accept only integers; you can also use F1 to select an area. After setting the refresh interval, click "Execute". The interval can be set from 1 to 60000 milliseconds (default 100 ms); actual refresh speed depends on inference time. Red boxes highlight targets; the target count appears in the top-right corner of the Rabbit icon, and the eye icon in the bottom-right corner represents the YOLO Monitor. Drag the Rabbit icon to move the floating window and save its position. Left-click the Rabbit icon to modify settings, right-click to stop monitoring. The tool will not click targets. Monitoring logs are disabled by default. When "Write System Log" is selected, the first detection serves as the baseline, and time and new counts are recorded when the target count changes. System logs are not recorded when disabled.
+
+**Model Export and Import** In "Settings → Extensions → YOLO", click "Export", check one or more models, and save as a .rmtyolo file. The built-in YOLO26n model is not exported. By default, only ONNX weights are exported. After checking "Include Training Data (Original Images and Annotations)", the original images and annotations for the selected models will be exported together; you can also choose to export only the training data project. Click "Import" to open a model package or a single ONNX file. When encountering models with the same name, you can select "Overwrite" or "Skip" for each one individually.
+
+**Manual Annotation and Training**
+
+Open the training window via "Settings → Extensions → YOLO → Model Training". Manual annotation does not require running RMT or a local vision model. Training runs locally and requires 64-bit Windows.
+
+1. **Create Model and Target** Click "Create Model" or select an existing model. For example, create a model named "Treasure Hunt", then click the plus sign next to the target list to add the target "Treasure Chest". Old samples are assigned to the default model.
+2. **Add Images** Select "Treasure Chest", drag in multiple images, or click the plus sign in the image library. The small text to the right of the target displays the total number of images, including those not yet annotated. Right-clicking a target allows renaming or deletion; right-clicking an image deletes that sample. Renaming will synchronously update the YOLO command and target selection in the monitor for the same model.
+3. **Select and Save** Click an image, drag the mouse to box the treasure chest. Drag inside the box to move it; drag the corners to resize. Hold Shift while dragging to create a new selection box within an existing one. Click **Save**, then process the next image.
+4. **Start Training** Click **Start Training**. Only saved annotated images participate in training. Annotations for the same original image under multiple targets are merged. If a model with the same name exists, the software will ask whether to overwrite it. If the environment is missing during the first training, click **Auto Install**; after installation, training will start automatically. The window displays the epoch and progress; training can be cancelled during this period.
+5. **Use Model** After completing 30 training rounds, the software will export the ONNX file and verify it. Upon successful verification, select the model **Treasure Hunt** in the YOLO command, then check the recognition target **Treasure Chest**.
+
+Image copies are saved in the `YoloTraining` folder under the software directory, with annotations stored as JSON files with the same name next to the image copy. Deleting a sample moves the copy to the Recycle Bin. Auto Install prioritizes reusing compatible 64-bit Python, downloading Python, training dependencies, and YOLO26n pretrained weights as needed. Downloaded files are saved in `Cache/YoloTrainer` without modifying system environment variables.
+
+**View Training Results**
+
+The small text on the right of the target list indicates the total number of samples; the colored box shows the AP50 for that target. It measures detection performance when the Intersection over Union (IoU) between the predicted box and the annotated box is at least 50%. The mAP50 next to the model is the average of the AP50s for all targets. Higher scores are better, but they cannot be directly used as the recognition success rate for a single image.
+
+Hovering over a target score displays precision, recall, and the number of training and validation images. Check for misclassifications if precision is low, and for false negatives if recall is low. Before training, identical original images are merged, and approximately 20% of the labeled images are reserved for validation. If the number of validation images is small, the score may fluctuate significantly.
+
+- No score color block is displayed if the model has not been trained or if there is no evaluation record.
+- **…** indicates insufficient independent validation images. At least 2 independent validation images per target are required to display AP50, and mAP50 is only shown when all targets have scores.
+- **↻** indicates that samples or annotations have changed, requiring retraining. Hovering displays the data from the last training run.
+
+**Check annotations by scoring samples**
+
+After training, the software evaluates each labeled image individually using the current model. Each image may contain multiple targets, and each target is scored separately. The annotation icon in the upper-left corner of the thumbnail displays a score from 0 to 100; images that are unlabeled or not yet evaluated do not show a score. Hovering over a score reveals the dataset name, total annotations, correct detections, missed detections, false positives, precision, recall, F1 score, and mean IoU.
+
+1. Change "Default Sort" to "Sort by Score (Low to High)", or filter for "Low-Score Items (Below 70)", "Missed Detections", or "False Positives". You can also view only unlabeled images, or labeled images that have not yet been evaluated.
+2. Click an image and check "Show Prediction Bounding Boxes". Solid green lines represent editable manual annotations, dashed red lines represent read-only model predictions, and the percentage indicates confidence. Check for missed annotations, bounding box misalignment, or incorrect class labels. Poor scores can also result from occlusion or complex backgrounds; it is recommended to retain difficult examples with correct annotations.
+3. After modifying annotations and saving, the image's previous score and prediction bounding boxes become invalid and will be automatically updated upon the next training completion. Exporting model weights alone does not include single-image evaluation records; to preserve them, check "Include Training Data (Original Images and Annotations)".
+
+Single-image evaluation uses a 40% confidence threshold. Predicted boxes are matched one-to-one with annotated boxes of the same class in descending order of confidence; a match is considered correct only if the Intersection over Union (IoU) is at least 50%. The score is calculated as a weighted sum of F1 (60%) and the average IoU of correctly matched boxes (40%). Since training images have been seen by the model, refer to AP50 and mAP50 on the independent validation set to evaluate overall model performance.
+
+**Optional: Use RMT Assistant for Annotation**
+
+If your computer can run a local model that supports image viewing, have RMT Assistant generate preliminary boxes first, followed by manual verification. If your computer cannot run a local visual model, proceed directly with the training steps outlined above.
+
+1. In RMT, select a local model and add or paste up to 12 PNG, JPEG, or BMP images. Download visual components as needed for the first image.
+2. In Full Access mode, specify the model name and target name, for example, "Detect chests in these screenshots, add them to the model 'Treasure Hunt', with the target named 'Chest'". RMT will copy the images to the local training directory; duplicate files with the same name will be automatically renamed.
+3. In the opened training window, review candidate boxes image by image, correct erroneous boxes, add missing boxes, and save. After confirmation, proceed with the training and model usage steps outlined above (steps 4 and 5).
+
+**Usage Notes**
+
+1. **Built-in Models**: The software includes YOLO26n and inference components by default, enabling offline detection upon first use without needing separate downloads. Custom models can be imported or trained via **Settings → Extensions → YOLO**.
+2. **File Repair**: If built-in models or components are missing, run the **File Check** tool in the Tools page to repair them.
+3. **First Inference May Be Slow**: Model loading and warmup occur on the first call; subsequent calls for the same model use the cache. Switching models, changing target overlap, or changing devices will trigger a reload.
+4. **YOLO Monitor**: Check one or more targets in the "Detect Targets" dropdown list. Selecting "All" will disable filtering.
+5. **Mask Ratio is Relative**: The instance segmentation `maskRatio` is calculated based on the model's input scale, including letterbox padding, and is used for "discard if too small" comparisons rather than representing exact pixel area.
+6. **License**: The inference kernel is based on Ultralytics' Rust library (AGPL-3.0). Please verify that RMT's licensing terms are compatible before distributing externally.
+
+### 🧾 Command Format
+- The ratio used by `ConfLevel` and `Iou` in the UI is 40% and 80% respectively, which should be written as `"0.4"` and `0.8`. Similarity must be greater than 0; target overlap can be 0. Compatibility with old similarity percentages is maintained, but target overlap does not accept percentages like 80.
+- `SearchCount` must be a positive integer or `-1` (infinite), `SearchInterval` is 0～999999 milliseconds, default 1000. The region `Region` is specified by `x1,y1,x2,y2` separated by English commas, supporting `{变量}`.
+- When one screen or window matches, fill in `CoordXName` and `CoordYName` in pairs or leave them both blank. Screen movement speed `Speed` is 0～100, click count `ClickCount` is 1～9999. Use `AllSaveName` to save the coordinate array when matching all. Do not fill in the above coordinates for image files; no output or mouse actions are generated.
+- This command's parameters are saved in the configuration; macros only write the sequence number.
+- Format: `YOLO序号`; with remarks, use `YOLO序号_备注`.
+- Examples: `YOLO1`, `YOLO1_找敌人`.
+### MCP Generation Example
+
+```json
+{
+  "kind": "YOLO",
+  "config": {
+    "ModelName": "YOLO26n",
+    "Source": "屏幕",
+    "MatchMode": "匹配一个",
+    "ConfLevel": "0.4",
+    "Iou": 0.8,
+    "SearchCount": 3,
+    "SearchInterval": 500,
+    "MouseActionType": "无动作",
+    "CountVar": "found"
+  }
+}
+```
+
+- Before execution, confirm that the model in the command is installed and matches the current task.
+
+---

@@ -1,0 +1,18 @@
+---
+title: "22 Controllo di flusso"
+sidebar_position: 23
+---
+Categoria: Flusso
+
+Utilizzabile all'interno di cicli, rami condizionali o blocchi per determinare da dove continuare l'esecuzione delle istruzioni successive.
+
+| Azione | Effetto |
+|------|------|
+| Ciclo - Salta questa iterazione | Salta le istruzioni rimanenti di questa iterazione e passa alla successiva. |
+| Ciclo - Esci | Termina un ciclo specifico numero di livelli. |
+| Ramo - Esci | Esci da un ramo condizionale specifico numero di livelli. |
+| Blocco - Esci | Esci da un blocco specifico numero di livelli. |
+
+Il numero di livelli può essere un intero positivo o una variabile; se il valore runtime non è valido, viene trattato come 1 livello. Ad esempio, in un ciclo annidato a due livelli, scegliendo «Ciclo - Esci» e inserendo 2, verranno terminati sia il ciclo interno che quello esterno.
+
+---

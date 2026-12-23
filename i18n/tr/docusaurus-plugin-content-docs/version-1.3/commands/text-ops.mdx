@@ -1,0 +1,66 @@
+---
+title: "16 Metin işleme"
+sidebar_position: 17
+---
+Sınıflandırma: Değişken/Veri
+
+![Metin işleme ayarları arayüzü](/img/1.3/MacroCMD/TextOps.png)
+
+### 📌 Özellikler
+1. **Metin dönüştürme**: Bölme, çıkarma, değiştirme, boşluk kaldırma, büyük/küçük harf değiştirme, istatistik, birleştirme ve zaman damgası dönüştürme yapılabilir.
+2. **Sonucu yazma**: İşlenmiş sonucu değişkene veya dizine kaydeder; kaynak değişkeni değiştirmez (sonuç aynı isimle yazılırsa hariç).
+
+### 🧩 Type Descriptions
+
+| İşleme türleri | Davranış |
+| --- | --- |
+| **Metin bölme** | Ayracı, sabit uzunluk veya düzenli ifade (regular expression) ile bölme desteklenir. Ayrıcı olarak sekme, satır sonu, satır sonu, satır sonu ve mevcut panoya da seçilebilir. |
+| **Metin Çıkarma** | Metinden rakamlar, harfler veya Çince karakterleri çıkarın veya düzenli ifade ile eşleşen kısmı çıkarın. |
+| **Metin Değiştirme** | Bulun ve değiştirin. Normal metin eşleşmesi veya düzenli ifade eşleşmesi kullanılabilir. |
+| **JSON** | «Diziden JSON'a» belirtilen diziyi JSON metnine dönüştürür ve değişkene yazar. «JSON'dan Diziyi» metin veya değişkendeki JSON dizisini okur ve hedef dizisine yazar. |
+| **Boşluk Kaldırma** | Başlangıç, bitiş veya her iki taraftaki boşlukları kaldırın veya tüm boşluk karakterlerini kaldırın. |
+| **Büyük/Küçük Harf Dönüşümü** | Tüm harfleri büyük harfe, tüm harfleri küçük harfe veya her kelimenin ilk harfini büyük harfe dönüştürün. |
+| **Metin İstatistikleri** | Karakter, kelime veya satır sayısını hesaplayın. Kelime sayısı, kesintisiz İngilizce karakter bloklarına göre sayılır. |
+| **Metin Birleştirme** | Özel modda metin girilip değişken veya dizileme referansları eklenebilir. Dizileme modu, belirtilen dizinin elemanlarını sırayla birleştirir. |
+| **Zaman Damgası İşleme** | Tarih-saat, tarih, saat veya özel formata dönüştürülebilir veya tek veya tüm zaman miktarları çıkarılabilir. |
+
+### ⚙️ Parametre Ayarları
+1. **Metin Kaynağı**: Metin girilebilir veya değişken seçilebilir. Değer tam olarak mevcut bir değişken adı ise, değişkenin mevcut değeri öncelikli olarak kullanılır. Metin birleştirme varsayılan olarak «Özel» kullanır; «Dizi» seçildiğinde dizin adı ve birleştirme işareti belirtilir.
+2. **Tip Seçenekleri / Tip Parametreleri**: Yukarıdaki işleme tipine göre değişir; örneğin ayırıcı, her parça uzunluğu, metin arama, metin değiştirme, düzenli ifade.
+3. **Kayıt Adı**: "Metin Bölme", "Metin Çıkarma", "JSON Diziye Dönüştürme" ve "Tüm Süre Birimlerini Çıkarma" komutları diziye yazılır; diğer türler değişkene yazılır.
+4. **Not**: Komut zinciri seri numarasının arkasına yazılır, sadece tanımlama için kullanılır.
+5. **Birleştirme İşareti**: Varsayılan olarak `-`'dir; diğer işaretlere de yazılabilir veya sekme, enter, satır sonu, enter+satır sonu veya mevcut panoya seçilebilir. Panoyu seçtiğinizde, komut çalıştırıldığında panodaki metin okunur.
+
+### 💡 Önemli Notlar
+
+> 💡 **JSON Dönüştürme**
+> Yumru dizi desteklenir, örneğin ["A",[1,2]]. İmport sırasında true, false ve null sırasıyla 1, 0 ve boş string'e dönüştürülür. Giriş formatı hatalı ise veya nesne içeriyorsa, orijinal sonuç korunur.
+
+> 💡 **Değiştirme ve Çıkarma**
+> Düzenli ifade değiştirme, değiştirme metninde yakalanmış grupları `$1` ile çağırabilir. Düzenli ifade çıkarma tam eşleşmeleri toplayar; bulunamazsa boş diziye yazar.
+
+1. **Bölme Sonucu**: Bölündükten sonra genellikle parçalar halinde olur, genellikle diziye kaydedilir ve ardından "Dizi" komutu ile konuma göre değer alınır.
+2. **Zaman Damgası**: "Mevcut zaman damgası", zaman damgası değeri veya değişken kullanılabilir. "Süre Birimi Çıkarma" seçili kısmın tam sayısını döndürür. "Tüm Süre Birimlerini Çıkarma"yı yıl, ay, gün, saat, dakika, saniye ve milisaniye sırasıyla diziye yazar.
+3. **Özel Format**: Açık arka plan rengi zaman miktarının aktif olduğunu gösterir. "İşleme Yöntemi" yanındaki ayarları işaretlemek, sıralamayı sürüklemek veya ayırıcıyı değiştirmek sırasında sonuç önizlenir. Çalışma sırasında zaman damgası veya henüz atanan değişkenler mevcut zamanla önizlenir.
+
+### 🧾 Komut formatı
+- Bu komut parametreleri ayarlarda saklanır; makroda sadece seri numarası yazılır.
+- Format: `文本处理序号`, not varsa `文本处理序号_备注`
+- Örnek: `文本处理1`, `文本处理1_按逗号拆`
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "文本处理",
+  "config": {
+    "Type": "大小写转换",
+    "Name": "HELLO",
+    "ArgsType": "全部小写",
+    "SaveName": "Lower"
+  }
+}
+```
+
+Type işleme türüdür; ArgsType bu türün bir moduna ait olmalıdır; Normal Name aynı isimli değişkeni bulamazsa metin olarak işlenir.
+
+---

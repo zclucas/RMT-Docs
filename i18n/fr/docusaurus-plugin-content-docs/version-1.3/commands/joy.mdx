@@ -1,0 +1,52 @@
+---
+title: "2 Manette"
+sidebar_position: 3
+---
+Catégorie : Clavier/Souris/Manette
+
+![Interface de configuration de la manette](/img/1.3/MacroCMD/Joy.png)
+
+### 📌 Fonctionnalités
+1. **Boutons / Flèches directionnelles** : Cliquez sur un bouton ou une flèche dans le schéma du manette pour exécuter une action de pression, de relâchement ou de clic. Vous pouvez combiner plusieurs boutons.
+2. **Joystick / Axes déclencheurs** : Cliquez sur le disque du joystick ou la barre des axes déclencheurs pour définir une valeur d'axe et la maintenir jusqu'à ce qu'une nouvelle instruction sur le même axe la recouvre (une valeur d'axe de 0 revient au centre).
+
+### 🧩 Explications de type
+
+| Types d'entrée | Valeurs et actions |
+| --- | --- |
+| **Pression / Relâchement / Clic** | Identique à l'instruction « Bouton », mais ne s'applique qu'aux boutons et flèches directionnels du manette. |
+| **Valeur d'axe** | Les plages des axes LX/LY, RX/RY du joystick (`-100 ~ 100`, 0 au centre). Les deux axes d'un vrai joystick sont saturés indépendamment, et le vecteur résultant est limité par une forme circulaire (rayon d'environ 125), ce qui peut entraîner un `LX:100_LY:67`, mais jamais un `LX:100_LY:100`. La plage des déclencheurs LT/RT est `0 ~ 100`. |
+
+### 💡 Notes importantes
+1. Il faut installer **ViGEmBus.exe** situé dans `Plugins/ViGEm/installer/` avant de commencer, sinon les commandes de la manette ne seront pas envoyées.
+2. Le **Type de manette macro** (option d'interface Xbox / PS5, compatible avec les configurations DS4 anciennes) détermine le type de manette virtuelle que le jeu reçoit réellement ; le **Mappage de la manette** ne modifie que l'affichage des noms des boutons sur l'interface (par exemple, afficher A ou ×), sans changer la sortie réelle.
+3. La sortie du manette passe par le contrôleur virtuel ViGEm et non par les canaux clavier AHK / AHI.
+4. Les touches de manette écrites dans les instructions « Touche » des anciens macros peuvent toujours s'exécuter ; après réédition, elles seront sauvegardées sous forme d'instructions « Manette ».
+5. Après avoir ouvert l'éditeur, appuyer sur une touche de manette réelle ou bouger un joystick sélectionne automatiquement l'entrée correspondante et y écrit la valeur.
+6. Une instruction peut définir simultanément une valeur d'axe et activer un bouton. Lors de l'exécution, les axes sont d'abord configurés, puis les boutons sont traités selon la méthode sélectionnée. La durée de clic et l'intervalle sont exprimés en millisecondes.
+7. Pour sauvegarder des valeurs intermédiaires telles que `LT:50`, désactivez « Conversion des boutons LT/RT » ou « Conversion des boutons L2/R2 » dans les paramètres. En mode bouton, la sauvegarde réécrit les valeurs d'axe positives en boutons de déclenchement, qui produisent une valeur pleine échelle lors de la pression.
+
+### 🧾 Format de l'instruction
+- Bouton : `手柄_A_点击_点击时间_点击次数_每次间隔`. Le temps et l'intervalle sont en millisecondes ; l'omission de la dernière section pour plusieurs clics indique un intervalle de 0.
+- Combinaison : `手柄_A+B_按下`
+- Direction : `手柄_上_按下`
+- Joystick : `手柄_LX:80`, `手柄_LX:80_LY:20`
+- Déclencheur : `手柄_LT:50`
+- Exemple : `手柄_A_点击_100`, `手柄_LB_按下`, `手柄_RT:100`
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "手柄",
+  "config": {
+    "KeyName": "JoyA",
+    "KeyType": "点击",
+    "Count": 1,
+    "HoldTime": 100
+  }
+}
+```
+
+Réutilisation des champs natifs de configuration de manette : KeyName=JoyA/JoyB, etc. ; generate_rmt_instruction avec kind=manette, config conforme à cet exemple ; IsAxis=1 et KeyName=JoyAxisLX, etc., AxisValue est une valeur numérique.
+
+---

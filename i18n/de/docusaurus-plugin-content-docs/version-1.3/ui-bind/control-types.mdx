@@ -1,0 +1,14 @@
+---
+title: "1. Elemente und Wertetypen"
+sidebar_position: 2
+---
+| Wertetyp / Ziel | Verfügbare Elemente | Validierung und Verhalten |
+|---|---|---|
+| Ganzzahl (`int`) | Eingabefeld | Nur Ganzzahlen akzeptieren und den vom Feld definierten Bereich validieren |
+| Text (`text`) | Eingabefeld | Bis zu 500 Zeichen; Standardmäßig werden Makro-Trennzeichen und `_` abgelehnt, außer bei Feldern, die explizit Trennzeichen erlauben |
+| Aufzählung (`enum`) | Dropdown-Menü | Nur vordefinierte Werte auswählbar; im aktuellen Feld-Whitelist sind RMT-Befehle enthalten |
+| Boolean (`bool`) | Checkbox | Derzeit für den Schritt verwendetes «Ausführen/Unterlassen»-Schalter |
+| Beliebiges Feld | Lesetext | Zeigt nur den Wert an, schreibt nicht zurück ins Feld |
+| Makro auslösen (Aktionselement) | Button | Bindet das ausgewählte Makro selbst, nicht einen Parameter eines Schritts |
+
+Lesetext kann zur Anzeige unterstützter Felder verwendet werden. Der Wertetyp eines Feldes kann nicht mit dem entsprechenden bearbeitbaren Element ausgetauscht werden.

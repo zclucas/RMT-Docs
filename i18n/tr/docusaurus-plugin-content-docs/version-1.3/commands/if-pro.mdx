@@ -1,0 +1,83 @@
+---
+title: "21 Eğer+"
+sidebar_position: 22
+---
+Sınıflandırma: Akış
+
+![Eğer Pro Yapılandırma Arayüzü](/img/1.3/MacroCMD/IfPro.png)
+
+### 📌 Özellikler
+1. **Çoklu dal**: Yukarıdan aşağıya doğru her satırı sırayla kontrol eder; ilk koşulu sağlayan dalı çalıştırır, kalanları gözden atar.
+2. **Varsayılan dal**: Yukarıdaki tüm dallar sağlanmadığında, «Hiçbiri» komutunu çalıştırır.
+
+### 🧩 Type Descriptions
+
+| Dal | Tetikleyici koşul |
+| --- | --- |
+| **Dal koşulu** | Her bir dal içinde çoklu koşul kontrolü yapılabilir; karşılaştırma yöntemleri ve "Eğer" ile aynıdır; aynı dal içinde ise ve / veya kullanarak çoklu koşulları birleştirin. |
+| **Hiçbiri** | Yukarıdaki hiçbir dal eşleşmediğinde kullanılan yedek mekanizmadır. Boş bırakılabilir; bu durumda hiçbir işlem yapılmaz. |
+
+### ⚙️ Parametre Ayarları
+1. **Dal listesi**: Her bir dal için bağımsız koşullar ve dal komutları ayarlanır. Döngü kontrolü veya dal çıkışı gerektiğinde, hedefi «Bu makro» olan makro işlemleri eklenir.
+2. **Varsayılan dal**: «Hiçbiri» durumunda çalıştırılan komut; dal geçişi yapmak için makro işlemleri de eklenebilir.
+3. **Not**: Komut dizisi numarasının arkasına yazılır; sadece tanımlama için kullanılır.
+
+### 💡 Önemli Notlar
+
+> 💡 **Sadece bir dal**
+> İlk dalın hedeflenmesinden sonra, sonraki dalların koşulu sağlanmasa bile çalışmaz. Daha özel durumları yukarıya, daha genel koşulları aşağıya yerleştirin.
+
+1. **Dal sağ tık**: Dal üzerinde sağ tıklanarak düzenleme, yukarıya / aşağıya ekleme, öncelik yükseltme (yukarı taşıma), aşağı taşıma ve silme yapılabilir.
+2. **Eğer**: Sadece «Sağlanıyor / Sağlanmıyor» iki durumu varsa «Eğer» daha basittir; birden fazla durumu ayırmak gerekiyorsa bu komut kullanılır.
+3. **Yedekleme öncesi koşullar** : Tüm kontrol edilen koşulların tamamı doğru şekilde değerlendirilmiş ve hiçbiri sağlanmadığında, yalnızca "Yukarıdakilerden hiçbiri" durumuna girilir. Gerekli değişken eksik olduğunda, bu komut doğrudan durur. Eksikliği tespit etmek için "Değişken var mı" kontrolü kullanılabilir.
+
+### 🧾 Komut formatı
+- Bu komut parametreleri ayarlarda saklanır; makroda sadece seri numarası yazılır.
+- Format: `如果Pro序号`, not varsa `如果Pro序号_备注`
+- Örnek: `如果Pro1`, `如果Pro1_状态机`
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "如果Pro",
+  "config": {},
+  "options": {
+    "branches": [
+      {
+        "conditions": [
+          {
+            "left": "Value",
+            "op": "大于",
+            "right": "5"
+          }
+        ],
+        "commands": [
+          {
+            "type": "interval",
+            "ms": 50
+          }
+        ]
+      },
+      {
+        "conditions": [
+          {
+            "left": "Value",
+            "op": "小于等于",
+            "right": "5"
+          }
+        ],
+        "commands": [
+          {
+            "type": "interval",
+            "ms": 80
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Çoklu dalanma için üst düzey branches kullanılır; her branch koşullar ve commands dizisini içerir.
+
+---

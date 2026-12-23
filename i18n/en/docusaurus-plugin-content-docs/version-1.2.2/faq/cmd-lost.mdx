@@ -1,0 +1,22 @@
+---
+title: "Skipped commands"
+sidebar_position: 8
+---
+When macro commands are executed too tightly, some commands may not be recognized or executed by the system.
+Cause: The system requires time to process commands; if there is no reasonable interval between commands, subsequent commands may be discarded.
+
+## Solution
+
+Adding appropriate **intervals** between commands can effectively improve macro execution stability.
+
+## Recommended Suggestions
+
+| Scenarios | Recommended Values/Practices |
+|------|-------------|
+| Macro Key Press Duration (from press to release) | Recommended **100ms** |
+| Macro Key Press Duration (minimum not recommended) | Below **30ms** is prone to loss |
+| Search Button Click Operation (without affecting functionality) | Add **500ms** or more intervals afterwards to avoid slow button response affecting subsequent commands. |
+| Macro End (without affecting functionality) | Add **200ms** interval to help avoid status anomalies. |
+| General Habits | When not pursuing extreme speed, inserting **100ms** intervals is a good habit. |
+
+> Tip: Appropriately increasing intervals will not noticeably affect the user experience but will significantly improve macro reliability.

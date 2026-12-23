@@ -1,0 +1,66 @@
+---
+title: "16 Opciones de texto"
+sidebar_position: 17
+---
+Categoría: Variable/Datos
+
+![Interfaz de configuración de procesamiento de texto](/img/1.3/MacroCMD/TextOps.png)
+
+### 📌 Funcionalidad
+1. **Transformación de texto**: Puede dividir, extraer, reemplazar, eliminar espacios, cambiar mayúsculas/minúsculas, contar, unir o convertir marcas de tiempo.
+2. **Escribir resultados**: Guarda los resultados procesados en variables o arrays sin modificar las variables de origen (a menos que el resultado se escriba con el mismo nombre).
+
+### 🧩 Explicación de tipos
+
+| Tipos de procesamiento | Comportamiento |
+| --- | --- |
+| **División de texto** | Soporta dividir por delimitador, longitud fija o expresión regular. El delimitador puede ser tabulador, retorno de carro, salto de línea, retorno de carro y salto de línea, o el portapapeles actual. |
+| **Extracción de texto** | Extraer números, letras o caracteres chinos del texto, o extraer partes coincidentes según una expresión regular. |
+| **Reemplazo de texto** | Buscar y reemplazar. Puede coincidir con texto normal o con una expresión regular. |
+| **JSON** | «Conversión de array a JSON» convierte un array especificado en texto JSON y lo escribe en una variable. «Conversión de JSON a array» lee un array JSON en texto o en una variable y lo escribe en un array objetivo. |
+| **Eliminación de espacios** | Eliminar espacios al principio, al final, a ambos lados, o eliminar todos los caracteres en blanco. |
+| **Conversión de mayúsculas y minúsculas** | Todo en mayúsculas, todo en minúsculas, o convertir cada palabra a mayúscula inicial. |
+| **Estadísticas de texto** | Contar caracteres, palabras o líneas. El conteo de palabras se basa en segmentos de letras en inglés continuos. |
+| **Unión de texto** | El modo personalizado permite ingresar texto e insertar variables o referencias a arrays. El modo array une secuencialmente los elementos de un array especificado. |
+| **Procesamiento de marcas de tiempo** | Puede convertirse a fecha y hora, fecha, hora o formato personalizado, o extraer una o todas las cantidades de tiempo. |
+
+### ⚙️ Parámetros de configuración
+1. **Fuente de texto**: Puede escribir texto o seleccionar una variable. Si el valor escrito coincide exactamente con el nombre de una variable existente, se prefiere el valor actual de esa variable. Para la unión de texto, el predeterminado es «Personalizado»; al seleccionar «Array», se puede especificar el nombre del array y el símbolo de unión.
+2. **Opciones de tipo / Parámetros de tipo**: Varían según el tipo de procesamiento anterior, por ejemplo, separador, longitud de cada segmento, texto a buscar, texto a reemplazar, expresión regular.
+3. **Nombre de archivo**: «División de texto», «Extracción de texto», «Conversión JSON a array» y «Extracción de todos los valores de tiempo» se escriben en un array; los demás tipos se escriben en una variable.
+4. **Notas**: Se escriben después del número de serie de la cadena de comandos, solo para identificación.
+5. **Símbolo de unión**: Por defecto es `-`, se puede ingresar otro símbolo, o seleccionar tabulador, retorno de carro, salto de línea, retorno de carro y salto de línea, o el portapapeles actual. Al seleccionar portapapeles, al ejecutar el comando se lee el texto del portapapeles.
+
+### 💡 Notas especiales
+
+> 💡 **Conversión JSON**
+> Soporta arrays anidados, por ejemplo ["A",[1,2]]. Al importar, true, false y null se convierten respectivamente en 1, 0 y cadena vacía. Si el formato de entrada es incorrecto o contiene objetos, se conserva el resultado original.
+
+> 💡 **Sustitución y extracción**
+> La sustitución regular puede usar `$1` en el texto de sustitución para referirse a grupos capturados. La extracción regular recopila coincidencias completas; si no se encuentra nada, se escribe un array vacío.
+
+1. **Resultado de división**: Después de cortar, generalmente son varios fragmentos, normalmente se guardan en un array y luego se usan los comandos «Array» para obtener valores por posición.
+2. **Marca de tiempo**: Se puede usar «Marca de tiempo actual», el valor numérico de la marca de tiempo o una variable. «Extracción de valores de tiempo» devuelve el entero seleccionado. «Extracción de todos los valores de tiempo» escribe en un array en el orden año, mes, día, hora, minuto, segundo y milisegundo.
+3. **Format personalizado**: El fondo claro indica que la cantidad de tiempo está habilitada. Al marcar, ordenar o modificar los separadores, se mostrará un resultado de vista previa a la derecha de «Manejo». Las marcas de tiempo de ejecución o las variables sin asignar aún se mostrarán con la hora actual.
+
+### 🧾 Formato de la instrucción
+- Los parámetros de este comando se guardan en la configuración; en la macro solo escriba el número de serie.
+- Formato: `文本处理序号`, con nota: `文本处理序号_备注`
+- Ejemplo: `文本处理1`, `文本处理1_按逗号拆`
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "文本处理",
+  "config": {
+    "Type": "大小写转换",
+    "Name": "HELLO",
+    "ArgsType": "全部小写",
+    "SaveName": "Lower"
+  }
+}
+```
+
+Type es el tipo de procesamiento; ArgsType debe pertenecer a un patrón de ese Type; si no se encuentra una variable con el mismo nombre, Name se procesa como texto literal.
+
+---

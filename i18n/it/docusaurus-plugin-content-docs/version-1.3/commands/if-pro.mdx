@@ -1,0 +1,83 @@
+---
+title: "21 Se+"
+sidebar_position: 22
+---
+Categoria: Flusso
+
+![Interfaccia di configurazione Se Pro](/img/1.3/MacroCMD/IfPro.png)
+
+### 📌 Funzionalità
+1. **Multi-branch**: Valuta le condizioni in ordine dal primo all'ultimo; esegue il primo ramo che soddisfa la condizione e ignora gli altri.
+2. **Default branch**: Esegue l'istruzione «Nessuno dei precedenti» quando nessuna condizione sopra è soddisfatta.
+
+### 🧩 Descrizione dei tipi
+
+| Ramo | Condizione di attivazione |
+| --- | --- |
+| **Condizione del ramo** | Ogni ramo può contenere più condizioni, utilizzando lo stesso metodo di confronto dell'istruzione «Se»; le condizioni multiple all'interno dello stesso ramo vengono combinate con AND / OR. |
+| **Nessuno dei precedenti** | Valore di sicurezza eseguito quando nessuna condizione sopra è stata corrisposta. Può essere lasciato vuoto, indicando che nulla viene fatto se nessuna condizione è soddisfatta. |
+
+### ⚙️ Parametri di configurazione
+1. **Elenco rami**: Imposta indipendentemente per ogni ramo le condizioni e le istruzioni del ramo. Per controllare un ciclo o uscire da un ramo, aggiungi un'operazione macro con l'obiettivo «Macro corrente».
+2. **Default branch**: Istruzione eseguita quando «Nessuno dei precedenti»; può anche includere un'operazione macro per il salto.
+3. **Note**: Scritte dopo il numero di sequenza della stringa di istruzioni, servono solo per l'identificazione.
+
+### 💡 Note importanti
+
+> 💡 **Solo un ramo**
+> Una volta soddisfatta la prima condizione, i rami successivi non vengono eseguiti anche se soddisfatti. Posiziona le condizioni più specifiche in alto e quelle più generali in basso.
+
+1. **Ramo con tasto destro**: Su un ramo, il tasto destro permette di modificare, inserire in alto / in basso, spostare in alto (priorità più alta), spostare in basso o eliminare.
+2. **E se**: Quando ci sono solo due percorsi («Soddisfatto / Non soddisfatto»), l'istruzione «Se» è più semplice. Quando è necessario dividere il flusso in base a più stati, usa questa istruzione.
+3. **Prerequisiti**: Entrate condizioni verificate vengono valutate; solo quando tutte risultano false si entra nella sezione «Nessuna delle precedenti». Se mancano variabili necessarie, la corrente comando viene interrotta immediatamente. È possibile utilizzare il giudizio «Variabile presente» per rilevare la mancanza.
+
+### 🧾 Formato comando
+- I parametri di questo comando vengono salvati nella configurazione; nella macro scrivere solo il numero di serie.
+- Formato: `如果Pro序号`, con annotazione `如果Pro序号_备注`
+- Esempio: `如果Pro1`, `如果Pro1_状态机`
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "如果Pro",
+  "config": {},
+  "options": {
+    "branches": [
+      {
+        "conditions": [
+          {
+            "left": "Value",
+            "op": "大于",
+            "right": "5"
+          }
+        ],
+        "commands": [
+          {
+            "type": "interval",
+            "ms": 50
+          }
+        ]
+      },
+      {
+        "conditions": [
+          {
+            "left": "Value",
+            "op": "小于等于",
+            "right": "5"
+          }
+        ],
+        "commands": [
+          {
+            "type": "interval",
+            "ms": 80
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+I rami multipli sono definiti a livello superiore (branches); ogni ramo contiene un array di condizioni e comandi.
+
+---

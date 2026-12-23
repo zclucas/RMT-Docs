@@ -1,0 +1,32 @@
+---
+title: "3. Campi dei comandi di sequenza"
+sidebar_position: 4
+---
+I campi dei comandi di sequenza sono salvati nell'oggetto di dati del comando corrispondente. La lunghezza massima dei campi di testo è di 500 caratteri; "Permetti separatori" indica che il campo può contenere separatori macro e `_`.
+
+| Tipo di Comando | Campo (Percorso di Archiviazione) | Tipo / Intervallo | Controlli Candidati | Condizioni e Note |
+|---|---|---|---|---|
+| Variabile | Contenuto di Assegnazione (`VariableArr.1`) | Testo | Campo di input | Apertura del solo primo slot di variabile |
+| Variabile | Minimo Casuale (`MinVariableArr.1`) | Intero `0–999999999` | Campo di input |  |
+| Variabile | Massimo Casuale (`MaxVariableArr.1`) | Intero `0–999999999` | Campo di input |  |
+| Ciclo | Numero di Iterazioni (`LoopCount`) | Intero `-1–999999` | Campo di input | `-1` indica un ciclo infinito |
+| Esegui | Target (`Target`) | Testo | Campo di input |  |
+| Aspetta | Millisecondi di Timeout (`TimeoutMs`) | Intero `0–4294967295` | Campo di input | `0` indica nessun limite temporale |
+| Aspetta | Parametro principale (`Param1`) | Testo | Campo di input | Il significato varia in base al modo di attesa |
+| Cerca / Cerca Pro / Cerca Combo / Cerca Combinata / Cerca Multi | Similitudine (`Similar`) | Numero intero `50–100` | Campo di input | Tipo di ricerca basato esclusivamente su immagini |
+| Cerca / Cerca Pro / Cerca Combo / Cerca Combinata / Cerca Multi | Testo da cercare (`SearchText`) | Testo | Campo di input | Tipo di ricerca basato esclusivamente su testo; i separatori sono consentiti |
+| Cerca / Cerca Pro / Cerca Combo / Cerca Combinata / Cerca Multi | Numero di ricerche (`SearchCount`) | Numero intero `-1–9999` | Campo di input | `-1` indica infinito |
+| Cerca / Cerca Pro / Cerca Combo / Cerca Combinata / Cerca Multi | Intervallo di ricerca (`SearchInterval`) | Intero `0–60000` | Campo di input |  |
+| Output | Contenuto dell'output (`Text`) | Testo | Campo di input | I separatori sono consentiti |
+| Movimento del mouse / Sposta | Posizione X target (`PosX`) | Numero intero `0–65535` | Campo di input |  |
+| Movimento del mouse / Sposta | Posizione Y target (`PosY`) | Numero intero `0–65535` | Campo di input |  |
+| Movimento del mouse / Sposta | Velocità di movimento (`Speed`) | Numero intero `0–100` | Campo di input |  |
+| Movimento incrementale | Spostamento orizzontale (`DeltaX`) | Testo | Campo di input | Supporta `{变量}`; consente i separatori |
+| Movimento incrementale | Spostamento verticale (`DeltaY`) | Testo | Campo di input | Supporta `{变量}`; consente i separatori |
+| Movimento incrementale | Numero di spostamenti (`Count`) | Testo | Campo di input | Supporta `{变量}`; consente i separatori |
+| Movimento incrementale | Intervallo tra ogni spostamento (`Interval`) | Testo | Campo di input | Supporta `{变量}`; consente i separatori |
+| Contatore inverso | Numero di secondi (`Seconds`) | Numero intero `1–86400` | Campo di input |  |
+| Comando RMT | Comando (`CmdStr`) | Enumerazione, 27 voci totali | Menu a tendina | I valori predefiniti sono coerenti con l'editor dei comandi RMT |
+| Comando RMT | Numero di voce nel menu (`MenuIndex`) | Numero intero `1–99` | Campo di input | Ha senso solo quando «Visualizza menu» è attivo |
+
+Il campo di ricerca filtra in base al `SearchType` dell'oggetto dati: la similarità è valida solo per la ricerca per immagine, la ricerca per testo è valida solo per il testo; numero di ricerche e intervallo tra ricerche sono sempre opzionali. Gli oggetti dati vecchi privi di `SearchType` vengono mantenuti dal selettore per evitare nascondimenti accidentali.

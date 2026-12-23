@@ -1,0 +1,81 @@
+---
+title: "33 Browser"
+sidebar_position: 34
+---
+Kategorie: Erweiterung
+
+Browser-Befehle sind in sieben Gruppen unterteilt: Webseiten, Elementinformationen, Elementinteraktionen, Elementwertänderungen, Maus- und Tastatursimulation, Wartebedingungen und Seiteneinrichtungen. Die folgenden Operationennamen stimmen mit dem aktuellen Editor überein; alte Formatierungen für Seiten, Eingabe, Leeren, Haken setzen und Screenshots dienen nur der Kompatibilität mit bestehenden Makros.
+
+### ⚙️ Website und CDP öffnen
+
+Mit **[Seite → Website öffnen]** können Sie den erkannten Browser, den Standardbrowser oder einen benutzerdefinierten Pfad auswählen, die Website eingeben und die Öffnungsart als Standard, neues Fenster oder Inkognito-Modus festlegen. **CDP standardmäßig nicht aktiviert**: Wird der Browser in diesem Fall wie ein normaler Browser geöffnet. Wenn CDP aktiviert ist, wird ein separater CDP-Sitzungsschnittstelle von RMT geöffnet oder wiederverwendet, die für Befehle wie Elemente, Tastatur/Maus und Seitenwerkzeuge genutzt werden kann. CDP ist das Browser-Debugging-Protokoll; der Login-Zustand einer separaten Sitzung kann sich vom normalen Browser unterscheiden.
+
+Die Schritte, bei denen CDP benötigt wird, gelten ausschließlich für Browser, die über diesen Befehl mit aktiviertem CDP geöffnet wurden. Es wird keine automatische Autorisierung oder Übernahme von normalen Fenstern durchgeführt. Hinweise zum CDP im Editor können zum Anzeigen von Informationen angeklickt werden. Die Parameter für Website und Text können `{变量}` verwenden; benutzerdefinierte Pfade müssen auf den Browser-Programmverlauf zeigen.
+
+### 🧩 Website
+
+- **Website öffnen**: Fügen Sie Browser, Website, Öffnungsart und CDP-Konfiguration ein; bei benutzerdefinierten Browsern ist der Programmverlauf erforderlich.
+- **Tab-Informationen**: Wählen Sie die Quelle, speichern Sie die Tab-ID, Website, Titel oder Ladezustand; wenn keine Angaben vorhanden sind, wird die Ausgabe übersprungen. Bei normalen Chrome- und Edge-Browsern können Website und Titel direkt gelesen werden; Tab-ID, Ladezustand und Elementabgleich benötigen CDP.
+- **Aktueller Tab**: Wählen Sie Neuladen, Zurück, Vorwärts, Schließen oder Cache leeren; das Leeren des Caches benötigt CDP.
+- **Tab wechseln**: Wählen Sie das Ziel nach Tab-ID, URL, Titel, URL-Regulärexpression, Titel-Regulärexpression oder Elementabgleich aus.
+- **Tab schließen**: Neben den oben genannten Abgleichsmethoden kann auch der aktuelle Tab ausgewählt werden; die Schließmethode ist entweder nach Tab oder nach Nicht-Tab abgleichen. Der aktuelle Tab kann über normale Browseraktionen geschlossen werden; andere Positionierungen benötigen eine aktive Sitzung.
+
+Es wird nicht mehr die alte «Paginierungsnummer» oder das separate Einfügen von «Aktuelle Paginierungs-ID abrufen» verlangt; bei der Wiederverwendung von IDs wird «Tab-Information» in eine Variable gespeichert und in späteren Abgleichswerten referenziert.
+
+### 📋 Elementinformationen
+
+- **Elementinformationen**: Positionierung nach CSS/XPath, Speichern der Existenz von `Res`, Elementwert `ElValue`, Elementreferenz `TargetEl`; Tab-ID, Elementstatus und HTML sind optionale Ausgaben. Der Elementstatus ist JSON und enthält `exists`, `visible`, `enabled`; Werte werden je nach Elementtyp als Text, Auswahlstatus, Optionnummer oder Verhältnis gelesen.
+- **Elementposition/-Abmessungen** : Speichert die Bildschirmkoordinaten X/Y des Elementmittelpunkts sowie die Fensterkoordinaten X/Y und die Breite und Höhe. Die Standardvariablen sind `ElX`, `ElY`, `PageX`, `PageY`, `ElWidth`, `ElHeight`. Die Fensterkoordinaten haben den oberen linken Winkel des Browser-Kundenbereichs als Ursprung, die Einheit ist physikalische Pixel und es muss ein sichtbarer Browserfenster vorhanden sein. Wenn leer gelassen wird, wird nichts gespeichert.
+
+Bei der Auswahl einer Elementreferenzvariablen aus dem Dropdown-Menü wird der Selektor-Typ automatisch auf den Ursprung-CSS/XPath gesetzt und gesperrt; bei Verwendung eines direkten Selektors wird dies wieder entriegelt. Beim Auswählen wird das Element durch Klicken hervorgehoben und bestätigt, ESC storniert.
+
+### 🖱️ Elementinteraktion und Elementwertänderung
+
+Die Operationstypen der **Elementinteraktion** sind linke Mausklick, doppelter Mausklick, langgedrückter Mausklick, rechter Mausklick, doppelter Mausklick, langgedrückter Mausklick sowie Hover, Fokus und Scrollen zum Ziel. Nur der langgedrückte Mausklick zeigt die Dauer an, Standardwert `500` Millisekunden, unterstützt `{变量}`. Diese Gruppe lokalisiert die Registerkarte über das eindeutige Element, zeigt keine Zielregisterkarte, Ergebnisvariablen oder Timeout-Modul an.
+
+**Elementwert ändern**: Eingabe wird automatisch für das Element ermittelt: Text kann mehrzeilig sein und unterstützt Textkonstruktion; leer lassen zum Leeren; Status mit `0/1`; Dropdown-Menü mit Optionen-Nummern ab `1`; Bereichssteuerung mit `0～1`-Verhältnis; Zahlenfeld mit dem tatsächlichen Wert füllen. Der Zustand „Erweitert" ist standardmäßig `1`. Nach der Auswahl wird die Elementbeschreibung angezeigt; der Wertauswahltyp wird nur angezeigt, wenn der Typ nicht eindeutig bestimmt werden kann. Bei der Ausführung wird neu validiert; alte Eingaben, Optionseinstellungen, Ergebnisse oder Timeout-Parameter werden nicht separat aufgeführt.
+
+### ⌨️ Tastatur- und Maus-Simulation
+
+- **Mausziehen**: Startpunkt ist fest über Elementabgleich definiert; Endpunkt kann relativer Versatz, absoluter Versatz-Screen, absoluter Versatz-Fenster oder Elementabgleich sein. Relativer Versatz basiert auf dem Elementzentrum, Bildschirmkoordinaten haben den Bildschirm als Ursprung, Fensterkoordinaten den Browser-Kundenbereich als Ursprung. Maus-Taste-Selektor wählt Linke / Rechte / Mitteltaste aus.
+- **Mausrad**: Zuerst über aktiven Tab, ID, URL, Titel, Regular Expression oder Elementabgleich positionieren. Bei Nicht-Elementabgleich mit Browser-Kundenbereich-Koordinaten X/Y die Scrollposition angeben, dann horizontalen und vertikalen Scroll-Versatz eingeben.
+- **Taste drücken / Taste halten / Taste loslassen**: Nach Abgleich des Ziels die ausgewählte Taste oder Tastenkombination ausführen; Tastenauswahl kann direkt gewählt werden. „Drücken" zeigt die Klickzeit an, standardmäßig `100` Millisekunden; zuerst nacheinander drücken, dann rückwärts loslassen; Halten/Loslassen können schrittweise konfiguriert werden.
+
+Koordinaten, Versatz und Dauer unterstützen Variablen. Bei Elementabgleich werden Positionskoordinaten ausgeblendet, die nicht ausgefüllt werden müssen; für Tastatursteuerungen ohne Elementabgleich werden Fensterkoordinaten verwendet. F1 / Titelbalken-Abfrage-Button kann Koordinaten aus dem aktuellen Formular erfassen; für unterstützte normale Fenster wird eine CDP-Anforderung angezeigt. Der Startpunkt des Drag-and-Drop-Vorschauens ist festgelegt, der Koordinatenendpunkt kann gezogen werden, um anzupassen; der Elementendpunkt dient nur zur Vorschau.
+
+### ⏳ Wartebedingungen
+
+Elemente werden nach CSS/XPath in der entsprechenden Registerkarte abgeglichen. Optionen sind: Erscheinen, Verschwinden, Sichtbar, Unsichtbar, Verfügbares, Deaktiviertes, Wertänderung, Wert erfüllt Bedingung, Wert erfüllt nicht Bedingung. Bei Abgleich mehrerer Registerkarten wird ein Fehler angezeigt; Wertänderungen werden am Zeitpunkt der Ausführung dieser Regel gemessen. Mehrzeilige Wertbedingungen können hinzugefügt oder gelöscht werden und können mit „UND" / „ODER" kombiniert werden; der aktuelle Wert wird mit `{运行时元素值}` ersetzt.
+
+Das Warten verwendet den allgemeinen Timeout-Modul mit Standardwerten `5000` Millisekunden, 1 Wiederholungsversuch und Statusvariable `OverState`. Bei endgültigem Timeout wird `1` geschrieben, bei Erfolg `0`. Nur die tatsächlich im Formular angezeigten Timeout-Modul-Operationen verwenden diese Konfiguration; normale Elementabfragen und Interaktionen werden nicht automatisch aufgrund von Wartungsparametern wiederholt.
+
+### 🛠️ Seitenwerkzeuge
+
+JS, Cookie und Storage werden über explizite Abgleichmethoden zur Registrierung von Registerkarten positioniert; Unterstützung für aktuelle Registerkarte, ID, URL, Titel, Regularausdruck und Elementabgleich.
+
+- **JS**: Fügen Sie ein JS-Skript ein; die Standard-Ergebnisvariable ist `JSResult`. Wenn kein Rückgabewert vorhanden ist, wird ein leerer String gespeichert.
+- **Cookie**: Aktionen sind Lesen, Alle lesen, Setzen, Alle setzen, Leeren. Einzelne Felder und Werte verwenden; Domäne und Pfad konfigurierbar. "Alle lesen" gibt ein JSON-Array der verfügbaren Cookies der aktuellen Webseite zurück; "Leeren" wirkt auf die Cookies der aktuellen Browser-Sitzung.
+- **Storage**: Bietet ebenfalls fünf Aktionen; zuerst "Local" oder "Session" auswählen. "Alle lesen" gibt ein JSON-Objekt mit Schlüssel-Wert-Paaren zurück. "Local" speichert dauerhaft pro Website und wird in gleichnamigen Tabs geteilt; "Session" speichert pro Website und Tab und wird typischerweise nach Schließen des Tabs gelöscht.
+
+Nur "Lesen" und "Alle lesen" zeigen Ergebnisvariablen an, standardmäßig `CookieResult` bzw. `StorageResult`; "Setzen"/"Alle setzen"/"Leeren" zeigen kein Ergebnis. Bei Batch-Setzen werden nicht bereitgestellte andere Elemente beibehalten; direkte JSON oder Referenz auf Ergebnisvariablen von "Alle lesen" unterstützt.
+
+Cookie-Beispiel: `[{"name":"theme","value":"dark","path":"/"}]`; Storage-Beispiel: `{"theme":"dark","language":"zh"}`, Werte müssen Text sein. `{CookieResult}` oder `{StorageResult}` ausfüllen, um Ergebnisse von "Alle lesen" wiederzuverwenden.
+
+### 🧾 Befehlsformat
+
+`浏览器序号[_备注]`, z. B. `浏览器1_打开工作网页`. Empfohlener Ablauf: Webseite öffnen und CDP auswählen → Auf Verfügbarkeit des Elements warten → Elementwert ändern / Elementinteraktion → Elementinformationen abfragen.
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "浏览器",
+  "config": {
+    "ActionType": "打开网址",
+    "Url": "https://example.com"
+  }
+}
+```
+
+Abhängig von der tatsächlichen Browserbrücke; Selektoren müssen aus der echten Positionierung einer bestehenden Seite stammen.
+
+---

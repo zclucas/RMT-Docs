@@ -1,0 +1,54 @@
+---
+title: "29 RMT Inst"
+sidebar_position: 30
+---
+Catégorie : Régulation
+
+![Interface de configuration des commandes RMT](/img/1.3/MacroCMD/rabit.png)
+
+### 📌 Fonctionnalités
+1. **Appeler les capacités du logiciel** : Invoker les fonctionnalités propres au logiciel, telles que la capture d'écran, le moniteur de macro, le menu de sélection, ou le mode veille.
+2. **Activer les entrées système** : Activer ou désactiver la souris et le clavier, ou basculer l'accélération de la souris. Ces opérations nécessitent généralement des privilèges d'administrateur.
+
+### 🧩 Explications de type
+
+| Catégories d'instructions | Mode d'exécution |
+| --- | --- |
+| **Images et texte** | Capturer une image (sauvegardée dans `Images\ScreenShot`) et extraire le texte de l'image (résultat de reconnaissance placé dans le presse-papier). |
+| **Contrôle des entrées** | Activer / Désactiver la souris, le clavier ou les deux simultanément ; Activer / Désactiver l'accélération de la souris. Ces actions nécessitent des privilèges d'administrateur, sinon elles ne prendront pas effet. |
+| **Contrôle des macros** | Afficher ou cacher le menu contextuel, ouvrir l'interface flottante, fermer la fenêtre de l'interface, désactiver ou activer un module, mettre en pause d'autres macros, rétablir toutes les macros ou terminer toutes les macros. |
+| **Débogage** | Activer / Désactiver le surveilleur de variables, activer / Désactiver le surveilleur de macros. |
+| **Logiciels internes** | Mettre en veille, recharger, fermer le logiciel. |
+
+### ⚙️ Paramètres de configuration
+1. **Catégories d'instructions** : Filtrer d'abord par catégorie, puis choisir l'action dans « Mode d'exécution ». Sélectionner « Tout » permet de voir toutes les actions.
+2. **Numéro de la roue** : Nécessaire uniquement pour « Afficher la roue », permet de choisir la roue à afficher.
+3. **Module** : Spécifier le module cible lors de la sélection « Désactiver le module » ou « Activer le module ».
+
+### 💡 Notes importantes
+
+> ⚠️ **Désactiver le clavier et la souris**
+> Préserver impérativement une méthode de restauration (exécuter plus tard une commande d'activation ou préparer une touche rapide), sinon le clavier et la souris de l'ordinateur seront bloqués.
+
+1. **Veille** : Terminer immédiatement toutes les macros et désactiver les fonctionnalités du logiciel ; c'est la même action que la veille affichée sur l'interface principale.
+2. **Terminer toutes les macros** : Une fois arrêté, il est impossible de les rétablir ; il faut les déclencher à nouveau.
+3. **Recharger** : Recharger la configuration déjà sauvegardée. Les modifications non sauvegardées via « Appliquer et Enregistrer » seront perdues.
+
+### 🧾 Format de l'instruction
+- Lors de la création, sauvegarder sous le format `RMT指令序号_动作备注`, par exemple `RMT指令1_开启宏监视器`.
+- Compatible avec le format `RMT指令_类别_指令`. L'ancien « Afficher le menu » peut être écrit `RMT指令_宏控制_显示菜单_序号` ; en omettant le numéro, le premier est ouvert.
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "RMT指令",
+  "config": {
+    "Category": "全部",
+    "CmdStr": "恢复所有宏"
+  }
+}
+```
+
+CmdStr doit être une action RMT existante ; pour arrêter une macro cible sans arrêter l'action de la macro courante, utiliser une opération de macro.
+
+---

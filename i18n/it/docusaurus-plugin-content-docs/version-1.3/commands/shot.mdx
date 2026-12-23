@@ -1,0 +1,65 @@
+---
+title: "31 Acquisisci immagine"
+sidebar_position: 32
+---
+Categoria: Estensioni
+
+![Configurazione Cattura Schermo](/img/1.3/MacroCMD/ScreenShot.png)
+
+### 📌 Funzionalità
+1. **Cattura Area**: Cattura un rettangolo sullo schermo o un rettangolo all'interno della zona cliente di una finestra specifica.
+2. **Per la Ricerca**: È possibile scrivere il percorso completo dell'immagine salvata in una variabile, da utilizzare come materiale grafico per le funzioni successive «Cerca / Cerca Pro».
+
+### 🧩 Descrizione dei tipi
+
+| Tipi di Cattura | Riferimento coordinate |
+| --- | --- |
+| **Cattura Schermo** | Cattura basata sulle coordinate dello schermo, indipendentemente dalla finestra in primo piano. |
+| **Cattura Finestra** | Cattura basata sulle coordinate della zona cliente della finestra. La finestra può essere in background. |
+| **Cattura Personalizzata** | Durante l'esecuzione, selezionare manualmente l'area; se si annulla la selezione, questa cattura viene saltata. |
+
+### ⚙️ Parametri di configurazione
+1. **Tipo di Cattura**: Si può scegliere tra Cattura Schermo, Cattura Finestra o Cattura Personalizzata. La cattura personalizzata ignora le coordinate preimpostate.
+2. **Informazioni Finestra**: Utilizzabile solo per la Cattura Finestra; non può essere vuoto. Si può cliccare su «Modifica» per selezionare con il mouse.
+3. **Coordinate Inizio/Fine**: Si possono inserire variabili. Le coordinate di fine (orizzontale e verticale) devono essere maggiori delle coordinate di inizio; la differenza rappresenta l'altezza e la larghezza dell'immagine. Per la Cattura Schermo si usano le coordinate dello schermo, per la Cattura Finestra quelle della zona cliente.
+4. **Metodo di nomina**: quando selezionato "Fisso", `NameType` è `固定名称`, ad esempio `Shot3.png` per la cattura 3. Quando selezionato "Incremento sequenziale", `NameType` è `默认` e il file viene nominato con il prossimo numero disponibile.
+5. **Variabile risultato**: usa `ResultSaveName` per salvare il percorso completo dell'immagine, predefinito `ImgPath`. Se lasciato vuoto, viene salvata solo l'immagine.
+6. **Copia negli appunti**: corrisponde a `ToClipboard=1`, copiando l'immagine insieme al salvataggio del file.
+7. **Note**: scritte dopo il numero di serie, utilizzate solo per l'identificazione.
+
+### 💡 Note importanti
+
+> 💡 **Posizione di salvataggio**
+> Fisso nel percorso `Setting\<方案>\Images\TempShot` della soluzione corrente. Se non ci sono permessi di scrittura nella directory di installazione, il file verrà salvato nella directory di cache `Cache/RMT_TempShot/<方案>`. Non è possibile specificare manualmente il percorso di salvataggio nell'interfaccia.
+
+1. **Cerca e usa**: inserendo lo stesso nome di variabile per il percorso dell'immagine dell'istruzione, è possibile cercare l'immagine appena catturata.
+2. **Sostituisci**: quando il metodo di nomina è impostato su "Fisso", le catture ripetute sovrascrivono i file con lo stesso nome.
+3. **Dipende da OpenCV**: Questo comando cattura lo screenshot con OpenCV; fallisce e avvisa se il plugin non è disponibile. Non è correlato alla «Metodo di cattura» (Microsoft / RMT / SC) nelle impostazioni, che serve solo per il «Comando RMT · Screenshot».
+4. **Cattura finestra**: Cattura solo la prima finestra corrispondente, non una per ogni finestra multipla.
+
+### ⌨️ Scorciatoie da tastiera
+1. **F1** / **Selezione rettangolare con il tasto sinistro**: Dopo aver selezionato, vengono scritti le coordinate di inizio e fine.
+
+### 🧾 Formato comando
+- I parametri di questo comando vengono salvati nella configurazione; nella macro scrivere solo il numero di serie.
+- Formato: `抓图序号`, con nota `抓图序号_备注`.
+- Esempio: `抓图1`, `抓图1_当前血条`.
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "抓图",
+  "config": {
+    "ScreenShotType": "屏幕抓图",
+    "StartPosX": 0,
+    "StartPosY": 0,
+    "EndPosX": 200,
+    "EndPosY": 150,
+    "ResultSaveName": "ImagePath"
+  }
+}
+```
+
+Salvataggio automatico nella cartella Images della configurazione corrente; ResultSaveName è una variabile di percorso, non un nome di file o una cartella. Per impostare un percorso di output personalizzato, usa direttamente il comando di screenshot.
+
+---

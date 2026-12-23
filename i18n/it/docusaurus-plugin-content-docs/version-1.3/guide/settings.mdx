@@ -1,0 +1,42 @@
+---
+title: "⚙️ Impostazioni software"
+sidebar_position: 8
+---
+Utilizzato per regolare i parametri globali che gestiscono il comportamento generale e la simulazione della realtà:
+
+| Elementi di configurazione | Descrizione |
+|--------|------|
+| ⏱️ **Variazione tempo click (%)** | Intervallo di variazione del tempo di click del tasto. Esempio: impostato a 10, 50ms originali → circa 45～55ms finali. |
+| ⏳ **Variazione intervallo tra click (%)** | Intervallo di ripetizione, ricerca ed estrazione con intervallo variabile. Ad esempio: impostato su 10, 500ms originali → circa 450～550ms effettivi. |
+| ⌛ **Variazione intervallo comando (%)** | Intervallo di variazione per il comando. Ad esempio: impostato su 10, 3000ms originali → circa 2700～3300ms effettivi. |
+| ↔️ **Variazione coordinata X (px)** | Intervallo di variazione per la coordinata X durante il click simulato. Ad esempio: impostato su 30, X=900 originali → circa 870～930 effettivi. |
+| ↕️ **Variazione coordinata Y (px)** | Intervallo di variazione per la coordinata Y durante il click simulato. Ad esempio: impostato su 50, Y=400 originali → circa 350～450 effettivi. |
+| 🧵 **Numero di thread multipli** | `-1`: espansione dinamica in base alle necessità, coda in caso di risorse insufficienti; `0`: singolo thread; `n`: thread multipli fissi su n. |
+| ⚡ **Avvio automatico** | Avvio automatico del software all'avvio del sistema. |
+| 🛡️ **Avvio come amministratore** | Esecuzione del software con privilegi di amministratore. |
+| ⌨️ **Rilascio automatico tasti modificatori** | Rilascio automatico dei tasti modificatori quando viene attivata una macro combinata con un tasto modificatore e un tasto normale. |
+| 🔁 **Attivazione continua** | Premendo, attivando/disattivando o tenendo premuto, è possibile attivare in modo continuo (gli tasti senza evento di rilascio, come la rotellina, non sono influenzati da questa opzione). |
+| 💬 **Avviso variabile assente** | Visualizzazione di un messaggio di avviso quando viene utilizzato un variabile inesistente. |
+| 🪟 **Sottafinestra modale** | È possibile interagire solo con la finestra principale dopo aver chiuso la sottafinestra. |
+| 🌐 **Lingua / Lang** | Imposta la lingua di visualizzazione del software. |
+| 🔤 **Carattere del software** | Imposta il carattere dell'interfaccia. |
+| 🧩 **Editor predefinito** | Imposta il tipo di editor che si apre quando il contenuto della macro è vuoto. |
+| 📸 **Metodo dello screenshot** | Imposta il metodo di acquisizione dello screenshot; in caso di errore, cambia un altro metodo di acquisizione. |
+| 🎮 **Tipo di gamepad** | Imposta il tipo di tasto per le macro gamepad. |
+| ⌨️ **Tasto premuto** | Opzioni speciali per la riattivazione del tasto della macro dopo che è stato premuto. |
+| 🎨 **Tema** | Configura i rapporti di colore per tutto il software. |
+| ⌨️ **Scorciatoie** | Modifica le scorciatoie di tutto il software. |
+| ⏺️ **Registrazione comandi** | Imposta alcuni dettagli relativi alla registrazione dei comandi. |
+| 🎡 **Ruota** | Imposta le dimensioni, il metodo di attivazione e la posizione di visualizzazione del menu ruota. |
+| 🪟 **Finestra fluttuante dell'interfaccia** | Imposta la posizione predefinita, le dimensioni e altre impostazioni per le macro finestra fluttuante. |
+| 📺 **Monitor Macro** | Visualizza le istruzioni eseguite, con supporto per il ripiegamento in una finestra fluttuante di stato in tempo reale. |
+
+### Impostazioni e Monitor
+
+- **Estensione → Impostazioni Modulo**: Configura centralmente gli strumenti di cattura, l'OCR, il metodo di apertura di Excel e il riconoscimento delle immagini. I modelli di traduzione, i dispositivi e i glossari vengono configurati uniformemente nel modulo di traduzione; dopo aver cliccato su *Applica e Salva*, sono disponibili per tutti gli istruzioni di traduzione.
+- **Scorciatoia da tastiera**: divisa in globale, strumento e debug; l'inserimento vocale, l'estrazione di testo, lo screenshot, il free paste e il miko sono nel gruppo Strumento, non sono legati di default, ma le vecchie personalizzazioni vengono mantenute.
+- **Interfaccia**: La configurazione del rullo porta il nome «Macro Rullo-Rullo»; «Finestra Fluttuante Macro» viene impostato per apparire quando l'interfaccia viene attivata, senza impostazione separata per la dimensione del carattere.
+- **Finestra Fluttuante Monitor**: Il punto nella barra del titolo si ripiega, cliccando la finestra fluttuante si espande, trascinando per salvare la posizione. L'icona è un coniglio con un cerchio rotondo in basso a destra; il monitor delle variabili utilizza `{x}`, il monitor macro visualizza gli stati pronti, in esecuzione, in pausa o in sospensione. Il contenuto delle variabili è di default penetrante, la barra del titolo è sempre operabile; abilitando l'interazione, è possibile doppio clic per modificare le variabili.
+- **Log**: «Monitor Macro» controlla il registro ordinario; «Monitor Macro in Primo Piano» registra indipendentemente i messaggi in primo piano, predefinito selezionato. I log vengono salvati per data, il centro log offre filtri per data e livello di cinese, aggiornamento automatico, possibile cancellazione o esportazione.
+- **Estendi → RMT**: Nella sezione Permessi di scrittura puoi aggiornare la base di conoscenza, aggiungere file o cartelle, aprire l'elenco degli indici e le cartelle. I dati vengono copiati in Docs/MyKnowledge; dopo l'aggiornamento vengono indizzati automaticamente. Supporta testo, riconoscimento del testo nelle immagini e documenti Office. Quando si utilizza un modello API, i frammenti rilevati e le fonti vengono inviati insieme alla domanda.
+- **Ripristino e Permessi**: Ogni modulo offre un pulsante di ripristino nell'angolo in alto a destra, disabilitato (grigio) quando sono presenti i valori predefiniti; l'amministratore lo avvia con l'opzione selezionata di default. Imposta i permessi di scrittura in «Impostazioni → Estensioni → RMT».

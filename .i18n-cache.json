@@ -1,0 +1,3666 @@
+{
+  "version": 1,
+  "files": {
+    "en|versioned_docs/version-1.3/intro.mdx": {
+      "src": "838503fce8e3c685",
+      "out": "56c4a89e7032b133"
+    },
+    "en|versioned_docs/version-1.3/cli/background.mdx": {
+      "src": "571aaebbb2504a0e",
+      "out": "db873853def5ccdf"
+    },
+    "en|versioned_docs/version-1.3/cli/get-array.mdx": {
+      "src": "208eff2eb1c1b0f2",
+      "out": "35ed118d23618f14"
+    },
+    "en|versioned_docs/version-1.3/cli/get-var.mdx": {
+      "src": "00e74549e96a59b5",
+      "out": "0ba325050f146f87"
+    },
+    "en|versioned_docs/version-1.3/cli/help.mdx": {
+      "src": "4b118572b4242a14",
+      "out": "91f27e96544fa3f6"
+    },
+    "en|versioned_docs/version-1.3/cli/index.mdx": {
+      "src": "63150cdad2ff03eb",
+      "out": "7f78cc350bd570b5"
+    },
+    "en|versioned_docs/version-1.3/cli/pause-all.mdx": {
+      "src": "332633b4bce29ae5",
+      "out": "ab8a7b477c01dad4"
+    },
+    "en|versioned_docs/version-1.3/cli/pause-macro.mdx": {
+      "src": "7bdc2dd511f1bb0a",
+      "out": "7df237e81535a287"
+    },
+    "en|versioned_docs/version-1.3/cli/resume-all.mdx": {
+      "src": "31cfaf4206b675a2",
+      "out": "5596f52817410c74"
+    },
+    "en|versioned_docs/version-1.3/cli/resume-macro.mdx": {
+      "src": "cb4668793c4c4603",
+      "out": "22235c8c5329bd6a"
+    },
+    "en|versioned_docs/version-1.3/cli/script-results.mdx": {
+      "src": "6ed4d291bee08d4d",
+      "out": "b036a3dea9fe3a60"
+    },
+    "en|versioned_docs/version-1.3/cli/set-array.mdx": {
+      "src": "4961b5ab7569b002",
+      "out": "2ae1aea4349d05e6"
+    },
+    "en|versioned_docs/version-1.3/cli/set-var.mdx": {
+      "src": "d9ff37943c9519cd",
+      "out": "32d799a021a565f7"
+    },
+    "en|versioned_docs/version-1.3/cli/start-macro.mdx": {
+      "src": "cb55e237644adfbc",
+      "out": "c3589a57248911a5"
+    },
+    "en|versioned_docs/version-1.3/cli/status.mdx": {
+      "src": "49d98831d2897395",
+      "out": "3003e8dde3facdff"
+    },
+    "en|versioned_docs/version-1.3/cli/stop-all.mdx": {
+      "src": "91b59980db71b729",
+      "out": "cf5bdd0d338a2d84"
+    },
+    "en|versioned_docs/version-1.3/cli/stop-macro.mdx": {
+      "src": "d91013750721d9de",
+      "out": "8743cbf8e6cf8acb"
+    },
+    "en|versioned_docs/version-1.3/cli/troubleshooting.mdx": {
+      "src": "b1593261341872fd",
+      "out": "06a13d7d6339388b"
+    },
+    "en|versioned_docs/version-1.3/cli/usage.mdx": {
+      "src": "f3b915bd6b6d693b",
+      "out": "8d95adcfc94118ee"
+    },
+    "en|versioned_docs/version-1.3/cli/version.mdx": {
+      "src": "c1de21513b31b3c7",
+      "out": "c5c2afe03288d42b"
+    },
+    "en|versioned_docs/version-1.3/commands/ai.mdx": {
+      "src": "07f01a5593476da7",
+      "out": "8e3a3ff0ad2e79ff"
+    },
+    "en|versioned_docs/version-1.3/commands/array.mdx": {
+      "src": "4190852bdc5affe9",
+      "out": "9f34126b7c2acbb9"
+    },
+    "en|versioned_docs/version-1.3/commands/block.mdx": {
+      "src": "a7b113d486e05005",
+      "out": "22f4b739e2d9bf0e"
+    },
+    "en|versioned_docs/version-1.3/commands/browser.mdx": {
+      "src": "55d34ef5b84ebb64",
+      "out": "52fab68c629088d8"
+    },
+    "en|versioned_docs/version-1.3/commands/control-action.mdx": {
+      "src": "3af37de7ec406f5f",
+      "out": "d1ee9a7017964aac"
+    },
+    "en|versioned_docs/version-1.3/commands/control-info.mdx": {
+      "src": "99f5268cb29f7771",
+      "out": "5153f890923925dc"
+    },
+    "en|versioned_docs/version-1.3/commands/excel.mdx": {
+      "src": "9bd9b015f8a40d5c",
+      "out": "eb086963a28fedaa"
+    },
+    "en|versioned_docs/version-1.3/commands/file-io.mdx": {
+      "src": "6d75d03eb672bc07",
+      "out": "d483b16aad84df77"
+    },
+    "en|versioned_docs/version-1.3/commands/http.mdx": {
+      "src": "187f97746c5a1610",
+      "out": "08590371140f3e01"
+    },
+    "en|versioned_docs/version-1.3/commands/if-pro.mdx": {
+      "src": "8b6811edf5fcbde6",
+      "out": "ab084d2f63029ab8"
+    },
+    "en|versioned_docs/version-1.3/commands/if.mdx": {
+      "src": "fd60ca0504b1657f",
+      "out": "c95ad65b0ee40b8e"
+    },
+    "en|versioned_docs/version-1.3/commands/index.mdx": {
+      "src": "0447a1b5868015a0",
+      "out": "2f31ff22e05e364a"
+    },
+    "en|versioned_docs/version-1.3/commands/input.mdx": {
+      "src": "aeb776345ef9f2ce",
+      "out": "224b0eceaeac879c"
+    },
+    "en|versioned_docs/version-1.3/commands/interval.mdx": {
+      "src": "d71ee58d42de174e",
+      "out": "08dd4b5011e90734"
+    },
+    "en|versioned_docs/version-1.3/commands/joy-listen.mdx": {
+      "src": "cd456c69945e5c27",
+      "out": "9bee213db22742bf"
+    },
+    "en|versioned_docs/version-1.3/commands/joy.mdx": {
+      "src": "27745fbddd67cfbb",
+      "out": "f8f2cda0aff3b3f6"
+    },
+    "en|versioned_docs/version-1.3/commands/jump.mdx": {
+      "src": "b84fed4f10347349",
+      "out": "0783576bc44367b0"
+    },
+    "en|versioned_docs/version-1.3/commands/key-check.mdx": {
+      "src": "5ba086a822b6d0bd",
+      "out": "b206a6a66a5bf8b2"
+    },
+    "en|versioned_docs/version-1.3/commands/key.mdx": {
+      "src": "f11ed19d90a9b028",
+      "out": "fa67d8ca46790af6"
+    },
+    "en|versioned_docs/version-1.3/commands/loop.mdx": {
+      "src": "919fbcf13b6357fd",
+      "out": "f396676f684c36a3"
+    },
+    "en|versioned_docs/version-1.3/commands/macro-op.mdx": {
+      "src": "5bcc6147940f32c3",
+      "out": "10ca7a9c8dbb6d12"
+    },
+    "en|versioned_docs/version-1.3/commands/move-pro.mdx": {
+      "src": "47c1f0a280fdffa6",
+      "out": "62a2eb9bc4a751ac"
+    },
+    "en|versioned_docs/version-1.3/commands/move.mdx": {
+      "src": "51fe91b340449f48",
+      "out": "99848d8ecba8c7b0"
+    },
+    "en|versioned_docs/version-1.3/commands/operation.mdx": {
+      "src": "eafbcb1f2a7c2871",
+      "out": "57077fafa3a2a9ad"
+    },
+    "en|versioned_docs/version-1.3/commands/output.mdx": {
+      "src": "b88271053ff7e62f",
+      "out": "40b0f262863eeb0a"
+    },
+    "en|versioned_docs/version-1.3/commands/process.mdx": {
+      "src": "0e4d6f60e9bf0b8d",
+      "out": "6d9190eff3bcf4f1"
+    },
+    "en|versioned_docs/version-1.3/commands/prompt.mdx": {
+      "src": "f5f836936b81de6b",
+      "out": "3fdd866846ab4c54"
+    },
+    "en|versioned_docs/version-1.3/commands/remark.mdx": {
+      "src": "caec528c579c935f",
+      "out": "4fcfb2e5ee77a671"
+    },
+    "en|versioned_docs/version-1.3/commands/rmt-cmd.mdx": {
+      "src": "d0271310b01a2610",
+      "out": "78377868789057b0"
+    },
+    "en|versioned_docs/version-1.3/commands/run.mdx": {
+      "src": "f2c45b065f770b3d",
+      "out": "35f955c1f1bf281c"
+    },
+    "en|versioned_docs/version-1.3/commands/search-combo.mdx": {
+      "src": "4232a67a04d99c25",
+      "out": "da445a71c49acb28"
+    },
+    "en|versioned_docs/version-1.3/commands/search.mdx": {
+      "src": "6127443e98a67024",
+      "out": "56960bbf9d7b47b3"
+    },
+    "en|versioned_docs/version-1.3/commands/shot.mdx": {
+      "src": "23bd60a7340a8d50",
+      "out": "d1ce91cb4af23682"
+    },
+    "en|versioned_docs/version-1.3/commands/text-ops.mdx": {
+      "src": "f6b33113ea207bd0",
+      "out": "f8d34f73184d395f"
+    },
+    "en|versioned_docs/version-1.3/commands/translate.mdx": {
+      "src": "28ac46cc06af84e2",
+      "out": "d1fd68762d99b2dc"
+    },
+    "en|versioned_docs/version-1.3/commands/variable-extract.mdx": {
+      "src": "e1c886ea0077f9d3",
+      "out": "de9e9b27d7cff972"
+    },
+    "en|versioned_docs/version-1.3/commands/variable.mdx": {
+      "src": "fa8ce087818b1213",
+      "out": "5e4fd4c2f8f25202"
+    },
+    "en|versioned_docs/version-1.3/commands/wait.mdx": {
+      "src": "2e26a70341f6e0dd",
+      "out": "52f18e80042d404a"
+    },
+    "en|versioned_docs/version-1.3/commands/window-info.mdx": {
+      "src": "f2e9ca056d919b3e",
+      "out": "c293203bdad7b1a7"
+    },
+    "en|versioned_docs/version-1.3/commands/window-manage.mdx": {
+      "src": "48359a773b728390",
+      "out": "9e9d2e855b9c3377"
+    },
+    "en|versioned_docs/version-1.3/commands/yolo.mdx": {
+      "src": "e730e019aaad2cc4",
+      "out": "d3f17b3fd725f5c5"
+    },
+    "en|versioned_docs/version-1.3/dev/index.mdx": {
+      "src": "3aa604c8c7318db1",
+      "out": "17d2138af75f10fc"
+    },
+    "en|versioned_docs/version-1.3/errors/audio-error.mdx": {
+      "src": "37b3296198293696",
+      "out": "ee02b5e4bcae2064"
+    },
+    "en|versioned_docs/version-1.3/errors/excel-error.mdx": {
+      "src": "bd2548b698506d5d",
+      "out": "2fcbcd445ee4055c"
+    },
+    "en|versioned_docs/version-1.3/errors/index.mdx": {
+      "src": "79b2d1ba1eae0cbe",
+      "out": "eeeaf168b10d6d10"
+    },
+    "en|versioned_docs/version-1.3/errors/migration-error.mdx": {
+      "src": "0b65f59eb4fd4274",
+      "out": "c9e04cdee00b8413"
+    },
+    "en|versioned_docs/version-1.3/errors/opencv-error.mdx": {
+      "src": "20626b075dca2f0f",
+      "out": "d6495d200d4a9e95"
+    },
+    "en|versioned_docs/version-1.3/errors/runtime-error-1.mdx": {
+      "src": "605e247b7a8532d2",
+      "out": "3ab1f79f37285eda"
+    },
+    "en|versioned_docs/version-1.3/errors/runtime-error-2.mdx": {
+      "src": "75b55c39c27fd476",
+      "out": "815484e094f5a412"
+    },
+    "en|versioned_docs/version-1.3/errors/runtime-error-3.mdx": {
+      "src": "0c11b44838b6f09d",
+      "out": "76e0eae0be422a3e"
+    },
+    "en|versioned_docs/version-1.3/faq/cmd-lost.mdx": {
+      "src": "be8eaaf758091da6",
+      "out": "97c3f63379688105"
+    },
+    "en|versioned_docs/version-1.3/faq/config-not-applied.mdx": {
+      "src": "8e5a248fd6ad5cf9",
+      "out": "8d1276e3bd7f293c"
+    },
+    "en|versioned_docs/version-1.3/faq/feedback.mdx": {
+      "src": "5e160b65a37f1cb3",
+      "out": "357779acfa2d7205"
+    },
+    "en|versioned_docs/version-1.3/faq/in-game-invalid.mdx": {
+      "src": "c326855e638ac2f7",
+      "out": "a973610e59ab49ed"
+    },
+    "en|versioned_docs/version-1.3/faq/index.mdx": {
+      "src": "16168659f26a2c64",
+      "out": "c1cbbf0ce771bedb"
+    },
+    "en|versioned_docs/version-1.3/faq/key-state.mdx": {
+      "src": "70c09934f6401061",
+      "out": "8a33432b6ca15fc3"
+    },
+    "en|versioned_docs/version-1.3/faq/migrate-config.mdx": {
+      "src": "5a5045f28a9fb30a",
+      "out": "a4b1fbe0029ead81"
+    },
+    "en|versioned_docs/version-1.3/faq/partial-key-invalid.mdx": {
+      "src": "b94da916660e5506",
+      "out": "e7fd26578a752dae"
+    },
+    "en|versioned_docs/version-1.3/faq/side-button.mdx": {
+      "src": "f846f2912bdd09e5",
+      "out": "aea0cddf33060f47"
+    },
+    "en|versioned_docs/version-1.3/faq/suddenly-invalid.mdx": {
+      "src": "48b7ef3ce17fe772",
+      "out": "3147c9c66e909c54"
+    },
+    "en|versioned_docs/version-1.3/faq/user-letter.mdx": {
+      "src": "9eff6f6de13a23c0",
+      "out": "784e9d7fbe3f3aa2"
+    },
+    "en|versioned_docs/version-1.3/guide/config-manage.mdx": {
+      "src": "5246953256162d1a",
+      "out": "a2462332b017dcaf"
+    },
+    "en|versioned_docs/version-1.3/guide/global-actions.mdx": {
+      "src": "36738bb3a8c0dcf1",
+      "out": "e10d3278a3fe1fb1"
+    },
+    "en|versioned_docs/version-1.3/guide/index.mdx": {
+      "src": "9980ad703332bd9f",
+      "out": "ede7127e6b36cc3d"
+    },
+    "en|versioned_docs/version-1.3/guide/macro-config.mdx": {
+      "src": "1c78d783d47cbb40",
+      "out": "ef7534aad4534f37"
+    },
+    "en|versioned_docs/version-1.3/guide/macro-module.mdx": {
+      "src": "f38e92e281254e69",
+      "out": "9d128c209a2b503b"
+    },
+    "en|versioned_docs/version-1.3/guide/settings.mdx": {
+      "src": "c4308d8010abc742",
+      "out": "447ff6003d80124c"
+    },
+    "en|versioned_docs/version-1.3/guide/tabs.mdx": {
+      "src": "ee597e8980985759",
+      "out": "dbda9f50bbbce22d"
+    },
+    "en|versioned_docs/version-1.3/guide/tools.mdx": {
+      "src": "f9a26d163f156487",
+      "out": "2c36ee993fdaa124"
+    },
+    "en|versioned_docs/version-1.3/quickstart/basics.mdx": {
+      "src": "98069cfedd2ce64f",
+      "out": "99c843376a3dd8c5"
+    },
+    "en|versioned_docs/version-1.3/quickstart/examples.mdx": {
+      "src": "427e8067c63c14b7",
+      "out": "b71d6914bf02e660"
+    },
+    "en|versioned_docs/version-1.3/quickstart/index.mdx": {
+      "src": "e893109c89c1f9af",
+      "out": "0af9ace6cf6141d2"
+    },
+    "en|versioned_docs/version-1.3/ui-bind/control-types.mdx": {
+      "src": "a144d35b497a64db",
+      "out": "9a7f799ea24cda85"
+    },
+    "en|versioned_docs/version-1.3/ui-bind/index.mdx": {
+      "src": "68afca6c79284899",
+      "out": "dcf44530c41d3d33"
+    },
+    "en|versioned_docs/version-1.3/ui-bind/inline-params.mdx": {
+      "src": "81fbd2be88551be6",
+      "out": "9ecc44bd3d193a8d"
+    },
+    "en|versioned_docs/version-1.3/ui-bind/macro-action-fields.mdx": {
+      "src": "a7ff7ed264d0b4ac",
+      "out": "d3cc75e667082410"
+    },
+    "en|versioned_docs/version-1.3/ui-bind/nested-macro.mdx": {
+      "src": "69959caf10e33ad5",
+      "out": "b3ed452ba935f8aa"
+    },
+    "en|versioned_docs/version-1.3/ui-bind/sequence-fields.mdx": {
+      "src": "224f6b98c663a560",
+      "out": "5e5651a2d439f55c"
+    },
+    "en|versioned_docs/version-1.3/ui-bind/unsupported-fields.mdx": {
+      "src": "4ba6ddcabace998b",
+      "out": "59904c2d9085566a"
+    },
+    "en|versioned_docs/version-1.3/ui-bind/write-and-hold.mdx": {
+      "src": "6234425507ae0a73",
+      "out": "6ae4147ea3f495bf"
+    },
+    "en|versioned_docs/version-1.2.2/intro.mdx": {
+      "src": "2590b93f659bb6f1",
+      "out": "df0a3eac1d0b8386"
+    },
+    "en|versioned_docs/version-1.2.2/commands/array.mdx": {
+      "src": "6da4155073f3c172",
+      "out": "540c96abdf362d14"
+    },
+    "en|versioned_docs/version-1.2.2/commands/bg-key.mdx": {
+      "src": "6f75c4c05dcbcff0",
+      "out": "a3a44e8c2810e8fe"
+    },
+    "en|versioned_docs/version-1.2.2/commands/bg-mouse.mdx": {
+      "src": "e7aff1ddbf80a0f2",
+      "out": "821db5a1ce431a70"
+    },
+    "en|versioned_docs/version-1.2.2/commands/file-io.mdx": {
+      "src": "32198ce3f28d80c1",
+      "out": "bcf87bfc5345ffa0"
+    },
+    "en|versioned_docs/version-1.2.2/commands/if-pro.mdx": {
+      "src": "e3dc1a7bc0f0515a",
+      "out": "d998ccd23cd1d4fd"
+    },
+    "en|versioned_docs/version-1.2.2/commands/if.mdx": {
+      "src": "271d008c99dbaa55",
+      "out": "005e8a550dec75be"
+    },
+    "en|versioned_docs/version-1.2.2/commands/index.mdx": {
+      "src": "5c55fdb5ab029e1d",
+      "out": "09edd321d41de77c"
+    },
+    "en|versioned_docs/version-1.2.2/commands/input.mdx": {
+      "src": "20c1edd4f6bf7262",
+      "out": "f9763c97a64a3a77"
+    },
+    "en|versioned_docs/version-1.2.2/commands/interval.mdx": {
+      "src": "0ea9d4b8606c22d3",
+      "out": "b1dd3672725808ff"
+    },
+    "en|versioned_docs/version-1.2.2/commands/key-check.mdx": {
+      "src": "f4e8c966940d14a2",
+      "out": "dcc4cd49f67f40ea"
+    },
+    "en|versioned_docs/version-1.2.2/commands/key.mdx": {
+      "src": "0dddb8f84f91043d",
+      "out": "56805181668f2a31"
+    },
+    "en|versioned_docs/version-1.2.2/commands/loop.mdx": {
+      "src": "3954996a1219e1e5",
+      "out": "f4e4b1f4a94bbeea"
+    },
+    "en|versioned_docs/version-1.2.2/commands/macro-op.mdx": {
+      "src": "de409b2e2dd5b70d",
+      "out": "260ada1bf3d0407f"
+    },
+    "en|versioned_docs/version-1.2.2/commands/move-pro.mdx": {
+      "src": "3670a9e72652b329",
+      "out": "d56ba974140067b5"
+    },
+    "en|versioned_docs/version-1.2.2/commands/move.mdx": {
+      "src": "6757e2e5a538dc73",
+      "out": "e13a20315a1f8c37"
+    },
+    "en|versioned_docs/version-1.2.2/commands/operation.mdx": {
+      "src": "c0fb7261012edffa",
+      "out": "4e2932d882efa705"
+    },
+    "en|versioned_docs/version-1.2.2/commands/output.mdx": {
+      "src": "f2b36d81ccf04a19",
+      "out": "b2b8cdfa35a6e65f"
+    },
+    "en|versioned_docs/version-1.2.2/commands/remark.mdx": {
+      "src": "989c0b41a09206a4",
+      "out": "ddf382af5741922d"
+    },
+    "en|versioned_docs/version-1.2.2/commands/rmt-cmd.mdx": {
+      "src": "54087f488be82a70",
+      "out": "e8d14be77b0e11fa"
+    },
+    "en|versioned_docs/version-1.2.2/commands/run.mdx": {
+      "src": "dfa4fa979be26303",
+      "out": "d54fa26788877eea"
+    },
+    "en|versioned_docs/version-1.2.2/commands/search-pro.mdx": {
+      "src": "e3dbcf2a5fd3a6a6",
+      "out": "0941f2422f7e578e"
+    },
+    "en|versioned_docs/version-1.2.2/commands/search.mdx": {
+      "src": "57b8b1d429ed8d32",
+      "out": "8cd862df7769a570"
+    },
+    "en|versioned_docs/version-1.2.2/commands/shot.mdx": {
+      "src": "5b6a37292be8c0d7",
+      "out": "77b4f85d45c19177"
+    },
+    "en|versioned_docs/version-1.2.2/commands/text-ops.mdx": {
+      "src": "77de3e4b338e59d8",
+      "out": "96cc9ad549ff98a7"
+    },
+    "en|versioned_docs/version-1.2.2/commands/variable-extract.mdx": {
+      "src": "e1f4cbe7ddb87baa",
+      "out": "494f5ac5c57a7ee9"
+    },
+    "en|versioned_docs/version-1.2.2/commands/variable.mdx": {
+      "src": "04fe6588d21789f6",
+      "out": "562849d9321a9464"
+    },
+    "en|versioned_docs/version-1.2.2/commands/window-manage.mdx": {
+      "src": "b1b4cc15c318747d",
+      "out": "862dd330b70beead"
+    },
+    "en|versioned_docs/version-1.2.2/dev/index.mdx": {
+      "src": "e5db93083b4e8346",
+      "out": "c25d61c41fbc8872"
+    },
+    "en|versioned_docs/version-1.2.2/errors/audio-error.mdx": {
+      "src": "5ec0f38e7261a751",
+      "out": "de3c1ccd39b8df87"
+    },
+    "en|versioned_docs/version-1.2.2/errors/excel-error.mdx": {
+      "src": "3ec1dcebfc422df0",
+      "out": "73ca85661a1690a8"
+    },
+    "en|versioned_docs/version-1.2.2/errors/index.mdx": {
+      "src": "e6ac204bac4e9378",
+      "out": "a1b8a91174733dda"
+    },
+    "en|versioned_docs/version-1.2.2/errors/migration-error.mdx": {
+      "src": "57652996c0e21873",
+      "out": "3195c6fef853ee0a"
+    },
+    "en|versioned_docs/version-1.2.2/errors/runtime-error-1.mdx": {
+      "src": "09106e58a13f4fa9",
+      "out": "059a5e653fb07479"
+    },
+    "en|versioned_docs/version-1.2.2/errors/runtime-error-2.mdx": {
+      "src": "90d59c0467967b7e",
+      "out": "28c46a5d0e29bd45"
+    },
+    "en|versioned_docs/version-1.2.2/errors/runtime-error-3.mdx": {
+      "src": "a4a54172df4473de",
+      "out": "14b7008102eb7b80"
+    },
+    "en|versioned_docs/version-1.2.2/faq/cmd-lost.mdx": {
+      "src": "eebce99497a1c905",
+      "out": "8e4504dc17d1382a"
+    },
+    "en|versioned_docs/version-1.2.2/faq/config-not-applied.mdx": {
+      "src": "0dcd0842a49c8283",
+      "out": "540662680d58486a"
+    },
+    "en|versioned_docs/version-1.2.2/faq/in-game-invalid.mdx": {
+      "src": "ac3ae1b6a9d3a924",
+      "out": "ab354523106c55af"
+    },
+    "en|versioned_docs/version-1.2.2/faq/index.mdx": {
+      "src": "0875742ccf827ca4",
+      "out": "b271f6b0f4e61fca"
+    },
+    "en|versioned_docs/version-1.2.2/faq/key-state.mdx": {
+      "src": "02a0d883a2e60b38",
+      "out": "c2306c2f189a663f"
+    },
+    "en|versioned_docs/version-1.2.2/faq/logitech.mdx": {
+      "src": "7fae2c3f18a81e79",
+      "out": "4687af2f4198b46c"
+    },
+    "en|versioned_docs/version-1.2.2/faq/partial-key-invalid.mdx": {
+      "src": "962e55bc7b5f1a6e",
+      "out": "2ef78829a2834ab4"
+    },
+    "en|versioned_docs/version-1.2.2/faq/side-button.mdx": {
+      "src": "5d50c9037abdc5bb",
+      "out": "0f3b44b2519a117a"
+    },
+    "en|versioned_docs/version-1.2.2/faq/suddenly-invalid.mdx": {
+      "src": "def98676a8779025",
+      "out": "07c48f32441bb443"
+    },
+    "en|versioned_docs/version-1.2.2/guide/config-manage.mdx": {
+      "src": "d86a3605a8c6b594",
+      "out": "57e3cf8a492413ca"
+    },
+    "en|versioned_docs/version-1.2.2/guide/global-actions.mdx": {
+      "src": "f6608aa796a8cbed",
+      "out": "93114a492f7932be"
+    },
+    "en|versioned_docs/version-1.2.2/guide/index.mdx": {
+      "src": "8894638a716bf5bf",
+      "out": "1bc616793546bf39"
+    },
+    "en|versioned_docs/version-1.2.2/guide/macro-config.mdx": {
+      "src": "47fcf14c65479ba0",
+      "out": "ee39416e930f66b4"
+    },
+    "en|versioned_docs/version-1.2.2/guide/macro-module.mdx": {
+      "src": "76fcf88105427be9",
+      "out": "408840a88efb4ec6"
+    },
+    "en|versioned_docs/version-1.2.2/guide/settings.mdx": {
+      "src": "fb61ccd1c0feb750",
+      "out": "85f7b81b96439ff4"
+    },
+    "en|versioned_docs/version-1.2.2/guide/tabs.mdx": {
+      "src": "f89f1fd18db6a9d4",
+      "out": "eb815ab24545bb28"
+    },
+    "en|versioned_docs/version-1.2.2/guide/tools.mdx": {
+      "src": "ba00a386e5125b19",
+      "out": "0202a2f79ee9249f"
+    },
+    "en|versioned_docs/version-1.2.2/quickstart/clicker.mdx": {
+      "src": "e6928ccd1643ffd4",
+      "out": "1151ca360b0351e8"
+    },
+    "en|versioned_docs/version-1.2.2/quickstart/combo-key.mdx": {
+      "src": "213ee311ffc3d80b",
+      "out": "bfbef84bd182fe55"
+    },
+    "en|versioned_docs/version-1.2.2/quickstart/index.mdx": {
+      "src": "a623a475748fd7dc",
+      "out": "0b649eea277c9d3e"
+    },
+    "en|versioned_docs/version-1.2.2/quickstart/key-to-combo.mdx": {
+      "src": "f5e958886e68804c",
+      "out": "068f39a04b4ec49a"
+    },
+    "en|versioned_docs/version-1.2.2/quickstart/mouse-move.mdx": {
+      "src": "ee0aca1e9112c8ca",
+      "out": "dc3a80ea7b86bb5b"
+    },
+    "en|versioned_docs/version-1.2.2/quickstart/recorder.mdx": {
+      "src": "95040a2811159f36",
+      "out": "64e727975e6073d4"
+    },
+    "en|versioned_docs/version-1.2.2/quickstart/search-color.mdx": {
+      "src": "371dccfc366a96a7",
+      "out": "457cdd9a9edca9c9"
+    },
+    "en|versioned_docs/version-1.2.2/quickstart/search-image.mdx": {
+      "src": "932be6c4295365f0",
+      "out": "80a9563d6e092625"
+    },
+    "en|versioned_docs/version-1.2.2/quickstart/search-text.mdx": {
+      "src": "210176c1f7f5ddbe",
+      "out": "1817db30a2aa1b58"
+    },
+    "en|versioned_docs/version-1.2.2/quickstart/string-macro.mdx": {
+      "src": "256cdd716f551d9f",
+      "out": "14b39e7a3635d668"
+    },
+    "en|versioned_docs/version-1.2.2/quickstart/timing-macro.mdx": {
+      "src": "d95c1df8cf3c3dd6",
+      "out": "1e542b2e266fc470"
+    },
+    "de|versioned_docs/version-1.3/intro.mdx": {
+      "src": "838503fce8e3c685",
+      "out": "a047594f42340af6"
+    },
+    "de|versioned_docs/version-1.3/cli/background.mdx": {
+      "src": "571aaebbb2504a0e",
+      "out": "e71010ba983a56b6"
+    },
+    "de|versioned_docs/version-1.3/cli/get-array.mdx": {
+      "src": "208eff2eb1c1b0f2",
+      "out": "cbdb400acf58739e"
+    },
+    "de|versioned_docs/version-1.3/cli/get-var.mdx": {
+      "src": "00e74549e96a59b5",
+      "out": "921e408d2ae99798"
+    },
+    "de|versioned_docs/version-1.3/cli/help.mdx": {
+      "src": "4b118572b4242a14",
+      "out": "840e11f7df738bd0"
+    },
+    "de|versioned_docs/version-1.3/cli/index.mdx": {
+      "src": "63150cdad2ff03eb",
+      "out": "0692af4fc574f818"
+    },
+    "de|versioned_docs/version-1.3/cli/pause-all.mdx": {
+      "src": "332633b4bce29ae5",
+      "out": "0434b947d0685f63"
+    },
+    "de|versioned_docs/version-1.3/cli/pause-macro.mdx": {
+      "src": "7bdc2dd511f1bb0a",
+      "out": "0346febe99381c85"
+    },
+    "de|versioned_docs/version-1.3/cli/resume-all.mdx": {
+      "src": "31cfaf4206b675a2",
+      "out": "9b326bf52875af8c"
+    },
+    "de|versioned_docs/version-1.3/cli/resume-macro.mdx": {
+      "src": "cb4668793c4c4603",
+      "out": "40ee6d521c7d3da7"
+    },
+    "de|versioned_docs/version-1.3/cli/script-results.mdx": {
+      "src": "6ed4d291bee08d4d",
+      "out": "da0f847d90b329bb"
+    },
+    "de|versioned_docs/version-1.3/cli/set-array.mdx": {
+      "src": "4961b5ab7569b002",
+      "out": "08378c8d78dfd0f8"
+    },
+    "de|versioned_docs/version-1.3/cli/set-var.mdx": {
+      "src": "d9ff37943c9519cd",
+      "out": "5ba1b513bd0b1839"
+    },
+    "de|versioned_docs/version-1.3/cli/start-macro.mdx": {
+      "src": "cb55e237644adfbc",
+      "out": "9d21f57b333587ed"
+    },
+    "de|versioned_docs/version-1.3/cli/status.mdx": {
+      "src": "49d98831d2897395",
+      "out": "4dbe5b9272ed89cb"
+    },
+    "de|versioned_docs/version-1.3/cli/stop-all.mdx": {
+      "src": "91b59980db71b729",
+      "out": "1b34654112f35a4c"
+    },
+    "de|versioned_docs/version-1.3/cli/stop-macro.mdx": {
+      "src": "d91013750721d9de",
+      "out": "297414aaf89a7729"
+    },
+    "de|versioned_docs/version-1.3/cli/troubleshooting.mdx": {
+      "src": "b1593261341872fd",
+      "out": "552b4294c3549742"
+    },
+    "de|versioned_docs/version-1.3/cli/usage.mdx": {
+      "src": "f3b915bd6b6d693b",
+      "out": "f042dcdc4925c011"
+    },
+    "de|versioned_docs/version-1.3/cli/version.mdx": {
+      "src": "c1de21513b31b3c7",
+      "out": "4fcc06ce09223440"
+    },
+    "de|versioned_docs/version-1.3/commands/ai.mdx": {
+      "src": "07f01a5593476da7",
+      "out": "169d0ec9b458cfc0"
+    },
+    "de|versioned_docs/version-1.3/commands/array.mdx": {
+      "src": "4190852bdc5affe9",
+      "out": "98fcf9a1bbe8aa92"
+    },
+    "de|versioned_docs/version-1.3/commands/block.mdx": {
+      "src": "a7b113d486e05005",
+      "out": "b3295ef9993449ee"
+    },
+    "de|versioned_docs/version-1.3/commands/browser.mdx": {
+      "src": "55d34ef5b84ebb64",
+      "out": "f55889e5f09e8a3b"
+    },
+    "de|versioned_docs/version-1.3/commands/control-action.mdx": {
+      "src": "3af37de7ec406f5f",
+      "out": "0ef3416241ca2592"
+    },
+    "de|versioned_docs/version-1.3/commands/control-info.mdx": {
+      "src": "99f5268cb29f7771",
+      "out": "ee8885144e8835f0"
+    },
+    "de|versioned_docs/version-1.3/commands/excel.mdx": {
+      "src": "9bd9b015f8a40d5c",
+      "out": "f3d9ade0d35d3153"
+    },
+    "de|versioned_docs/version-1.3/commands/file-io.mdx": {
+      "src": "6d75d03eb672bc07",
+      "out": "957d2b1e0efaddea"
+    },
+    "de|versioned_docs/version-1.3/commands/http.mdx": {
+      "src": "187f97746c5a1610",
+      "out": "eddd55330c07033b"
+    },
+    "de|versioned_docs/version-1.3/commands/if-pro.mdx": {
+      "src": "8b6811edf5fcbde6",
+      "out": "5487c5a28d7b5cc5"
+    },
+    "de|versioned_docs/version-1.3/commands/if.mdx": {
+      "src": "fd60ca0504b1657f",
+      "out": "ac0903ae3c0498ff"
+    },
+    "de|versioned_docs/version-1.3/commands/index.mdx": {
+      "src": "0447a1b5868015a0",
+      "out": "f6a71d6199107ddc"
+    },
+    "de|versioned_docs/version-1.3/commands/input.mdx": {
+      "src": "aeb776345ef9f2ce",
+      "out": "9c2065c0fded92d3"
+    },
+    "de|versioned_docs/version-1.3/commands/interval.mdx": {
+      "src": "d71ee58d42de174e",
+      "out": "648dcad59f53c3cf"
+    },
+    "de|versioned_docs/version-1.3/commands/joy-listen.mdx": {
+      "src": "cd456c69945e5c27",
+      "out": "ac6b8c97dbc1143f"
+    },
+    "de|versioned_docs/version-1.3/commands/joy.mdx": {
+      "src": "27745fbddd67cfbb",
+      "out": "dc0400a41676d092"
+    },
+    "de|versioned_docs/version-1.3/commands/jump.mdx": {
+      "src": "b84fed4f10347349",
+      "out": "08e35fb4b9991bb6"
+    },
+    "de|versioned_docs/version-1.3/commands/key-check.mdx": {
+      "src": "5ba086a822b6d0bd",
+      "out": "fda312c8a440bba9"
+    },
+    "de|versioned_docs/version-1.3/commands/key.mdx": {
+      "src": "f11ed19d90a9b028",
+      "out": "f19dce37eddf72a1"
+    },
+    "de|versioned_docs/version-1.3/commands/loop.mdx": {
+      "src": "919fbcf13b6357fd",
+      "out": "3e808695405bd8bc"
+    },
+    "de|versioned_docs/version-1.3/commands/macro-op.mdx": {
+      "src": "5bcc6147940f32c3",
+      "out": "a9597791e166964d"
+    },
+    "de|versioned_docs/version-1.3/commands/move-pro.mdx": {
+      "src": "47c1f0a280fdffa6",
+      "out": "ac9199d180188a2c"
+    },
+    "de|versioned_docs/version-1.3/commands/move.mdx": {
+      "src": "51fe91b340449f48",
+      "out": "379e98886bcc823f"
+    },
+    "de|versioned_docs/version-1.3/commands/operation.mdx": {
+      "src": "eafbcb1f2a7c2871",
+      "out": "f1ba85d3c3bc5dab"
+    },
+    "de|versioned_docs/version-1.3/commands/output.mdx": {
+      "src": "b88271053ff7e62f",
+      "out": "d91b40499bc01452"
+    },
+    "de|versioned_docs/version-1.3/commands/process.mdx": {
+      "src": "0e4d6f60e9bf0b8d",
+      "out": "8d18d34fc7b197a2"
+    },
+    "de|versioned_docs/version-1.3/commands/prompt.mdx": {
+      "src": "f5f836936b81de6b",
+      "out": "abcaecf38e608a3b"
+    },
+    "de|versioned_docs/version-1.3/commands/remark.mdx": {
+      "src": "caec528c579c935f",
+      "out": "890eba5a4de9a9fb"
+    },
+    "de|versioned_docs/version-1.3/commands/rmt-cmd.mdx": {
+      "src": "d0271310b01a2610",
+      "out": "7bdb2251df2efa76"
+    },
+    "de|versioned_docs/version-1.3/commands/run.mdx": {
+      "src": "f2c45b065f770b3d",
+      "out": "1c644c2bdda38c59"
+    },
+    "de|versioned_docs/version-1.3/commands/search-combo.mdx": {
+      "src": "4232a67a04d99c25",
+      "out": "daee0c00b9d1b738"
+    },
+    "de|versioned_docs/version-1.3/commands/search.mdx": {
+      "src": "6127443e98a67024",
+      "out": "5fb7e5b738f64241"
+    },
+    "de|versioned_docs/version-1.3/commands/shot.mdx": {
+      "src": "23bd60a7340a8d50",
+      "out": "c4127162575fbc20"
+    },
+    "de|versioned_docs/version-1.3/commands/text-ops.mdx": {
+      "src": "f6b33113ea207bd0",
+      "out": "e2e1c7e1bfea4dff"
+    },
+    "de|versioned_docs/version-1.3/commands/translate.mdx": {
+      "src": "28ac46cc06af84e2",
+      "out": "c18b04091fe5a306"
+    },
+    "de|versioned_docs/version-1.3/commands/variable-extract.mdx": {
+      "src": "e1c886ea0077f9d3",
+      "out": "b173eb03f20bc5e5"
+    },
+    "de|versioned_docs/version-1.3/commands/variable.mdx": {
+      "src": "fa8ce087818b1213",
+      "out": "72d8b373f60819f3"
+    },
+    "de|versioned_docs/version-1.3/commands/wait.mdx": {
+      "src": "2e26a70341f6e0dd",
+      "out": "6cbd62b6846f6316"
+    },
+    "de|versioned_docs/version-1.3/commands/window-info.mdx": {
+      "src": "f2e9ca056d919b3e",
+      "out": "64631659846ebf9c"
+    },
+    "de|versioned_docs/version-1.3/commands/window-manage.mdx": {
+      "src": "48359a773b728390",
+      "out": "5914f61bc22c9ea3"
+    },
+    "de|versioned_docs/version-1.3/commands/yolo.mdx": {
+      "src": "e730e019aaad2cc4",
+      "out": "6398d264f14b1a53"
+    },
+    "de|versioned_docs/version-1.3/dev/index.mdx": {
+      "src": "3aa604c8c7318db1",
+      "out": "f01865d437db119d"
+    },
+    "de|versioned_docs/version-1.3/errors/audio-error.mdx": {
+      "src": "37b3296198293696",
+      "out": "4a1611223afdef77"
+    },
+    "de|versioned_docs/version-1.3/errors/excel-error.mdx": {
+      "src": "bd2548b698506d5d",
+      "out": "dd9617155e7977a6"
+    },
+    "de|versioned_docs/version-1.3/errors/index.mdx": {
+      "src": "79b2d1ba1eae0cbe",
+      "out": "8a97efb26acee31d"
+    },
+    "de|versioned_docs/version-1.3/errors/migration-error.mdx": {
+      "src": "0b65f59eb4fd4274",
+      "out": "eeb428e1f215f1eb"
+    },
+    "de|versioned_docs/version-1.3/errors/opencv-error.mdx": {
+      "src": "20626b075dca2f0f",
+      "out": "85b3b80d717a6508"
+    },
+    "de|versioned_docs/version-1.3/errors/runtime-error-1.mdx": {
+      "src": "605e247b7a8532d2",
+      "out": "32f9af6183e24aa2"
+    },
+    "de|versioned_docs/version-1.3/errors/runtime-error-2.mdx": {
+      "src": "75b55c39c27fd476",
+      "out": "de50c6e5c35579bf"
+    },
+    "de|versioned_docs/version-1.3/errors/runtime-error-3.mdx": {
+      "src": "0c11b44838b6f09d",
+      "out": "8e8375bbd8796ffe"
+    },
+    "de|versioned_docs/version-1.3/faq/cmd-lost.mdx": {
+      "src": "be8eaaf758091da6",
+      "out": "fadb5096a00c0a95"
+    },
+    "de|versioned_docs/version-1.3/faq/config-not-applied.mdx": {
+      "src": "8e5a248fd6ad5cf9",
+      "out": "15c977677d82a6fe"
+    },
+    "de|versioned_docs/version-1.3/faq/feedback.mdx": {
+      "src": "5e160b65a37f1cb3",
+      "out": "2e9dd15b7074e24c"
+    },
+    "de|versioned_docs/version-1.3/faq/in-game-invalid.mdx": {
+      "src": "c326855e638ac2f7",
+      "out": "cff4305d979bf76d"
+    },
+    "de|versioned_docs/version-1.3/faq/index.mdx": {
+      "src": "16168659f26a2c64",
+      "out": "d736be26e326aa05"
+    },
+    "de|versioned_docs/version-1.3/faq/key-state.mdx": {
+      "src": "70c09934f6401061",
+      "out": "d94bc55098c2ed54"
+    },
+    "de|versioned_docs/version-1.3/faq/migrate-config.mdx": {
+      "src": "5a5045f28a9fb30a",
+      "out": "be814fa50f933908"
+    },
+    "de|versioned_docs/version-1.3/faq/partial-key-invalid.mdx": {
+      "src": "b94da916660e5506",
+      "out": "9ad48d685c94138a"
+    },
+    "de|versioned_docs/version-1.3/faq/side-button.mdx": {
+      "src": "f846f2912bdd09e5",
+      "out": "344bd280b14cae9e"
+    },
+    "de|versioned_docs/version-1.3/faq/suddenly-invalid.mdx": {
+      "src": "48b7ef3ce17fe772",
+      "out": "79da6313bd2ded9a"
+    },
+    "de|versioned_docs/version-1.3/faq/user-letter.mdx": {
+      "src": "9eff6f6de13a23c0",
+      "out": "d828560c510573c3"
+    },
+    "de|versioned_docs/version-1.3/guide/config-manage.mdx": {
+      "src": "5246953256162d1a",
+      "out": "fea92adb1b2b42d5"
+    },
+    "de|versioned_docs/version-1.3/guide/global-actions.mdx": {
+      "src": "36738bb3a8c0dcf1",
+      "out": "8e9ee6a0d95eb06d"
+    },
+    "de|versioned_docs/version-1.3/guide/index.mdx": {
+      "src": "9980ad703332bd9f",
+      "out": "8434a7b5e55f5f0a"
+    },
+    "de|versioned_docs/version-1.3/guide/macro-config.mdx": {
+      "src": "1c78d783d47cbb40",
+      "out": "4d104e91f26cf650"
+    },
+    "de|versioned_docs/version-1.3/guide/macro-module.mdx": {
+      "src": "f38e92e281254e69",
+      "out": "1e0d22346cbcf1dd"
+    },
+    "de|versioned_docs/version-1.3/guide/settings.mdx": {
+      "src": "c4308d8010abc742",
+      "out": "6593f6478def1e7f"
+    },
+    "de|versioned_docs/version-1.3/guide/tabs.mdx": {
+      "src": "ee597e8980985759",
+      "out": "931cac50e1792573"
+    },
+    "de|versioned_docs/version-1.3/guide/tools.mdx": {
+      "src": "f9a26d163f156487",
+      "out": "647fd8b1bd446b89"
+    },
+    "de|versioned_docs/version-1.3/quickstart/basics.mdx": {
+      "src": "98069cfedd2ce64f",
+      "out": "206429e178577c79"
+    },
+    "de|versioned_docs/version-1.3/quickstart/examples.mdx": {
+      "src": "427e8067c63c14b7",
+      "out": "d2e815e3ca6098bf"
+    },
+    "de|versioned_docs/version-1.3/quickstart/index.mdx": {
+      "src": "e893109c89c1f9af",
+      "out": "af35d67f98455a49"
+    },
+    "de|versioned_docs/version-1.3/ui-bind/control-types.mdx": {
+      "src": "a144d35b497a64db",
+      "out": "b25b338b87bf0aa6"
+    },
+    "de|versioned_docs/version-1.3/ui-bind/index.mdx": {
+      "src": "68afca6c79284899",
+      "out": "98f35d8cdc4ee0ea"
+    },
+    "de|versioned_docs/version-1.3/ui-bind/inline-params.mdx": {
+      "src": "81fbd2be88551be6",
+      "out": "91b3e1c4613cc619"
+    },
+    "de|versioned_docs/version-1.3/ui-bind/macro-action-fields.mdx": {
+      "src": "a7ff7ed264d0b4ac",
+      "out": "e856eca88e358102"
+    },
+    "de|versioned_docs/version-1.3/ui-bind/nested-macro.mdx": {
+      "src": "69959caf10e33ad5",
+      "out": "8f9693a1a62982c0"
+    },
+    "de|versioned_docs/version-1.3/ui-bind/sequence-fields.mdx": {
+      "src": "224f6b98c663a560",
+      "out": "f2b61bce11d0a401"
+    },
+    "de|versioned_docs/version-1.3/ui-bind/unsupported-fields.mdx": {
+      "src": "4ba6ddcabace998b",
+      "out": "6592fc10c7b4c479"
+    },
+    "de|versioned_docs/version-1.3/ui-bind/write-and-hold.mdx": {
+      "src": "6234425507ae0a73",
+      "out": "27630161793eca46"
+    },
+    "es|versioned_docs/version-1.3/intro.mdx": {
+      "src": "838503fce8e3c685",
+      "out": "8a71adbcb07a4cd6"
+    },
+    "es|versioned_docs/version-1.3/cli/background.mdx": {
+      "src": "571aaebbb2504a0e",
+      "out": "4d8aedc5991113e5"
+    },
+    "es|versioned_docs/version-1.3/cli/get-array.mdx": {
+      "src": "208eff2eb1c1b0f2",
+      "out": "eed2528a72cfe12a"
+    },
+    "es|versioned_docs/version-1.3/cli/get-var.mdx": {
+      "src": "00e74549e96a59b5",
+      "out": "5906322651382afa"
+    },
+    "es|versioned_docs/version-1.3/cli/help.mdx": {
+      "src": "4b118572b4242a14",
+      "out": "028408d9c961bcab"
+    },
+    "es|versioned_docs/version-1.3/cli/index.mdx": {
+      "src": "63150cdad2ff03eb",
+      "out": "3f60c34cb892a140"
+    },
+    "es|versioned_docs/version-1.3/cli/pause-all.mdx": {
+      "src": "332633b4bce29ae5",
+      "out": "62404e2c8c697df0"
+    },
+    "es|versioned_docs/version-1.3/cli/pause-macro.mdx": {
+      "src": "7bdc2dd511f1bb0a",
+      "out": "5bc831df01672f83"
+    },
+    "es|versioned_docs/version-1.3/cli/resume-all.mdx": {
+      "src": "31cfaf4206b675a2",
+      "out": "c115e5677c981d77"
+    },
+    "es|versioned_docs/version-1.3/cli/resume-macro.mdx": {
+      "src": "cb4668793c4c4603",
+      "out": "d7cdb73fb254e037"
+    },
+    "es|versioned_docs/version-1.3/cli/script-results.mdx": {
+      "src": "6ed4d291bee08d4d",
+      "out": "7b1ccf21fe12aaa1"
+    },
+    "es|versioned_docs/version-1.3/cli/set-array.mdx": {
+      "src": "4961b5ab7569b002",
+      "out": "6a3b667257bfce26"
+    },
+    "es|versioned_docs/version-1.3/cli/set-var.mdx": {
+      "src": "d9ff37943c9519cd",
+      "out": "06da5064b3e6d0d6"
+    },
+    "es|versioned_docs/version-1.3/cli/start-macro.mdx": {
+      "src": "cb55e237644adfbc",
+      "out": "1a079a2bdabd8443"
+    },
+    "es|versioned_docs/version-1.3/cli/status.mdx": {
+      "src": "49d98831d2897395",
+      "out": "871b64ac7595ff4d"
+    },
+    "es|versioned_docs/version-1.3/cli/stop-all.mdx": {
+      "src": "91b59980db71b729",
+      "out": "3bfed72007ace7f6"
+    },
+    "es|versioned_docs/version-1.3/cli/stop-macro.mdx": {
+      "src": "d91013750721d9de",
+      "out": "b87bdc1291809619"
+    },
+    "es|versioned_docs/version-1.3/cli/troubleshooting.mdx": {
+      "src": "b1593261341872fd",
+      "out": "fb2645c329bf4454"
+    },
+    "es|versioned_docs/version-1.3/cli/usage.mdx": {
+      "src": "f3b915bd6b6d693b",
+      "out": "b97f0cc152da2e93"
+    },
+    "es|versioned_docs/version-1.3/cli/version.mdx": {
+      "src": "c1de21513b31b3c7",
+      "out": "aebe4c102ce89629"
+    },
+    "es|versioned_docs/version-1.3/commands/ai.mdx": {
+      "src": "07f01a5593476da7",
+      "out": "079c1c65f1ac5932"
+    },
+    "es|versioned_docs/version-1.3/commands/array.mdx": {
+      "src": "4190852bdc5affe9",
+      "out": "61f2af50dea39bb6"
+    },
+    "es|versioned_docs/version-1.3/commands/block.mdx": {
+      "src": "a7b113d486e05005",
+      "out": "0da683db747b300d"
+    },
+    "es|versioned_docs/version-1.3/commands/browser.mdx": {
+      "src": "55d34ef5b84ebb64",
+      "out": "d8354752f2fc36f0"
+    },
+    "es|versioned_docs/version-1.3/commands/control-action.mdx": {
+      "src": "3af37de7ec406f5f",
+      "out": "71fdcf5af72630be"
+    },
+    "es|versioned_docs/version-1.3/commands/control-info.mdx": {
+      "src": "99f5268cb29f7771",
+      "out": "1eb73ff7f1b0a717"
+    },
+    "es|versioned_docs/version-1.3/commands/excel.mdx": {
+      "src": "9bd9b015f8a40d5c",
+      "out": "2adcbb824dc5bd40"
+    },
+    "es|versioned_docs/version-1.3/commands/file-io.mdx": {
+      "src": "6d75d03eb672bc07",
+      "out": "5fbfdedbb540ae79"
+    },
+    "es|versioned_docs/version-1.3/commands/http.mdx": {
+      "src": "187f97746c5a1610",
+      "out": "8cabb66f37295c64"
+    },
+    "es|versioned_docs/version-1.3/commands/if-pro.mdx": {
+      "src": "8b6811edf5fcbde6",
+      "out": "978d197b83d58b86"
+    },
+    "es|versioned_docs/version-1.3/commands/if.mdx": {
+      "src": "fd60ca0504b1657f",
+      "out": "f5984c1fe3e5b315"
+    },
+    "es|versioned_docs/version-1.3/commands/index.mdx": {
+      "src": "0447a1b5868015a0",
+      "out": "169f0e9f5d12cfa4"
+    },
+    "es|versioned_docs/version-1.3/commands/input.mdx": {
+      "src": "aeb776345ef9f2ce",
+      "out": "f34367b17408bd16"
+    },
+    "es|versioned_docs/version-1.3/commands/interval.mdx": {
+      "src": "d71ee58d42de174e",
+      "out": "a47c2e0f83c10d57"
+    },
+    "es|versioned_docs/version-1.3/commands/joy-listen.mdx": {
+      "src": "cd456c69945e5c27",
+      "out": "9ccc89e22dbbd7b1"
+    },
+    "es|versioned_docs/version-1.3/commands/joy.mdx": {
+      "src": "27745fbddd67cfbb",
+      "out": "07b19ac3a5676bc7"
+    },
+    "es|versioned_docs/version-1.3/commands/jump.mdx": {
+      "src": "b84fed4f10347349",
+      "out": "99335485ac8d1ca1"
+    },
+    "es|versioned_docs/version-1.3/commands/key-check.mdx": {
+      "src": "5ba086a822b6d0bd",
+      "out": "3ae26ef291d11189"
+    },
+    "es|versioned_docs/version-1.3/commands/key.mdx": {
+      "src": "f11ed19d90a9b028",
+      "out": "de2ec41ddec303c7"
+    },
+    "es|versioned_docs/version-1.3/commands/loop.mdx": {
+      "src": "919fbcf13b6357fd",
+      "out": "ba231d6ce6e4a599"
+    },
+    "es|versioned_docs/version-1.3/commands/macro-op.mdx": {
+      "src": "5bcc6147940f32c3",
+      "out": "fa560c0f5a2aee92"
+    },
+    "es|versioned_docs/version-1.3/commands/move-pro.mdx": {
+      "src": "47c1f0a280fdffa6",
+      "out": "cd834648c53616a0"
+    },
+    "es|versioned_docs/version-1.3/commands/move.mdx": {
+      "src": "51fe91b340449f48",
+      "out": "4cfe82d8bf0a6a40"
+    },
+    "es|versioned_docs/version-1.3/commands/operation.mdx": {
+      "src": "eafbcb1f2a7c2871",
+      "out": "36c1e022470b6444"
+    },
+    "es|versioned_docs/version-1.3/commands/output.mdx": {
+      "src": "b88271053ff7e62f",
+      "out": "10a0f87cf744e68b"
+    },
+    "es|versioned_docs/version-1.3/commands/process.mdx": {
+      "src": "0e4d6f60e9bf0b8d",
+      "out": "8c7f4cb39e889145"
+    },
+    "es|versioned_docs/version-1.3/commands/prompt.mdx": {
+      "src": "f5f836936b81de6b",
+      "out": "0f34a0b0283afc0f"
+    },
+    "es|versioned_docs/version-1.3/commands/remark.mdx": {
+      "src": "caec528c579c935f",
+      "out": "f41405913089235b"
+    },
+    "es|versioned_docs/version-1.3/commands/rmt-cmd.mdx": {
+      "src": "d0271310b01a2610",
+      "out": "605e0b35c4537202"
+    },
+    "es|versioned_docs/version-1.3/commands/run.mdx": {
+      "src": "f2c45b065f770b3d",
+      "out": "16baffa5ca96ce15"
+    },
+    "es|versioned_docs/version-1.3/commands/search-combo.mdx": {
+      "src": "4232a67a04d99c25",
+      "out": "0eda9c6688ff71e0"
+    },
+    "es|versioned_docs/version-1.3/commands/search.mdx": {
+      "src": "6127443e98a67024",
+      "out": "86396ccb38cbf0e2"
+    },
+    "es|versioned_docs/version-1.3/commands/shot.mdx": {
+      "src": "23bd60a7340a8d50",
+      "out": "5f39afa9b4746ab6"
+    },
+    "es|versioned_docs/version-1.3/commands/text-ops.mdx": {
+      "src": "f6b33113ea207bd0",
+      "out": "feaf3aa64949aff8"
+    },
+    "es|versioned_docs/version-1.3/commands/translate.mdx": {
+      "src": "28ac46cc06af84e2",
+      "out": "9feb28911aa99146"
+    },
+    "es|versioned_docs/version-1.3/commands/variable-extract.mdx": {
+      "src": "e1c886ea0077f9d3",
+      "out": "c5fe898d0ec60739"
+    },
+    "es|versioned_docs/version-1.3/commands/variable.mdx": {
+      "src": "fa8ce087818b1213",
+      "out": "43e5410b139e0db0"
+    },
+    "es|versioned_docs/version-1.3/commands/wait.mdx": {
+      "src": "2e26a70341f6e0dd",
+      "out": "245f2d28563d6a41"
+    },
+    "es|versioned_docs/version-1.3/commands/window-info.mdx": {
+      "src": "f2e9ca056d919b3e",
+      "out": "f668187244badcb0"
+    },
+    "es|versioned_docs/version-1.3/commands/window-manage.mdx": {
+      "src": "48359a773b728390",
+      "out": "d07b755dd2179322"
+    },
+    "es|versioned_docs/version-1.3/commands/yolo.mdx": {
+      "src": "e730e019aaad2cc4",
+      "out": "df083aaf6d65fabc"
+    },
+    "es|versioned_docs/version-1.3/dev/index.mdx": {
+      "src": "3aa604c8c7318db1",
+      "out": "7608877af1ace353"
+    },
+    "es|versioned_docs/version-1.3/errors/audio-error.mdx": {
+      "src": "37b3296198293696",
+      "out": "f98ae8c424f7fe94"
+    },
+    "es|versioned_docs/version-1.3/errors/excel-error.mdx": {
+      "src": "bd2548b698506d5d",
+      "out": "7c205f0f32bb7762"
+    },
+    "es|versioned_docs/version-1.3/errors/index.mdx": {
+      "src": "79b2d1ba1eae0cbe",
+      "out": "9fe1530e56a4badf"
+    },
+    "es|versioned_docs/version-1.3/errors/migration-error.mdx": {
+      "src": "0b65f59eb4fd4274",
+      "out": "8e4b481b56992f7f"
+    },
+    "es|versioned_docs/version-1.3/errors/opencv-error.mdx": {
+      "src": "20626b075dca2f0f",
+      "out": "b950d63e1c7b3160"
+    },
+    "es|versioned_docs/version-1.3/errors/runtime-error-1.mdx": {
+      "src": "605e247b7a8532d2",
+      "out": "af1ce04cdaf69ce9"
+    },
+    "es|versioned_docs/version-1.3/errors/runtime-error-2.mdx": {
+      "src": "75b55c39c27fd476",
+      "out": "5508f17c6e16bc1f"
+    },
+    "es|versioned_docs/version-1.3/errors/runtime-error-3.mdx": {
+      "src": "0c11b44838b6f09d",
+      "out": "57fa90787bd35b71"
+    },
+    "es|versioned_docs/version-1.3/faq/cmd-lost.mdx": {
+      "src": "be8eaaf758091da6",
+      "out": "f8a26bb752059d6b"
+    },
+    "es|versioned_docs/version-1.3/faq/config-not-applied.mdx": {
+      "src": "8e5a248fd6ad5cf9",
+      "out": "a9dbafd0456092c3"
+    },
+    "es|versioned_docs/version-1.3/faq/feedback.mdx": {
+      "src": "5e160b65a37f1cb3",
+      "out": "e57e8ab62f6faf97"
+    },
+    "es|versioned_docs/version-1.3/faq/in-game-invalid.mdx": {
+      "src": "c326855e638ac2f7",
+      "out": "02c56d39fcd70bbd"
+    },
+    "es|versioned_docs/version-1.3/faq/index.mdx": {
+      "src": "16168659f26a2c64",
+      "out": "ebe48b79f17866f4"
+    },
+    "es|versioned_docs/version-1.3/faq/key-state.mdx": {
+      "src": "70c09934f6401061",
+      "out": "8814c2c3cba70b03"
+    },
+    "es|versioned_docs/version-1.3/faq/migrate-config.mdx": {
+      "src": "5a5045f28a9fb30a",
+      "out": "8b85da382013abc3"
+    },
+    "es|versioned_docs/version-1.3/faq/partial-key-invalid.mdx": {
+      "src": "b94da916660e5506",
+      "out": "c2330af4b2233158"
+    },
+    "es|versioned_docs/version-1.3/faq/side-button.mdx": {
+      "src": "f846f2912bdd09e5",
+      "out": "07d244ce4a4773bf"
+    },
+    "es|versioned_docs/version-1.3/faq/suddenly-invalid.mdx": {
+      "src": "48b7ef3ce17fe772",
+      "out": "48cfe17e8a344f8f"
+    },
+    "es|versioned_docs/version-1.3/faq/user-letter.mdx": {
+      "src": "9eff6f6de13a23c0",
+      "out": "4121fa55d4369b72"
+    },
+    "es|versioned_docs/version-1.3/guide/config-manage.mdx": {
+      "src": "5246953256162d1a",
+      "out": "37d0721da83557f0"
+    },
+    "es|versioned_docs/version-1.3/guide/global-actions.mdx": {
+      "src": "36738bb3a8c0dcf1",
+      "out": "d85addf26825f768"
+    },
+    "es|versioned_docs/version-1.3/guide/index.mdx": {
+      "src": "9980ad703332bd9f",
+      "out": "0d1c67cb4509beb4"
+    },
+    "es|versioned_docs/version-1.3/guide/macro-config.mdx": {
+      "src": "1c78d783d47cbb40",
+      "out": "dce1a29bb9b4047a"
+    },
+    "es|versioned_docs/version-1.3/guide/macro-module.mdx": {
+      "src": "f38e92e281254e69",
+      "out": "2af3a0931e8b42aa"
+    },
+    "es|versioned_docs/version-1.3/guide/settings.mdx": {
+      "src": "c4308d8010abc742",
+      "out": "6dee42d400b7af34"
+    },
+    "es|versioned_docs/version-1.3/guide/tabs.mdx": {
+      "src": "ee597e8980985759",
+      "out": "9557bc1558cb7bc5"
+    },
+    "es|versioned_docs/version-1.3/guide/tools.mdx": {
+      "src": "f9a26d163f156487",
+      "out": "b5d006885c5954ff"
+    },
+    "es|versioned_docs/version-1.3/quickstart/basics.mdx": {
+      "src": "98069cfedd2ce64f",
+      "out": "aebb715a93827a17"
+    },
+    "es|versioned_docs/version-1.3/quickstart/examples.mdx": {
+      "src": "427e8067c63c14b7",
+      "out": "35bb0b1bfcb540a9"
+    },
+    "es|versioned_docs/version-1.3/quickstart/index.mdx": {
+      "src": "e893109c89c1f9af",
+      "out": "55e8a7d004948431"
+    },
+    "es|versioned_docs/version-1.3/ui-bind/control-types.mdx": {
+      "src": "a144d35b497a64db",
+      "out": "bf3d98c8c4eb98a6"
+    },
+    "es|versioned_docs/version-1.3/ui-bind/index.mdx": {
+      "src": "68afca6c79284899",
+      "out": "9e542765d02dbc42"
+    },
+    "es|versioned_docs/version-1.3/ui-bind/inline-params.mdx": {
+      "src": "81fbd2be88551be6",
+      "out": "95d7d89f8f6183e9"
+    },
+    "es|versioned_docs/version-1.3/ui-bind/macro-action-fields.mdx": {
+      "src": "a7ff7ed264d0b4ac",
+      "out": "e67a4a8edfb607c3"
+    },
+    "es|versioned_docs/version-1.3/ui-bind/nested-macro.mdx": {
+      "src": "69959caf10e33ad5",
+      "out": "0ca764993071a140"
+    },
+    "es|versioned_docs/version-1.3/ui-bind/sequence-fields.mdx": {
+      "src": "224f6b98c663a560",
+      "out": "3248e3960df1366e"
+    },
+    "es|versioned_docs/version-1.3/ui-bind/unsupported-fields.mdx": {
+      "src": "4ba6ddcabace998b",
+      "out": "95a4462cf122a7a3"
+    },
+    "es|versioned_docs/version-1.3/ui-bind/write-and-hold.mdx": {
+      "src": "6234425507ae0a73",
+      "out": "226251d0bee11fab"
+    },
+    "fr|versioned_docs/version-1.3/intro.mdx": {
+      "src": "838503fce8e3c685",
+      "out": "71fd7df55e81c33f"
+    },
+    "fr|versioned_docs/version-1.3/cli/background.mdx": {
+      "src": "571aaebbb2504a0e",
+      "out": "eb4535812573f715"
+    },
+    "fr|versioned_docs/version-1.3/cli/get-array.mdx": {
+      "src": "208eff2eb1c1b0f2",
+      "out": "6ad0c964dd996454"
+    },
+    "fr|versioned_docs/version-1.3/cli/get-var.mdx": {
+      "src": "00e74549e96a59b5",
+      "out": "a057c23c4ee40320"
+    },
+    "fr|versioned_docs/version-1.3/cli/help.mdx": {
+      "src": "4b118572b4242a14",
+      "out": "56417865f3d6cb38"
+    },
+    "fr|versioned_docs/version-1.3/cli/index.mdx": {
+      "src": "63150cdad2ff03eb",
+      "out": "347e5f4437bb055a"
+    },
+    "fr|versioned_docs/version-1.3/cli/pause-all.mdx": {
+      "src": "332633b4bce29ae5",
+      "out": "8f15305be457cb0f"
+    },
+    "fr|versioned_docs/version-1.3/cli/pause-macro.mdx": {
+      "src": "7bdc2dd511f1bb0a",
+      "out": "46fffa63ad4fb120"
+    },
+    "fr|versioned_docs/version-1.3/cli/resume-all.mdx": {
+      "src": "31cfaf4206b675a2",
+      "out": "6015851deef74927"
+    },
+    "fr|versioned_docs/version-1.3/cli/resume-macro.mdx": {
+      "src": "cb4668793c4c4603",
+      "out": "c82f9137ec203558"
+    },
+    "fr|versioned_docs/version-1.3/cli/script-results.mdx": {
+      "src": "6ed4d291bee08d4d",
+      "out": "cdeb4779fa851bb9"
+    },
+    "fr|versioned_docs/version-1.3/cli/set-array.mdx": {
+      "src": "4961b5ab7569b002",
+      "out": "49400c3be402bce2"
+    },
+    "fr|versioned_docs/version-1.3/cli/set-var.mdx": {
+      "src": "d9ff37943c9519cd",
+      "out": "862f7d1fd1dd87e4"
+    },
+    "fr|versioned_docs/version-1.3/cli/start-macro.mdx": {
+      "src": "cb55e237644adfbc",
+      "out": "1d9d625194d028f2"
+    },
+    "fr|versioned_docs/version-1.3/cli/status.mdx": {
+      "src": "49d98831d2897395",
+      "out": "3d3a3b57b2080d9a"
+    },
+    "fr|versioned_docs/version-1.3/cli/stop-all.mdx": {
+      "src": "91b59980db71b729",
+      "out": "944b3af2ed07574e"
+    },
+    "fr|versioned_docs/version-1.3/cli/stop-macro.mdx": {
+      "src": "d91013750721d9de",
+      "out": "5d49db88c0fc420e"
+    },
+    "fr|versioned_docs/version-1.3/cli/troubleshooting.mdx": {
+      "src": "b1593261341872fd",
+      "out": "a24a49c8327a5aee"
+    },
+    "fr|versioned_docs/version-1.3/cli/usage.mdx": {
+      "src": "f3b915bd6b6d693b",
+      "out": "81093495cf896a4d"
+    },
+    "fr|versioned_docs/version-1.3/cli/version.mdx": {
+      "src": "c1de21513b31b3c7",
+      "out": "678bde4729d0aa12"
+    },
+    "fr|versioned_docs/version-1.3/commands/ai.mdx": {
+      "src": "07f01a5593476da7",
+      "out": "6a33179c02b41d99"
+    },
+    "fr|versioned_docs/version-1.3/commands/array.mdx": {
+      "src": "4190852bdc5affe9",
+      "out": "5bd419c32719bf02"
+    },
+    "fr|versioned_docs/version-1.3/commands/block.mdx": {
+      "src": "a7b113d486e05005",
+      "out": "2ffba610ab7aa276"
+    },
+    "fr|versioned_docs/version-1.3/commands/browser.mdx": {
+      "src": "55d34ef5b84ebb64",
+      "out": "eb2bd80f70c5632e"
+    },
+    "fr|versioned_docs/version-1.3/commands/control-action.mdx": {
+      "src": "3af37de7ec406f5f",
+      "out": "0eecd9c9343d7776"
+    },
+    "fr|versioned_docs/version-1.3/commands/control-info.mdx": {
+      "src": "99f5268cb29f7771",
+      "out": "67888fecdf0b21bd"
+    },
+    "fr|versioned_docs/version-1.3/commands/excel.mdx": {
+      "src": "9bd9b015f8a40d5c",
+      "out": "4c57d1b93aca5ff6"
+    },
+    "fr|versioned_docs/version-1.3/commands/file-io.mdx": {
+      "src": "6d75d03eb672bc07",
+      "out": "6fda20a8949cef53"
+    },
+    "fr|versioned_docs/version-1.3/commands/http.mdx": {
+      "src": "187f97746c5a1610",
+      "out": "786de0d31feb40aa"
+    },
+    "fr|versioned_docs/version-1.3/commands/if-pro.mdx": {
+      "src": "8b6811edf5fcbde6",
+      "out": "17cd486a8b4ddeaa"
+    },
+    "fr|versioned_docs/version-1.3/commands/if.mdx": {
+      "src": "fd60ca0504b1657f",
+      "out": "df7f5843947bbaa0"
+    },
+    "fr|versioned_docs/version-1.3/commands/index.mdx": {
+      "src": "0447a1b5868015a0",
+      "out": "be940dd2ae54837c"
+    },
+    "fr|versioned_docs/version-1.3/commands/input.mdx": {
+      "src": "aeb776345ef9f2ce",
+      "out": "feff983cd8902551"
+    },
+    "fr|versioned_docs/version-1.3/commands/interval.mdx": {
+      "src": "d71ee58d42de174e",
+      "out": "b069ad1cdec22781"
+    },
+    "fr|versioned_docs/version-1.3/commands/joy-listen.mdx": {
+      "src": "cd456c69945e5c27",
+      "out": "84fc5689b1679c13"
+    },
+    "fr|versioned_docs/version-1.3/commands/joy.mdx": {
+      "src": "27745fbddd67cfbb",
+      "out": "ae19d6aadb6400f8"
+    },
+    "fr|versioned_docs/version-1.3/commands/jump.mdx": {
+      "src": "b84fed4f10347349",
+      "out": "3371a9bef9224b30"
+    },
+    "fr|versioned_docs/version-1.3/commands/key-check.mdx": {
+      "src": "5ba086a822b6d0bd",
+      "out": "29e248aa5bf4f530"
+    },
+    "fr|versioned_docs/version-1.3/commands/key.mdx": {
+      "src": "f11ed19d90a9b028",
+      "out": "68df9da32323627e"
+    },
+    "fr|versioned_docs/version-1.3/commands/loop.mdx": {
+      "src": "919fbcf13b6357fd",
+      "out": "dfad667abdb8c427"
+    },
+    "fr|versioned_docs/version-1.3/commands/macro-op.mdx": {
+      "src": "5bcc6147940f32c3",
+      "out": "14cc1789e448acb4"
+    },
+    "fr|versioned_docs/version-1.3/commands/move-pro.mdx": {
+      "src": "47c1f0a280fdffa6",
+      "out": "cd1aec7e66fb32f2"
+    },
+    "fr|versioned_docs/version-1.3/commands/move.mdx": {
+      "src": "51fe91b340449f48",
+      "out": "7b1aa9773eb91f78"
+    },
+    "fr|versioned_docs/version-1.3/commands/operation.mdx": {
+      "src": "eafbcb1f2a7c2871",
+      "out": "d5588052b5e81285"
+    },
+    "fr|versioned_docs/version-1.3/commands/output.mdx": {
+      "src": "b88271053ff7e62f",
+      "out": "c64c787edbcad417"
+    },
+    "fr|versioned_docs/version-1.3/commands/process.mdx": {
+      "src": "0e4d6f60e9bf0b8d",
+      "out": "e1ba21da2739477e"
+    },
+    "fr|versioned_docs/version-1.3/commands/prompt.mdx": {
+      "src": "f5f836936b81de6b",
+      "out": "601f63f235416185"
+    },
+    "fr|versioned_docs/version-1.3/commands/remark.mdx": {
+      "src": "caec528c579c935f",
+      "out": "2baf3c3f6872e6a3"
+    },
+    "fr|versioned_docs/version-1.3/commands/rmt-cmd.mdx": {
+      "src": "d0271310b01a2610",
+      "out": "e4e3f182611257da"
+    },
+    "fr|versioned_docs/version-1.3/commands/run.mdx": {
+      "src": "f2c45b065f770b3d",
+      "out": "ede3b3188253a6b7"
+    },
+    "fr|versioned_docs/version-1.3/commands/search-combo.mdx": {
+      "src": "4232a67a04d99c25",
+      "out": "7c68cc81c313e9db"
+    },
+    "fr|versioned_docs/version-1.3/commands/search.mdx": {
+      "src": "6127443e98a67024",
+      "out": "17e924690b5bc535"
+    },
+    "fr|versioned_docs/version-1.3/commands/shot.mdx": {
+      "src": "23bd60a7340a8d50",
+      "out": "920cad8ddd162f24"
+    },
+    "fr|versioned_docs/version-1.3/commands/text-ops.mdx": {
+      "src": "f6b33113ea207bd0",
+      "out": "c8884f8af5dcfd7e"
+    },
+    "fr|versioned_docs/version-1.3/commands/translate.mdx": {
+      "src": "28ac46cc06af84e2",
+      "out": "93ebe80b04e2c78c"
+    },
+    "fr|versioned_docs/version-1.3/commands/variable-extract.mdx": {
+      "src": "e1c886ea0077f9d3",
+      "out": "a86ab4a6555614b5"
+    },
+    "fr|versioned_docs/version-1.3/commands/variable.mdx": {
+      "src": "fa8ce087818b1213",
+      "out": "b25f1d3df4fa9fa1"
+    },
+    "fr|versioned_docs/version-1.3/commands/wait.mdx": {
+      "src": "2e26a70341f6e0dd",
+      "out": "ff398e38df6eb914"
+    },
+    "fr|versioned_docs/version-1.3/commands/window-info.mdx": {
+      "src": "f2e9ca056d919b3e",
+      "out": "808fb2a3ead8b144"
+    },
+    "fr|versioned_docs/version-1.3/commands/window-manage.mdx": {
+      "src": "48359a773b728390",
+      "out": "f8bfdf7f5c2fd127"
+    },
+    "fr|versioned_docs/version-1.3/commands/yolo.mdx": {
+      "src": "e730e019aaad2cc4",
+      "out": "1a978a46b49b4bc4"
+    },
+    "fr|versioned_docs/version-1.3/dev/index.mdx": {
+      "src": "3aa604c8c7318db1",
+      "out": "fc7cae0a1e07c8f4"
+    },
+    "fr|versioned_docs/version-1.3/errors/audio-error.mdx": {
+      "src": "37b3296198293696",
+      "out": "36109b119d037be5"
+    },
+    "fr|versioned_docs/version-1.3/errors/excel-error.mdx": {
+      "src": "bd2548b698506d5d",
+      "out": "41b4286432a882d1"
+    },
+    "fr|versioned_docs/version-1.3/errors/index.mdx": {
+      "src": "79b2d1ba1eae0cbe",
+      "out": "2b46ed049bddb903"
+    },
+    "fr|versioned_docs/version-1.3/errors/migration-error.mdx": {
+      "src": "0b65f59eb4fd4274",
+      "out": "a720ca0952032898"
+    },
+    "fr|versioned_docs/version-1.3/errors/opencv-error.mdx": {
+      "src": "20626b075dca2f0f",
+      "out": "092183fe26532694"
+    },
+    "fr|versioned_docs/version-1.3/errors/runtime-error-1.mdx": {
+      "src": "605e247b7a8532d2",
+      "out": "33b0f610ae2f1ff9"
+    },
+    "fr|versioned_docs/version-1.3/errors/runtime-error-2.mdx": {
+      "src": "75b55c39c27fd476",
+      "out": "4106702c56ac1500"
+    },
+    "fr|versioned_docs/version-1.3/errors/runtime-error-3.mdx": {
+      "src": "0c11b44838b6f09d",
+      "out": "04953c4aba6ba05e"
+    },
+    "fr|versioned_docs/version-1.3/faq/cmd-lost.mdx": {
+      "src": "be8eaaf758091da6",
+      "out": "3d8a40cc145776da"
+    },
+    "fr|versioned_docs/version-1.3/faq/config-not-applied.mdx": {
+      "src": "8e5a248fd6ad5cf9",
+      "out": "e4017f1fc65c9d2a"
+    },
+    "fr|versioned_docs/version-1.3/faq/feedback.mdx": {
+      "src": "5e160b65a37f1cb3",
+      "out": "7328a67d9c2b6313"
+    },
+    "fr|versioned_docs/version-1.3/faq/in-game-invalid.mdx": {
+      "src": "c326855e638ac2f7",
+      "out": "23d5eac6bd2d5918"
+    },
+    "fr|versioned_docs/version-1.3/faq/index.mdx": {
+      "src": "16168659f26a2c64",
+      "out": "950ad7bd7f6580be"
+    },
+    "fr|versioned_docs/version-1.3/faq/key-state.mdx": {
+      "src": "70c09934f6401061",
+      "out": "703c396d40cf5dce"
+    },
+    "fr|versioned_docs/version-1.3/faq/migrate-config.mdx": {
+      "src": "5a5045f28a9fb30a",
+      "out": "f16a8b3a5140c81f"
+    },
+    "fr|versioned_docs/version-1.3/faq/partial-key-invalid.mdx": {
+      "src": "b94da916660e5506",
+      "out": "7702ed8b122a8515"
+    },
+    "fr|versioned_docs/version-1.3/faq/side-button.mdx": {
+      "src": "f846f2912bdd09e5",
+      "out": "60b1db1294b7f5ef"
+    },
+    "fr|versioned_docs/version-1.3/faq/suddenly-invalid.mdx": {
+      "src": "48b7ef3ce17fe772",
+      "out": "ec435913eb0966ec"
+    },
+    "fr|versioned_docs/version-1.3/faq/user-letter.mdx": {
+      "src": "9eff6f6de13a23c0",
+      "out": "adfbd685f3a50e0f"
+    },
+    "fr|versioned_docs/version-1.3/guide/config-manage.mdx": {
+      "src": "5246953256162d1a",
+      "out": "0abc100d3f16415c"
+    },
+    "fr|versioned_docs/version-1.3/guide/global-actions.mdx": {
+      "src": "36738bb3a8c0dcf1",
+      "out": "be60bb7e2b5fbfcc"
+    },
+    "fr|versioned_docs/version-1.3/guide/index.mdx": {
+      "src": "9980ad703332bd9f",
+      "out": "6ccb40a7ea7e2a2c"
+    },
+    "fr|versioned_docs/version-1.3/guide/macro-config.mdx": {
+      "src": "1c78d783d47cbb40",
+      "out": "3b27b820d4617bd6"
+    },
+    "fr|versioned_docs/version-1.3/guide/macro-module.mdx": {
+      "src": "f38e92e281254e69",
+      "out": "4bfdc8f50020074c"
+    },
+    "fr|versioned_docs/version-1.3/guide/settings.mdx": {
+      "src": "c4308d8010abc742",
+      "out": "f66f0e16fcb4d503"
+    },
+    "fr|versioned_docs/version-1.3/guide/tabs.mdx": {
+      "src": "ee597e8980985759",
+      "out": "a8c6807bcc22d326"
+    },
+    "fr|versioned_docs/version-1.3/guide/tools.mdx": {
+      "src": "f9a26d163f156487",
+      "out": "a1f27fc775111447"
+    },
+    "fr|versioned_docs/version-1.3/quickstart/basics.mdx": {
+      "src": "98069cfedd2ce64f",
+      "out": "a0ccc8ad80726171"
+    },
+    "fr|versioned_docs/version-1.3/quickstart/examples.mdx": {
+      "src": "427e8067c63c14b7",
+      "out": "f0f75170145c643e"
+    },
+    "fr|versioned_docs/version-1.3/quickstart/index.mdx": {
+      "src": "e893109c89c1f9af",
+      "out": "608f02331dbf1cd3"
+    },
+    "fr|versioned_docs/version-1.3/ui-bind/control-types.mdx": {
+      "src": "a144d35b497a64db",
+      "out": "a6c54038dfe94254"
+    },
+    "fr|versioned_docs/version-1.3/ui-bind/index.mdx": {
+      "src": "68afca6c79284899",
+      "out": "b8674e5e25f24efb"
+    },
+    "fr|versioned_docs/version-1.3/ui-bind/inline-params.mdx": {
+      "src": "81fbd2be88551be6",
+      "out": "1663cf747d9f5ed3"
+    },
+    "fr|versioned_docs/version-1.3/ui-bind/macro-action-fields.mdx": {
+      "src": "a7ff7ed264d0b4ac",
+      "out": "803cf748ddffc35d"
+    },
+    "fr|versioned_docs/version-1.3/ui-bind/nested-macro.mdx": {
+      "src": "69959caf10e33ad5",
+      "out": "2e9d7e2fc6284966"
+    },
+    "fr|versioned_docs/version-1.3/ui-bind/sequence-fields.mdx": {
+      "src": "224f6b98c663a560",
+      "out": "4d454ae6200a13cb"
+    },
+    "fr|versioned_docs/version-1.3/ui-bind/unsupported-fields.mdx": {
+      "src": "4ba6ddcabace998b",
+      "out": "9ea0a7b112b2d2e8"
+    },
+    "fr|versioned_docs/version-1.3/ui-bind/write-and-hold.mdx": {
+      "src": "6234425507ae0a73",
+      "out": "3422891d1c0edf00"
+    },
+    "it|versioned_docs/version-1.3/intro.mdx": {
+      "src": "838503fce8e3c685",
+      "out": "23878dedf112a40b"
+    },
+    "it|versioned_docs/version-1.3/cli/background.mdx": {
+      "src": "571aaebbb2504a0e",
+      "out": "d6236b6fbd25ddd5"
+    },
+    "it|versioned_docs/version-1.3/cli/get-array.mdx": {
+      "src": "208eff2eb1c1b0f2",
+      "out": "61721cb5d4e9d960"
+    },
+    "it|versioned_docs/version-1.3/cli/get-var.mdx": {
+      "src": "00e74549e96a59b5",
+      "out": "7bb869c7c50a1541"
+    },
+    "it|versioned_docs/version-1.3/cli/help.mdx": {
+      "src": "4b118572b4242a14",
+      "out": "1304911eff99a2ad"
+    },
+    "it|versioned_docs/version-1.3/cli/index.mdx": {
+      "src": "63150cdad2ff03eb",
+      "out": "66e02ec919ccb351"
+    },
+    "it|versioned_docs/version-1.3/cli/pause-all.mdx": {
+      "src": "332633b4bce29ae5",
+      "out": "a4e40b0f36cd66ae"
+    },
+    "it|versioned_docs/version-1.3/cli/pause-macro.mdx": {
+      "src": "7bdc2dd511f1bb0a",
+      "out": "01e0e2ed25af84c3"
+    },
+    "it|versioned_docs/version-1.3/cli/resume-all.mdx": {
+      "src": "31cfaf4206b675a2",
+      "out": "b1debe947453449b"
+    },
+    "it|versioned_docs/version-1.3/cli/resume-macro.mdx": {
+      "src": "cb4668793c4c4603",
+      "out": "6def9516563bc392"
+    },
+    "it|versioned_docs/version-1.3/cli/script-results.mdx": {
+      "src": "6ed4d291bee08d4d",
+      "out": "d6ca1d0da52c8917"
+    },
+    "it|versioned_docs/version-1.3/cli/set-array.mdx": {
+      "src": "4961b5ab7569b002",
+      "out": "b672a2114c16bfe2"
+    },
+    "it|versioned_docs/version-1.3/cli/set-var.mdx": {
+      "src": "d9ff37943c9519cd",
+      "out": "ff41fc2c86f5df0f"
+    },
+    "it|versioned_docs/version-1.3/cli/start-macro.mdx": {
+      "src": "cb55e237644adfbc",
+      "out": "f5a707baca3ab14a"
+    },
+    "it|versioned_docs/version-1.3/cli/status.mdx": {
+      "src": "49d98831d2897395",
+      "out": "59359f81deacb527"
+    },
+    "it|versioned_docs/version-1.3/cli/stop-all.mdx": {
+      "src": "91b59980db71b729",
+      "out": "177714ed3418dc5e"
+    },
+    "it|versioned_docs/version-1.3/cli/stop-macro.mdx": {
+      "src": "d91013750721d9de",
+      "out": "65b886fc355d34a0"
+    },
+    "it|versioned_docs/version-1.3/cli/troubleshooting.mdx": {
+      "src": "b1593261341872fd",
+      "out": "1707ef9664495284"
+    },
+    "it|versioned_docs/version-1.3/cli/usage.mdx": {
+      "src": "f3b915bd6b6d693b",
+      "out": "c6c3e34686428dd1"
+    },
+    "it|versioned_docs/version-1.3/cli/version.mdx": {
+      "src": "c1de21513b31b3c7",
+      "out": "a33e4538c0b97ed4"
+    },
+    "it|versioned_docs/version-1.3/commands/ai.mdx": {
+      "src": "07f01a5593476da7",
+      "out": "aa2c013effef937f"
+    },
+    "it|versioned_docs/version-1.3/commands/array.mdx": {
+      "src": "4190852bdc5affe9",
+      "out": "cfd16fcf2852a666"
+    },
+    "it|versioned_docs/version-1.3/commands/block.mdx": {
+      "src": "a7b113d486e05005",
+      "out": "20aaf82d17aeb63f"
+    },
+    "it|versioned_docs/version-1.3/commands/browser.mdx": {
+      "src": "55d34ef5b84ebb64",
+      "out": "bb851fa722008e46"
+    },
+    "it|versioned_docs/version-1.3/commands/control-action.mdx": {
+      "src": "3af37de7ec406f5f",
+      "out": "06925d3463916186"
+    },
+    "it|versioned_docs/version-1.3/commands/control-info.mdx": {
+      "src": "99f5268cb29f7771",
+      "out": "e081d6c66281ca74"
+    },
+    "it|versioned_docs/version-1.3/commands/excel.mdx": {
+      "src": "9bd9b015f8a40d5c",
+      "out": "99283c5360e19e54"
+    },
+    "it|versioned_docs/version-1.3/commands/file-io.mdx": {
+      "src": "6d75d03eb672bc07",
+      "out": "fd2ea5e0832b5e75"
+    },
+    "it|versioned_docs/version-1.3/commands/http.mdx": {
+      "src": "187f97746c5a1610",
+      "out": "6bc44ab5005d7a91"
+    },
+    "it|versioned_docs/version-1.3/commands/if-pro.mdx": {
+      "src": "8b6811edf5fcbde6",
+      "out": "6070ed98418b94c1"
+    },
+    "it|versioned_docs/version-1.3/commands/if.mdx": {
+      "src": "fd60ca0504b1657f",
+      "out": "51f46923dcb97e32"
+    },
+    "it|versioned_docs/version-1.3/commands/index.mdx": {
+      "src": "0447a1b5868015a0",
+      "out": "9900aad626e4e302"
+    },
+    "it|versioned_docs/version-1.3/commands/input.mdx": {
+      "src": "aeb776345ef9f2ce",
+      "out": "e71f86e921b05b4e"
+    },
+    "it|versioned_docs/version-1.3/commands/interval.mdx": {
+      "src": "d71ee58d42de174e",
+      "out": "9f443244621f4575"
+    },
+    "it|versioned_docs/version-1.3/commands/joy-listen.mdx": {
+      "src": "cd456c69945e5c27",
+      "out": "e0be6bf4c5866238"
+    },
+    "it|versioned_docs/version-1.3/commands/joy.mdx": {
+      "src": "27745fbddd67cfbb",
+      "out": "9b8feab6da075ad9"
+    },
+    "it|versioned_docs/version-1.3/commands/jump.mdx": {
+      "src": "b84fed4f10347349",
+      "out": "8f2111653b92e325"
+    },
+    "it|versioned_docs/version-1.3/commands/key-check.mdx": {
+      "src": "5ba086a822b6d0bd",
+      "out": "dfe7d265724e0685"
+    },
+    "it|versioned_docs/version-1.3/commands/key.mdx": {
+      "src": "f11ed19d90a9b028",
+      "out": "e6778ef4b95e94ec"
+    },
+    "it|versioned_docs/version-1.3/commands/loop.mdx": {
+      "src": "919fbcf13b6357fd",
+      "out": "f53c53de816e5840"
+    },
+    "it|versioned_docs/version-1.3/commands/macro-op.mdx": {
+      "src": "5bcc6147940f32c3",
+      "out": "fa6e460a9d21fec1"
+    },
+    "it|versioned_docs/version-1.3/commands/move-pro.mdx": {
+      "src": "47c1f0a280fdffa6",
+      "out": "28b90669cf5875e7"
+    },
+    "it|versioned_docs/version-1.3/commands/move.mdx": {
+      "src": "51fe91b340449f48",
+      "out": "c289b71a3a40f714"
+    },
+    "it|versioned_docs/version-1.3/commands/operation.mdx": {
+      "src": "eafbcb1f2a7c2871",
+      "out": "59b31f76132f3222"
+    },
+    "it|versioned_docs/version-1.3/commands/output.mdx": {
+      "src": "b88271053ff7e62f",
+      "out": "86137abf8736656b"
+    },
+    "it|versioned_docs/version-1.3/commands/process.mdx": {
+      "src": "0e4d6f60e9bf0b8d",
+      "out": "8d52588adce7d8a1"
+    },
+    "it|versioned_docs/version-1.3/commands/prompt.mdx": {
+      "src": "f5f836936b81de6b",
+      "out": "95c42497239f8435"
+    },
+    "it|versioned_docs/version-1.3/commands/remark.mdx": {
+      "src": "caec528c579c935f",
+      "out": "a48116943c525eea"
+    },
+    "it|versioned_docs/version-1.3/commands/rmt-cmd.mdx": {
+      "src": "d0271310b01a2610",
+      "out": "1c83d3cc1f0ae2a0"
+    },
+    "it|versioned_docs/version-1.3/commands/run.mdx": {
+      "src": "f2c45b065f770b3d",
+      "out": "d813be027a0f0e9d"
+    },
+    "it|versioned_docs/version-1.3/commands/search-combo.mdx": {
+      "src": "4232a67a04d99c25",
+      "out": "5e7d54915a7bbbd2"
+    },
+    "it|versioned_docs/version-1.3/commands/search.mdx": {
+      "src": "6127443e98a67024",
+      "out": "3ccee912e8968dd1"
+    },
+    "it|versioned_docs/version-1.3/commands/shot.mdx": {
+      "src": "23bd60a7340a8d50",
+      "out": "cf1237df499fd7a8"
+    },
+    "it|versioned_docs/version-1.3/commands/text-ops.mdx": {
+      "src": "f6b33113ea207bd0",
+      "out": "a387856ee78d2614"
+    },
+    "it|versioned_docs/version-1.3/commands/translate.mdx": {
+      "src": "28ac46cc06af84e2",
+      "out": "79f50b744958f379"
+    },
+    "it|versioned_docs/version-1.3/commands/variable-extract.mdx": {
+      "src": "e1c886ea0077f9d3",
+      "out": "b3679519ce2eb6c5"
+    },
+    "it|versioned_docs/version-1.3/commands/variable.mdx": {
+      "src": "fa8ce087818b1213",
+      "out": "37dde3010afb471a"
+    },
+    "it|versioned_docs/version-1.3/commands/wait.mdx": {
+      "src": "2e26a70341f6e0dd",
+      "out": "2b4657f651d1bee1"
+    },
+    "it|versioned_docs/version-1.3/commands/window-info.mdx": {
+      "src": "f2e9ca056d919b3e",
+      "out": "36caa371e5538328"
+    },
+    "it|versioned_docs/version-1.3/commands/window-manage.mdx": {
+      "src": "48359a773b728390",
+      "out": "ce9ecf693a14ec82"
+    },
+    "it|versioned_docs/version-1.3/commands/yolo.mdx": {
+      "src": "e730e019aaad2cc4",
+      "out": "b028a5b1443afe0f"
+    },
+    "it|versioned_docs/version-1.3/dev/index.mdx": {
+      "src": "3aa604c8c7318db1",
+      "out": "13ceb4e385fa4d0e"
+    },
+    "it|versioned_docs/version-1.3/errors/audio-error.mdx": {
+      "src": "37b3296198293696",
+      "out": "ffb95888085fb5cf"
+    },
+    "it|versioned_docs/version-1.3/errors/excel-error.mdx": {
+      "src": "bd2548b698506d5d",
+      "out": "4bb2071dc8b0002d"
+    },
+    "it|versioned_docs/version-1.3/errors/index.mdx": {
+      "src": "79b2d1ba1eae0cbe",
+      "out": "30be9d8f577bcb1e"
+    },
+    "it|versioned_docs/version-1.3/errors/migration-error.mdx": {
+      "src": "0b65f59eb4fd4274",
+      "out": "4cf7890d15129218"
+    },
+    "it|versioned_docs/version-1.3/errors/opencv-error.mdx": {
+      "src": "20626b075dca2f0f",
+      "out": "e2f863f3844fe9aa"
+    },
+    "it|versioned_docs/version-1.3/errors/runtime-error-1.mdx": {
+      "src": "605e247b7a8532d2",
+      "out": "91b362dd2a3e09f8"
+    },
+    "it|versioned_docs/version-1.3/errors/runtime-error-2.mdx": {
+      "src": "75b55c39c27fd476",
+      "out": "a7c95dbfa8ebdc30"
+    },
+    "it|versioned_docs/version-1.3/errors/runtime-error-3.mdx": {
+      "src": "0c11b44838b6f09d",
+      "out": "2946c929b52f27f7"
+    },
+    "it|versioned_docs/version-1.3/faq/cmd-lost.mdx": {
+      "src": "be8eaaf758091da6",
+      "out": "6f2d3d5fff6a4971"
+    },
+    "it|versioned_docs/version-1.3/faq/config-not-applied.mdx": {
+      "src": "8e5a248fd6ad5cf9",
+      "out": "4dd581554babb331"
+    },
+    "it|versioned_docs/version-1.3/faq/feedback.mdx": {
+      "src": "5e160b65a37f1cb3",
+      "out": "1b23f13ff031718b"
+    },
+    "it|versioned_docs/version-1.3/faq/in-game-invalid.mdx": {
+      "src": "c326855e638ac2f7",
+      "out": "10d208636cd584bd"
+    },
+    "it|versioned_docs/version-1.3/faq/index.mdx": {
+      "src": "16168659f26a2c64",
+      "out": "27e54fc683716a4b"
+    },
+    "it|versioned_docs/version-1.3/faq/key-state.mdx": {
+      "src": "70c09934f6401061",
+      "out": "21cef01b9c567489"
+    },
+    "it|versioned_docs/version-1.3/faq/migrate-config.mdx": {
+      "src": "5a5045f28a9fb30a",
+      "out": "58ec34a0fd031cd2"
+    },
+    "it|versioned_docs/version-1.3/faq/partial-key-invalid.mdx": {
+      "src": "b94da916660e5506",
+      "out": "699c864ae20cae1e"
+    },
+    "it|versioned_docs/version-1.3/faq/side-button.mdx": {
+      "src": "f846f2912bdd09e5",
+      "out": "ff82cd171d8a8a81"
+    },
+    "it|versioned_docs/version-1.3/faq/suddenly-invalid.mdx": {
+      "src": "48b7ef3ce17fe772",
+      "out": "ff6e83b3185b9213"
+    },
+    "it|versioned_docs/version-1.3/faq/user-letter.mdx": {
+      "src": "9eff6f6de13a23c0",
+      "out": "0d0b837a0ba245f3"
+    },
+    "it|versioned_docs/version-1.3/guide/config-manage.mdx": {
+      "src": "5246953256162d1a",
+      "out": "5bc6550a3f3a94a1"
+    },
+    "it|versioned_docs/version-1.3/guide/global-actions.mdx": {
+      "src": "36738bb3a8c0dcf1",
+      "out": "a2f3e2607f612c8d"
+    },
+    "it|versioned_docs/version-1.3/guide/index.mdx": {
+      "src": "9980ad703332bd9f",
+      "out": "6e5b6de6c39c5289"
+    },
+    "it|versioned_docs/version-1.3/guide/macro-config.mdx": {
+      "src": "1c78d783d47cbb40",
+      "out": "27e04fa0cf45123a"
+    },
+    "it|versioned_docs/version-1.3/guide/macro-module.mdx": {
+      "src": "f38e92e281254e69",
+      "out": "faa90f43ce7bdb01"
+    },
+    "it|versioned_docs/version-1.3/guide/settings.mdx": {
+      "src": "c4308d8010abc742",
+      "out": "66ff886f7561cfb5"
+    },
+    "it|versioned_docs/version-1.3/guide/tabs.mdx": {
+      "src": "ee597e8980985759",
+      "out": "db72f66468189315"
+    },
+    "it|versioned_docs/version-1.3/guide/tools.mdx": {
+      "src": "f9a26d163f156487",
+      "out": "0c88905add42ceb7"
+    },
+    "it|versioned_docs/version-1.3/quickstart/basics.mdx": {
+      "src": "98069cfedd2ce64f",
+      "out": "34f90f4d53ccb621"
+    },
+    "it|versioned_docs/version-1.3/quickstart/examples.mdx": {
+      "src": "427e8067c63c14b7",
+      "out": "62ca0c91f71b1ad7"
+    },
+    "it|versioned_docs/version-1.3/quickstart/index.mdx": {
+      "src": "e893109c89c1f9af",
+      "out": "4e406a260027f47a"
+    },
+    "it|versioned_docs/version-1.3/ui-bind/control-types.mdx": {
+      "src": "a144d35b497a64db",
+      "out": "76836967a266ad67"
+    },
+    "it|versioned_docs/version-1.3/ui-bind/index.mdx": {
+      "src": "68afca6c79284899",
+      "out": "d50d472522aeac11"
+    },
+    "it|versioned_docs/version-1.3/ui-bind/inline-params.mdx": {
+      "src": "81fbd2be88551be6",
+      "out": "2ec00cd6d0e7af05"
+    },
+    "it|versioned_docs/version-1.3/ui-bind/macro-action-fields.mdx": {
+      "src": "a7ff7ed264d0b4ac",
+      "out": "eb6562e08ae5ecd7"
+    },
+    "it|versioned_docs/version-1.3/ui-bind/nested-macro.mdx": {
+      "src": "69959caf10e33ad5",
+      "out": "ddecb235f4ac8ded"
+    },
+    "it|versioned_docs/version-1.3/ui-bind/sequence-fields.mdx": {
+      "src": "224f6b98c663a560",
+      "out": "37c48a83a8652b4a"
+    },
+    "it|versioned_docs/version-1.3/ui-bind/unsupported-fields.mdx": {
+      "src": "4ba6ddcabace998b",
+      "out": "daef55405c598bb4"
+    },
+    "it|versioned_docs/version-1.3/ui-bind/write-and-hold.mdx": {
+      "src": "6234425507ae0a73",
+      "out": "362ba84ba5d7ed5e"
+    },
+    "tr|versioned_docs/version-1.3/intro.mdx": {
+      "src": "838503fce8e3c685",
+      "out": "44b0f1f642dd133f"
+    },
+    "tr|versioned_docs/version-1.3/cli/background.mdx": {
+      "src": "571aaebbb2504a0e",
+      "out": "08584703be8bbe8f"
+    },
+    "tr|versioned_docs/version-1.3/cli/get-array.mdx": {
+      "src": "208eff2eb1c1b0f2",
+      "out": "e2f2bb819fb9d1c1"
+    },
+    "tr|versioned_docs/version-1.3/cli/get-var.mdx": {
+      "src": "00e74549e96a59b5",
+      "out": "36cc792dfb5f3edd"
+    },
+    "tr|versioned_docs/version-1.3/cli/help.mdx": {
+      "src": "4b118572b4242a14",
+      "out": "bad5c22bc211732a"
+    },
+    "tr|versioned_docs/version-1.3/cli/index.mdx": {
+      "src": "63150cdad2ff03eb",
+      "out": "aa07b93f3acf3d2a"
+    },
+    "tr|versioned_docs/version-1.3/cli/pause-all.mdx": {
+      "src": "332633b4bce29ae5",
+      "out": "793055d5ee9e9a26"
+    },
+    "tr|versioned_docs/version-1.3/cli/pause-macro.mdx": {
+      "src": "7bdc2dd511f1bb0a",
+      "out": "5171bf6034add580"
+    },
+    "tr|versioned_docs/version-1.3/cli/resume-all.mdx": {
+      "src": "31cfaf4206b675a2",
+      "out": "142ddbc328b65bad"
+    },
+    "tr|versioned_docs/version-1.3/cli/resume-macro.mdx": {
+      "src": "cb4668793c4c4603",
+      "out": "632a905c21796a13"
+    },
+    "tr|versioned_docs/version-1.3/cli/script-results.mdx": {
+      "src": "6ed4d291bee08d4d",
+      "out": "802d83c320c827b6"
+    },
+    "tr|versioned_docs/version-1.3/cli/set-array.mdx": {
+      "src": "4961b5ab7569b002",
+      "out": "5d0071ff3d56b01b"
+    },
+    "tr|versioned_docs/version-1.3/cli/set-var.mdx": {
+      "src": "d9ff37943c9519cd",
+      "out": "ca0daaaa5b3f5c7d"
+    },
+    "tr|versioned_docs/version-1.3/cli/start-macro.mdx": {
+      "src": "cb55e237644adfbc",
+      "out": "9297471e044e0837"
+    },
+    "tr|versioned_docs/version-1.3/cli/status.mdx": {
+      "src": "49d98831d2897395",
+      "out": "98f1d4e4e5b2b9a7"
+    },
+    "tr|versioned_docs/version-1.3/cli/stop-all.mdx": {
+      "src": "91b59980db71b729",
+      "out": "8f74af0d25d7f6aa"
+    },
+    "tr|versioned_docs/version-1.3/cli/stop-macro.mdx": {
+      "src": "d91013750721d9de",
+      "out": "9c61ec39c36b8642"
+    },
+    "tr|versioned_docs/version-1.3/cli/troubleshooting.mdx": {
+      "src": "b1593261341872fd",
+      "out": "1bc2dec73d1d0367"
+    },
+    "tr|versioned_docs/version-1.3/cli/usage.mdx": {
+      "src": "f3b915bd6b6d693b",
+      "out": "0fee9b5bb06e2644"
+    },
+    "tr|versioned_docs/version-1.3/cli/version.mdx": {
+      "src": "c1de21513b31b3c7",
+      "out": "22ecc56fea4a9780"
+    },
+    "tr|versioned_docs/version-1.3/commands/ai.mdx": {
+      "src": "07f01a5593476da7",
+      "out": "fb37510ec8363695"
+    },
+    "tr|versioned_docs/version-1.3/commands/array.mdx": {
+      "src": "4190852bdc5affe9",
+      "out": "fc918e30069411c3"
+    },
+    "tr|versioned_docs/version-1.3/commands/block.mdx": {
+      "src": "a7b113d486e05005",
+      "out": "e32039cade2e0007"
+    },
+    "tr|versioned_docs/version-1.3/commands/browser.mdx": {
+      "src": "55d34ef5b84ebb64",
+      "out": "f14df7f76e2c0b5a"
+    },
+    "tr|versioned_docs/version-1.3/commands/control-action.mdx": {
+      "src": "3af37de7ec406f5f",
+      "out": "4c9063bd75f33ddb"
+    },
+    "tr|versioned_docs/version-1.3/commands/control-info.mdx": {
+      "src": "99f5268cb29f7771",
+      "out": "3692e09045b8fbec"
+    },
+    "tr|versioned_docs/version-1.3/commands/excel.mdx": {
+      "src": "9bd9b015f8a40d5c",
+      "out": "3c8b84d6d69065cd"
+    },
+    "tr|versioned_docs/version-1.3/commands/file-io.mdx": {
+      "src": "6d75d03eb672bc07",
+      "out": "2bac6d2b9a8170c8"
+    },
+    "tr|versioned_docs/version-1.3/commands/http.mdx": {
+      "src": "187f97746c5a1610",
+      "out": "6c0334858027f766"
+    },
+    "tr|versioned_docs/version-1.3/commands/if-pro.mdx": {
+      "src": "8b6811edf5fcbde6",
+      "out": "2698ec23e876eb2d"
+    },
+    "tr|versioned_docs/version-1.3/commands/if.mdx": {
+      "src": "fd60ca0504b1657f",
+      "out": "93e081e019efff1c"
+    },
+    "tr|versioned_docs/version-1.3/commands/index.mdx": {
+      "src": "0447a1b5868015a0",
+      "out": "ad89c4bd1c1f87a6"
+    },
+    "tr|versioned_docs/version-1.3/commands/input.mdx": {
+      "src": "aeb776345ef9f2ce",
+      "out": "560f99a1310334bf"
+    },
+    "tr|versioned_docs/version-1.3/commands/interval.mdx": {
+      "src": "d71ee58d42de174e",
+      "out": "bf5d8253dcd11fb6"
+    },
+    "tr|versioned_docs/version-1.3/commands/joy-listen.mdx": {
+      "src": "cd456c69945e5c27",
+      "out": "8c531a9ce482b7f3"
+    },
+    "tr|versioned_docs/version-1.3/commands/joy.mdx": {
+      "src": "27745fbddd67cfbb",
+      "out": "895535fb5c6fa15e"
+    },
+    "tr|versioned_docs/version-1.3/commands/jump.mdx": {
+      "src": "b84fed4f10347349",
+      "out": "5c86c8625ed023e5"
+    },
+    "tr|versioned_docs/version-1.3/commands/key-check.mdx": {
+      "src": "5ba086a822b6d0bd",
+      "out": "9139431dc849ed3a"
+    },
+    "tr|versioned_docs/version-1.3/commands/key.mdx": {
+      "src": "f11ed19d90a9b028",
+      "out": "a729ae7460c22b35"
+    },
+    "tr|versioned_docs/version-1.3/commands/loop.mdx": {
+      "src": "919fbcf13b6357fd",
+      "out": "d8e404e734db0625"
+    },
+    "tr|versioned_docs/version-1.3/commands/macro-op.mdx": {
+      "src": "5bcc6147940f32c3",
+      "out": "23349634bc73b7e3"
+    },
+    "tr|versioned_docs/version-1.3/commands/move-pro.mdx": {
+      "src": "47c1f0a280fdffa6",
+      "out": "ea04f61ed3ecd947"
+    },
+    "tr|versioned_docs/version-1.3/commands/move.mdx": {
+      "src": "51fe91b340449f48",
+      "out": "6946eed6ecacd892"
+    },
+    "tr|versioned_docs/version-1.3/commands/operation.mdx": {
+      "src": "eafbcb1f2a7c2871",
+      "out": "11f7c498f5aa40c0"
+    },
+    "tr|versioned_docs/version-1.3/commands/output.mdx": {
+      "src": "b88271053ff7e62f",
+      "out": "7a968c476a51c412"
+    },
+    "tr|versioned_docs/version-1.3/commands/process.mdx": {
+      "src": "0e4d6f60e9bf0b8d",
+      "out": "6e2e628821810ae0"
+    },
+    "tr|versioned_docs/version-1.3/commands/prompt.mdx": {
+      "src": "f5f836936b81de6b",
+      "out": "eb10416b4f5ea3a7"
+    },
+    "tr|versioned_docs/version-1.3/commands/remark.mdx": {
+      "src": "caec528c579c935f",
+      "out": "c4d14f5eddc888d7"
+    },
+    "tr|versioned_docs/version-1.3/commands/rmt-cmd.mdx": {
+      "src": "d0271310b01a2610",
+      "out": "1e2d61dc3f594784"
+    },
+    "tr|versioned_docs/version-1.3/commands/run.mdx": {
+      "src": "f2c45b065f770b3d",
+      "out": "356edafc32f90fd2"
+    },
+    "tr|versioned_docs/version-1.3/commands/search-combo.mdx": {
+      "src": "4232a67a04d99c25",
+      "out": "fef28bb650f22fe4"
+    },
+    "tr|versioned_docs/version-1.3/commands/search.mdx": {
+      "src": "6127443e98a67024",
+      "out": "930cb8a201812bb7"
+    },
+    "tr|versioned_docs/version-1.3/commands/shot.mdx": {
+      "src": "23bd60a7340a8d50",
+      "out": "b77107d47a923273"
+    },
+    "tr|versioned_docs/version-1.3/commands/text-ops.mdx": {
+      "src": "f6b33113ea207bd0",
+      "out": "3bc776bf6078f21b"
+    },
+    "tr|versioned_docs/version-1.3/commands/translate.mdx": {
+      "src": "28ac46cc06af84e2",
+      "out": "0d5eaa922fdd5eed"
+    },
+    "tr|versioned_docs/version-1.3/commands/variable-extract.mdx": {
+      "src": "e1c886ea0077f9d3",
+      "out": "b884fc09b940685f"
+    },
+    "tr|versioned_docs/version-1.3/commands/variable.mdx": {
+      "src": "fa8ce087818b1213",
+      "out": "62688561b30b59c9"
+    },
+    "tr|versioned_docs/version-1.3/commands/wait.mdx": {
+      "src": "2e26a70341f6e0dd",
+      "out": "a6ba19cf9fd9acc7"
+    },
+    "tr|versioned_docs/version-1.3/commands/window-info.mdx": {
+      "src": "f2e9ca056d919b3e",
+      "out": "4348f5647473d948"
+    },
+    "tr|versioned_docs/version-1.3/commands/window-manage.mdx": {
+      "src": "48359a773b728390",
+      "out": "791af95f459695d4"
+    },
+    "tr|versioned_docs/version-1.3/commands/yolo.mdx": {
+      "src": "e730e019aaad2cc4",
+      "out": "7b5c6c52599dc93a"
+    },
+    "tr|versioned_docs/version-1.3/dev/index.mdx": {
+      "src": "3aa604c8c7318db1",
+      "out": "5969c35bc0aa6a57"
+    },
+    "tr|versioned_docs/version-1.3/errors/audio-error.mdx": {
+      "src": "37b3296198293696",
+      "out": "fede0a73cc05d750"
+    },
+    "tr|versioned_docs/version-1.3/errors/excel-error.mdx": {
+      "src": "bd2548b698506d5d",
+      "out": "4b64dcf12f1f941c"
+    },
+    "tr|versioned_docs/version-1.3/errors/index.mdx": {
+      "src": "79b2d1ba1eae0cbe",
+      "out": "6980ae174d6c425f"
+    },
+    "tr|versioned_docs/version-1.3/errors/migration-error.mdx": {
+      "src": "0b65f59eb4fd4274",
+      "out": "c55fb4be5e4a5db5"
+    },
+    "tr|versioned_docs/version-1.3/errors/opencv-error.mdx": {
+      "src": "20626b075dca2f0f",
+      "out": "3334984d139b3e3f"
+    },
+    "tr|versioned_docs/version-1.3/errors/runtime-error-1.mdx": {
+      "src": "605e247b7a8532d2",
+      "out": "4ca475ed8a59cbef"
+    },
+    "tr|versioned_docs/version-1.3/errors/runtime-error-2.mdx": {
+      "src": "75b55c39c27fd476",
+      "out": "6ee3aec79bb2bec0"
+    },
+    "tr|versioned_docs/version-1.3/errors/runtime-error-3.mdx": {
+      "src": "0c11b44838b6f09d",
+      "out": "fd27f50a9d2ea623"
+    },
+    "tr|versioned_docs/version-1.3/faq/cmd-lost.mdx": {
+      "src": "be8eaaf758091da6",
+      "out": "e84a95ae227b7687"
+    },
+    "tr|versioned_docs/version-1.3/faq/config-not-applied.mdx": {
+      "src": "8e5a248fd6ad5cf9",
+      "out": "83f1dc0c1c306364"
+    },
+    "tr|versioned_docs/version-1.3/faq/feedback.mdx": {
+      "src": "5e160b65a37f1cb3",
+      "out": "b38c47211036db21"
+    },
+    "tr|versioned_docs/version-1.3/faq/in-game-invalid.mdx": {
+      "src": "c326855e638ac2f7",
+      "out": "5411611230bb8cb2"
+    },
+    "tr|versioned_docs/version-1.3/faq/index.mdx": {
+      "src": "16168659f26a2c64",
+      "out": "6772a7cfd716d933"
+    },
+    "tr|versioned_docs/version-1.3/faq/key-state.mdx": {
+      "src": "70c09934f6401061",
+      "out": "b80ac55e2ed0df55"
+    },
+    "tr|versioned_docs/version-1.3/faq/migrate-config.mdx": {
+      "src": "5a5045f28a9fb30a",
+      "out": "d3ea0c1e82c8b820"
+    },
+    "tr|versioned_docs/version-1.3/faq/partial-key-invalid.mdx": {
+      "src": "b94da916660e5506",
+      "out": "9086adcff787c8f8"
+    },
+    "tr|versioned_docs/version-1.3/faq/side-button.mdx": {
+      "src": "f846f2912bdd09e5",
+      "out": "ae5db5e977ea48fa"
+    },
+    "tr|versioned_docs/version-1.3/faq/suddenly-invalid.mdx": {
+      "src": "48b7ef3ce17fe772",
+      "out": "c181f5486d16ef8e"
+    },
+    "tr|versioned_docs/version-1.3/faq/user-letter.mdx": {
+      "src": "9eff6f6de13a23c0",
+      "out": "8892520f1f465350"
+    },
+    "tr|versioned_docs/version-1.3/guide/config-manage.mdx": {
+      "src": "5246953256162d1a",
+      "out": "2e4561893d8a690d"
+    },
+    "tr|versioned_docs/version-1.3/guide/global-actions.mdx": {
+      "src": "36738bb3a8c0dcf1",
+      "out": "3f9034b2396ae7f4"
+    },
+    "tr|versioned_docs/version-1.3/guide/index.mdx": {
+      "src": "9980ad703332bd9f",
+      "out": "e88149d749faf7b9"
+    },
+    "tr|versioned_docs/version-1.3/guide/macro-config.mdx": {
+      "src": "1c78d783d47cbb40",
+      "out": "017b3e9fbc4fd895"
+    },
+    "tr|versioned_docs/version-1.3/guide/macro-module.mdx": {
+      "src": "f38e92e281254e69",
+      "out": "e0eba44c1c133799"
+    },
+    "tr|versioned_docs/version-1.3/guide/settings.mdx": {
+      "src": "c4308d8010abc742",
+      "out": "ef29be27190cfacb"
+    },
+    "tr|versioned_docs/version-1.3/guide/tabs.mdx": {
+      "src": "ee597e8980985759",
+      "out": "e3408ff0910c48db"
+    },
+    "tr|versioned_docs/version-1.3/guide/tools.mdx": {
+      "src": "f9a26d163f156487",
+      "out": "c695c04c330c8496"
+    },
+    "tr|versioned_docs/version-1.3/quickstart/basics.mdx": {
+      "src": "98069cfedd2ce64f",
+      "out": "21c430d79fbf1599"
+    },
+    "tr|versioned_docs/version-1.3/quickstart/examples.mdx": {
+      "src": "427e8067c63c14b7",
+      "out": "8067f27e0f444bab"
+    },
+    "tr|versioned_docs/version-1.3/quickstart/index.mdx": {
+      "src": "e893109c89c1f9af",
+      "out": "ff7910d24b464f1c"
+    },
+    "tr|versioned_docs/version-1.3/ui-bind/control-types.mdx": {
+      "src": "a144d35b497a64db",
+      "out": "b919fccb4020703f"
+    },
+    "tr|versioned_docs/version-1.3/ui-bind/index.mdx": {
+      "src": "68afca6c79284899",
+      "out": "ac29d1f66af4ad62"
+    },
+    "tr|versioned_docs/version-1.3/ui-bind/inline-params.mdx": {
+      "src": "81fbd2be88551be6",
+      "out": "60ec033737cceeee"
+    },
+    "tr|versioned_docs/version-1.3/ui-bind/macro-action-fields.mdx": {
+      "src": "a7ff7ed264d0b4ac",
+      "out": "45e3b1e8ac343224"
+    },
+    "tr|versioned_docs/version-1.3/ui-bind/nested-macro.mdx": {
+      "src": "69959caf10e33ad5",
+      "out": "b8e8bfbf3dbb54ed"
+    },
+    "tr|versioned_docs/version-1.3/ui-bind/sequence-fields.mdx": {
+      "src": "224f6b98c663a560",
+      "out": "00cf5eab7527cd66"
+    },
+    "tr|versioned_docs/version-1.3/ui-bind/unsupported-fields.mdx": {
+      "src": "4ba6ddcabace998b",
+      "out": "ce8c38b637e51cb7"
+    },
+    "tr|versioned_docs/version-1.3/ui-bind/write-and-hold.mdx": {
+      "src": "6234425507ae0a73",
+      "out": "672f475535591f7d"
+    },
+    "zh-TW|versioned_docs/version-1.3/intro.mdx": {
+      "src": "838503fce8e3c685",
+      "out": "667a46e3091b04c7"
+    },
+    "zh-TW|versioned_docs/version-1.3/cli/background.mdx": {
+      "src": "571aaebbb2504a0e",
+      "out": "f773760db3a5ecc1"
+    },
+    "zh-TW|versioned_docs/version-1.3/cli/get-array.mdx": {
+      "src": "208eff2eb1c1b0f2",
+      "out": "b18b70dfab970ee3"
+    },
+    "zh-TW|versioned_docs/version-1.3/cli/get-var.mdx": {
+      "src": "00e74549e96a59b5",
+      "out": "4e10e9dd077f4edd"
+    },
+    "zh-TW|versioned_docs/version-1.3/cli/help.mdx": {
+      "src": "4b118572b4242a14",
+      "out": "8b1b5bf8e2aa5710"
+    },
+    "zh-TW|versioned_docs/version-1.3/cli/index.mdx": {
+      "src": "63150cdad2ff03eb",
+      "out": "ca761219427433c0"
+    },
+    "zh-TW|versioned_docs/version-1.3/cli/pause-all.mdx": {
+      "src": "332633b4bce29ae5",
+      "out": "d760907cd179998c"
+    },
+    "zh-TW|versioned_docs/version-1.3/cli/pause-macro.mdx": {
+      "src": "7bdc2dd511f1bb0a",
+      "out": "e0550cdd75e04c21"
+    },
+    "zh-TW|versioned_docs/version-1.3/cli/resume-all.mdx": {
+      "src": "31cfaf4206b675a2",
+      "out": "262857424c093f94"
+    },
+    "zh-TW|versioned_docs/version-1.3/cli/resume-macro.mdx": {
+      "src": "cb4668793c4c4603",
+      "out": "acade182e8020de9"
+    },
+    "zh-TW|versioned_docs/version-1.3/cli/script-results.mdx": {
+      "src": "6ed4d291bee08d4d",
+      "out": "1aa35f40e53ba89b"
+    },
+    "zh-TW|versioned_docs/version-1.3/cli/set-array.mdx": {
+      "src": "4961b5ab7569b002",
+      "out": "9edf2c795607e97a"
+    },
+    "zh-TW|versioned_docs/version-1.3/cli/set-var.mdx": {
+      "src": "d9ff37943c9519cd",
+      "out": "fc87a04eccea27d5"
+    },
+    "zh-TW|versioned_docs/version-1.3/cli/start-macro.mdx": {
+      "src": "cb55e237644adfbc",
+      "out": "470768e0d985ff6e"
+    },
+    "zh-TW|versioned_docs/version-1.3/cli/status.mdx": {
+      "src": "49d98831d2897395",
+      "out": "5a3cc754cb9afb40"
+    },
+    "zh-TW|versioned_docs/version-1.3/cli/stop-all.mdx": {
+      "src": "91b59980db71b729",
+      "out": "d960cfef875d7f15"
+    },
+    "zh-TW|versioned_docs/version-1.3/cli/stop-macro.mdx": {
+      "src": "d91013750721d9de",
+      "out": "053222ae884db7d4"
+    },
+    "zh-TW|versioned_docs/version-1.3/cli/troubleshooting.mdx": {
+      "src": "b1593261341872fd",
+      "out": "48b3b2d71ac32ce8"
+    },
+    "zh-TW|versioned_docs/version-1.3/cli/usage.mdx": {
+      "src": "f3b915bd6b6d693b",
+      "out": "9c86a4b532f746a1"
+    },
+    "zh-TW|versioned_docs/version-1.3/cli/version.mdx": {
+      "src": "c1de21513b31b3c7",
+      "out": "8ff6d46a82ce7643"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/ai.mdx": {
+      "src": "07f01a5593476da7",
+      "out": "308ccd55c22a44cd"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/array.mdx": {
+      "src": "4190852bdc5affe9",
+      "out": "6f84b1185c6d766d"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/block.mdx": {
+      "src": "a7b113d486e05005",
+      "out": "4dd6c5ee88215b42"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/browser.mdx": {
+      "src": "55d34ef5b84ebb64",
+      "out": "380772463fd9193b"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/control-action.mdx": {
+      "src": "3af37de7ec406f5f",
+      "out": "40fc91a0d7473a4e"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/control-info.mdx": {
+      "src": "99f5268cb29f7771",
+      "out": "bc63d64913356c3a"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/excel.mdx": {
+      "src": "9bd9b015f8a40d5c",
+      "out": "2f5987f5d599ca8e"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/file-io.mdx": {
+      "src": "6d75d03eb672bc07",
+      "out": "b016381e6cbef913"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/http.mdx": {
+      "src": "187f97746c5a1610",
+      "out": "dd515fddaf0679d0"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/if-pro.mdx": {
+      "src": "8b6811edf5fcbde6",
+      "out": "2d2c42bd8fec6bc5"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/if.mdx": {
+      "src": "fd60ca0504b1657f",
+      "out": "d656e48657c7246b"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/index.mdx": {
+      "src": "0447a1b5868015a0",
+      "out": "09f0024f9756ec7c"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/input.mdx": {
+      "src": "aeb776345ef9f2ce",
+      "out": "c9d36ceb8102332c"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/interval.mdx": {
+      "src": "d71ee58d42de174e",
+      "out": "ca9053dfa2692db2"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/joy-listen.mdx": {
+      "src": "cd456c69945e5c27",
+      "out": "117ab4e5f228f0b4"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/joy.mdx": {
+      "src": "27745fbddd67cfbb",
+      "out": "bcaf4cd3f74f4d42"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/jump.mdx": {
+      "src": "b84fed4f10347349",
+      "out": "9a401baee0fec24c"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/key-check.mdx": {
+      "src": "5ba086a822b6d0bd",
+      "out": "1f0e5f23a10cc5d7"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/key.mdx": {
+      "src": "f11ed19d90a9b028",
+      "out": "90354740e35fad78"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/loop.mdx": {
+      "src": "919fbcf13b6357fd",
+      "out": "d5c3b27c7a5f3274"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/macro-op.mdx": {
+      "src": "5bcc6147940f32c3",
+      "out": "4e0c04f7f2b99970"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/move-pro.mdx": {
+      "src": "47c1f0a280fdffa6",
+      "out": "f4eb917502670101"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/move.mdx": {
+      "src": "51fe91b340449f48",
+      "out": "a8d6a21bebf11d1b"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/operation.mdx": {
+      "src": "eafbcb1f2a7c2871",
+      "out": "e946d1e9e7ba1a8d"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/output.mdx": {
+      "src": "b88271053ff7e62f",
+      "out": "5fb74d1859a6e5e1"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/process.mdx": {
+      "src": "0e4d6f60e9bf0b8d",
+      "out": "092e32cd7215c7c7"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/prompt.mdx": {
+      "src": "f5f836936b81de6b",
+      "out": "7f6c380af53f8c48"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/remark.mdx": {
+      "src": "caec528c579c935f",
+      "out": "2c374202b4e50062"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/rmt-cmd.mdx": {
+      "src": "d0271310b01a2610",
+      "out": "3f30435218a1c346"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/run.mdx": {
+      "src": "f2c45b065f770b3d",
+      "out": "b1d44a4fc7accfbc"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/search-combo.mdx": {
+      "src": "4232a67a04d99c25",
+      "out": "6805d63cc866c95c"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/search.mdx": {
+      "src": "6127443e98a67024",
+      "out": "c7c1ddb454c89035"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/shot.mdx": {
+      "src": "23bd60a7340a8d50",
+      "out": "d15b0f6f02afcd3e"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/text-ops.mdx": {
+      "src": "f6b33113ea207bd0",
+      "out": "30eb65cc88f659d5"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/translate.mdx": {
+      "src": "28ac46cc06af84e2",
+      "out": "00c5c35e6fc61a8b"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/variable-extract.mdx": {
+      "src": "e1c886ea0077f9d3",
+      "out": "4bdfbb7d369ee577"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/variable.mdx": {
+      "src": "fa8ce087818b1213",
+      "out": "a28baff1b25a64f4"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/wait.mdx": {
+      "src": "2e26a70341f6e0dd",
+      "out": "effabe92b85482a6"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/window-info.mdx": {
+      "src": "f2e9ca056d919b3e",
+      "out": "73c5987791aa4727"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/window-manage.mdx": {
+      "src": "48359a773b728390",
+      "out": "2e764cd49174a68f"
+    },
+    "zh-TW|versioned_docs/version-1.3/commands/yolo.mdx": {
+      "src": "e730e019aaad2cc4",
+      "out": "d5f5e0bed6dacfa9"
+    },
+    "zh-TW|versioned_docs/version-1.3/dev/index.mdx": {
+      "src": "3aa604c8c7318db1",
+      "out": "0be753e2cd3cb13f"
+    },
+    "zh-TW|versioned_docs/version-1.3/errors/audio-error.mdx": {
+      "src": "37b3296198293696",
+      "out": "1164370ea6bc47d8"
+    },
+    "zh-TW|versioned_docs/version-1.3/errors/excel-error.mdx": {
+      "src": "bd2548b698506d5d",
+      "out": "cb82a1d2c4d0c34e"
+    },
+    "zh-TW|versioned_docs/version-1.3/errors/index.mdx": {
+      "src": "79b2d1ba1eae0cbe",
+      "out": "711c01880ba360c5"
+    },
+    "zh-TW|versioned_docs/version-1.3/errors/migration-error.mdx": {
+      "src": "0b65f59eb4fd4274",
+      "out": "22897b8b290463fb"
+    },
+    "zh-TW|versioned_docs/version-1.3/errors/opencv-error.mdx": {
+      "src": "20626b075dca2f0f",
+      "out": "9720ac0f78f2f81a"
+    },
+    "zh-TW|versioned_docs/version-1.3/errors/runtime-error-1.mdx": {
+      "src": "605e247b7a8532d2",
+      "out": "5579dee50867a502"
+    },
+    "zh-TW|versioned_docs/version-1.3/errors/runtime-error-2.mdx": {
+      "src": "75b55c39c27fd476",
+      "out": "89f31d70702a7b7e"
+    },
+    "zh-TW|versioned_docs/version-1.3/errors/runtime-error-3.mdx": {
+      "src": "0c11b44838b6f09d",
+      "out": "34ab7f0f4fbb2b85"
+    },
+    "zh-TW|versioned_docs/version-1.3/faq/cmd-lost.mdx": {
+      "src": "be8eaaf758091da6",
+      "out": "562d1b0ec1704fcf"
+    },
+    "zh-TW|versioned_docs/version-1.3/faq/config-not-applied.mdx": {
+      "src": "8e5a248fd6ad5cf9",
+      "out": "24c21e40365ff408"
+    },
+    "zh-TW|versioned_docs/version-1.3/faq/feedback.mdx": {
+      "src": "5e160b65a37f1cb3",
+      "out": "f6417f7b48bbbaaa"
+    },
+    "zh-TW|versioned_docs/version-1.3/faq/in-game-invalid.mdx": {
+      "src": "c326855e638ac2f7",
+      "out": "40e3c3073cd7bdbd"
+    },
+    "zh-TW|versioned_docs/version-1.3/faq/index.mdx": {
+      "src": "16168659f26a2c64",
+      "out": "ab20532af2023d20"
+    },
+    "zh-TW|versioned_docs/version-1.3/faq/key-state.mdx": {
+      "src": "70c09934f6401061",
+      "out": "4a9de19d9fe042d5"
+    },
+    "zh-TW|versioned_docs/version-1.3/faq/migrate-config.mdx": {
+      "src": "5a5045f28a9fb30a",
+      "out": "9888e87596f328af"
+    },
+    "zh-TW|versioned_docs/version-1.3/faq/partial-key-invalid.mdx": {
+      "src": "b94da916660e5506",
+      "out": "4754989b4f998a29"
+    },
+    "zh-TW|versioned_docs/version-1.3/faq/side-button.mdx": {
+      "src": "f846f2912bdd09e5",
+      "out": "30d19e6247acc908"
+    },
+    "zh-TW|versioned_docs/version-1.3/faq/suddenly-invalid.mdx": {
+      "src": "48b7ef3ce17fe772",
+      "out": "f0de3f2ee9bca2f0"
+    },
+    "zh-TW|versioned_docs/version-1.3/faq/user-letter.mdx": {
+      "src": "9eff6f6de13a23c0",
+      "out": "bcb62557a7708d97"
+    },
+    "zh-TW|versioned_docs/version-1.3/guide/config-manage.mdx": {
+      "src": "5246953256162d1a",
+      "out": "3e6041b76d86c3fb"
+    },
+    "zh-TW|versioned_docs/version-1.3/guide/global-actions.mdx": {
+      "src": "36738bb3a8c0dcf1",
+      "out": "ade69530d470bca6"
+    },
+    "zh-TW|versioned_docs/version-1.3/guide/index.mdx": {
+      "src": "9980ad703332bd9f",
+      "out": "e0c76af409be17c2"
+    },
+    "zh-TW|versioned_docs/version-1.3/guide/macro-config.mdx": {
+      "src": "1c78d783d47cbb40",
+      "out": "b7a09a91ff01c3a0"
+    },
+    "zh-TW|versioned_docs/version-1.3/guide/macro-module.mdx": {
+      "src": "f38e92e281254e69",
+      "out": "ccefd0ebc4ace9fb"
+    },
+    "zh-TW|versioned_docs/version-1.3/guide/settings.mdx": {
+      "src": "c4308d8010abc742",
+      "out": "be7f9cf21790208f"
+    },
+    "zh-TW|versioned_docs/version-1.3/guide/tabs.mdx": {
+      "src": "ee597e8980985759",
+      "out": "a6901a5bfa1c3e65"
+    },
+    "zh-TW|versioned_docs/version-1.3/guide/tools.mdx": {
+      "src": "f9a26d163f156487",
+      "out": "40d9b7da22e2bb08"
+    },
+    "zh-TW|versioned_docs/version-1.3/quickstart/basics.mdx": {
+      "src": "98069cfedd2ce64f",
+      "out": "228de13e8b7bfd98"
+    },
+    "zh-TW|versioned_docs/version-1.3/quickstart/examples.mdx": {
+      "src": "427e8067c63c14b7",
+      "out": "cb45e5a0e866d8e0"
+    },
+    "zh-TW|versioned_docs/version-1.3/quickstart/index.mdx": {
+      "src": "e893109c89c1f9af",
+      "out": "43ed4c391e1469d3"
+    },
+    "zh-TW|versioned_docs/version-1.3/ui-bind/control-types.mdx": {
+      "src": "a144d35b497a64db",
+      "out": "11ae03a076504824"
+    },
+    "zh-TW|versioned_docs/version-1.3/ui-bind/index.mdx": {
+      "src": "68afca6c79284899",
+      "out": "bd558b33d088f12c"
+    },
+    "zh-TW|versioned_docs/version-1.3/ui-bind/inline-params.mdx": {
+      "src": "81fbd2be88551be6",
+      "out": "12b8683e56126406"
+    },
+    "zh-TW|versioned_docs/version-1.3/ui-bind/macro-action-fields.mdx": {
+      "src": "a7ff7ed264d0b4ac",
+      "out": "dc5c6990811d7e02"
+    },
+    "zh-TW|versioned_docs/version-1.3/ui-bind/nested-macro.mdx": {
+      "src": "69959caf10e33ad5",
+      "out": "e228836c59319d8a"
+    },
+    "zh-TW|versioned_docs/version-1.3/ui-bind/sequence-fields.mdx": {
+      "src": "224f6b98c663a560",
+      "out": "e66507678da52bc1"
+    },
+    "zh-TW|versioned_docs/version-1.3/ui-bind/unsupported-fields.mdx": {
+      "src": "4ba6ddcabace998b",
+      "out": "11b6a8eb2fb54980"
+    },
+    "zh-TW|versioned_docs/version-1.3/ui-bind/write-and-hold.mdx": {
+      "src": "6234425507ae0a73",
+      "out": "4a2a3837aadf9b1a"
+    }
+  },
+  "json": {
+    "en|docusaurus-plugin-content-docs/version-1.2.2.json#sidebar.rmtSidebar.category.软件介绍": {
+      "out": "0efc2e6be4c23b9a"
+    },
+    "en|docusaurus-plugin-content-docs/version-1.2.2.json#sidebar.rmtSidebar.category.快速上手": {
+      "out": "455083cac2ae96ea"
+    },
+    "en|docusaurus-plugin-content-docs/version-1.2.2.json#sidebar.rmtSidebar.category.指令手册": {
+      "out": "211423c94e6d45e6"
+    },
+    "en|docusaurus-plugin-content-docs/version-1.2.2.json#sidebar.rmtSidebar.category.常见问题": {
+      "out": "03688ba6aa340b87"
+    },
+    "en|docusaurus-plugin-content-docs/version-1.2.2.json#sidebar.rmtSidebar.category.常见报错": {
+      "out": "fbaca3e324c7fb12"
+    },
+    "en|docusaurus-plugin-content-docs/version-1.2.2.json#sidebar.rmtSidebar.doc.开发指南": {
+      "out": "45e199c34f2e47d2"
+    },
+    "en|docusaurus-plugin-content-docs/version-1.3.json#version.label": {
+      "out": "6d7010e007038478"
+    },
+    "en|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.软件介绍": {
+      "out": "0efc2e6be4c23b9a"
+    },
+    "en|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.快速上手": {
+      "out": "455083cac2ae96ea"
+    },
+    "en|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.指令手册": {
+      "out": "211423c94e6d45e6"
+    },
+    "en|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.命令行": {
+      "out": "59b0754344014d9d"
+    },
+    "en|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.界面宏字段绑定": {
+      "out": "4b57adae4db6b1fc"
+    },
+    "en|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.常见问题": {
+      "out": "03688ba6aa340b87"
+    },
+    "en|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.常见报错": {
+      "out": "fbaca3e324c7fb12"
+    },
+    "en|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.开发指南": {
+      "out": "45e199c34f2e47d2"
+    },
+    "en|docusaurus-theme-classic/footer.json#link.title.文档": {
+      "out": "9e9cf3221a302462"
+    },
+    "en|docusaurus-theme-classic/footer.json#link.item.label.使用文档": {
+      "out": "bec249e659662f7d"
+    },
+    "en|docusaurus-theme-classic/footer.json#link.item.label.指令手册": {
+      "out": "211423c94e6d45e6"
+    },
+    "en|docusaurus-theme-classic/footer.json#link.item.label.常见问题": {
+      "out": "03688ba6aa340b87"
+    },
+    "en|docusaurus-theme-classic/navbar.json#title": {
+      "out": "23cec626ef684361"
+    },
+    "en|docusaurus-theme-classic/navbar.json#item.label.使用文档": {
+      "out": "bec249e659662f7d"
+    },
+    "en|docusaurus-theme-classic/navbar.json#item.label.更新日志": {
+      "out": "164b3d4809f98d04"
+    },
+    "en|docusaurus-theme-classic/navbar.json#item.label.支持者星空": {
+      "out": "74b5d46318b48115"
+    },
+    "de|docusaurus-plugin-content-docs/version-1.3.json#version.label": {
+      "out": "6d7010e007038478"
+    },
+    "de|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.软件介绍": {
+      "out": "8f963287afb8d7eb"
+    },
+    "de|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.快速上手": {
+      "out": "7c9c9f47571c1814"
+    },
+    "de|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.指令手册": {
+      "out": "5f3853e8f0ce2fb1"
+    },
+    "de|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.命令行": {
+      "out": "ee327a2719767cd2"
+    },
+    "de|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.界面宏字段绑定": {
+      "out": "ab56bd1d277c4f77"
+    },
+    "de|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.常见问题": {
+      "out": "e40e848ea8afb743"
+    },
+    "de|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.常见报错": {
+      "out": "d055d3480df5b023"
+    },
+    "de|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.开发指南": {
+      "out": "1361984c252c9b25"
+    },
+    "de|docusaurus-theme-classic/footer.json#link.title.文档": {
+      "out": "0401e23e6030c9e8"
+    },
+    "de|docusaurus-theme-classic/footer.json#link.item.label.使用文档": {
+      "out": "747fe2584646802f"
+    },
+    "de|docusaurus-theme-classic/footer.json#link.item.label.指令手册": {
+      "out": "5f3853e8f0ce2fb1"
+    },
+    "de|docusaurus-theme-classic/footer.json#link.item.label.常见问题": {
+      "out": "e40e848ea8afb743"
+    },
+    "de|docusaurus-theme-classic/navbar.json#title": {
+      "out": "86208b1541118af4"
+    },
+    "de|docusaurus-theme-classic/navbar.json#item.label.使用文档": {
+      "out": "747fe2584646802f"
+    },
+    "de|docusaurus-theme-classic/navbar.json#item.label.更新日志": {
+      "out": "9dbd9009f3971e88"
+    },
+    "de|docusaurus-theme-classic/navbar.json#item.label.支持者星空": {
+      "out": "97858a5916cb7caa"
+    },
+    "es|docusaurus-plugin-content-docs/version-1.3.json#version.label": {
+      "out": "6d7010e007038478"
+    },
+    "es|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.软件介绍": {
+      "out": "e3772977d14d18ba"
+    },
+    "es|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.快速上手": {
+      "out": "affbe90669626d9a"
+    },
+    "es|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.指令手册": {
+      "out": "2b452fe701bd8ef6"
+    },
+    "es|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.命令行": {
+      "out": "ea48d2523032b2cd"
+    },
+    "es|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.界面宏字段绑定": {
+      "out": "290a0238b07c33e0"
+    },
+    "es|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.常见问题": {
+      "out": "a4d114c5a916c176"
+    },
+    "es|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.常见报错": {
+      "out": "1cff354753ef1a43"
+    },
+    "es|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.开发指南": {
+      "out": "b2a406c372d4116e"
+    },
+    "es|docusaurus-theme-classic/footer.json#link.title.文档": {
+      "out": "60f92f2f9b4fbbfa"
+    },
+    "es|docusaurus-theme-classic/footer.json#link.item.label.使用文档": {
+      "out": "adf206c865e92edf"
+    },
+    "es|docusaurus-theme-classic/footer.json#link.item.label.指令手册": {
+      "out": "2b452fe701bd8ef6"
+    },
+    "es|docusaurus-theme-classic/footer.json#link.item.label.常见问题": {
+      "out": "a4d114c5a916c176"
+    },
+    "es|docusaurus-theme-classic/navbar.json#title": {
+      "out": "a042756d6b5671ab"
+    },
+    "es|docusaurus-theme-classic/navbar.json#item.label.使用文档": {
+      "out": "adf206c865e92edf"
+    },
+    "es|docusaurus-theme-classic/navbar.json#item.label.更新日志": {
+      "out": "62b336a1ff3d094d"
+    },
+    "es|docusaurus-theme-classic/navbar.json#item.label.支持者星空": {
+      "out": "8a975827b9bee975"
+    },
+    "fr|docusaurus-plugin-content-docs/version-1.3.json#version.label": {
+      "out": "778f2dc003becbf9"
+    },
+    "fr|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.软件介绍": {
+      "out": "aa245f5ffeac9f22"
+    },
+    "fr|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.快速上手": {
+      "out": "12eab69f674a218a"
+    },
+    "fr|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.指令手册": {
+      "out": "c85e76639e393887"
+    },
+    "fr|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.命令行": {
+      "out": "6fdf2ef34f47f5cc"
+    },
+    "fr|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.界面宏字段绑定": {
+      "out": "a5df9eb775c36d6c"
+    },
+    "fr|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.常见问题": {
+      "out": "16664684bf730f9e"
+    },
+    "fr|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.常见报错": {
+      "out": "ee12c5d13628f1fa"
+    },
+    "fr|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.开发指南": {
+      "out": "d4bbbd39fa2bc604"
+    },
+    "fr|docusaurus-theme-classic/footer.json#link.title.文档": {
+      "out": "9e9cf3221a302462"
+    },
+    "fr|docusaurus-theme-classic/footer.json#link.item.label.使用文档": {
+      "out": "4808a56fb10cec27"
+    },
+    "fr|docusaurus-theme-classic/footer.json#link.item.label.指令手册": {
+      "out": "c85e76639e393887"
+    },
+    "fr|docusaurus-theme-classic/footer.json#link.item.label.常见问题": {
+      "out": "16664684bf730f9e"
+    },
+    "fr|docusaurus-theme-classic/navbar.json#title": {
+      "out": "23cec626ef684361"
+    },
+    "fr|docusaurus-theme-classic/navbar.json#item.label.使用文档": {
+      "out": "4808a56fb10cec27"
+    },
+    "fr|docusaurus-theme-classic/navbar.json#item.label.更新日志": {
+      "out": "e9145565d1c82658"
+    },
+    "fr|docusaurus-theme-classic/navbar.json#item.label.支持者星空": {
+      "out": "f4af841045bb9ec9"
+    },
+    "it|docusaurus-plugin-content-docs/version-1.3.json#version.label": {
+      "out": "6d7010e007038478"
+    },
+    "it|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.软件介绍": {
+      "out": "f38c9a27b0bd82c7"
+    },
+    "it|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.快速上手": {
+      "out": "8fdc6129372a0bcd"
+    },
+    "it|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.指令手册": {
+      "out": "51b5a6c78f413e23"
+    },
+    "it|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.命令行": {
+      "out": "69fdfb3e18bcf759"
+    },
+    "it|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.界面宏字段绑定": {
+      "out": "b325ed98fc3d30bf"
+    },
+    "it|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.常见问题": {
+      "out": "51b9fc85e9e45bd1"
+    },
+    "it|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.常见报错": {
+      "out": "ef0f87d31bc227e9"
+    },
+    "it|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.开发指南": {
+      "out": "c9155b4968cbcab9"
+    },
+    "it|docusaurus-theme-classic/footer.json#link.title.文档": {
+      "out": "1a7846ab60b669d5"
+    },
+    "it|docusaurus-theme-classic/footer.json#link.item.label.使用文档": {
+      "out": "30067024802ad7a0"
+    },
+    "it|docusaurus-theme-classic/footer.json#link.item.label.指令手册": {
+      "out": "51b5a6c78f413e23"
+    },
+    "it|docusaurus-theme-classic/footer.json#link.item.label.常见问题": {
+      "out": "51b9fc85e9e45bd1"
+    },
+    "it|docusaurus-theme-classic/navbar.json#title": {
+      "out": "0a098037faad7493"
+    },
+    "it|docusaurus-theme-classic/navbar.json#item.label.使用文档": {
+      "out": "30067024802ad7a0"
+    },
+    "it|docusaurus-theme-classic/navbar.json#item.label.更新日志": {
+      "out": "4920f4707c9f7d83"
+    },
+    "it|docusaurus-theme-classic/navbar.json#item.label.支持者星空": {
+      "out": "3e469ebf6dc1c5bc"
+    },
+    "tr|docusaurus-plugin-content-docs/version-1.3.json#version.label": {
+      "out": "6d7010e007038478"
+    },
+    "tr|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.软件介绍": {
+      "out": "0c16c1ebcc8ebb96"
+    },
+    "tr|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.快速上手": {
+      "out": "26321086c7906792"
+    },
+    "tr|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.指令手册": {
+      "out": "b6e4ff41dc8a5984"
+    },
+    "tr|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.命令行": {
+      "out": "1752721e3cdaf0f7"
+    },
+    "tr|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.界面宏字段绑定": {
+      "out": "91d7fe3e40031923"
+    },
+    "tr|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.常见问题": {
+      "out": "306a3f186c93e4c6"
+    },
+    "tr|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.常见报错": {
+      "out": "36486ea77bcdbea1"
+    },
+    "tr|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.开发指南": {
+      "out": "95a8185c509b11ac"
+    },
+    "tr|docusaurus-theme-classic/footer.json#link.title.文档": {
+      "out": "207942def20854bb"
+    },
+    "tr|docusaurus-theme-classic/footer.json#link.item.label.使用文档": {
+      "out": "da6a8d9255868d8a"
+    },
+    "tr|docusaurus-theme-classic/footer.json#link.item.label.指令手册": {
+      "out": "b6e4ff41dc8a5984"
+    },
+    "tr|docusaurus-theme-classic/footer.json#link.item.label.常见问题": {
+      "out": "306a3f186c93e4c6"
+    },
+    "tr|docusaurus-theme-classic/navbar.json#title": {
+      "out": "968051aa10e76101"
+    },
+    "tr|docusaurus-theme-classic/navbar.json#item.label.使用文档": {
+      "out": "da6a8d9255868d8a"
+    },
+    "tr|docusaurus-theme-classic/navbar.json#item.label.更新日志": {
+      "out": "2165e073b4eb7acd"
+    },
+    "tr|docusaurus-theme-classic/navbar.json#item.label.支持者星空": {
+      "out": "9b5e4b133cc0155e"
+    },
+    "zh-TW|code.json#theme.ErrorPageContent.title": {
+      "out": "e22862c45611de4d"
+    },
+    "zh-TW|code.json#theme.BackToTopButton.buttonAriaLabel": {
+      "out": "ea730c5e1cde5dc9"
+    },
+    "zh-TW|code.json#theme.blog.archive.title": {
+      "out": "6021927bda8ae217"
+    },
+    "zh-TW|code.json#theme.blog.archive.description": {
+      "out": "6021927bda8ae217"
+    },
+    "zh-TW|code.json#theme.blog.paginator.navAriaLabel": {
+      "out": "3082ecfad06422ae"
+    },
+    "zh-TW|code.json#theme.blog.paginator.newerEntries": {
+      "out": "79bcb814cf359c22"
+    },
+    "zh-TW|code.json#theme.blog.paginator.olderEntries": {
+      "out": "78edce1bc4ef2a1c"
+    },
+    "zh-TW|code.json#theme.blog.post.paginator.navAriaLabel": {
+      "out": "21a82a98cc2eee1b"
+    },
+    "zh-TW|code.json#theme.blog.post.paginator.newerPost": {
+      "out": "b512bf38ba9648d3"
+    },
+    "zh-TW|code.json#theme.blog.post.paginator.olderPost": {
+      "out": "7332d7c1a6a334cd"
+    },
+    "zh-TW|code.json#theme.colorToggle.ariaLabel.mode.light": {
+      "out": "097963554b3dff91"
+    },
+    "zh-TW|code.json#theme.colorToggle.ariaLabel.mode.dark": {
+      "out": "750642ccd6d48d1c"
+    },
+    "zh-TW|code.json#theme.colorToggle.ariaLabel": {
+      "out": "6bfcb382ca62434d"
+    },
+    "zh-TW|code.json#theme.docs.breadcrumbs.navAriaLabel": {
+      "out": "f075fcc6eec39f22"
+    },
+    "zh-TW|code.json#theme.tags.tagsPageLink": {
+      "out": "c536e1fd2f751d45"
+    },
+    "zh-TW|code.json#theme.docs.paginator.navAriaLabel": {
+      "out": "81b4b9e49319f919"
+    },
+    "zh-TW|code.json#theme.docs.paginator.previous": {
+      "out": "d1bf40b0d2ceabfc"
+    },
+    "zh-TW|code.json#theme.docs.paginator.next": {
+      "out": "d44baa5198d4191e"
+    },
+    "zh-TW|code.json#theme.docs.tagDocListPageTitle.nDocsTagged": {
+      "out": "0e0b7d31cf068c5f"
+    },
+    "zh-TW|code.json#theme.docs.versionBadge.label": {
+      "out": "e56f57fc0f93d332"
+    },
+    "zh-TW|code.json#theme.docs.versions.unreleasedVersionLabel": {
+      "out": "eb6cb925d13a75dd"
+    },
+    "zh-TW|code.json#theme.docs.versions.unmaintainedVersionLabel": {
+      "out": "cb9d25dbf0e7f52e"
+    },
+    "zh-TW|code.json#theme.docs.versions.latestVersionSuggestionLabel": {
+      "out": "e9187ad78b5f5d30"
+    },
+    "zh-TW|code.json#theme.docs.versions.latestVersionLinkLabel": {
+      "out": "be6ba1bd824727fb"
+    },
+    "zh-TW|code.json#theme.common.editThisPage": {
+      "out": "811d9413ab37c5a1"
+    },
+    "zh-TW|code.json#theme.common.headingLinkTitle": {
+      "out": "222292f64659ed09"
+    },
+    "zh-TW|code.json#theme.lastUpdated.atDate": {
+      "out": "9c5b2d79a03f306b"
+    },
+    "zh-TW|code.json#theme.lastUpdated.byUser": {
+      "out": "098d5678f2a9458f"
+    },
+    "zh-TW|code.json#theme.lastUpdated.lastUpdatedAtBy": {
+      "out": "73724d4b4c1ed948"
+    },
+    "zh-TW|code.json#theme.navbar.mobileVersionsDropdown.label": {
+      "out": "090e6a43643c24dd"
+    },
+    "zh-TW|code.json#theme.NotFound.title": {
+      "out": "c5c743ecb601d95e"
+    },
+    "zh-TW|code.json#theme.tags.tagsListLabel": {
+      "out": "03cf0540bdcbad07"
+    },
+    "zh-TW|code.json#theme.admonition.caution": {
+      "out": "5521e368d87ea6ba"
+    },
+    "zh-TW|code.json#theme.admonition.danger": {
+      "out": "b369ac3ea6775afc"
+    },
+    "zh-TW|code.json#theme.admonition.info": {
+      "out": "c6c4e1b6f9615fad"
+    },
+    "zh-TW|code.json#theme.admonition.note": {
+      "out": "3ae9ab7d020d22eb"
+    },
+    "zh-TW|code.json#theme.admonition.tip": {
+      "out": "ab3656a956f5b895"
+    },
+    "zh-TW|code.json#theme.admonition.warning": {
+      "out": "f08b55c42cfa6cb6"
+    },
+    "zh-TW|code.json#theme.AnnouncementBar.closeButtonAriaLabel": {
+      "out": "ddc05404b0d6363b"
+    },
+    "zh-TW|code.json#theme.blog.sidebar.navAriaLabel": {
+      "out": "314b1821d3646edf"
+    },
+    "zh-TW|code.json#theme.DocSidebarItem.expandCategoryAriaLabel": {
+      "out": "12e3591326ab79a3"
+    },
+    "zh-TW|code.json#theme.DocSidebarItem.collapseCategoryAriaLabel": {
+      "out": "fcb9686c6245ed20"
+    },
+    "zh-TW|code.json#theme.NavBar.navAriaLabel": {
+      "out": "93767098a7667ba0"
+    },
+    "zh-TW|code.json#theme.NotFound.p1": {
+      "out": "0f451ccd796fbd47"
+    },
+    "zh-TW|code.json#theme.NotFound.p2": {
+      "out": "76be9ac74f58c0f9"
+    },
+    "zh-TW|code.json#theme.navbar.mobileLanguageDropdown.label": {
+      "out": "8fa346786d79db9e"
+    },
+    "zh-TW|code.json#theme.TOCCollapsible.toggleButtonLabel": {
+      "out": "2211350a69f7e89a"
+    },
+    "zh-TW|code.json#theme.blog.post.readMore": {
+      "out": "a34f55208640b246"
+    },
+    "zh-TW|code.json#theme.blog.post.readMoreLabel": {
+      "out": "0e21b8a6e8a685e6"
+    },
+    "zh-TW|code.json#theme.blog.post.readingTime.plurals": {
+      "out": "e773331c548862a2"
+    },
+    "zh-TW|code.json#theme.CodeBlock.copy": {
+      "out": "5f89683940804b04"
+    },
+    "zh-TW|code.json#theme.CodeBlock.copied": {
+      "out": "ea9419f80e09ce30"
+    },
+    "zh-TW|code.json#theme.CodeBlock.copyButtonAriaLabel": {
+      "out": "a79251f85865d956"
+    },
+    "zh-TW|code.json#theme.CodeBlock.wordWrapToggle": {
+      "out": "d97a6e981d4ac2d7"
+    },
+    "zh-TW|code.json#theme.docs.breadcrumbs.home": {
+      "out": "0dcc7b815b8ed94d"
+    },
+    "zh-TW|code.json#theme.docs.sidebar.collapseButtonTitle": {
+      "out": "fab42432c1ee7cf0"
+    },
+    "zh-TW|code.json#theme.docs.sidebar.collapseButtonAriaLabel": {
+      "out": "fab42432c1ee7cf0"
+    },
+    "zh-TW|code.json#theme.docs.sidebar.navAriaLabel": {
+      "out": "e8932cfc6c825926"
+    },
+    "zh-TW|code.json#theme.docs.sidebar.closeSidebarButtonAriaLabel": {
+      "out": "8ed228def36e3236"
+    },
+    "zh-TW|code.json#theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+      "out": "5ad65bed2c27d3c9"
+    },
+    "zh-TW|code.json#theme.docs.sidebar.toggleSidebarButtonAriaLabel": {
+      "out": "9335cfb1f5e9f168"
+    },
+    "zh-TW|code.json#theme.docs.sidebar.expandButtonTitle": {
+      "out": "3d25a3736c0a9241"
+    },
+    "zh-TW|code.json#theme.docs.sidebar.expandButtonAriaLabel": {
+      "out": "3d25a3736c0a9241"
+    },
+    "zh-TW|code.json#theme.blog.post.plurals": {
+      "out": "64fc97f7a416feaa"
+    },
+    "zh-TW|code.json#theme.blog.tagTitle": {
+      "out": "7f9cd89676b3f678"
+    },
+    "zh-TW|code.json#theme.blog.authorsList.pageTitle": {
+      "out": "b4d4fb430ab538ba"
+    },
+    "zh-TW|code.json#theme.blog.authorsList.viewAll": {
+      "out": "07ada69ebd33d36c"
+    },
+    "zh-TW|code.json#theme.blog.author.noPosts": {
+      "out": "2b5050526b8eee72"
+    },
+    "zh-TW|code.json#theme.contentVisibility.unlistedBanner.title": {
+      "out": "8bdd00ae583cb133"
+    },
+    "zh-TW|code.json#theme.contentVisibility.unlistedBanner.message": {
+      "out": "7dfddd3293b94f67"
+    },
+    "zh-TW|code.json#theme.contentVisibility.draftBanner.title": {
+      "out": "d10173588d4335ea"
+    },
+    "zh-TW|code.json#theme.contentVisibility.draftBanner.message": {
+      "out": "ef263001b5cf7d3a"
+    },
+    "zh-TW|code.json#theme.docs.DocCard.categoryDescription.plurals": {
+      "out": "d790bbff78b4509a"
+    },
+    "zh-TW|code.json#theme.ErrorPageContent.tryAgain": {
+      "out": "a7d12db24f8aa023"
+    },
+    "zh-TW|code.json#theme.common.skipToMainContent": {
+      "out": "0bcfb3922852a77d"
+    },
+    "zh-TW|code.json#theme.tags.tagsPageTitle": {
+      "out": "f395cd28146424ac"
+    },
+    "zh-TW|docusaurus-plugin-content-docs/version-1.3.json#version.label": {
+      "out": "69b3835318cc5729"
+    },
+    "zh-TW|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.软件介绍": {
+      "out": "e201a73adb6ad26f"
+    },
+    "zh-TW|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.快速上手": {
+      "out": "1bed0372b9c7314b"
+    },
+    "zh-TW|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.指令手册": {
+      "out": "bb504e48c77b3569"
+    },
+    "zh-TW|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.命令行": {
+      "out": "7c11058fd789aa0e"
+    },
+    "zh-TW|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.界面宏字段绑定": {
+      "out": "621c0fe52cc5e821"
+    },
+    "zh-TW|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.常见问题": {
+      "out": "1b3b6e16ee58d902"
+    },
+    "zh-TW|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.常见报错": {
+      "out": "c5e2efd2de5688a8"
+    },
+    "zh-TW|docusaurus-plugin-content-docs/version-1.3.json#sidebar.rmtSidebar.category.开发指南": {
+      "out": "2c1bcab45a016c3c"
+    },
+    "zh-TW|docusaurus-theme-classic/footer.json#link.title.文档": {
+      "out": "49deaf7da20d3276"
+    },
+    "zh-TW|docusaurus-theme-classic/footer.json#link.item.label.使用文档": {
+      "out": "9aa7194306b6c322"
+    },
+    "zh-TW|docusaurus-theme-classic/footer.json#link.item.label.指令手册": {
+      "out": "bb504e48c77b3569"
+    },
+    "zh-TW|docusaurus-theme-classic/footer.json#link.item.label.常见问题": {
+      "out": "1b3b6e16ee58d902"
+    },
+    "zh-TW|docusaurus-theme-classic/navbar.json#title": {
+      "out": "abf681c8c214a4b3"
+    },
+    "zh-TW|docusaurus-theme-classic/navbar.json#item.label.使用文档": {
+      "out": "9aa7194306b6c322"
+    },
+    "zh-TW|docusaurus-theme-classic/navbar.json#item.label.更新日志": {
+      "out": "e86d53cbe4e4036e"
+    },
+    "zh-TW|docusaurus-theme-classic/navbar.json#item.label.支持者星空": {
+      "out": "9029df633bdb5f6f"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+---
+title: "2 Oyun kumandası"
+sidebar_position: 3
+---
+Kategori: Klavye/Fare / El kontrol cihazı
+
+![Oyun Kontrolcüsü Ayarları Arayüzü](/img/1.3/MacroCMD/Joy.png)
+
+### 📌 Özellikler
+1. **Buton / Yön Tuşu**: Tuşları tuş üzerinde tıklayarak, basılı tutma, bırakma veya tıklama işlemini gerçekleştirebilirsiniz. Birden fazla tuşu birleştirebilirsiniz.
+2. **Joystick / Tetik Eksen**: Joystick çemberini veya tetik çubuğunu tıklayarak eksen değerini ayarlayın ve tutun. Sonraki aynı eksende gelen komut (değer 0 ise orijine döner) bu durumu geçersiz kılar.
+
+### 🧩 Type Descriptions
+
+| Girdi Türü | Değer ve Aksiyon |
+| --- | --- |
+| **Basılı Tutma / Bırakma / Tıklama** | "Tuş" komutu ile aynıdır, ancak sadece oyun tuşları ve yön tuşları üzerinde çalışır. |
+| **Eksen Değeri** | Joystick LX/LY, RX/RY eksenlerinin aralığı `-100 ~ 100`'dir (0 merkez noktası). Gerçek tuşlarda iki eksen bağımsız olarak doyma noktasına ulaşabilir, ancak sentezlenmiş vektör yuvarlak sınırlama (yarıçap yaklaşık 125) ile kontrol edilir; bu nedenle `LX:100_LY:67` görülebilir, ancak `LX:100_LY:100` görülemez. Tetik LT/RT aralığı `0 ~ 100`'dir. |
+
+### 💡 Önemli Notlar
+1. Kullanmadan önce `Plugins/ViGEm/installer/` klasöründeki **ViGEmBus.exe**'i yüklemeniz gerekir, aksi halde tuş komutları gönderilemez.
+2. Ayarlar sekmesindeki **Macro Tuş Tipi** (Arayüz seçeneği Xbox / PS5, eski DS4 yapılandırmalarıyla uyumlu) oyunun hangi sanal tuşun alacağını belirler; **Tuş Eşleştirmesi** sadece arayüzdeki tuş isimlerinin nasıl görüneceğini değiştirir (örneğin A mı yoksa × mı), ancak gerçek çıktıyı etkilemez.
+3. Çıkış ViGEm sanal oyun kontrolcüsünden, AHK/AHI klavye kanalından geçmez.
+4. Eski makrolarda "Tuş" komutunda yazılmış oyun kontrolcü tuşları çalışmaya devam eder; yeniden düzenlendiğinde "Oyun Kontrolcü" komutu olarak kaydedilir.
+5. Editörü açtıktan sonra gerçek oyun kontrolcü tuşlarına basmak veya jöyleri hareket ettirmek otomatik olarak seçilir ve ilgili değerler yazılır.
+6. Bir komut aynı anda eksen değerlerini ayarlayabilir ve tuş işlemlerini gerçekleştirebilir. Çalışma sırası önce eksenlerin ayarlanması, ardından seçilen yöntemle tuş işlemlerinin yapılmasıdır. Tuş basma süresi ve aralıkları milisaniye cinsindendir.
+7. `LT:50` gibi geçici değerleri kaydetmek için ayarlardan "LT/RT Tuşlaştırma" veya "L2/R2 Tuşlaştırma" seçeneğini kapatın. Tuş modunda yeniden kaydetmek, pozitif eksen değerlerini tetik tuşuna dönüştürür; bu durumda tetiğe basıldığında tam ölçekli değerler gönderilir.
+
+### 🧾 Komut formatı
+- Tuş: `手柄_A_点击_点击时间_点击次数_每次间隔`. Süre ve aralıklar milisaniye cinsindendir; birden fazla işaretleme varsa son bölümün atlanması aralığın 0 olduğu anlamına gelir.
+- Kombinasyon: `手柄_A+B_按下`
+- Yön: `手柄_上_按下`
+- Jöy: `手柄_LX:80`, `手柄_LX:80_LY:20`
+- Tetik: `手柄_LT:50`
+- Örnek: `手柄_A_点击_100`, `手柄_LB_按下`, `手柄_RT:100`
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "手柄",
+  "config": {
+    "KeyName": "JoyA",
+    "KeyType": "点击",
+    "Count": 1,
+    "HoldTime": 100
+  }
+}
+```
+
+Oyun kontrolcü ayarlarını yeniden kullanmak için buton alanını doğrudan kullanın; KeyName=JoyA/JoyB gibi; generate_rmt_instruction'a kind=gamepad, config bu örneğe eşit; simüle edilmiş eksen IsAxis=1 ve KeyName=JoyAxisLX gibi, AxisValue sayısal değerdir.
+
+---

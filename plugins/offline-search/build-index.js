@@ -216,6 +216,7 @@ function buildIndex({routes, siteDir, locales, defaultLocale}) {
 
   for (const locale of locales) {
     const root = path.resolve(siteDir, locale.docsPath);
+    const sourceRoot = path.resolve(siteDir, locale.sourcePath ?? locale.docsPath);
     // 分类译名和正文在同一个 i18n 目录下，只是文件名是 current.json / version-x.json
     const categories = loadCategoryTranslations(
       path.join(path.dirname(root), `${path.basename(root)}.json`),
@@ -240,7 +241,7 @@ function buildIndex({routes, siteDir, locales, defaultLocale}) {
       docs.push({
         t: parsed.title, // title
         p: permalink, // permalink
-        c: findCategoryLabel(root, absFile, categories), // category
+        c: findCategoryLabel(sourceRoot, path.join(sourceRoot, path.relative(root, absFile)), categories),
         h: parsed.headings, // headings
         b: parsed.text, // body
       });

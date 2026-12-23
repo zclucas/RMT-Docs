@@ -1,0 +1,61 @@
+---
+title: "6 Gamepad Check"
+sidebar_position: 7
+---
+Category: Keyboard/Mouse/Gamepad
+
+![Gamepad detection configuration interface](/img/1.3/MacroCMD/JoyListen.png)
+
+### 📌 Function
+1. **Read gamepad state**: Detect whether gamepad buttons, directional buttons, joysticks, or triggers are currently pressed / have reached the set axis value.
+2. **Write variable**: Write `1` if the detection condition is met, otherwise write `0`. This command itself does not output any gamepad actions.
+3. **Selection method**: Same as the «Gamepad» command; click button combinations on the gamepad image to select, or drag joysticks to set detection axis values; you can also directly press real gamepad buttons or move joysticks to auto-select.
+
+### 🧩 Type Descriptions
+
+| Detection object | Matching rules |
+| --- | --- |
+| **Button** | Pressed simultaneously / Pressed at least once. Buttons and joysticks cannot be detected simultaneously. |
+| **Joystick** | Greater than set value / Greater than or equal to / Equal to set value / Less than or equal to / Less than set value. All axes are judged relative to the set value using the same comparison method; the result is `1` only if all conditions are satisfied. |
+
+### ⚙️ Configuration Parameters
+1. **Gamepad button**: Select the button or directional button to detect on the gamepad image; drag the joystick / trigger to set the detection axis value.
+2. **Detection mode**: Buttons are "pressed simultaneously" / "pressed at least once"; joysticks use the comparison method with the set value.
+3. **Detection type**:
+   - **Physical state**: Actual press on the real gamepad.
+   - **Logical State**: Reads the state of gamepad buttons exposed by the system. Whether a virtual gamepad can be read depends on the system and driver.
+4. **Result Variable**: Used to store `1` or `0`.
+
+### 💡 Special Note
+
+> 💡 **Trigger Threshold**
+> To compare the midpoint of a trigger, first disable "LT/RT Buttonization" or "L2/R2 Buttonization" in the settings.
+
+1. **Gamepad Command**: This command only reads the state and does not output via ViGEm.
+2. **With If**: Pass the result variable to the "If" command to branch based on whether the gamepad button is currently pressed.
+3. **No Gamepad Key**: If the list is empty, this line will not write to the variable.
+4. **Axis and Direction Keys**: Axis comparison and direction key reading retrieve the real-time value reported by the gamepad. The Physical/Logical options primarily affect standard buttons. For direction keys with "No Direction", a gamepad with direction keys is required; if no gamepad is connected, the result is `0`.
+
+### 🧾 Command Format
+- This command's parameters are saved in the configuration; macros only write the sequence number.
+- Format: `手柄检测序号`; with a note, use `手柄检测序号_备注`
+- Example: `手柄检测1`, `手柄检测1_是否按住A`
+### MCP Generation Example
+
+```json
+{
+  "kind": "手柄检测",
+  "config": {
+    "KeyArr": [
+      "A"
+    ],
+    "StateType": "物理状态",
+    "CheckType": "同时按下",
+    "VarName": "Pressed"
+  }
+}
+```
+
+Buttons use short names A/B/X/Y; analog axes use LX, etc.
+
+---

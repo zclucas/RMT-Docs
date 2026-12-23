@@ -45,6 +45,7 @@ export function prepareOfflineI18n({docsPath}) {
   const prepared = [];
   for (const locale of locales.offline) {
     if (locale.code === locales.defaultLocale) continue; // 源语言不需要译文目录
+    if (locale.versions && !locale.versions.includes(versionKey.replace(/^version-/, ''))) continue;
     const sourceRoot = localeRoot(locale.code);
     if (!fs.existsSync(sourceRoot)) continue;
 

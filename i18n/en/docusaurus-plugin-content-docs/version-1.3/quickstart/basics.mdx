@@ -1,0 +1,49 @@
+---
+title: "Getting started"
+sidebar_position: 2
+---
+This section introduces the most basic editor usage method.
+
+### Main Interface Status Bar
+
+- CPU and GPU display as "Full System / RMT"; GPU reflects the most active engine. If collection fails, display "Unavailable".
+- Memory displays total system used, total capacity, and RMT working set; shared memory may be counted twice.
+- RMT includes the main process, Worker, XAML host, its WebView2 process, and registered internal assistants, but excludes the target program where macros run. A few synchronously installed or compiled assistants are not yet included; during the main process wait period, the total RMT count displays as "Unavailable".
+- Hovering over CPU, GPU, or Memory items displays the top 8 processes consuming the most resources within the full system and RMT above the item. Details are sampled asynchronously and may slightly differ from the status bar totals.
+- Network rate is the sum of upload and download traffic for all network interfaces in the entire system, including virtual network interfaces; forwarded traffic may be counted multiple times.
+- Click Download to open the download manager; click Notification to view the last 200 alerts and warnings from this session. After opening, they are marked as read and can be cleared. Progress notifications are not included.
+
+### 🌳 Tree Editor
+
+**Function Description**: The Tree Editor is the interface for editing commands in RMT. Through this interface, you can create and edit macros.
+
+> The timeline feature is currently incomplete and disabled by default. In the logic tree mode of the standalone macro editor, click the "Timeline" button to the right of "Code Preview" to enable it; clicking it again will disable it. The editor will remember the last selection.
+
+- The buttons on the left are used to add macro commands.
+  - Left-clicking adds a new command to the end.
+  - Dragging left-click into the target area adds a new command to the specified position. (Recommended)
+- The editing interface on the right is used to re-edit and adjust macro commands.
+  - Right-clicking opens a menu for operations.
+  - Left-clicking re-edges the parameters of the command.
+  - Dragging left-click allows you to adjust the order of commands.
+  - Hold `Shift` to select multiple commands.
+  - Hold `Ctrl` to deselect or select commands.
+  - `Ctrl C` to copy a command.
+  - `Ctrl V` to paste a command.
+  - `Delete` to delete a command.
+- Clicking "Debug" opens a separate toolbar to execute Continue, Step Over, Step Into, Step Out, Run to Cursor, or Terminate. You can drag the left end of the toolbar to move it outside the editor.
+- In the advanced settings for a single macro, click "Before Execution" or "After Execution" to separately edit the macro strings for initialization and cleanup. When a macro loop runs multiple iterations, the before and after macro strings each execute once.
+
+**Note**: To use the `Shared Copy` feature or edit the right-click menu, go to [Settings] > [Right-Click Menu Settings] for configuration.
+
+### 🕸️ Graphical Node Editor
+
+**Feature Description**: The Graphical Node Editor is the interface for editing commands in RMT. Through this interface, you can create and edit macros.
+
+- Right-click to add nodes, drag the canvas, or open the menu.
+- Left-click to drag nodes for position adjustment.
+- Dragging lines from a node allows you to connect to other nodes or create new nodes.
+- Hold `Ctrl` to deselect or select nodes.
+- `Ctrl C` to copy a node.
+- `Ctrl V` to paste a node.
+- `Delete` to remove a node.

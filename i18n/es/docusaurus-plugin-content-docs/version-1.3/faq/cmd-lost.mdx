@@ -1,0 +1,18 @@
+---
+title: "Comando perdido"
+sidebar_position: 9
+---
+Cuando las instrucciones de macro se ejecutan demasiado compactas, es posible que el sistema no reconozca o ejecute parcialmente las instrucciones.
+Causa: El sistema requiere tiempo para procesar las instrucciones; si no hay un intervalo razonable entre ellas, las instrucciones posteriores pueden ser descartadas.
+### Solución
+Añadir un **intervalo** adecuado entre las instrucciones puede mejorar significativamente la estabilidad de la ejecución de la macro.
+### Recomendaciones
+| Escenarios | Valores recomendados / Prácticas |
+|------|-------------|
+| Duración de la pulsación de la macro (desde la pulsación hasta el soltado) | Se recomienda **100ms** |
+| Duración de la pulsación de la macro (mínimo no recomendado) | Por debajo de **30ms** es probable que se pierdan las instrucciones. |
+| Operación de pulsación del botón de búsqueda (sin afectar la funcionalidad) | Añadir un **intervalo** de **500ms** o más después, para evitar que la lentitud de la respuesta del botón afecte a las instrucciones posteriores. |
+| Final de la macro (sin afectar la funcionalidad) | Añadir un **intervalo** de **200ms** ayuda a evitar anomalías de estado. |
+| Hábitos generales | Si no se persigue la velocidad extrema, insertar múltiples **intervalos** de **100ms** es una buena práctica. |
+> Nota: Aumentar adecuadamente los intervalos no afecta notablemente la experiencia de uso, pero mejora significativamente la fiabilidad de la macro.
+---

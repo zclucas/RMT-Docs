@@ -1,0 +1,61 @@
+---
+title: "6 Control de Pad"
+sidebar_position: 7
+---
+Categoría: Teclado/Ratón/Controlador
+
+![Configuración de detección de controlador](/img/1.3/MacroCMD/JoyListen.png)
+
+### 📌 Funcionalidad
+1. **Leer estado del controlador**: Detectar si los botones, flechas, joysticks o gatillos del controlador están actualmente presionados / han alcanzado un valor de eje establecido.
+2. **Escribir variable**: Escribir `1` si se cumplen las condiciones de detección, de lo contrario escribir `0`. Esta instrucción no ejecuta ninguna acción de controlador por sí misma.
+3. **Método de selección de tecla**: Igual que la instrucción «Controlador», haga clic en una combinación de teclas en el gráfico del controlador; puede arrastrar un joystick para establecer el valor de eje de detección; también puede seleccionar automáticamente presionando la tecla real del controlador o moviendo el joystick.
+
+### 🧩 Explicación de tipos
+
+| Objeto de detección | Regla de coincidencia |
+| --- | --- |
+| **Botón** | Presionar simultáneamente / Presionar uno. No se puede detectar simultáneamente botones y joysticks. |
+| **Joystick** | Mayor que el valor establecido / Mayor o igual que / Igual que / Menor o igual que / Menor que el valor establecido. Cada eje se juzga en relación con el valor establecido usando el mismo método de comparación; solo se establece `1` si se cumplen todos. |
+
+### ⚙️ Parámetros de configuración
+1. **Tecla del controlador**: Seleccione en el gráfico del controlador el botón o la flecha a detectar; arrastre el joystick / gatillo para establecer el valor de eje de detección.
+2. **Modo de detección**: Para los botones, presionar simultáneamente / presionar uno; para los joysticks, el método de comparación con el valor establecido.
+3. **Tipo de detección**:
+   - **Estado físico**: Presión en el controlador real.
+   - **Estado lógico**: Lee el estado de los botones del controlador expuesto por el sistema. Si se puede leer un controlador virtual depende del sistema y del controlador.
+4. **Variable de resultado**: Se utiliza para almacenar `1` o `0`.
+
+### 💡 Notas especiales
+
+> 💡 **Umbral del gatillo**
+> Para comparar el valor medio del gatillo, primero desactive la «Conversión de botones LT/RT» o «Conversión de botones L2/R2» en la configuración.
+
+1. **Comando de controlador**: Este comando solo lee el estado y no emite nada a través de ViGEm.
+2. **Combinado con Si**: Puede pasar la variable de resultado a «Si» para evaluar, lo que permite seguir diferentes ramas dependiendo de «si se está presionando actualmente ese botón del controlador».
+3. **Sin controlador**: Cuando la lista está vacía, esta línea no escribe en la variable.
+4. **Ejes y botones de dirección**: La comparación de ejes y la lectura de los botones de dirección obtienen el valor en tiempo real reportado por el controlador. Las opciones «Físico»/«Lógico» afectan principalmente los botones normales. Para los botones de dirección «Sin dirección» se requiere un controlador con botones de dirección; si no hay controlador conectado, el resultado es `0`.
+
+### 🧾 Formato de la instrucción
+- Los parámetros de este comando se guardan en la configuración; en la macro solo escriba el número de serie.
+- Formato: `手柄检测序号`, con nota: `手柄检测序号_备注`
+- Ejemplo: `手柄检测1`, `手柄检测1_是否按住A`
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "手柄检测",
+  "config": {
+    "KeyArr": [
+      "A"
+    ],
+    "StateType": "物理状态",
+    "CheckType": "同时按下",
+    "VarName": "Pressed"
+  }
+}
+```
+
+Los botones usan nombres cortos A/B/X/Y; los ejes simulados usan LX, etc.
+
+---

@@ -1,0 +1,63 @@
+---
+title: "37 HTTP Solicitud"
+sidebar_position: 38
+---
+Categoría: Extension
+
+![Configuración de la interfaz de solicitud de red](/img/1.3/MacroCMD/HttpRequest.png)
+
+Envía una solicitud a un servicio HTTP/HTTPS, adecuado para webhooks, servicios locales y lectura de configuraciones. Soporta GET, POST, PUT y DELETE; GET no envía Body.
+
+
+### ⚙️ Parámetros de configuración
+
+| Configuración de solicitud | Comportamiento |
+| --- | --- |
+| **URL / Header / Body** | Los valores de URL, cabeceras y Body soportan `{变量名}`; se reemplazan al ejecutar. Cada línea de Header debe escribirse como `名称: 值`. |
+| **Tipo de Body** | JSON, formularios, texto crudo. JSON y texto crudo se envían según el contenido sustituido; en los formularios, cada línea debe escribirse como `名称=值`, donde nombre y valor se codifican automáticamente con UTF-8 URL, permitiendo campos con el mismo nombre repetidos. |
+| **Content-Type** | Se configura automáticamente según el tipo Body; si se escribe explícitamente en Header, se usa el valor escrito. |
+| **Tiempo de espera** | Tiempo total de intento, en milisegundos, predeterminado 5000, rango 1～3600000. |
+| **Manejo de tiempo de espera** | Opciones: detener, ignorar, reintentar 1 vez, reintentar 2 veces o reintentar infinitamente, predeterminado reintentar 1 vez. Tras un tiempo de espera (incluyendo errores HTTP 408, 504), los reintentos se realizan con un intervalo de aproximadamente 500 ms; una vez agotados los reintentos limitados, se detiene la macro actual. Los reintentos POST pueden provocar una nueva solicitud. |
+| **Estado de tiempo de espera** | Predeterminado escribir en `OverState`. Al finalizar, escribir `1` si hay tiempo de espera, `0` si no hay. |
+| **Variables de código de estado / cuerpo de respuesta / cuerpo de error** | Predeterminado escribir en `HTTP状态码`, `HTTP响应体`, `HTTP错误信息`. Si no se recibe respuesta, el código de estado es `0`. El cuerpo de respuesta se guarda incluso en errores HTTP; la variable de cuerpo de error registra el estado de error HTTP o la información de fallo de la solicitud, y está vacía si no hay errores. |
+| **Redirección** | Devolver el 3xx original, no seguir automáticamente para evitar que los encabezados de autenticación se envíen a otros hosts. HTTPS usa la validación de certificados del sistema. |
+
+### 🧪 Ejemplo de solicitud
+
+Por ejemplo, configure POST, establezca la URL como su propio webhook y en el Header ingrese:
+
+```text
+Authorization: Bearer {服务密钥}
+```
+
+JSON Body：
+
+```json
+{"text":"{识别结果}"}
+```
+
+Posteriormente, utilice «Si» para verificar si el `HTTP状态码` es 200, y luego use «Extracción de variables» para procesar el `HTTP响应体`. El reemplazo de variables dentro de JSON no realiza escape automático; si las variables contienen comillas o saltos de línea, debe construir primero un JSON válido, o puede hacer referencia al cuerpo completo a `{请求JSON}` o cambiar a un formulario con codificación automática.
+
+Se recomienda ingresar la clave durante la ejecución mediante métodos como entrada en variables. La referencia a variables no escribe el valor real de vuelta en esta instrucción, pero si la clave sigue escrita en otras instrucciones o en los valores iniciales de variables, podría incluirse al exportar la configuración. Cuando la macro se interrumpe, se cancela la solicitud que está esperando; las acciones que el servidor ya ha recibido no pueden ser deshechas.
+
+### 🧾 Formato de la instrucción
+
+- Los parámetros se guardan en la configuración; en la macro escriba `网络请求序号` o `网络请求序号_备注`.
+- Ejemplo: `网络请求1_读取本地服务`.
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "网络请求",
+  "config": {
+    "Method": "GET",
+    "Url": "https://example.com",
+    "TimeoutMs": 5000,
+    "TimeoutAction": "停止"
+  }
+}
+```
+
+Los resultados HTTP StatusVar/ResponseVar/ErrorVar guardan respectivamente el código de estado, el cuerpo y el error. Un código no 2xx no significa necesariamente éxito del negocio.
+
+---

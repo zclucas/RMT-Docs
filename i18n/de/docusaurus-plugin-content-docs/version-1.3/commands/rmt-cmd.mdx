@@ -1,0 +1,54 @@
+---
+title: "29 RMT Inst"
+sidebar_position: 30
+---
+Kategorie: Steuerung
+
+![RMT-Befehls-Konfigurationsinterface](/img/1.3/MacroCMD/rabit.png)
+
+### 📌 Funktionen
+1. **Software-Funktionen aufrufen**: Rufen Sie eigene Funktionen der Software auf, z. B. Screenshot, Makro-Monitor, Menü-Rad oder Schlafmodus.
+2. **Systemeingaben anpassen**: Maus oder Tastatur aktivieren/deaktivieren oder Mausbeschleunigung umschalten. Diese Aktionen benötigen meist Administratorrechte.
+
+### 🧩 Typen-Erklärung
+
+| Befehlskategorien | Arbeitsweise |
+| --- | --- |
+| **Bild und Text** | Screenshot (in `Images\ScreenShot` speichern), Textauslesen aus Screenshot (Erkennungsresultat in die Zwischenablage kopieren). |
+| **Eingabesteuerung** | Maus oder Tastatur aktivieren/deaktivieren oder gemeinsam aktivieren/deaktivieren; Mausbeschleunigung aktivieren/deaktivieren. Erfordern Administratorrechte, sonst wirken sie nicht. |
+| **Makrosteuerung** | Radmenü anzeigen oder schließen, schwebendes Fenster öffnen, Fenster schließen, Modul deaktivieren oder aktivieren, andere Makros pausieren, alle Makros wiederherstellen oder alle Makros beenden. |
+| **Debugging** | Variablenüberwachung aktivieren/deaktivieren, Makroüberwacher aktivieren/deaktivieren. |
+| **Software selbst** | In den Ruhezustand versetzen, neu laden, Software schließen. |
+
+### ⚙️ Konfigurationsparameter
+1. **Befehlskategorien**: Zuerst Kategorie filtern, dann unter «Arbeitsweise» Aktion auswählen. Bei «Alle» werden alle Aktionen angezeigt.
+2. **Radnummer**: Nur bei «Radmenü anzeigen» erforderlich, wählt das zu zeigende Radmenü aus.
+3. **Modul**: Bei «Modul deaktivieren» oder «Modul aktivieren» das Zielmodul angeben.
+
+### 💡 Wichtige Hinweise
+
+> ⚠️ **Tastatur und Maus deaktivieren**
+> Stellen Sie sicher, dass Sie eine Wiederherstellungsmethode vorab vorbereiten (später einen Aktivierungsbefehl ausführen oder eine Hotkey-Kombination bereitstellen), sonst wird die Tastatur und Maus dieses Geräts blockiert.
+
+1. **Ruhezustand**: Alle Makros sofort beenden und Softwarefunktionen deaktivieren; entspricht dem Ruhezustand auf der Hauptoberfläche.
+2. **Alle Makros beenden**: Nach dem Beenden kann nicht mehr wiederhergestellt werden; Sie müssen den Befehl neu auslösen.
+3. **Neuladen**: Lädt die zuvor gespeicherten Konfigurationen neu. Änderungen, die noch nicht auf „Anwenden und Speichern" geklickt wurden, gehen verloren.
+
+### 🧾 Befehlsformat
+- Bei der Erstellung wird als `RMT指令序号_动作备注` gespeichert, z. B. `RMT指令1_开启宏监视器`.
+- Kompatibel mit `RMT指令_类别_指令`. Das alte „Menü anzeigen" kann als `RMT指令_宏控制_显示菜单_序号` geschrieben werden; falls die Nummer weggelassen wird, wird das erste Menü geöffnet.
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "RMT指令",
+  "config": {
+    "Category": "全部",
+    "CmdStr": "恢复所有宏"
+  }
+}
+```
+
+CmdStr muss ein vorhandener RMT-Aktion sein; um die laufende Makro-Aktion zu stoppen, verwenden Sie die Makro-Operation; um das Ziel-Makro zu stoppen, verwenden Sie ebenfalls die Makro-Operation.
+
+---

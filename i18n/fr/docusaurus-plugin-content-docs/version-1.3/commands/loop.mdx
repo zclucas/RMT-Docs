@@ -1,0 +1,56 @@
+---
+title: "19  Boucle"
+sidebar_position: 20
+---
+Catégorie : Flux
+
+![Interface de configuration de la boucle](/img/1.3/MacroCMD/Loop.png)
+
+### 📌 Fonctionnalités
+1. **Répétition** : exécute le bloc d'instructions spécifié un nombre de fois donné.
+2. **Contrôle conditionnel** : vous pouvez évaluer une condition au début de chaque tour pour décider si le tour doit s'exécuter ou si la boucle doit être quittée.
+
+### 🧩 Explications de type
+
+| Types de conditions | Exécution de cette itération ? |
+| --- | --- |
+| **Aucune** | Pas de conditions définies ; l'exécution se base uniquement sur le « Nombre d'itérations ». L'arrêt est déclenché lorsque la limite est atteinte. |
+| **Conditions de continuation** | À chaque tour, la condition est vérifiée en premier. L'exécution du corps de la boucle ne se produit que si la condition est remplie ; sinon, la boucle est quittée. |
+| **Conditions d'arrêt** | À chaque tour, la condition est vérifiée en premier. Si elle est remplie, la boucle est immédiatement quittée sans exécuter le corps de la boucle pour le tour actuel. |
+
+### ⚙️ Paramètres de configuration
+1. **Nombre d'itérations** : Définit le nombre maximal de tours pour l'exécution du corps de la boucle. Vous pouvez saisir un nombre, sélectionner une variable ou choisir « Infini ». La condition peut toujours provoquer une sortie anticipée de la boucle.
+2. **Condition de boucle** : Aucune / Condition de continuation / Condition d'arrêt. Vous pouvez ajouter autant de conditions que nécessaire ; la méthode de comparaison et la structure « Si » sont identiques.
+3. **Relation logique** : Les conditions multiples sont reliées par « ET » (toutes doivent être vraies) ou « OU » (il suffit qu'une soit vraie).
+4. **Corps de boucle** : Ensemble des commandes à exécuter à chaque tour.
+5. **Note** : Saisie après le numéro de séquence de la chaîne de commande, utilisée uniquement pour l'identification.
+
+### 💡 Notes importantes
+
+> 💡 **Variable de nombre d'itérations**
+> Le corps de la boucle peut lire la variable système « Nombre d'itérations » ; sa valeur est de `1` au premier tour. Cette variable est mise à jour au début de chaque tour avant la vérification de la condition.
+
+1. **Saut** : Ajoutez une « Opération de macro » dans le corps de la boucle, sélectionnez l'action de saut, qui s'applique directement à la macro actuelle. « Boucle - Quitter le tour actuel » passe au tour suivant ; « Boucle - Quitter » termine la boucle de niveau actuel. Pour les conditions, placez l'opération de macro dans une branche de « Si / Si Pro ».
+2. **Boucle externe** : Le nombre de « répétitions » dans la configuration de la macro fait exécuter toute la macro plusieurs fois depuis le début ; cette commande ajoute une boucle supplémentaire à l'intérieur de la macro.
+3. **Pause / Terminaison** : La boucle peut être mise en pause ou interrompue pendant son exécution.
+4. **Échec de récupération de valeur** : Si la variable requise par la condition de jugement ne peut pas être récupérée, la boucle se termine. Pour vérifier l'existence d'une variable, sélectionnez « Variable présente ».
+
+### 🧾 Format de l'instruction
+- Les paramètres de cette commande sont sauvegardés dans la configuration ; dans la macro, écrivez uniquement le numéro de série.
+- Format : `循环序号`, avec note : `循环序号_备注`
+- Exemple : `循环1`, `循环1_点十次`
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "循环",
+  "config": {
+    "LoopCount": "3",
+    "LoopBody": "间隔_50"
+  }
+}
+```
+
+La fréquence fixe utilise config.LoopCount ; un corps de boucle simple peut utiliser la chaîne native config.LoopBody, par exemple intervalle_50. Pour un corps de boucle complexe, utilisez un tableau d'instructions loop_commands au niveau supérieur ; n'inventez pas body_type/body_config.
+
+---

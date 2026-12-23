@@ -1,0 +1,37 @@
+---
+title: "17 File I/O"
+sidebar_position: 18
+---
+**Command Interface**  
+![Configuration Interface](/img/1.2.2/MacroCMD/FileIO.png)
+
+## Function Description
+Reads from or writes to text files and Excel files.
+
+## Operation Types
+1. Read Excel
+  - Cell: Reads the content of a specified cell.
+  - Specified Row: Reads all table content to the right of the specified cell.
+  - Specified Column: Reads all table content below the specified cell.
+  - Specified Area-Row: Reads all table content row by row in the specified area.
+  - Specified Area-Column: Reads all table content column by column in the specified area.
+2. Write Excel
+  - Cell: Writes output content to a specific cell
+  - Increment Row Number: Writes output content to the first empty cell immediately to the right of the specified cell
+  - Increment Column Number: Writes output content to the first empty cell immediately below the specified cell
+  - Specify Region - Row: Writes the array to the region to the right and below the specified cell (for a one-dimensional array: writes to one row)
+  - Specify Region - Column: Writes the array to the region to the right and below the specified cell (for a one-dimensional array: writes to one column)
+3. Read Text File
+  - Read All Content: Reads all text from the text file
+  - Read Line by Line: Reads the content of the text file line by line starting from the specified line
+  - Specify Line: Reads the content of the specified line in the text file
+4. Write Text File:
+  - Overwrite: Clears all content in the text file, then writes the content
+  - Append: Appends content to the end of the text file
+  - Append Line: Adds a newline character and then writes content to the end of the text file
+  - Specify Line: Replaces the content of the specified line
+  - Increment Row Number: Replaces empty lines if they exist; otherwise, performs `追加写入-行`
+
+## Special Notes
+1. When writing to an Excel table that is not open, the writing speed is significantly slower. The speed is faster when the table is already open.
+2. Table Name or Index: Enter the name of the table to write to, or the index of the table among all tables (starting from 1)

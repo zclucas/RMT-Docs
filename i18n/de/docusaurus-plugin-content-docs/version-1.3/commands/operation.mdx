@@ -1,0 +1,59 @@
+---
+title: "14 Kalz"
+sidebar_position: 15
+---
+Kategorie: Variablen/Daten
+
+![Berechnungseinstellungsinterface](/img/1.3/MacroCMD/Operation.png)
+
+### 📌 Funktionen
+1. **Auswertung von Ausdrücken**: Ein neuer Wert wird basierend auf dem eingegebenen Berechnungsausdruck berechnet und in die «Ergebnisvariable speichern» geschrieben.
+2. **Keine Änderung der Quelldaten**: Variablen, die im Ausdruck vorkommen, werden nur gelesen und nicht verändert.
+
+### ⚙️ Konfigurationsparameter
+
+| Parameter | Eingabemethode |
+| --- | --- |
+| **Berechnungszeile** | Klicken Sie auf «+», um eine Zeile hinzuzufügen. Aktivierte Zeilen werden von oben nach unten ausgeführt. Nachfolgende Zeilen können auf zuvor gespeicherte Ergebnisse zugreifen. Deaktivierte Zeilen bleiben in der Konfiguration erhalten. |
+| **Berechnungsausdruck** | Variablen werden mit geschweiften Klammern aufgerufen, z. B. `{HP}-10`, `({A}+{B})*2`. Es werden `+ - * / % ^`, Klammern sowie `abs`, `min`, `max`, `round`, `ceil`, `floor`, `sqrt` und Konstanten wie `π` unterstützt. |
+| **Ergebnisvariable speichern** | Wird verwendet, um den berechneten Wert für diese Berechnung zu speichern. Um die ursprüngliche Variable zu ändern, geben Sie den Namen der Ergebnisvariable gleich dem der ursprünglichen Variable ein. |
+| **Hinweis** | Nach der Seriennummer des Befehlsfolgen schreiben, dient nur zur Identifizierung. |
+
+### 💡 Wichtige Hinweise
+
+> 💡 **Ergebnisvariable**
+> Bei Verwendung von `{HP}` im Ausdruck und Speichern des Ergebnisses als `HP2` wird das ursprüngliche `HP` beibehalten. Bei ungültigen Ausdrücken oder Division durch Null wird diese Zeile übersprungen und das vorhandene Ergebnis bleibt erhalten.
+
+1. **Variablennamen**: Ergebnisvariablen dürfen nicht leer sein, dürfen keine reinen Zahlen enthalten und dürfen kein `_` enthalten.
+2. **Potenzieren und Rundung**: Potenzierung wird vor dem Negationszeichen berechnet, das Ergebnis von `-2^2` ist `-4`; negative Basen benötigen Klammern. `round({金额}, 2)` kann zur Rundung auf zwei Dezimalstellen verwendet werden.
+3. **Distanzseite**: Geben Sie oder wählen Sie die X- und Y-Koordinaten des Start- und Endpunkts ein, um die geradlinige Distanz zu berechnen; standardmäßig werden zwei Dezimalstellen beibehalten. Beispielsweise ergibt `distance(0,0,3,4)` das Ergebnis `5.00`.
+4. **Geometrieseite**: Der Winkel zwischen drei Punkten wird mit dem zweiten Punkt als Scheitel berechnet und kann in Grad oder Radiant ausgewählt werden. Beispielsweise ergibt `angle(1,0,0,0,0,1)` 90°. Es können auch Sinus-, Kosinus-, Tangens- und Arkusfunktionen verwendet oder zwischen Grad und Radiant umgerechnet werden. `sin(π/2)` und `sind(90)` ergeben beide 1; die Einheitenoption für Arkusfunktionen gibt das Ausgabeformat vor. Im Gradmodus bedeutet die Eingabe `180` 180°. Umfang und Fläche eines Kreises verwenden einen nichtnegativen Radius, der als Zahl oder eine benutzerdefinierte Variable eingegeben werden kann. Beispielsweise ergibt `circumference(3)` 6π und `circlearea(3)` 9π.
+5. **Zeitseite**: Bei der Auswahl von «Zeit» wird der lokale Datum des Tages, an dem die Makro-Ausführung stattfindet, in RMT-Millisekunden-Zeitstempel umgewandelt. Bei der Auswahl von «Zeitstempel» können Millisekunden eingegeben oder eine Variable ausgewählt werden. Der darunterliegende Zeitstempel dient zur Addition oder Subtraktion; `60000` ist nur ein Platzhalter, der durch den tatsächlichen Wert ersetzt werden muss. Beispielsweise ergibt `clock(8,30,0)+60000` den Zeitstempel für 08:31:00 desselben Tages, und `timestamp({结束})-{开始}` die Differenz in Millisekunden.
+6. **Ergebnisbehandlung**: Wert beibehalten, auf ganze Zahl runden oder 1, 2 oder n Dezimalstellen behalten. Benutzerdefinierte Anzahl von Stellen ist eine ganze Zahl zwischen 0 und 17; am Ende werden Nullen eingefügt. Beispiel: `fixed(sqrt(2),4)` ergibt `1.4142`, `fixed(5,2)` ergibt `5.00`. Die Stellenanzahl wirkt nur auf das Endergebnis und kann die effektive Genauigkeit von Gleitkommazahlen nicht erhöhen.
+
+### 🧾 Befehlsformat
+- Die Parameter dieses Befehls werden in der Konfiguration gespeichert; im Makro schreiben Sie nur die Seriennummer.
+- Format: `运算序号`, mit Anmerkung: `运算序号_备注`
+- Beispiele: `运算1`, `运算1_HP减伤`
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "运算",
+  "config": {
+    "ExpressionArr": [
+      "2+3"
+    ],
+    "UpdateNameArr": [
+      "Total"
+    ],
+    "ToggleArr": [
+      1
+    ]
+  }
+}
+```
+
+Drei Arrays müssen gleich lang sein.
+
+---

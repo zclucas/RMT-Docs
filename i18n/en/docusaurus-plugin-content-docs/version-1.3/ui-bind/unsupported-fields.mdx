@@ -1,0 +1,17 @@
+---
+title: "6. Unsupported fields"
+sidebar_position: 7
+---
+The following commands or data fields are currently excluded from the field whitelist. They will not automatically appear in the picker simply because they exist as properties in a data object.
+
+| Command / Field | Reason for temporary unsupported status |
+|---|---|
+| Time | `SubMode` corresponds to multiple modes; fields with the same name have different semantics |
+| Comment | Does not execute; binding only changes displayed text |
+| If / If Pro condition field | Comparison types and variable values support pattern and array index semantics; the branch container itself can still expand |
+| Arithmetic / Text processing / Arrays / File management | Fields relate to operation modes and array structures; no per-field specifications exist yet |
+| Screenshot capture / Graph nodes / Graph start node | Uses path objects or node arrays; single-field writing is insufficient to express complete configuration |
+| Window management | Parameters are coupled with action types such as move, resize, and close |
+| Background mouse / Key (target window) / Timing / Key detection / Gamepad detection | Data structures and write semantics are not yet on the whitelist |
+| Target fields for macro operations | Bound by macro type and target ID; must be selected in the macro operation editor |
+| Multi-point screenshot sampling data within search | Belongs to array data; single-field editing may destroy the sampling structure |

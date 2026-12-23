@@ -1,0 +1,17 @@
+---
+title: "6. Champs non pris en charge"
+sidebar_position: 7
+---
+Les commandes ou données suivantes ne figurent pas actuellement dans la liste blanche des champs. Elles n'apparaîtront pas automatiquement dans le sélecteur simplement parce qu'elles possèdent des attributs dans l'objet de données.
+
+| Commande / Champ | Raison de la non prise en charge |
+|---|---|
+| Temps | `SubMode` correspond à plusieurs modes ; le même nom de champ a des significations différentes |
+| Commentaire | Non exécuté ; la liaison ne modifie que le texte affiché |
+| Si / Si Pro (champ de condition) | Le type de comparaison et la valeur de la variable possèdent une sémantique d'indexation de motif et de tableau ; le conteneur de branche peut toujours être développé |
+| Opérations / Traitement de texte / Tableau / Gestion de fichier | Le champ est lié au mode d'opération et à la structure du tableau ; aucune spécification par champ n'existe actuellement |
+| Capture d'image / Nœud graphique / Nœud de début graphique | Utiliser un objet de chemin ou un tableau de nœuds ; une écriture sur un seul champ ne suffit pas à exprimer une configuration complète |
+| Gestion des fenêtres | Les paramètres sont couplés aux types d'actions de déplacement, de redimensionnement, de fermeture, etc. |
+| Souris en arrière-plan / Clavier (fenêtre cible) / Timing / Détection de touche / Détection de manette | La structure de données et la sémantique d'écriture ne sont pas encore dans la liste blanche |
+| Champ cible des opérations de macro | Liaison par type de macro et ID de cible ; à sélectionner dans l'éditeur d'opération de macro |
+| Données d'échantillonnage de capture d'image multi-points dans la recherche | Appartient aux données de tableau ; l'édition d'un seul champ peut détruire la structure d'échantillonnage |

@@ -1,0 +1,371 @@
+---
+title: "Entwicklerhandbuch"
+sidebar_position: 1
+---
+Dieser Artikel richtet sich an Beitragende zur Entwicklung von RMT und erläutert die Code-Eingänge, Module-Zuweisungen, den Prozess für neue Befehle sowie Validierungs- und Veröffentlichungsmethoden. Konkrete Funktionszeichen, Ressourcenkategorien und Workflow-Parameter basieren auf dem aktuellen Quellcode.
+
+## Entwicklung beginnen und PR einreichen
+
+1. Erstellen Sie einen Feature- oder Fix-Branch aus dem neuesten `Dev`-Zweig; lesen Sie vor der Änderung die Datei `AGENTS.md` im Projektroot.
+2. Suchen Sie zunächst nach bestehenden Implementierungen, um doppelte Funktionen zu vermeiden; bei Anpassungen der Logik entfernen Sie veraltete oder redundante Implementierungen.
+3. Führen Sie nach dem Umfassen der Änderungen die Quellcode-Exekution, Kompilierung oder Funktionsvalidierung durch und erläutern Sie in der PR den Änderungszweck, den Einflussbereich und die Validierungsergebnisse.
+4. **Der Zielzweig (base) für den PR muss auf `Dev` eingestellt sein; ein Submit zu `master` ist nicht zulässig.** Prüfen Sie nach der Erstellung des PR erneut den Zielzweig.
+
+Die Versionsnummer basiert auf `RMT_VERSION` in `RMT.ahk`. Neue Funktionen, Optimierungen und Fehlerbehebungen werden in der entsprechenden Versionssektion von `Docs/Web/更新日志.md` dokumentiert, sortiert nach Version in umgekehrter Reihenfolge; die Einträge sollten prägnant sein und Implementierungsdetails vermeiden.
+
+## Entwicklungsumgebung und Verzeichnisstruktur
+
+- Windows: Das Hauptprogramm nutzt AutoHotkey v2, die Oberfläche basiert auf AHK-XAML / WPF.
+- AutoHotkey v2 und Ahk2Exe: Für die Ausführung der Quelldateien wird der v2-Interpreter benötigt; für die Kompilierung sind Ahk2Exe und die entsprechende Basisprogrammierung für die jeweilige Architektur erforderlich. Das Build-Skript sucht standardmäßig nach `C:\Program Files\AutoHotkey`.
+- .NET Framework 4.8 oder höher: Laufzeitumgebung für die Oberfläche und verwandte Komponenten, die bei der Startphase durch eine Vorabprüfung logik überprüft wird.
+- Node.js: Wird verwendet, um die Offline-Hilfsdokumente neu zu generieren.
+- Plugin-DLLs, Modelle und Treiber: Bereiten Sie diese entsprechend den tatsächlich verwendeten Funktionen vor; Abhängigkeiten und Download-Richtlinien finden Sie in `Main/SelfCheck.ahk` und den Ressourcenstrategiendateien. Bei der Verwendung von x64 oder x86 müssen die entsprechenden Binärkomponenten übereinstimmen; die verfügbaren Funktionen sind zudem durch die Architekturunterstützung der Plugins begrenzt.
+
+- Hauptverzeichnisse:
+
+- `RMT.ahk`: Einstiegspunkt der Hauptanwendung und Versionsnummer.
+- `Main/`: Datenmodelle, Trigger, Scheduling, Runtime und Hauptfenster.
+- `Main/Shared/`: Konfigurationen, Befehlsdaten und Runtime-Logik, die sowohl der Hauptanwendung als auch den Workers gemeinsam genutzt werden.
+- `Main/Util/`: Werkzeuge für die Ausführung von Makros, Konfigurations-Lese-/Schreibvorgängen, Eingabesimulation, Erkennung, Netzwerk und weitere.
+- `Gui/`: Befehlseditor, Konfigurationsfenster und andere Geschäftsoberflächen.
+- `Thread/`：Eingänge für Worker, Aktualisierungsprogramme und andere Hilfsprozesse.
+- `Plugins/`：Verpackung von Plugins, binäre Abhängigkeiten und Teile der Plugin-Quellcodes.
+- `Lang/`：Sprachtexte und Flaggenressourcen; die chinesischen Schriftzeichen sind direkt in der Quellcode enthalten.
+- `Images/`, `Audio/`: Bildressourcen für die Oberfläche und Warn- oder Bestätigungstöne.
+- `Images/Avatars/`: Eingebettete Avatare von Beitragenden und Logos von Drittanbieterprojekten; Details und vollständige Liste finden Sie unter [Bildressourcen](https://github.com/zclucas/RMT/blob/Dev/Docs/Web/图片资源.md).
+- `Setting/`: Laufzeitbenutzerkonfigurationen, derzeit hauptsächlich im TOML-Format; ältere Formate werden durch Kompatibilitätslogik migriert.
+- `Log/`, `Cache/`: Laufzeitprotokolle und Puffer des Programms.
+- `Scripts/`: Offiziell gewartete Skripte für Build, Packung, Übersetzungsprüfung und Ressourcenstrategie.
+- `.github/`: CI-Arbeitsabläufe, Release-Workflows und Hilfs-Skripte.
+- `Docs/`: Mehrsprachige README-Dateien auf GitHub; `Docs/Web/` enthält Hilfedokumentationen, Generatoren und die generierte `index.html`.
+- `ReleaseX64/`, `ReleaseX86/`: Temporäre Vertriebsverzeichnisse, die beim Packen automatisch erstellt werden; keine vorherige Aufbewahrung erforderlich.
+- `Test/`: Temporäre Validierungsdateien, die in `.gitignore` aufgenommen wurden.
+
+Testskripte, Testvorrichtungen, Referenzwebseiten, UI-Prototypen, Screenshots und Testausgaben werden unter `Test/` zusammengefasst. Verwenden Sie dazu die Unterverzeichnisse `Test/scripts/`, `Test/reference/`, `Test/output/` usw. nach Bedarf. Fügen Sie diese nicht zwingend in Git ein und vermischen Sie sie nicht mit dem offiziellen Quellcode, der Dokumentation oder den Packressourcen.
+
+## Starten und Makroausführung
+
+### Hauptprogramm starten
+
+`RMT.ahk`: Einstiegspunkt des Programms (Umweltvorausprüfung, Konfigurationsladung, UI-Initialisierung und Start des Trigger-Dienstes).
+
+Hauptstartreihenfolge:
+
+1. Prüfen Sie das Startverzeichnis und den Wiederherstellungsstatus; bestehende Instanzen und Befehlsweiterleitung werden über `EnsureSingleInstance()` behandelt.
+2. Registrieren Sie die Befehlszeilen-Einstiegspunkt und führen Sie `RuntimePrecheck()`, Schriftartprüfung und Vorkühlung des XAML-Hospitals aus.
+3. Rufen Sie `InitFilePath()`, `LoadCurMacroSetting()` und `HandleOpenArg()` auf, um Verzeichnis, aktuelle Konfiguration und Startparameter vorzubereiten.
+4. Registrieren Sie den nativen Scroll-Regelungsschutz für Dropdown-Listen und rufen Sie dann `InitData()`, `InitUI()` und `SetEditData()` auf.
+5. Rufen Sie `PluginInit()` auf, um das Plugin und den Worker-Pool zu initialisieren; dies muss nach dem Laden der aktuellen Konfiguration erfolgen, da die Worker die Konfiguration lesen.
+6. Starten Sie den Zeitplaner, die Netzwerk- und Sprachauslöser und rufen Sie dann `BindKey()` auf, um Hotkeys zu registrieren.
+7. Starten Sie die Befehlsqueu-Überwachung und warten Sie bis das Hauptfenster bereit ist, um die Startbefehle auszuführen und Verzögerungsprüfungen durchzuführen.
+
+`SelfCheckMissingFiles()` ist nicht der feste erste Schritt in der aktuellen Eintrittspunkt; Dateiüberprüfungen und nach Bedarf ergänzende Aktionen sollten entlang des tatsächlichen Aufrufpfads untersucht werden.
+
+### Ausführungspfad von Makros
+
+```text
+热键 / 热字串 / 定时 / 网络 / 语音等触发
+    ↓
+各触发模块与任务分发
+    ├─ 主进程执行
+    └─ WorkPool → Thread/Work.exe 执行
+           ↓
+RunMacroTrigger（触发初始化、循环与收尾）
+    ↓
+RunMacroBodyOnce（线性宏体）/ GraphMacroUtil（流程图）
+    ↓
+ExecuteMacroCmdOnce → MacroCommandActions → 各指令处理函数
+```
+
+Die Funktion "Multithreading" in der Oberfläche wird durch einen separaten Worker-Prozess für die parallele Ausführung realisiert. Das Hauptprogramm und die Worker arbeiten über geteilten Speicher, Ringpuffer und Benachrichtigungen zusammen; globale Objekte im Hauptprozess dürfen nicht als überprozessorische gemeinsame Zustände betrachtet werden.
+
+## Kernmodule
+
+Die folgenden Dateinamen beziehen sich auf den jeweiligen Verzeichnis. Einfache Module werden in einer Zeile beschrieben; Module, die Ausführungsgrenzen oder die Zusammenarbeit mehrerer Dateien betreffen, benötigen zusätzliche Erläuterungen.
+
+### Ladeeingänge und Datenmodelle (`Main/`)
+
+- `AssetUtil.ahk`: Einstiegspunkt für die gemeinsame Ladevorgänge von Hauptprogramm und Worker (Import von Ausführungswerkzeugen, gemeinsamen Modulen und IPC-Meldungsnummern).
+- `GlobalUtil.ahk`: Verweis auf Hauptprogrammmodul und globale Initialisierung (Laden der GUI, Trigger-Dienste und Hauptprozessobjekte).
+- `MainGlobalUtil.ahk`: Exklusive Initialisierung des Hauptprozesses und Hilfslogik.
+- `DataClass.Ahk`: Datenmodelle für Konfigurationen, Makro-Einträge und verschiedene Befehle.
+- `SelfCheck.ahk`: Überprüfung von Laufzeitabhängigkeiten und Nachfüllen fehlender Ressourcen.
+
+Gemeinsame Ausführungslogik wird über `AssetUtil.ahk` importiert; Hauptfenster, Steuerelementoperationen und Initialisierungen, die nur vom Hauptprozess verwendet werden, befinden sich in der Hauptprogramm-Ladekette. Bei der Erstellung neuer gemeinsamer Funktionen sollte die Verweis-Kette in `Thread/Work.ahk` überprüft werden, um sicherzustellen, dass der Worker keine Hauptprogramm-spezifischen Funktionen aufruft.
+
+### Gemeinsame Module (`Main/Shared/`)
+
+- `MainSettings.ahk`: Allgemeine Einstellungen lesen, Standardwerte und Registrierung von Pfaden für `InitDataFilePaths()`.
+- `RuntimeStartup.ahk`: Initialisierung von Laufzeitdaten und Zuordnung von Befehlsdateien und Datenklassen.
+- `MacroTableStorage.ahk`: TOML-Lese- und Schreiboperationen für Makertabellen, Module und Einträge.
+- `MacroTableRuntime.ahk`: Makertabelle-Ausführungsstatus und Tastenrückgabe.
+- `CommandData.ahk`: Aufteilung von Befehlen, Lese- und Schreiboperationen für Parameterdaten sowie Anzeigemarkierungen.
+- `VariableResolution.ahk`: Variablenauflösung und Bedingungsbeurteilung.
+- `WindowBinding.ahk`: Gemeinsame Logik für Fensterbindungen.
+- `Hotkeys.ahk`: Gemeinsame Werkzeuge für Hotkeys.
+- `ThemeSettings.ahk`: Logik für die Themenkonfiguration.
+- `OfficialLanguages.ahk`: Registrierung von offiziellen Sprachen und Sprachdateien.
+
+### Ausführung und Werkzeuge (`Main/Util/`)
+
+- `MacroUtil.ahk`: Makerauslösung, Makerausführung und Verteilung einzelner Befehle.
+- `GraphMacroUtil.ahk`: Ausführung von Makern mit Flussdiagrammen.
+- `MacroClipboardUtil.ahk`: Makerkopieren, Einfügen sowie Importieren und Exportieren.
+- `SerialUtil.ahk`: Zuweisung und Registrierung von Seriennummern für Befehle.
+- `ConfigUtil.ahk`, `TomlUtil.ahk`: Konfigurationszugriff und TOML-Lese-/Schreib-Verpackung.
+- `JsonUtil.ahk`: JSON-Parser und Serialisierung.
+- `InputUtil.ahk`: Eingabebefehle und zugehörige Eingabebearbeitung.
+- `TextOpsUtil.ahk`: Textbearbeitungsbefehle ausführen.
+- `SearchUtil.ahk`, `SearchAllUtil.ahk`: Bildsuche und Suche mit mehreren Ergebnissen.
+- `SearchImageAssetUtil.ahk`: Suchbefehle für Bildressourcen verwalten.
+- `CompareUtil.ahk`, `ExpressUtil.ahk`: Bedingungen vergleichen und Ausdrücke berechnen.
+- `FileIOUtil.ahk`, `ExcelUtil.ahk`: Dateien und Excel lesen und schreiben.
+- `HttpRequestUtil.ahk`, `BrowserUtil.ahk`: Netzwerkanfragen und Browserautomatisierung.
+- `WindowControlUtil.ahk`, `ProcessManageUtil.ahk`: Fenstersteuerung automatisieren und Prozesse verwalten.
+- `AiDecisionUtil.ahk`, `YoloUtil.ahk`, `TranslateCommand.ahk`: KI-Entscheidungen, YOLO und Befehlsübersetzung.
+- `PressKeyUtil.ahk`, `HumanMouse.ahk`: Tiefenliegende Tasten-Simulation und menschliche Mausbewegungen.
+- `SharedMemory.ahk`, `RingBuffer.ahk`: Für Prozesskommunikation genutzter Shared-Memory und Ringpuffer.
+- `ShmVariableMap.ahk`: Gemeinsame Variablenkarteierung zwischen Hauptprogramm und Worker.
+- `PluginUtil.ahk`: Initialisierung und Laden von Plugins.
+- `LangUtil.ahk`: Suche und Umschalten von Sprachtexten.
+- `LogUtil.ahk`, `ErrorHandler.ahk`: Protokollierung und globale Fehlerbehandlung.
+- `RmtCmdUtil.ahk`: Logik für Befehlszeile, Single-Instance und Befehlswarteschlange.
+- `RmtUpdate.ahk`, `RmtDownloadManager.ahk`: Programm-Updates und Hintergrund-Download-Verwaltung.
+- `Gdip_All.ahk`: GDI+-Bildverarbeitungswrapper.
+- `XamlText.ahk`: XAML-Text-Entschlüsselungswerkzeug.
+
+`MacroUtil.ahk` Haupteingabe:
+
+- `RunMacroTrigger()`: Verwaltet die Initialisierung, Schleife, Vor- und Nachhaken sowie das Abschluss einer einzelnen Auslösung.
+- `RunMacroBodyOnce()`: Führt einen linearen Makrokörper aus; auch Bedingungsäste und Schleifenblöcke werden hierbei verwendet.
+- `ExecuteMacroCmdOnce()`: Führt einen einzelnen Befehl aus; sowohl lineare Makros als auch Flussdiagramm-Node teilen sich dies.
+- `MacroCommandActions()`: Zentriert die Registrierung von Befehlsnamen und Verarbeitungsfunktionen; sowohl zur Laufzeit als auch zur statischen Überprüfung genutzt.
+
+Die Kompatibilitätslogik unterteilt sich in zwei Kategorien: `FixCompatUtil.ahk` ist für die Migration alter Konfigurationsverzeichnisse und Dateien zuständig und wird nur vom Hauptprogramm geladen; `CompatDataUtil.ahk` sorgt für das Auffüllen alter Felder in Laufzeitdaten und steht sowohl dem Hauptprogramm als auch dem Worker zur Verfügung. Bei der Behandlung alter Konfigurationen wird gleichzeitig die entsprechende Version von `Compatv*.ahk` geprüft; Migrationsschreibvorgänge dürfen nicht im Worker ausgeführt werden.
+
+### Auslösung, Planung und andere Module (`Main/`)
+
+- `WorkPool.ahk`: Worker-Prozesspool (Prozesserstellung, Aufgabenwarteschlange, Verteilung und Kommunikation).
+- `BindUtil.ahk`: Globale Hotkeys, Hotstring-Registrierung und Trigger-Routerung.
+- `TimingScheduler.ahk`: Zeitgesteuerte Makro-Scheduling.
+- `NetworkUtil.ahk`: Netzwerk-Trigger-Dienst.
+- `GestureUtil.ahk`, `GestureTouchpad.ahk`: Logik für Gesten und Touchpad.
+- `VariableUtil.ahk`: Registrierung und Verarbeitung von Makro-Variablen.
+- `RecordUtil.ahk`: Aufzeichnung von Tastatur- und Maus-Makros.
+- `RecordJoyUtil.ahk`: Aufzeichnung von Gamepad-Makros.
+- `JoyMacro.ahk`: Gamepad-Eingabe und Makro-Unterstützung.
+- `TriggerKeyData.ahk`: Verwaltung von Trigger-Zuständen wie Drücken, Loslassen, Langdrücken und Doppelklick.
+- `WindowHotkeyManager.ahk`: Fenster-Hotkey-Manager (Binden von Hotkeys für bestimmte Fenster).
+- `FolderPackager.ahk`: Werkzeug zum Packen von Verzeichnissen für die Konfigurations-Exportierung.
+- `UIUtil.ahk`: Referenzen auf Hauptprogramms-UI-Steuerungen, Koordination des Fensters-Ready-Zustands und Hilfslogik für die Oberfläche.
+- `VirtualListHost.ahk`: Virtuelle Liste-Host für das Hauptfenster.
+
+## UI-Modul (`Gui/` und `Main/MainWindow/`)
+
+- `Main/MainWindowXaml.ahk`: Einstiegspunkt zum Hauptfenster (Konstruktion, Lebenszyklus des Fensters und Umschalten der Registerkarten).
+- `Main/MainWindow/`: Methoden zum Aufteilen des Hauptfensters in Seitenleiste, KI-Sitzung, Makro-Liste, Einstellungen und statische Seiten.
+- `Gui/MacroEditGui.ahk`: Einstiegspunkt zum linearen Makro-Editor.
+- `Gui/MacroEditor/`: Verzeichnis für Befehle, Bauminteraktion, Bearbeitung, Rückgängigmachen und Debugging.
+- `Gui/MacroEditModel.ahk`: Baummodell des Makro-Editors.
+- `Gui/ImageProcessGui.ahk`: Ausrichtung von Proben und Bildausschnitt-Verarbeitung.
+- `Gui/ImageEditor/`: Methoden für Canvas, Punktmarkierung, Maskierung, Auslöschung und Probenausrichtung.
+- `Gui/MacroGraph/`: Daten, Knoten, Verbindungen, Ereignisse, Layout und Bearbeitungsfunktionen des Flussdiagrammeditors.
+
+Hauptfenster, Makro-Editor und Bild-Editor kompilieren durch `#Include` innerhalb der Klasse aufgeteilte Methoden in die ursprüngliche Klasse ein. Diese Methoden-Dateien dürfen nicht als unabhängige Skripte ausgeführt werden. Syntaxprüfung und Ausführung müssen über `RMT.ahk` oder den entsprechenden Worker-Einstieg erfolgen.
+
+Häufige Stellen zur Änderung:
+
+- Anzeige von AI-Nachrichten: `Main/MainWindow/AiMessageMarkup.ahk`.
+- Vorlagen für die Makro-Liste: `Main/MainWindow/MacroListTemplates.ahk`.
+- Einstiegspunkt für Befehle und Registrierung des Untereditors: `Gui/MacroEditor/CommandCatalog.ahk`.
+- Debugging mit Breakpoints und Schritt-für-Schritt-Ausführung: `Gui/MacroEditor/Debugger.ahk`.
+- Ausrichtung von Bildbeispielen: `Gui/ImageEditor/SampleAlignmentQueue.ahk` (Verwaltung), `SampleAlignmentWorkers.ahk` (Kommunikation), `SampleAlignmentMatching.ahk` (Zuordnung).
+
+Der Befehlseditor wird in der Regel mit `*Gui.ahk` benannt, z. B. `KeyGui.ahk` (Taste), `RunGui.ahk` (Ausführen), `RunProGui.ahk` (Pro ausführen), `SearchGui.ahk` (Suche), `HttpRequestGui.ahk` (Netzwerkanfrage), `YoloGui.ahk` (YOLO). Zu den Konfigurations- und Werkzeugfenstern gehören `SettingMgrGui.ahk` (Konfigurationsverwaltung), `TriggerKeyGui.ahk` (Auslösetaste-Einstellungen), `TimingGui.ahk` (Zeitplanung) und `VarListenGui.ahk` (Variablenüberwachung). Die vollständige Liste der Editor wird durch `CommandCatalog.ahk` und die tatsächlichen Referenzen bestimmt.
+
+### XAML-Formularkonventionen
+
+- Für neue Einzeileingabfelder wird `Style="{StaticResource RmtSingleLineTextBox}"` verwendet; der Textanfang ist mit normalen Dropdown-Listen ausgerichtet.
+- Fügen Sie mehrere Zeilen mit `Style="{StaticResource RmtMultiLineTextBox}"` ein; der obige Abstand des Textes ist um 6 DIP kleiner als im ursprünglichen Befehlseditor; behalten Sie die vorhandene Eingabefeld-Layout-Struktur bei.
+- Wenn Sie mit AHK Steuerelemente erstellen, verweisen Sie über `.Style("{StaticResource RmtSingleLineTextBox}")` oder `.Style("{StaticResource RmtMultiLineTextBox}")`.
+- Bei der Erstellung oder Anpassung von Befehlsformularen wird für jede Spaltenbeschriftung eine Breite von 5 chinesischen Zeichen plus 1 Vollbreitsatz-Punkt reserviert, die sich mit der Schriftgröße ändert; Beschriftungen auf maximal 5 Zeichen verkürzen, Eingabesteuerelemente direkt an die Beschriftungsspalte anschließen und in derselben Spalte linksbündig ausrichten.
+- Der Tooltips dient zur Ergänzung von Verwendungszwecken, Wertebereichen oder Einschränkungen.
+- Bei der Zusammenfügung von XAML-Text kann `EscapeXamlXml()` verwendet werden; Zeilenumbrüche, Attributwerte und Markierungserweiterungen müssen jedoch weiterhin nach Kontext behandelt werden.
+
+- Die Konfiguration der Themenfarben finden Sie in `Gui/THEME_COLORS.md`.
+
+## Protokoll
+
+Die Laufzeitprotokolle innerhalb der Software werden ausschließlich über einen Schreibpfad protokolliert: `Main/Util/LogUtil.ahk` mit der Funktion `RMTLog(级别, 通道, 来源, 消息)`. Vermeiden Sie es, für einzelne Module separat `FileAppend` für Logdateien auszuführen, und lassen Sie keine Plugins oder C#-Komponenten eigene Logdateien schreiben; prüfen Sie vor der Erstellung neuer Log-Einträge, ob sie in einen bestehenden Kanal aufgenommen werden können.
+
+### Kanäle
+
+Jeder Kanal hat einen eigenen Verzeichnispfad, täglich eine neue Datei: `Log/<通道>/<YYYY-MM-DD>.log`:
+
+| Kanal | Verzeichnis | Inhalt | Standard-Level |
+| --- | --- | --- | --- |
+| `system` | `Log/System` | Softwarelaufzeit, Hotkeys, Starten und Beenden | Warnungen und höher |
+| `ui` | `Log/Ui` | Hauptfenster, Editor, Dialogfenster, Balken und andere Benutzeroberflächen | Fehler |
+| `macro` | `Log/Macro` | Ausführungsablauf von Makros (jeder Befehl), eigenständiger Kanal, für Benutzer zugänglich | Schließen |
+| `network` | `Log/Network` | Netzwerk-Auslöseanfragen und Status der Zuhörfunktion | Informationen und höher |
+| `config` | `Log/Config` | Konfigurationslesen/-schreiben und Importieren | Warnungen und höher |
+| `plugin` | `Log/Plugin` | Plugin-Initialisierung, native Komponenten, Benutzeroberflächen-Engine | Warnungen und höher |
+| `diag` | `Log/Diagnostic` | Details zur Bildaufnahme, Suche, Mausbewegung und Fensterdiagnose | Warnungen und höher |
+
+Der Makro-Monitor behält benutzerdefinierte Verzeichnisse und Schalter bei; das Zeilenformat und die Level-Einstellungen entsprechen exakt denen der anderen Kanäle (`monitor` / `pinned`).
+
+### Level und Schreiben
+
+- Es gibt nur die Level `debug` / `info` / `warn` / `error`; ein Level bedeutet, dass alle Einträge ab diesem Level und höher geschrieben werden. Das Level pro Kanal wird in «Einstellungen → Protokolle» pro Kanal konfiguriert.
+- Die Zeilenformatierung ist festgelegt auf `[来源] [pid] [时间戳] [级别] 消息`; Mehrzeileninhalt (Ausnahme-Stack) folgt direkt nach der Kopfzeile ohne Präfix.
+- Häufige Wrapper: `RMTLogSys` (Softwarelaufzeit), `RMTLogUi`, `RMTLogBusiness` (Makerausführung), `RMTLogNetwork`, `RMTLogConfig`, `RMTLogPlugin`, `RMTLogDiag`. Diagnose-Eingänge (`JoyDebugLog`, `ShotDebugLog`, `SearchDebugLog`, `MouseMoveLog`, `XamlUiDiag` usw.) werden einheitlich an die entsprechenden Kanäle weitergeleitet; neue Code-Teile können diese direkt aufrufen.
+- Wenn vor einem Absturz Spuren hinterlassen werden müssen, verwenden Sie `RMTLogDiag` / `RMTLogNow` (sofort auf die Festplatte schreiben); in allen anderen Fällen erfolgt das Schreiben asynchron durch Pufferung und Timer.
+- `warn` / `error` werden gemäß den Schaltern «Warnungsbubble» und «Fehlerzentrum» benachrichtigt; Makerausführung und Diagnose-Kanäle werden nur in Dateien protokolliert und zeigen keine Benachrichtigungen an.
+- Kanaldateien werden automatisch 7 Tage gespeichert.
+
+### Produkte, die keine Logs sind
+
+Kompilierungsprotokolle, Packungsprotokolle, Engine-Abstürze, Status-Abbildungen, XAML-Abbildungen bei Fehlern und andere XAML-Dateien sind keine Protokolle, sondern Konstruktions- oder Fehlersuche-Ergebnisse: Speichern Sie diese einheitlich in `Cache/Build` (AHK-Seite: `RMTLogBuildDir()`, Engine-Seite: Umgebungsvariable `RMT_XAML_BUILD_DIR`). Schreiben Sie den Fehlergrund separat als Protokolleintrag in den entsprechenden Kanal. Kompilierungs- und Packungsprotokolle werden nicht an das Protokollzentrum gemeldet.
+
+### Protokollzentrum und C#-Komponenten
+
+`Gui/LogCenterGui.ahk` liest alle Kanäle nach «Kanal + Datum + Niveau», unterstützt das Leeren und Exportieren. Die C#-Komponenten erhalten den Protokoll-Root-Verlauf über die Umgebungsvariable `RMT_LOG_DIR`. Die Zeilenformatierung muss mit der AHK-Seite identisch sein (siehe `XAML_AHK_Bridge.cs`, `Discourse.cs`).
+
+## Worker und Plugins
+
+### Worker（`Thread/`）
+
+- `Work.ahk`: Worker-Eingangsprogramm, wird zu `Work.exe` kompiliert und führt parallele Makros sowie einige Hilfsaufgaben aus.
+- `WorkUtil.ahk`: Worker-Initialisierung, Aufgabenverarbeitung und Kommunikationswerkzeuge.
+- `WorkGlobalUtil.ahk`: Worker-Globalzustand und Initialisierung.
+- `Update.ahk`: Unabhängiger Update-Eingriff, kompiliert zu `Update.exe`.
+
+Normale Worker-Makros erstellen keine Geschäftsdialogfenster; Interaktionsanfragen werden vom Hauptprozess angezeigt und die Ergebnisse zurückgegeben. Bei Änderungen an Kommunikationsprotokollen, gemeinsamen Strukturen oder ausgeführtem Code müssen sowohl der Hauptprogramm als auch der neu kompilierte Worker synchron validiert werden, um das Mischen alter Binärdateien mit neuer Quellcode zu vermeiden.
+
+### Plugins (`Plugins/`, teilweise aufgeführt)
+
+- `AHK-XAML/`: XAML-/WPF-Oberflächen-Host und Steuerelement-Verpackung.
+- `OpenCV/`: Bilderkennung und -matchung.
+- `RapidOcr/`, `TesseractOcr/`: OCR-Engine und Modellunterstützung.
+- `ViGEm/`: Simulation eines virtuellen Gamepads über ViGEmBus.
+- `VIIPER/`: Plugin für virtuelle Eingabegeräte.
+- `AhiDriver/`: Eingabeunterstützung für Maus und Tastatur basierend auf Treibern.
+- `ScreenCapture/`: Hilfsprogramm zum Screenshot.
+- `CLR/`, `RMT/`: .NET-Aufrufe und C#-Hilfskomponenten.
+- `YOLO/`: Modell-Inferenz und Erkennungunterstützung.
+- `Translate/`: Lokale Übersetzungs-Inferenzunterstützung.
+- `ShmVar/`: Gemeinsamer Variablen-Komponente.
+- `RMTMcps/`: Integrationen, die mit MCP zusammenhängen.
+
+Die Entwicklung, Kompilierung und Architekturbeschränkungen von Plugins überprüfen Sie zuerst in den jeweiligen README-Dateien. Nehmen Sie nicht an, dass alle Abhängigkeiten vorhanden sind, nur weil sie im Verzeichnis existieren; Modelle, Laufzeitumgebungen oder Treiber können zusätzliche Vorbereitung erfordern.
+
+## Neuer Befehlsablauf
+
+Folgendes wird am Beispiel von Befehlen demonstriert, die eigene Konfigurationsdaten benötigen. Wählen Sie zunächst eine bestehende, strukturell ähnliche Befehlsdefinition als Referenz und prüfen Sie, ob vorhandene Fähigkeiten wiederverwendet werden können.
+
+1. **Datenmodell definieren.** Fügen Sie in `Main/DataClass.Ahk` eine neue Datenklasse hinzu und definieren Sie Standardfelder sowie erforderliche Attribute wie `SerialStr`. `SerialStr` identifiziert eine gespeicherte Befehlskonfiguration und ist nicht der Befehlstyp selbst; verteilen Sie sie über `GetCMDSerialStr("示例")`, um manuelle Nummerierung zu vermeiden.
+2. **Speicherort und Typ registrieren.** Registrieren Sie in `InitDataFilePaths()` aus `Main/Shared/MainSettings.ahk` die Pfadzu den Konfigurationsdateien, fügen Sie dann in `InitData()` aus `Main/Shared/RuntimeStartup.ahk` `DataFileMap` und `DataClassMap` hinzu. Befehlstypen, Konfigurationsdateien und Datenklassen müssen zueinander passen; sowohl die Hauptanwendung als auch die Worker nutzen diese Zuordnung.
+3. **Editor implementieren.** Fügen Sie einen Editor in `Gui/` hinzu und lesen Sie/ speichern Sie Parameter über `GetMacroCMDData()` und `SaveMacroCMDData()`. Folgen Sie den Schnittstellen für Hinzufügen, Bearbeiten, Bestätigen und Abbrechen des bestehenden Editors. Neue Eingabesteuerungselemente müssen den oben genannten XAML-Konventionen entsprechen.
+4. **Editor-Eingangsregisterung.** Fügen Sie den Editor in `Gui/MacroEditGui.ahk` ein; vervollständigen Sie in `Gui/MacroEditor/CommandCatalog.ahk` die Registerdaten für Befehlsnamen, Symbole und `SubGuiConfig`. Prüfen Sie gemäß Bedarf, ob Baumknoten, Flussdiagramme, Kopieren/Exportieren und Variablenregisterung ebenfalls angepasst werden müssen.
+5. **Ausführungslogik implementieren.** Fügen Sie in `Main/Util/MacroUtil.ahk` bei `MacroCommandActions()` die Zuordnung `"示例", OnExample` hinzu und implementieren Sie die entsprechenden Verarbeitungsfunktionen. Komplexe Logik kann in separate Tool-Dateien ausgelagert werden und über einen gemeinsamen Ladeeingang eingeführt werden, um sicherzustellen, dass sowohl die Hauptanwendung als auch Worker diese aufrufen können.
+6. **Kompatibilität und Dokumentation vervollständigen.** Stellen Sie Standardwerte für fehlende Felder in alten Daten bereit; bei der Migration von Dateien über den kompatiblen Hauptprozess-Eintrag. Synchronisieren Sie die Befehlsdokumentation, Übersetzungen und die aktuelle Versionsänderungsdatei. Bei neuen Ressourcen die Packungskategorien und Download-Strategie registrieren.
+7. **Integrität des gesamten Ablaufs verifizieren.** Prüfen Sie das Hinzufügen, Speichern, erneut Bearbeiten, Abbrechen, Ausführen sowie Importieren/Exportieren; bei Variablen, Schleifen, Flussdiagrammen oder Worker die jeweiligen Pfade separat verifizieren. Befehle mit Warte- oder zeitaufwendigen Operationen müssen auch das Verhalten bei Pausieren, Beenden und Timeout prüfen.
+
+Inline-Parameter-Befehle oder Befehle, die vorhandene Datenklassen wiederverwenden, benötigen nicht zwingend eine eigene Konfigurationsdatei; es sollte die gleiche Implementierung wie bei ähnlichen Befehlen beibehalten werden; fügen Sie keine Dateien mechanisch für jeden Befehl hinzu.
+
+### Synchronisation der Befehlsdokumentation
+
+`Docs/Web/指令手册.md` folgt der Reihenfolge von `Gui/MacroEditGui.ahk` in `CmdCategory`; jeder sichtbare Befehlseingang erhält einen eigenen Abschnitt, wobei die Kategorie-Bezeichnung, der Name und das Panel übereinstimmen müssen. Parameter werden gemeinsam anhand der sichtbaren Felder des aktuellen Editors, der Standardwerte der Daten und der Ausführungswege überprüft; veraltete Operationen werden nur mit Kompatibilitätsinformationen belassen, um sie nicht mit neuen Optionen zu mischen. Der Hilfe-Button verwendet `#指令手册/指令名` und stützt sich nicht auf Abschnittsnummern.
+
+Nach der Änderung `node Docs/Web/JS/SingleHtml.js` ausführen, um die tatsächlich geöffnete Software-Seite `Docs/Web/index.html` zu generieren. Der Generator validiert die Anzahl, Reihenfolge und Kategorisierung der Befehlskapitel; bei fehlenden Einträgen, Wiederholungen oder inkonsistenten Kategorisierungen wird die Generierung abgebrochen. Alte Nummerierungen und alte Namen werden weiterhin über Routing-Allianzen unterstützt. Bei der Verpackung wird diese Offline-Seite verwendet; `Docs/index.html` im Verzeichnis der Veröffentlichung muss ebenfalls synchronisiert werden.
+
+## Ausführen, Kompilieren und Validieren
+
+### Kompilieren und Kompilieren von Quellcode
+
+Führen Sie das Projekt in der Wurzel mit AutoHotkey v2 unter Verwendung von `RMT.ahk` aus. Standardmäßig wird x64 empfohlen; bei anderen Architekturen prüfen Sie die Kompatibilität der Plugins.
+
+Führen Sie in der Projektwurzel aus:
+
+```powershell
+# 编译 x64 主程序、Worker，并刷新更新程序
+.\Scripts\Build.ps1
+
+# 仅重编 Worker（同时刷新更新程序）
+.\Scripts\Build.ps1 work
+
+# 编译 x86 主程序与 Worker，并刷新更新程序
+.\Scripts\Build.ps1 x86
+```
+
+Das Hauptprogramm wird in der Wurzel als `RMT.exe` ausgeführt, Worker in `Thread/Work.exe`. Das Skript kann möglicherweise laufende Instanzen löschen, die die Ausgabe-Dateien in diesem Projekt verwenden; speichern Sie vor der Kompilierung Ihre Bearbeitungen. Verwenden Sie `clean` nicht als normalen Kompilierungsparameter: Es löscht die angegebenen Daten und löscht bei fehlendem Bereich `Log/` und `Setting/`.
+
+Nach Änderungen der Befehlsausführungslogik, der Datenstruktur oder des Kommunikationscodes in `Work.ahk` muss Worker neu kompiliert werden. Das vorübergehende Setzen von Multithreading auf 0 kann helfen, die Ausführung des Hauptprozesses zu debuggen, ersetzt aber nicht die Validierung durch Worker.
+
+Bei manueller Verwendung von Ahk2Exe wählen Sie die Quelldatei `Thread/Work.ahk`, als Basis das für die gewünschte Architektur passende AutoHotkey v2-Grundprogramm und für das Icon `Images/Soft/rabit.ico`. Legen Sie temporär die Kompilationsausgabe in `Test/output/` ab und ersetzen Sie den offiziellen Worker erst nach erfolgreicher Bestätigung.
+
+### Übersetzung und Hilfsmittel
+
+```powershell
+# 检查所有语言文件，不自动修复
+.\Scripts\CheckTranslations.ps1
+
+# 严格检查，发现问题时返回失败状态
+.\Scripts\CheckTranslations.ps1 -Strict
+
+# 根据 Markdown 重新生成离线帮助
+node Docs/Web/JS/SingleHtml.js
+```
+
+Sprachregistrierungen finden sich in `Main/Shared/OfficialLanguages.ahk`. Derzeit sind Chinesisch (Vereinfacht), Chinesisch (Traditionell), Englisch, Spanisch, Französisch, Deutsch, Italienisch und Türkisch verfügbar. Bei Hinzufügen oder Ändern von Benutzeroberflächentexten müssen die entsprechenden Sprachschlüssel synchronisiert werden; das Übersetzungsprüfscript mit dem Parameter `-Fix` modifiziert die Sprachdateien, danach sollten die Änderungen überprüft werden.
+
+Hilfsmaterialien unter `Docs/Web/` bearbeiten, um Markdown-Quelldateien zu ändern, die dann vom Generator in Bilder und Skripte eingebettet werden und `Docs/Web/index.html` ausgeben. Nach der Generierung die Hilfe-Seite öffnen, um Kapitel-Überspringen, Suche und geänderten Inhalt zu überprüfen. Für den Quellcode-Modus wird `Docs/Web/index.html` verwendet, für die Release-Version `Docs/index.html`. Das Wissen wird in `Docs/Knowledge/` synchronisiert. Beim Packen werden die aktuellen Markdown-Nutzerhandbuch und README in `Docs/Knowledge/Manual/` platziert, damit das integrierte KI-System sie durchsuchen kann.
+
+### Vorab-Validierung vor dem Einreichen
+
+Wählen Sie den Überprüfungsbereich basierend auf den tatsächlichen Änderungen und dokumentieren Sie das Ergebnis im PR:
+
+- Ausführungslogik: Abdecken Sie normale Eingaben, ungültige Parameter, Variablenersetzung und relevante Betriebsmodi.
+- GUI: Überprüfen Sie Öffnen, Speichern, Abbrechen, Schriftgrößenänderungen, Themen und Layoutausrichtung.
+- Konfiguration: Überprüfen Sie das Neuladen nach dem Speichern; bei veralteten Daten validieren Sie Migration und Standardwerte.
+- Worker: Validieren Sie nach der Neukompilierung die Aufgabenausführung, Stoppen und Interaktion mit dem Hauptprozess.
+- Dokumentation: Erstellen Sie die Hilfe-Seite neu und überprüfen Sie Inhalt und Navigation.
+
+Die aktuelle PR CI führt die Kompilierung der x64-Hauptanwendung sowie der Worker- und x64/x86-Updateprogramme durch und überprüft die AHK-Codeierung. Eine erfolgreiche Kompilierung garantiert jedoch nicht, dass die Laufzeitfunktionalität vollständig validiert wurde. Die Codeierung, BOM- und CRLF-Regeln der AHK-Dateien richten sich nach `.github/scripts/check-encoding.ps1`.
+
+## Verpackung und Ressourcenveröffentlichung
+
+### Verpackungseintrag
+
+`Scripts/PackRMT.ps1`: Kompilierung, Übersetzungsprüfung, Generierung der Hilfedokumentation und Verpackung des Release-Pakets.
+
+```powershell
+.\Scripts\PackRMT.ps1
+```
+
+Standardmäßig wird die Release-Paketart interaktiv ausgewählt; für nicht-interaktive Parameter, Ausgabeordner und CI-Optionen siehe Script-Header. `Scripts/Build.ps1` dient der Entwicklungskompilierung und erzeugt kein vollständiges Release-Paket.
+
+### Klassifizierung und Validierung von Ressourcen
+
+Die Klassifizierung von Ressourcen richtet sich nach `Scripts/ResourceLayout.json`, die Downloadstrategie für den Client nach `Scripts/AssetDownloadPolicy.json`:
+
+- Versions-Tag: Sprache, UI-Symbole, Hauptprogramm-Komponenten und UI-Engine. `RMT.zip` enthält den integrierten MCP, die Hilfe-Seite und `Docs/Knowledge`. `Docs/MyKnowledge` und `Cache/AI` werden nicht gepackt, validiert oder bei Updates überschrieben.
+- `Common`: Gemeinsame Plugins und Modelle für Audio, Gamepad, Bildverarbeitung, OCR, Sprache, YOLO und Übersetzung.
+- `Patch`: VC++, DirectX, .NET, Schriftarten, System-Patches und die Offline-Umgebung.
+
+Jedes Versions- und Architektur-Paket enthält eine `A-Assets.json`, die Ressourcennamen, Kategorien, Standorte, Größen, SHA-256-Hashes und die Inhaltsumfänge der Archivdateien dokumentiert. Die Versionsliste sperrt die Abhängigkeiten dieser Version; Updates im Shared-Bereich dürfen den Inhalt für ältere Versionen nicht ändern. Audio und ViGEm verwenden gemeinsame Pakete; andere Architektur-spezifische Shared-Pakete werden gemäß Strategie als `_x64.zip` oder `_x86.zip` verwendet. Vor der Veröffentlichung gemeinsamer Pakete muss sichergestellt werden, dass der Inhalt für beide Architekturen identisch ist.
+
+Der Client prüft zuerst die Anhänge der aktuellen Version und sucht danach in der Liste nach `Common` oder `Patch`. Nur wenn beide Quellen explizit 404 zurückgeben, wird nach den Regeln auf eine Fallback-Logik zurückgegriffen. Netzwerkfehler und Validierungsfehler gelten nicht als fehlende Ressourcen. Der heruntergeladene Inhalt muss gegen die Liste validiert werden; die Regeln für Kompatibilität mit alten Listen-Namen werden vom Downloader implementiert.
+
+### Veröffentlichung und Wartungsgrenzen
+
+Die Veröffentlichung und Wartung von Ressourcen auf GitHub und GitCode wird durch die Workflows in `.github/scripts/resource_layout.py` und `.github/workflows/` koordiniert, die für die Veröffentlichung, das Auffüllen und das Teilen von Ressourcen zuständig sind:
+
+- Bevor geteilte Ressourcen geändert werden, werden noch von älteren Versionen abhängige Originaldateien archiviert und die Downloads auf beiden Seiten validiert. Nach erfolgreichem Abschluss werden die geteilten Dateien ersetzt. Die Vergleichung von ZIP-Inhalten basiert auf dem Inhalt interner Dateien, um Verzeichnisse nicht nur aufgrund von Zeitstempeländerungen doppelt zu archivieren.
+- Offizielle Versionen und nicht erkannte Tags sind standardmäßig geschützt; es dürfen nur Ressourcen hinzugefügt werden, keine Originaldateien überschrieben, keine Anhänge gelöscht oder Tags neu erstellt. Die Liste kann nur erweitert werden, keine bestehenden Abhängigkeitsaufzeichnungen geändert werden. Explizite F-Test-Tag-Versionen werden gemäß Workflow-Regeln verwaltet.
+- Updates für `Common` / `Patch` verwenden den Workflow „Geteilte oder Patch-Ressourcen aktualisieren", der neue Ressourcendaten, den Ziel-Anhangnamen und SHA-256 bereitstellt, ohne geteilte Anhänge direkt zu überschreiben.
+- Automatisierte Veröffentlichungen, Auffüllungen, Migrationen und die Wartung geteilter Ressourcen teilen sich den Koncurrency-Group `rmt-resource-publication`. Nach einer Unterbrechung der Veröffentlichung sollten bereits gesperrte Abhängigkeiten beibehalten werden; ein Rollback des Shared-Bereichs mit alten Builds ist nicht zulässig.
+- Neue Ressourcen müssen vor der Veröffentlichung einer Klassifizierung und einer Architekturstrategie zugewiesen werden, und die erforderlichen x64/x86-Download-Pakete müssen überprüft werden. Bei fehlenden gemeinsamen Dateien zuerst auf gültige Snapshots prüfen oder die ursprünglichen Hash-Dateien wiederherstellen; eine Veröffentlichung darf nicht um die Validierung herumgehen.
+- Das Umräumen von Tags, Umbenennen von Listen, Bereinigung von Ressourcen und Wiederherstellung der Historie sind spezialisierte Wartungsoperationen, die gemäß den Parametern und Schutzregeln des aktuellen Arbeitsablaufs ausgeführt werden müssen; einmalige Migrationsstufen der Vergangenheit dürfen nicht als täglicher Veröffentlichungsprozess verwendet werden.
+
+- Vor der Veröffentlichung Arbeitsablauf, Versionsnummer, Ressourcenliste und Ergebnisse beider Standorte überprüfen; spezifische Wartungsoptionen richten sich nach der Definition des aktuellen Arbeitsablaufs.

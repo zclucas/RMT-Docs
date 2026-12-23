@@ -1,0 +1,42 @@
+---
+title: "⚙️ Program Ayarları"
+sidebar_position: 8
+---
+Genel davranışı ve gerçekçiliği ayarlamak için küresel parametreler:
+
+| Ayar öğeleri | Açıklama |
+|--------|------|
+| ⏱️ **Tıklama Süresi Dalgalanması (%)** | Tuşa basma süresinin dalgalanma aralığıdır. Örneğin: 10 olarak ayarlanırsa, orijinal 50ms → nihai yaklaşık 45～55ms olur. |
+| ⏳ **Her Seferinde Aralık Dalgalanması (%)** | Çift tıklama, aramalar ve çıkarımlar arası aralıklı dalgalanma. Örneğin: 10 olarak ayarlanırsa, orijinal 500ms → yaklaşık 450～550ms olur. |
+| ⌛ **Aralık Komutu Dalgalanması (%)** | Aralık komutunun dalgalanma aralığı. Örneğin: 10 olarak ayarlanırsa, orijinal 3000ms → yaklaşık 2700～3300ms olur. |
+| ↔️ **X Koordinat Dalgalanması (px)** | Tıklama simülasyonu sırasında X koordinatının dalgalanma aralığı. Örneğin: 30 olarak ayarlanırsa, orijinal X=900 → yaklaşık 870～930 olur. |
+| ↕️ **Y Koordinat Dalgalanması (px)** | Tıklama simülasyonu sırasında Y koordinatının dalgalanma aralığı. Örneğin: 50 olarak ayarlanırsa, orijinal Y=400 → yaklaşık 350～450 olur. |
+| 🧵 **Çoklu İşi Desteği Sayısı** | `-1`: İhtiyaç duyulduğunda genişletme, kaynak yetersiz olduğunda kuyruk; `0`: Tek iş; `n`: Çoklu iş sabit olarak n. |
+| ⚡ **Başlangıçta Otomatik Başlatma** | Bilgisayarı açtığında yazılımın otomatik olarak çalışması. |
+| 🛡️ **Yönetici Olarak Başlatma** | Yazılım çalıştığında yönetici olarak yetki alması. |
+| ⌨️ **Otomatik Düzenlemeli Tuşları Sıkmaktan Kurtarma** | Düzenlemeli tuş + normal tuş kombinasyonu ile komut tetiklendiğinde, düzenlemeli tuşların otomatik olarak serbest bırakılması. |
+| 🔁 **Sürekli Tetikleme** | Basma, açma/kapama ve uzun basma ile sürekli tetikleme yapılabilir. (Tekerlek gibi serbest bırakma olayı olmayan tuşlar bu seçeneğin etkilenmez) |
+| 💬 **Değişken Uyarısı Yok** | Kullanılmayan bir değişken kullanıldığında pencere uyarısı gösterme. |
+| 🪟 **Model Alt Pencere** | Alt pencere kapatılmadıkça ana pencere üzerinde işlem yapılamaz. |
+| 🌐 **Dil / Dil** | Yazılımın gösterim dilini ayarlayın. |
+| 🔤 **Yazılım Fontu** | Arayüz fontunu ayarlayın. |
+| 🧩 **Öncelikli Düzenleyici** | Makro içeriği boşken açılacak düzenleyici türünü ayarlayın. |
+| 📸 **Ekran Görüntüsü Alma Yöntemi** | Ekran görüntüsü alma yöntemini ayarlayın; ekran görüntüsü alma hatası alındığında başka bir ekran görüntüsü alma yöntemine geçin. |
+| 🎮 **Oyuncu Kontrolleri Türü** | Oyuncu kontrolü makro tuş türünü ayarlayın. |
+| ⌨️ **Basılıyken Basılı** | Makro tuşu basıldıktan sonra tekrar basıldığında yapılan özel ayar seçenekleri. |
+| 🎨 **Tema** | Yazılımın tüm renk oranlarını yapılandırın. |
+| ⌨️ **Kısayol Tuşları** | Yazılımın tüm kısayol tuşlarını değiştirin. |
+| ⏺️ **Komut Kaydı** | Komut kaydı sırasında kaydedilecek detayları ayarlayın. |
+| 🎡 **Roda** | Menü roda boyut, tetikleme yöntemi ve gösterim konumunu ayarlayın. |
+| 🪟 **Arayüz Üstü Pencere** | Üstü pencere makroların varsayılan konumunu, boyutunu vb. ayarlayın. |
+| 📺 **Macro İzleyici** | Çalıştırılan komutları gösterir; kapatma seçeneği ile gerçek zamanlı durum süzgeci olarak kullanılabilir. |
+
+### Ayarlar ve İzleyici
+
+- **Genişletme → Modül Ayarları**: Ekran görüntüleme aracı, OCR, Excel açılış yöntemi ve resim tanıma için merkezi yapılandırma. Çeviri modeli, cihaz ve terim tablosu çeviri modülünde tek bir yerde yapılandırılır; "Uygula ve Kaydet" yapıldıktan sonra tüm çeviri komutları tarafından kullanıma sunulur.
+- **Kısayol Tuşları**: Küresel, araç ve debug gruplarına ayrılır; ses girişi, metin çıkarma, ekran görüntüsü alma, serbest yapıştırma ve kütüphane kızına araç grubunda yer alır; varsayılan olarak bağlanmamıştır, eski özel bağlamalar korunmuştur.
+- **Arayüz**: Tebeşir ayarı "Tebeşir Makrosu-Tebeşir" olarak adlandırılmıştır; "Macro Süzgeci" arayüz etkinleştirildiğinde ilk olarak gösterilir, font boyutu için ayrı bir ayar yoktur.
+- **Süzgeci Süzgeci**: Başlık çubuğu noktası kapatma, süzgeci tıklanarak açılma, sürükleme ile konum kaydı. İkon, sağ altta yuvarlak köşe işaretli bir tavşandır; değişken izleyicisi `{x}` kullanır, Macro İzleyici hazır, çalışıyor, duraklatılmış veya uyku durumunu gösterir. Değişken içeriği varsayılan olarak geçişlidir, başlık çubuğu her zaman işlenebilir; etkileşim açıldığında çift tıklama ile değişken düzenlenebilir.
+- **Günlük**: "Macro İzleyici" normal akış kaydı kontrol eder; "Macro İzleyici Üstte Tutma" bağımsız olarak üst mesaj kaydı tutar, varsayılan olarak işaretlenmiştir. Günlükler tarihe göre kaydedilir, Günlük Merkezi tarih ve Türkçe seviye filtreleme sunar, otomatik güncellenir, boşaltılabilir veya dışa aktarılabilir.
+- **Genişletme → RMT** : Yazma izni bölümünde bilgi tabanını yenileyebilir, dosya veya klasör ekleyebilir, indeks listesi ve klasörünü açabilirsiniz. Bilgiler Docs/MyKnowledge klasörüne kopyalanır; güncellendiğinde otomatik olarak indekslenir. Metin, resimdeki metin tanımı ve Office belgelerini destekler. API modeli kullanıldığında, vuruş parçaları ve kaynaklar soruyla birlikte gönderilir.
+- **Gerileme ve İzinler** : Her modülün sağ üst köşesinde geri yükleme butonu bulunur; varsayılan değerlerde gri renklidir; yönetici başlatıldığında varsayılan olarak işaretlenir. Yazma iznini "Ayarlar → Genişletme → RMT" bölümünde ayarlayın.

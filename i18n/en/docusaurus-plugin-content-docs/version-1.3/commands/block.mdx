@@ -1,0 +1,33 @@
+---
+title: "40 Block"
+sidebar_position: 41
+---
+Category: Other
+
+Blocks execute internal commands in original order. You can set remarks, descriptions, and colors, or nest blocks. Folding only affects display; to pause execution of an entire block, use "Skip Command".
+
+Blocks directly contain commands. Right-click the first line of a block to add or paste commands. Dragging to the upper part of the first line places the command before the block; dragging to the lower part places it inside the block.
+
+When creating or packaging, colors are automatically selected based on surrounding blocks. Double-clicking the first line of a block allows editing remarks and descriptions, and reselecting from 12 colors.
+
+Select continuous commands at the same level in the logic tree, then right-click and choose "Package as Block". Right-click the first line of a single, non-skipped, non-empty block and choose "Remove Block"; internal commands will return to the parent level in their original order.
+
+### MCP Generation Example
+
+```json
+{
+  "kind": "区块注释",
+  "config": {},
+  "options": {
+    "title": "说明区块",
+    "body_commands": [
+      {
+        "type": "interval",
+        "ms": 50
+      }
+    ]
+  }
+}
+```
+
+body_commands is the array of commands executed in order within the block. For compatibility with old configurations, MCP examples retain the "Block Comment" type name.

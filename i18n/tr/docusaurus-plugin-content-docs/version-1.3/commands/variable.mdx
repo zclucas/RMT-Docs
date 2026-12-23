@@ -1,0 +1,79 @@
+---
+title: "12 Değişken"
+sidebar_position: 13
+---
+Sınıflandırma: Değişken/Veri
+
+![Variable Configuration Interface](/img/1.3/MacroCMD/Var.png)
+
+### 📌 Özellikler
+1. **Değişken Okuma/Yazma**: Değişkene değer atama, rastgele sayı alma, string yazma, sistem değişkeni okuma veya değişken silme.
+2. **Genel Paylaşım**: Burada oluşturulan değişkenler genel değişkenlerdir; tüm makrolar aynı isimde değişkeni okuyabilir ve yazabilir.
+
+### 🧩 Type Descriptions
+
+| İşlem Türü | Yazım Kuralı |
+| --- | --- |
+| **Atama** | Doğrudan sayı veya metin girilir; `A` metin, `{A}` değişken okuma, `你好，{A}` değiştirme ve yazma anlamına gelir. |
+| **Sistem**: Sistem içine gömülü değişkenlerin mevcut değerini okuyup hedef değişkene yazar. Sistem değişkenleri kendileri okunabilir yazılabilir değildir; geri atamak da onları değiştiremez. | **Zaman**: Mevcut zamanın tarih, saat alanlarını veya biçimlendirilmiş metni okur. |
+| Belirli bir değişkeni siler. Hedef değişkenin orijinal olarak yoksa silme işlemi gereksizdir. | 1. **Değişken Varlığı Görmezden Gelme**: İşaretliyse, hedef değişken zaten varsa bu yol onu değiştirmeye devam etmez. Sadece "ilk başlatma" için uygundur. |
+| 2. **Değişken Satırı**: "＋" ile değişken satırı ekleyin, satırın sonundaki silme düğmesine tıklayarak kaldırmak için. Sadece rastgele sayı türü için en küçük ve en büyük değer gösterir; diğer türler yeni değişken ve değer giriş kutusunu genişletir. | Mevcut zamanın tarih, saat veya biçimlendirilmiş metin alanlarını okuma. |
+| **Delete** | Belirtilen değişkeni siler. Değişken yoksa herhangi bir işlem yapılmaz. |
+
+### ⚙️ Parametre Ayarları
+1. **Değişken varsa atla**: Bu seçenek işaretliyse mevcut değişken değiştirilmez. İlk değeri yalnızca bir kez atamak için kullanın.
+2. **Değişken satırı**: Satır eklemek için “+” düğmesine, kaldırmak için satırın sonundaki silme düğmesine tıklayın. En küçük ve en büyük değer alanları yalnızca rastgele sayılar için gösterilir. Diğer türlerde yeni değişken ve değer alanları genişler.
+3. **Değişken adı**: Boş bırakılamaz ve yalnızca rakamlardan oluşamaz. `❖` veya `_` içeremez. Sistemin ayırdığı adları kullanmayın.
+4. **Not**: Komut zinciri seri numarasının arkasına yazılır, sadece tanımlama için kullanılır.
+
+### 💡 Önemli Notlar
+
+> 💡 **Sistem değişkenleri okunabilir değildir**
+> Sistem değişkenleri `❖` işaretiyle işaretlenir ve liste kutusunda özel değişkenlerden sonra yer alır. Sistem değişkenleri kaydetme hedefi olarak seçilemez; sayı ve değerler yine de okuma kutusuna doğrudan girilebilir.
+> 1.2.2 güncelleme, eski sistem değişkeni referanslarını ve pencere bağlamalarını dönüştürür; özel değişken isimlerini ve normal metinleri korur. Eski yapılandırmalar çalışmaya devam eder; düzenleme ve kaydetme sırasında yeni isimlendirme kurallarına göre doğrulanır.
+
+1. **Değişken yok uyarısı**: Arka plandaki komutlar, olmayan bir değişkene atıfta bulunduğunda, uyarı penceresi açılıp açılmayacağı "Değişken yok uyarısı" ayarına bağlıdır. Uyarı kapatıldığında, o komutun çalışmadığı gibi görünür.
+2. **Sistem değişkenleri listesi**:
+   - **❖ Döngü sayısı**: En son "Döngü" komutunun şu anki tur sayısı
+   - **❖ Makro döngü sayısı**: Bu makronun dış katmanında tamamlanan tur sayısı (1'den başlar)
+   - **❖ Çalışma zamanı aygıt ID**: Çalışma sırasında fare bulunan pencerenin aygıt ID'si
+   - **❖ Çalışma zamanı fare rengi**: Örneğin `EEFF44`
+   - **❖ Çalışma zamanı X koordinatı / ❖ Çalışma zamanı Y koordinatı**: Fare'nin ekran koordinatları
+   - **❖ Çalışma zamanı pencere X koordinatı / ❖ Çalışma zamanı pencere Y koordinatı**: Fare'nin bulunduğu pencerenin müşteri alanının sol üst köşesine göre koordinatlar
+   - **❖ Çalışma zamanı panoya**: Panoya yazılan metin
+   - **❖ Çalışma zamanı zaman damgası**: Yerel zaman 1970-01-01 00:00:00'den itibaren geçen milisaniye sayısı
+3. **Zaman Değişkenleri Özeti**：
+   - **❖ Çalışma Yılı / ❖ Çalışma Ayı / ❖ Çalışma Günü**：Yıl, ay ve gün alanları
+   - **❖ Çalışma Haftası / ❖ Çalışma Günü**：Yıl içindeki hafta numarası ve hafta içindeki gün sırası, Pazartesi `1` olarak kabul edilir
+   - **❖ Çalışma Dakikası / ❖ Çalışma Saniyesi**：Saat, dakika ve saniye alanları
+   - **❖ Tarih Metni / ❖ Saat Metni / ❖ Saat Dakika Saniye Metni**：Örn. `2026-04-12`, `19:46`, `19:46:58`
+
+### 🧾 Komut formatı
+- Bu komut parametreleri ayarlarda saklanır; makroda sadece seri numarası yazılır.
+- Format: `变量序号`, not varsa `变量序号_备注`
+- Örnek: `变量1`, `变量1_初始化HP`
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "变量",
+  "config": {
+    "VariableArr": [
+      "Value"
+    ],
+    "ToggleArr": [
+      1
+    ],
+    "OperaTypeArr": [
+      "赋值"
+    ],
+    "CopyVariableArr": [
+      "7"
+    ]
+  }
+}
+```
+
+Tüm diziler aynı uzunluğa sahiptir; \{变量} referansı gösterir, normal metinler ise değerdir.
+
+---

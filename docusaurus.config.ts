@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {themes as prismThemes} from 'prism-react-renderer';
+import remarkBreaks from 'remark-breaks';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import type {PluginOptions as SearchOptions} from '@easyops-cn/docusaurus-search-local';
@@ -17,6 +18,7 @@ type LocaleEntry = {
   direction?: 'ltr' | 'rtl';
   // 是否打进离线包（打包进 RMT 客户端的那个），体积敏感的语言可以关掉
   offline?: boolean;
+  versions?: string[];
 };
 
 const siteDir = process.cwd();
@@ -28,6 +30,14 @@ const {defaultLocale} = localeList;
 const locales = localeList.locales.map((item) => item.code);
 // 只有一门语言时不显示切换器，避免导航栏出现一个点了没反应的下拉
 const hasMultipleLocales = locales.length > 1;
+const locale = localeList.locales.find((item) => item.code === process.env.DOCUSAURUS_CURRENT_LOCALE);
+// docs-release.yml 发布时会更新 lastVersion。测试版保持置顶。
+const release = {lastVersion: '1.2.2'};
+const snapshots = JSON.parse(fs.readFileSync(path.join(siteDir, 'versions.json'), 'utf8')) as string[];
+const menuVersions = ['1.3', ...snapshots.filter((v) => v !== '1.3')];
+const available = locale?.versions ?? menuVersions;
+const defaultVersion = available.includes(release.lastVersion) ? release.lastVersion : available[0]!;
+const home = defaultVersion === release.lastVersion ? '/' : `/${defaultVersion}/`;
 
 const config: Config = {
   title: 'RMT 文档',
@@ -69,18 +79,22 @@ const config: Config = {
       'classic',
       {
         docs: {
+          // 保留正文中的单次换行，让中文编号步骤和逐行说明分行显示。
+          remarkPlugins: [remarkBreaks],
           sidebarPath: './sidebars.ts',
           // 正式版 1.2.2 放在网站根路径。1.3 是测试版，从 /1.3/ 进入。
           // 历史版本会自动以 /<版本号>/ 为前缀，不再额外包含 /docs/。
           routeBasePath: '/',
-          lastVersion: '1.2.2',
+          lastVersion: defaultVersion,
+          onlyIncludeVersions: locale?.versions,
           versions: {
             current: {
               label: '最新版',
             },
-            '1.3': {
-              label: '1.3 测试版',
-            },
+            ...Object.fromEntries(snapshots.map((v) => [v, {
+              path: v === release.lastVersion ? '' : v,
+              ...(v === '1.3' ? {label: '1.3 测试版'} : {}),
+            }])),
           },
         },
         blog: false,
@@ -95,10 +109,24 @@ const config: Config = {
   // 版本化只作用于上面的 preset docs，不会碰这个实例；离线包也不含它
   // （见 docusaurus.offline.config.ts 里的插件过滤）。
   plugins: [
+    // 仅提供测试版的语言也要有可访问的语言首页，正文仍使用统一的 /1.3/ 路径。
+    function localeHome() {
+      return {
+        name: 'rmt-locale-home',
+        async postBuild({outDir, siteConfig}) {
+          if (home === '/' || siteConfig.future.experimental_router === 'hash') return;
+          fs.writeFileSync(
+            path.join(outDir, 'index.html'),
+            `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=.${home}"><a href=".${home}">RMT ${defaultVersion}</a>`,
+          );
+        },
+      };
+    },
     [
       '@docusaurus/plugin-content-docs',
       {
         id: 'changelog',
+        remarkPlugins: [remarkBreaks],
         path: 'changelog',
         routeBasePath: 'changelog',
         // 单页文档，不需要侧边栏
@@ -140,6 +168,7 @@ const config: Config = {
       logo: {
         alt: 'RMT Logo',
         src: 'img/rmt-logo.png',
+        href: home,
       },
       items: [
         {
@@ -157,8 +186,9 @@ const config: Config = {
           // 独立静态页面，不参与使用文档的版本化。
           // pathname:// 强制使用普通页面跳转，避免 SPA 路由接管静态页面。
           href: 'pathname:///supporters/',
+          autoAddBaseUrl: false,
           target: '_blank',
-          html: '支持者星空',
+          label: '支持者星空',
           position: 'left',
         },
         // 语言切换器：locales.json 里不止一门语言时才出现
@@ -168,6 +198,14 @@ const config: Config = {
         {
           type: 'docsVersionDropdown',
           position: 'right',
+          versions: menuVersions.filter((v) => available.includes(v)),
+          // 没有译文的旧版本直接打开简体中文首页。
+          dropdownItemsAfter: menuVersions.filter((v) => !available.includes(v)).map((v) => ({
+            label: v,
+            autoAddBaseUrl: false,
+            target: '_self',
+            to: v === release.lastVersion ? 'pathname:///' : `pathname:///${v}/`,
+          })),
         },
       ],
     },
@@ -179,15 +217,15 @@ const config: Config = {
           items: [
             {
               label: '使用文档',
-              to: '/',
+              to: home,
             },
             {
               label: '指令手册',
-              to: '/commands/',
+              to: `${home}commands/`,
             },
             {
               label: '常见问题',
-              to: '/faq/',
+              to: `${home}faq/`,
             },
           ],
         },

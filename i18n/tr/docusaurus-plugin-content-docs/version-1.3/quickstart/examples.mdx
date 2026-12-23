@@ -1,0 +1,227 @@
+---
+title: "Örnek Açıklaması"
+sidebar_position: 3
+---
+### 1️⃣. Tuş Tetikleyici Tekrar Atıcı
+
+**İşlev Açıklaması**: Tetik tuşuna bastığınızda, RMT yazılımı, tuşlara hızlı ve sürekli tıklamayı size kolaylaştırır.
+
+**İşlem Adımları**:
+
+1. "Makro" sekmesindeki "Tetik Makro" modülünde "Yeni Makro"ya tıklayın; tetik kaynağı olarak "Tuş/Fare" seçin.
+2. Tetik tuşunu ayarlayın: Tetik Düğüm Editöründeki `Düzenle` butonuna tıklayın; yeni pencerede tetik tuşunu seçin (örneğin `F6`) ve `Tamam`'a tıklayın.
+3. Makro editörünü açın; "Tuş" seçeneğini seçin ve A'yı işaretleyin. Tuş işlemini "Tıklama" olarak seçin; tıklama süresini 100 milisaniye, tıklama sayısını 10 ve aralığı 200 milisaniye olarak girin. Tuş ve Makro Düğüm penceresini sırayla onaylayın.
+![Tetik Makro Yapılandırma Gösterimi](/img/1.3/Quickly/KeyMacro.png)
+ ***Görsel: Tetiklemeyi Tetikleyen Makro Düzenleme Arayüzü***
+
+![Son Tuş Ayarları Arayüzü](/img/1.3/Quickly/MultiplyClickSet.png)
+***Görsel: Eski Tuş Düzeni, şu anki alan "Tıklama Sayısı"dir.***
+4. Ana arayüzün sol alt köşesindeki `Uygula ve kaydet` butonuna tıklayın.
+
+**Yapılandırma Sonucu**: Tetiklemeyi tetikleyen tuş `F6`'ya basıldığında, yazılım `A` tuşunu `10` kez simüle eder. Her tuş basma süresi `100ms`, her aralık `200ms`, komut toplam süresi `2800ms`'dir.
+
+---
+
+### 2️⃣. Kombo Tuşla Tetiklenen Makrolar
+
+**Özellik Açıklaması**: Makro sadece belirli bir kombo tuş kombinasyonunun aynı anda basıldığında tetiklenir.
+
+**İşlem Adımları**:
+
+1. "Makro" sekmesindeki "Tetik Makro" modülünde "Yeni Makro"ya tıklayın; tetik kaynağı olarak "Tuş/Fare" seçin.
+2. Tetiklemeyi Tetikleyen Tuşu Ayarla: `Tetikleme tuşu` düzenleme arayüzünde istediğiniz kombo tuşları işaretleyin; örneğin `Ctrl + Alt + A`.
+![Tetiklemeyi Tetikleyen Tuş Ayarları Arayüzü](/img/1.3/Quickly/ComTriggerSet.png)
+***Görsel: Tetiklemeyi Tetikleyen Tuş Ayarları Arayüzü***
+
+3. Makro Komutunu Ayarla: `宏指令` düzenleme arayüzü → Komut seçeneklerinden `Çıktı`'ya tıklayın → `Çıktı içeriği`'ne `RMT` yazın → Çıktı düzenleme arayüzünde `Tamam` butonuna tıklayın → Makro komutu düzenleme arayüzünde `Tamam` butonuna tıklayın.
+![Sonuç Anahtar Yapılandırma Arayüzü](/img/1.3/Quickly/OutputSet.png)
+***Görsel: Çıktı Komutu Yapılandırma Arayüzü***
+
+4. Ana arayüzün sol alt köşesindeki `Uygula ve kaydet` butonuna tıklayın.
+
+**Yapılandırma Sonucu**: Tetik anahtarı `Ctrl + Alt + A`'ya basıldığında, yazılım `RMT` metnini otomatik olarak gönderir.
+
+---
+
+### 3️⃣. Anahtar Tetikleme Kısayol Kombinasyonu
+
+**İşlev Açıklaması**: Bir tuşa basılı tutarak, otomatik olarak bir kombinasyon hareketini çalıştırın. Örneğin, `F9`'a basıldığında `Ctrl + V` otomatik olarak gönderilir.
+
+**İşlem Adımları**:
+
+1. "Makro" sekmesindeki "Tetik Makro" modülünde "Yeni Makro"ya tıklayın; tetik kaynağı olarak "Tuş/Fare" seçin.
+2. Tetik Anahtısını Ayarla: `Tetikleme tuşu` butonuna tıklayın, yeni pencerede tetik anahtısını seçin; örneğin `F9`.
+3. Makro Komutunu Ayarla: `宏指令` düzenleme arayüzü → Komut seçeneklerinde `Tuş`'a tıklayın → `Ctrl`'a tıklayın → `V`'ye tıklayın → Tamam → Makro komutu düzenleme arayüzü `Tamam` butonuna tıklayın.
+![Sonuç Yapılandırma Arayüzü](/img/1.3/Quickly/ComMacro.png)
+***Görsel: Kombinasyon Yapılandırma Arayüzü***
+
+4. Ana arayüzün sol alt köşesindeki `Uygula ve kaydet` butonuna tıklayın.
+
+**Yapılandırma Sonucu**: Tetik anahtarı `F9`'a basıldığında, yazılım `Ctrl + V`'yi otomatik olarak basar.
+
+---
+
+### 4️⃣. Komut Kaydı (Makro Kaydedici)
+
+**İşlev Açıklaması**: Klavye ve fare üzerindeki işlemlerinizi otomatik olarak kaydeder, makro komutlarını otomatik olarak oluşturur.
+
+**İşlem Adımları**:
+
+1. Makro Düzenleyicini Açın: Ana arayüz → Makro Düzenleme butonu
+2. Kaydı başlatın: Makro düzenleme arayüzü → `Komut kaydı` seçeneğini işaretleyin.
+3. Kaydetmek istediğiniz hareketi (tuş basma, tıklama vb.) herhangi bir yerde gerçekleştirin.
+4. Kaydı bitirin: Düzenleme arayüzü → `Komut kaydı` seçeneğini kaldırın (Kayıt bitince komutlar otomatik olarak komut kutusuna doldurulur ve panoya kopyalanır).
+![Komut kaydı görseli](/img/1.3/Quickly/RecordSet.png)
+***Görsel: Komut kaydı arayüzü***
+
+5. Makro komut düzenleme arayüzünün `Tamam` butonuna tıklayın.
+6. Tetikleyici tuşu ayarlayın: `Tetikleme tuşu` butonuna tıklayın, yeni pencerede tetikleyici tuşu seçin, örneğin `F9`.
+7. Ana arayüzün sol alt köşesindeki `Uygula ve kaydet` butonuna tıklayın.
+
+**Ayarlama etkisi**: Tetikleyici tuş `F9`'a basıldığında kaydedilen içerik otomatik olarak çalışır.
+📌 Kaydedici, hızlıca akış işlemlerini oluşturmak için uygundur; daha sonra manuel olarak ince ayar yapılabilir.
+
+---
+
+### 5️⃣. Metin Makroları
+
+**Özellik açıklaması**:
+- Belirli bir dizi metni girildiğinde makro tetiklenir.
+- Örneğin `wasd、word、aa、aaaa` gibi string girin.
+- Metin makroları ile tuş makroları arasındaki fark: Metin makroları girilen metne göre tetiklenirken, tuş makroları tuş durumuna göre tetiklenir.
+
+**İşlem Adımları**:
+1. "Makro" sekmesinde "Makro tetikleme" modülünü bulun.
+2. "Yeni Makro"ya tıklayın, tetikleme kaynağını "Metin" olarak ayarlayın.
+3. Tetikleyici tuşunu ayarlayın: `Tetikleme tuşu` butonuna tıklayın, yeni pencerede iki kez `按钮A`'ya tıklayın.
+![Sonuç Anahtar Yapılandırma Arayüzü](/img/1.3/Quickly/StrTriggerSet.png)
+***Görsel: Metin Makro Tetikleyici Ayarları Arayüzü***
+
+3. Makro Komutu Ayarla: `宏指令` butonuna tıkla → Komut seçeneklerinden `Çalıştır`'a tıkla → Hedef kısmına `notepad.exe` yaz → Düzenleme arayüzünden `Tamam` butonuna tıkla → Makro Komutu Düzenleme arayüzünden `Tamam` butonuna tıkla.
+![Sonuç Anahtar Yapılandırma Arayüzü](/img/1.3/Quickly/RunSet.png)
+***Görsel: Çalıştırma Komutu Ayarları Arayüzü***
+
+4. Ana arayüzün sol alt köşesindeki `Uygula ve kaydet` butonuna tıklayın.
+
+**Yapılandırma Sonucu**: `按键A`'ya çift tıklanınca, yazılım Notepad.exe'ı açmaya yardımcı olur.
+
+---
+
+### 6️⃣. Zamanlanmış Makro (Belirli bir zamanda tetiklenme)
+
+**Özellik Açıklaması**: Belirlenen zaman geldiğinde makro tetiklenir.
+
+**İşlem Adımları**:
+
+1. "Makro" sekmesindeki "Makro Tetikle" modülünden "Yeni Makro"ya tıkla, Tetikleme Kaynağı olarak "Zamanlı" seç.
+2. "Zamanlı" butonuna tıkla, "Tek Sefer" seç ve Başlangıç Zamanını 2 dakika sonra ayarla. Tekrar çalıştırmak istersen "Döngüsel Tetikleme" seç ve aralığı belirle veya "Yazılım Başlatıldığında" seçeneğini kullan.
+3. İhtiyaç duyulan şekilde Bitiş Zamanı ve Görev Süresini ayarla. Sabit süre, her tetiklemeden itibaren hesaplanır; süresi dolunca sadece o seferin çalışması durur. Kaydetmeden önce editördeki gelecekteki tetikleme zamanını görebilirsin.
+![Sonuç Anahtar Yapılandırma Arayüzü](/img/1.3/Quickly/TimingSet.png)
+***Görsel: Zamanlanmış Makro Zaman Yapılandırma Arayüzü***
+
+4. "Makro Komutu"nu tıklayın, bir "İpucu" ekleyin, "Yazılım Penceresi"ni seçin, gösterilecek metni girin ve makro komutunu kaydedin.
+![Sonuç Anahtar Yapılandırma Arayüzü](/img/1.3/Quickly/TimingOutputSet.png)
+***Görsel: Çıktı Komutu Yapılandırma Arayüzü***
+
+5. Ana arayüzün sol alt köşesindeki "Uygula ve Kaydet"e tıklayın.
+
+**Yapılandırma Sonucu**: Ayarlanan zamanı ulaştığında, yazılım penceresinde belirtilen metin içeriği görüntülenir.
+
+---
+
+### 7️⃣. Görsel Arama (Görsel Tanıma)
+
+**Özellik Açıklaması**: Ekran üzerindeki belirli bir görseli arayın, bulunduğunda tıklama eylemini gerçekleştirin. (Bilibili beğeni butonunu anahtar ile gerçekleştirmek)
+
+**İşlem Adımları**:
+1. "Makro" sekmesindeki "Tetik Makro" modülünde "Yeni Makro"ya tıklayın; tetik kaynağı olarak "Tuş/Fare" seçin.
+2. Tetikleyici anahtarı ayarlayın: `Tetikleme tuşu` butonuna tıklayın, yeni pencerede tetikleyici anahtarını seçin, örneğin `F7`.
+3. Makro komutunu ayarlayın: `宏指令` düzenleme arayüzünde → Komut seçeneklerinde `Ara` butonuna tıklayın.
+4. UP'ın Bilibili videosunu açın: https://www.bilibili.com/video/BV1oWVRzaEzk
+5. Görseli ayarlayın: `Ekran görüntüsü` butonuna tıklayın, tanımlanacak görseli alın, sadece görselin tanımlanabilecek özellikli kısmını alın.
+![Görsel Alınan](/img/1.3/Quickly/Star.png)
+***Görsel: Ekran görüntüsü (Kendi ekran görüntüsünü çekmelisiniz, çünkü bilgisayarın renk farkı ve ölçekleme farklılıkları olabilir)***
+
+6. Arama alanını ayarla (İsteğe bağlı): `F1`'ye basılı tutun ve `鼠标左键` ile bir dikdörtgen alan sürükleyin.
+7. Tıklayıcı ayarı: Bulunan hedefe fareyi taşıyın ve tıklamayı kontrol edin.
+![Son arama ayar arayüzü](/img/1.3/Quickly/SearchSetting.png)
+ ***Görsel: Arama komutu ayar arayüzü***
+
+8. Ayarları onaylayın: Arama düzenleme arayüzündeki `Tamam` butonuna tıklayın → Makro komutu düzenleme arayüzündeki `Tamam` butonuna tıklayın.
+9. Ana arayüzün sol alt köşesindeki `Uygula ve kaydet` butonuna tıklayın.
+
+**Ayar Sonucu**: Tetikleyici tuş `F7`'ye basıldığında, yazılım beğeni simgesini otomatik olarak bulur ve üzerine gidildiğinde otomatik olarak tıklar.
+
+📌 Dikkat: Görsel ölçeklendirilmemeli; 48*48 piksel boyutu en iyi tanıma sonuçlarını sağlar. Arama alanını küçültmek performans tüketimini azaltır ve arama hızını artırır.
+
+---
+
+### 8️⃣. Renk Arama
+
+**Özellik Açıklaması**: Belirli bir ekran alanında belirli bir rengi arayın (UI durumunu kontrol etmek için kullanılabilir).
+
+**İşlem Adımları**:
+
+1. "Makro" sekmesindeki "Tetik Makro" modülünde "Yeni Makro"ya tıklayın; tetik kaynağı olarak "Tuş/Fare" seçin.
+2. Tetikleyici tuşu ayarla: `Tetikleme tuşu` butonuna tıklayın, yeni pencerede tetikleyici tuş seçin, örneğin `F6`.
+3. Makro komutunu ayarlayın: `宏指令` düzenleme arayüzünde → Komut seçeneklerinde `Ara` butonuna tıklayın.
+4. Arama türünü ayarla: Arama türü olarak Renk'i seçin.
+5. Renk seçimi: Fareyi renk seçme konumuna getirin ve `F3`'e basarak renk seçimi tamamlayın, renk metin kutusu otomatik olarak renk değerini doldurur.
+6. Bulunduğunda komutu ayarla: İstediğiniz herhangi bir komutu ayarlayın.
+7. Sonraki komutu bulunamadıktan sonra ayarlayın: Herhangi bir komut yapılandırabilirsiniz.
+![Son arama yapılandırma ekranı](/img/1.3/Quickly/SearchColorSet.png)
+***Görsel: Arama komutu ayar arayüzü***
+
+8. Ayarları Onaylayın: Çıktı Düzenleme Arayüzü `Tamam` butonuna tıklayın → Makro Komut Düzenleme Arayüzü `Tamam` butonuna tıklayın.
+9. Ana ekranın sol tarafındaki `Uygula ve kaydet` butonuna tıklayın.
+
+**Yapılandırma Sonucu**: Tetik anahtarı `F6`'ya basıldığında, yazılım renk bulursa bulma sonrası komutunu çalıştırır, yoksa bulunamadıktan sonra komutunu çalıştırır.
+
+📌 Dikkat: Arama alanını küçültmek performans tüketimini azaltır ve arama hızını artırır. Arama alanını sınırlamıyorsanız, ekranda bu renk varsa tetiklenecektir; bu istemediğiniz bir durum olabilir.
+
+---
+
+### 9️⃣. Arama Metni (OCR Tanıma)
+
+**Özellik Açıklaması**: Ekandaki metin içeriğini tanıyın ve buna göre koşullu işlemleri çalıştırın.
+
+**İşlem Adımları**:
+
+1. "Makro" sekmesindeki "Tetik Makro" modülünde "Yeni Makro"ya tıklayın; tetik kaynağı olarak "Tuş/Fare" seçin.
+2. Tetik anahtısını ayarlayın: `Tetikleme tuşu` butonuna tıklayın, yeni pencerede tetik anahtısını seçin (örneğin `F3`).
+3. Makro komutunu ayarlayın: `宏指令` düzenleme arayüzünde → Komut seçeneklerinde `Ara` butonuna tıklayın.
+4. Arama türünü ayarlayın: Arama türü Metin olarak seçin.
+5. Metni ayarlayın: Aranan metni metin düzenleme kutusuna girin (örneğin: Test metni).
+6. Arama alanını ayarla (İsteğe bağlı): `F1`'ye basılı tutun ve `鼠标左键` ile bir dikdörtgen alan sürükleyin.
+7. Bulunduğunda çalıştırılacak komutu ayarlayın: Herhangi bir komut yapılandırabilirsiniz.
+8. Bulunamadığında çalıştırılacak komutu ayarlayın: Herhangi bir komut yapılandırabilirsiniz.
+![Son arama yapılandırma ekranı](/img/1.3/Quickly/SearchTextSet.png)
+***Görsel: Arama komutu ayar arayüzü***
+
+9. Ayarları onaylamak için arayüz `Tamam` butonuna tıklayın → Makro komut düzenleme arayüzü `Tamam` butonuna tıklayın.
+10. Ana arayüzün sol tarafında `Uygula ve kaydet` butonuna tıklayın.
+
+**Yapılandırma Sonucu**: Tetik anahtarı `F3`'e basıldığında, yazılım metni tespit ettiğinde bulma komutunu, yoksa bulma komutunu çalıştırır.
+
+---
+
+### 🔟. Hareket
+
+**İşlev Açıklaması**: Fareyi belirtilen koordinatlara taşıyın. Mutlak hareket ekran koordinatlarını, nispeti hareket ise mevcut imlece göre kaydırma miktarını içerir. Koordinat değişkeni, hareket sonrası tıklama, pencere koordinat referansı veya gerçekçi iz kullanıldığında «Fare», oyun içinde kamera açısını döndürmek için «Artısal Hareket» kullanın. Detaylar için komut el kitabına bakın.
+
+**İşlem Adımları**:
+
+1. "Makro" sekmesindeki "Tetik Makro" modülünde "Yeni Makro"ya tıklayın; tetik kaynağı olarak "Tuş/Fare" seçin.
+2. Tetik anahtarını ayarlamak için `Tetikleme tuşu` butonuna tıklayın, yeni pencerede tetik anahtarını seçin, örneğin `F4`.
+3. Makro komutunu ayarlamak için `宏指令` butonuna tıklayın → Komut seçeneklerinden `Taşı` seçeneğine tıklayın.
+4. Hareket koordinatını ayarlamak için `坐标位置x` ve `坐标位置y` değerlerini değiştirin.
+5. Hareket hızını ayarlamak için hareket hızını değiştirin (100 ise teleportasyon olur).
+![Son Hareket Yapılandırma Arayüzü](/img/1.3/Quickly/MoveSet.png)
+***Görsel: Hareket Komutu Yapılandırma Arayüzü***
+
+6. Hareket düzenleme arayüzü `Tamam` butonuna tıklayın → Makro komut düzenleme arayüzü `Tamam` butonuna tıklayın.
+7. Ana arayüzün sol tarafında `Uygula ve kaydet` butonuna tıklayın.
+
+**Etki Yapılandırması**: Tetik anahtarı `F4`'e basıldığında, yazılım fareyi masaüstü koordinatları (100,100)'a yardımcı olarak hareket ettirir.
+
+---

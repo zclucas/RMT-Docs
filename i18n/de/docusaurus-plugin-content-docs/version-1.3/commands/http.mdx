@@ -1,0 +1,63 @@
+---
+title: "37 HTTP-Anfrage"
+sidebar_position: 38
+---
+Kategorie: Erweiterung
+
+![Netzwerk-Anfrage-Konfigurations-Oberfläche](/img/1.3/MacroCMD/HttpRequest.png)
+
+Sendet eine Anfrage an einen HTTP/HTTPS-Dienst; eignet sich für Webhooks, lokale Dienste und Konfigurationsabfragen. Unterstützt GET, POST, PUT, DELETE; bei GET wird kein Body gesendet.
+
+
+### ⚙️ Konfigurationsparameter
+
+| Anfrage-Konfiguration | Verhalten |
+| --- | --- |
+| **URL / Header / Body** | URL, Werte von Request-Headern und Body unterstützen `{变量名}`; diese werden bei der Ausführung ersetzt. In jedem Header-Zeil wird `名称: 值` angegeben. |
+| **Body-Typ** | JSON, Formularien, roher Text. JSON und roher Text werden nach dem Ersetzen gesendet; in Formularen wird pro Zeile `名称=值` eingegeben, wobei Name und Wert automatisch UTF-8 URL-kodiert werden; Felder mit demselben Namen können wiederholt werden. |
+| **Content-Type** | Automatische Einstellung nach Body-Typ; bei explizitem Eingabe-Wert in Header gilt dieser Wert. |
+| **Timeout** | Gesamtzeitlimit pro Versuch in Millisekunden, Standardwert 5000, Bereich 1 bis 3600000. |
+| **Timeout-Verarbeitung** | Optionen: Stoppen, Ignorieren, 1-mal neuversuchen, 2-mal neuversuchen oder unbegrenzt neuversuchen; Standard ist 1-mal neuversuchen. Nach Timeout (einschließlich HTTP 408, 504) erfolgt ein Intervall von ca. 500 ms vor dem nächsten Versuch; nach Erschöpfung der begrenzten Versuche wird die aktuelle Makro-Abfolge abgebrochen. Bei POST-Versuchen kann dies zu einer doppelten Übermittlung führen. |
+| **Timeout-Status** | Standardmäßig in `OverState` geschrieben. Bei Timeout wird `1` geschrieben, sonst `0`. |
+| **Statuscode-Variablen / Response-Body-Variablen / Error-Body-Variablen** | Standardmäßig werden sie in `HTTP状态码`, `HTTP响应体` bzw. `HTTP错误信息` geschrieben. Bei fehlender Antwort ist der Statuscode `0`. Auch bei HTTP-Fehlerantworten wird der Inhalt gespeichert; die Fehler-Body-Variable enthält den HTTP-Fehlerstatus oder Informationen über den fehlgeschlagenen Antrag, ist bei Fehlern leer. |
+| **Weiterleitung** | Ursprünglicher 3xx-Status zurückgeben, nicht automatisch folgen, um die Weiterleitung von Authentifizierungs-Headern zu anderen Hosts zu vermeiden. HTTPS verwendet das System zur Zertifikatsprüfung. |
+
+### 🧪 Beispielanfrage
+
+Zum Beispiel POST festlegen, URL auf eigene Webhook setzen, Header ausfüllen:
+
+```text
+Authorization: Bearer {服务密钥}
+```
+
+JSON Body：
+
+```json
+{"text":"{识别结果}"}
+```
+
+Im Anschluss mit „Wenn" prüfen, ob der `HTTP状态码` 200 ist, und dann mit „Variable extrahieren" den `HTTP响应体` verarbeiten. Die Ersetzung von Variablen im JSON erfolgt nicht automatisch mit Entescaping; bei Variablen mit Anführungszeichen oder Zeilenumbrüchen muss zuerst gültiges JSON konstruiert werden. Alternativ kann der gesamte Body auf `{请求JSON}` referenzieren oder ein automatisch codiertes Formular verwendet werden.
+
+Das Schlüsselwort wird empfohlen, während der Laufzeit über Eingabe oder ähnliche Methoden in eine Variable einzufügen. Die Referenzierung einer Variable schreibt den tatsächlichen Wert nicht zurück in diesen Befehl, aber wenn das Schlüsselwort in anderen Befehlen oder in den Anfangswerten von Variablen verbleibt, kann es beim Exportieren der Konfiguration dennoch enthalten sein. Bei Abbruch der Makro wird die laufende Anfrage abgebrochen; vom Server bereits empfangene Aktionen können nicht rückgängig gemacht werden.
+
+### 🧾 Befehlsformat
+
+- Parameter werden in der Konfiguration gespeichert; im Makro `网络请求序号` oder `网络请求序号_备注` schreiben.
+- Beispiel: `网络请求1_读取本地服务`.
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "网络请求",
+  "config": {
+    "Method": "GET",
+    "Url": "https://example.com",
+    "TimeoutMs": 5000,
+    "TimeoutAction": "停止"
+  }
+}
+```
+
+HTTP-Ergebnisse StatusVar/ResponseVar/ErrorVar speichern Statuscode, Inhalt und Fehler. Nicht-2xx bedeutet nicht zwingend geschäftlichen Erfolg.
+
+---

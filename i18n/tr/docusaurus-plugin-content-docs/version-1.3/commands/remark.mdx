@@ -1,0 +1,39 @@
+---
+title: "39 Yorum"
+sidebar_position: 40
+---
+Sınıflandırma: Diğer
+
+![Yorum yapılandırma arayüzü](/img/1.3/MacroCMD/Comment.png)
+
+### 📌 Özellikler
+1. **Açıklama ekleme**: Komut akışına okuyucular için görülebilir bir metin ekler, böylece ileride kolayca okunabilir.
+2. **Sadece okuma**: Bu komuta ulaşıldığında herhangi bir eylem gerçekleştirilmez, değişkenler değiştirilmez ve doğrudan bir sonraki komuta geçilir.
+
+### ⚙️ Parametre Ayarları
+1. **Yorum içeriği**: Çok satırlı yazılabilir, ancak sadece boşluk bırakılamaz. Komut zinciri en fazla 20 karakterlik özetini tutar; fazlası `...` ile eklenir. Düzenleyici ve komut ağacı tam metni okur.
+
+### 💡 Önemli Notlar
+
+> 💡 **Komut notları ile ilişkisi**
+> Diğer komut dizilerindeki sıra numaralarındaki notlar, sadece o komutun adıdır; yorumlar ise ayrı bir satır kaplayan özel bir komuttur ve açıklama yazmak için kullanılır.
+
+1. **Komut atlama değildir**: Sağ tıkla "Komut atla" seçeneği, çalıştırılabilir bir komuta `🚫` işareti ekler; bu, onu geçici olarak devre dışı bırakır. Yorum herhangi bir eylem içermez, bu yüzden atlanmasına gerek yoktur.
+
+### 🧾 Komut formatı
+- Format: `注释序号_内容摘要`
+- Örnek: `注释1_下面开始吃药`
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "注释",
+  "config": {
+    "Content": "说明文字"
+  }
+}
+```
+
+Yorum eylem gerçekleştirmez.
+
+---

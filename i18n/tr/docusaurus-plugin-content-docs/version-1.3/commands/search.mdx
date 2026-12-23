@@ -1,0 +1,82 @@
+---
+title: "7 Ara"
+sidebar_position: 8
+---
+Kategori: Arama / Görsel Tanıma
+
+![Arama Yapılandırma Arayüzü](/img/1.3/MacroCMD/Search.png)
+
+### 📌 Özellikler
+1. **Ekran Arama**: Ekranın belirtilen aralığında resim, renk veya metin araması yapın.
+2. **Dalga Yapılı Çalıştırma**: Bulunursa veya bulunmazsa ayrı ayrı bir komut bloğu çalıştırın (boş bırakılırsa sadece arama yapılır, dalga yapısı oluşturulmaz).
+3. **Bağımsız Giriş**: "Arama" tek hedefin tek veya tüm eşleşmesini işler; "Arama Combo" çoklu hedef kombinasyonunu işler. Her ikisi de ekran ve pencere içindeki resim, renk ve metin eşleştirmelerini destekler.
+
+### Arama Modu
+
+- **Tek Eşleştirme**: Tek bir hedef konumunu eşleştirin; fare hareketi yapabilir ve X, Y koordinatlarını kaydedebilirsiniz.
+- **Tüm Eşleştirmeler**: Aynı hedefin tüm eşleşme koordinatlarını döndürün; arama sırasına göre koordinat dizisine yazın; bulunamazsa diziyi temizleyin.
+
+Resim aramasında, önizlemenin sağ üst köşesindeki kalemi tıklayarak resim editörünü açın. Sol tarafta araçları seçin, üst kısımda parametreleri ayarlayın. Kesim yaparken, kanvasın sağ üst köşesindeki işareti tıklayarak seçimi uygulayın; yeni bir araç seçmeden önce mevcut kesimi uygulayabilir veya iptal edebilirsiniz. Sol taraftaki çoklu nokta ve çoklu üst nokta araçları ile sırasıyla noktalar seçilebilir. Orijinal resim, mavi daireler ve mor kareler ile iki grup nokta konumunu gösterir. Kullanımda olan nokta grubunu temizlemek, orijinal resim eşleştirmesini geri yükler. Tamam'a tıklayarak mevcut hedefi yazar.
+Çoklu hedef koşulları için bağımsız bir "Combo Arama" komutunu kullanın; hedef listesinde koşulları ayrı ayrı ayarlayın ve en az kaç vuruşu alacağını belirleyin.
+
+Yeni tek hedef komutu `搜索序号` kullanır, yeni çoklu hedef komutu `搜索Combo序号` kullanır. Eski arama Pro, arama Tüm ve "Arama"'da kaydedilmiş çoklu hedef verileri de düzenlenebilir ve çalıştırılabilir; açılırken gerçek modda ilgili editörü seçin.
+
+### 🧩 Type Descriptions
+
+| Hedef arama | Giriş yöntemi |
+| --- | --- |
+| **Ekran Resmi** | Aralıkta hedef resmi eşleştirin. Resim yerel dosya seçilebilir veya F2 ile anında ekran görüntüsü alınabilir. |
+| **Ekran Rengi** | Aralıkta belirtilen rengi arayın. Rengi manuel HEX ile girin veya F3 ile mevcut fare konumundaki rengi alın. |
+| **Ekran Metni** | Aralıkta metin eşleştirin, düzenli ifade desteği vardır. |
+
+### ⚙️ Parametre Ayarları
+1. **Arama Alanı**: Editörde dört tamsayılı ekran koordinatını girin. Başlangıç noktası, bitiş noktasının sol üstünde veya üst üste binmelidir. Görsel arama için alan, materyali sığdırabilmelidir; OCR ise genişlik ve yükseklik içeren bir alan gerektirir. Alan değişken koordinatları destekler; detaylar mevcut editörün doğrulamasına bağlıdır.
+2. **Arama Hedefi**: Görsel yerel dosya veya ekran görüntüsü seçin; renk HEX ile girin veya F3 ile renk seçici ile alın; metin doğrudan girin (düzenli ifade destekler, değişken referansı da yapılabilir). Metin arama için OCR modeli seçilebilir, varsayılan olarak küresel ayarlara uyumludur.
+3. **Fare Eylemi**: Bulunduğunda fareye ne yapılması gerektiği: Hiçbir eylem / Hedefe git / Hedefe git ve 1 kez tıkla / Hedefe git ve 2 kez tıkla.
+4. **Dalga Komutu**: "Bulunduğunda" ve "Bulunmadığında" iki komut bloğu da boş bırakılabilir. Boş bırakmak, arama tamamlandıktan sonra ana akışa geçilmesini sağlar.
+5. **Not**: Komut zinciri numarasının arkasına yazılır, sadece tanımlama için kullanılır, arama etkilenmez.
+
+### 💡 Önemli Notlar
+
+> 💡 **Dalga Öncesi Boşluk Ekleme**
+> Bulunduğunda önce fare eylemi yapılır, ardından "Bulunduğunda" dalga çalıştırılır. Hedef programın tepki süresi yavaşsa, dalga başına boşluk eklenmelidir, böylece tıklama sonrası hemen bir sonraki adım yapılmaz.
+
+1. **Eşleştirme Yöntemi**: Görsel ve renk eşleştirme piksel özelliklerini karşılaştırır; metin eşleştirme önce OCR yapar, ardından metni eşleştirir. Hedef boyutu, ölçekleme veya arka plan değişiklikleri olduğunda yeniden görsel seçmek gerekebilir.
+2. **Metin düzeni düzeni** (Regex): Metin arama düzeni eşleşmesine göre yapılabilir.
+3. **Kapsam ve Malzeme**: Kapsam ne kadar küçükse, resim ne kadar küçükse, hız o kadar hızlıdır. Ekran görüntüsü sadece özellik kısmını yakalayın, değişebilecek arka planı dahil etmeyin (32×32 veya 48×48 önerilir).
+4. **dll yüklenemedi**: Resim veya metin araması "dll başarısız" uyarısı verirse, "Sorunlar ve Çözüm Yöntemleri"ne bakın veya araç sayfasından dosya doğrulamasını yapın ve eklentiyi tamamlayın.
+5. **Resim kaybı**: Resim bulunamadı uyarısı verildiyse ve yazılım dizini değişmişse, "Yapılandırma Ayarları"ndan "Yapılandırma Kalibrasyonu"nu yapın.
+6. **Birimli Arama Yeteneği**: Mevcut arama ekran veya pencere, arama sayısı ve aralığı, başarı/başarısızlık ve koordinat kaydetme; eşleşme tamamını koordinat dizisi ile kabul eder. "Pro Araması" ve "All Araması" eski yapılandırma uyumluluk adıdır; yeni kullanım için "Arama" veya "Arama Combo" kullanın.
+
+### ⌨️ Kısayol Tuşları
+1. **F1**: Çerçeve seçim aralığını açar (sol tık bırakıldığında kapanır).
+2. **F2**: Ekran görüntüsünü arama malzemesi olarak kullanır ve resim konumuna ve boyutuna göre otomatik olarak arama aralığını seçer.
+3. **F3**: Mevcut fare konumundaki renk değerini renk araması için malzeme olarak seçer.
+4. **Konum Renk Seçici**: Koordinatları ve renkleri daha ince bir şekilde belirlemek için kullanılır.
+5. **Kapsam Önizleme**: Koordinat etiketine tıklayarak önizleme değiştirin, önizleme çerçevesini sürükleyerek kapsamı geri yükleyin.
+
+### 🧾 Komut formatı
+- Bu komut parametreleri ayarlarda saklanır; makroda sadece seri numarası yazılır.
+- Format: `搜索序号`, not varsa `搜索序号_备注`
+- Örnek: `搜索1`, `搜索1_找血条`
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "搜索",
+  "config": {
+    "SearchType": "屏幕文本",
+    "SearchText": "按钮",
+    "StartPosX": 0,
+    "StartPosY": 0,
+    "EndPosX": 640,
+    "EndPosY": 480,
+    "SearchCount": 1,
+    "MouseActionType": "无动作"
+  }
+}
+```
+
+SearchText bir düzenli ifade (regex) olarak çalışır. MouseActionType=Hiçbir İşlem ayarlandığında fare hareket etmez. Tümünü (All) ara kullanmak, sonuç dizisini AllSaveName ile kaydeder.
+
+---

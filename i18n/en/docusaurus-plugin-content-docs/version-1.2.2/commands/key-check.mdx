@@ -1,0 +1,21 @@
+---
+title: "24 Key Check"
+sidebar_position: 25
+---
+**Command Interface**  
+![Configuration Interface](/img/1.2.2/MacroCMD/KeyCheck.png)
+
+## Function Description
+Detects the state of one or multiple keys.
+
+## Detection Modes
+- **All Pressed**: Returns 1 if all selected keys are pressed; otherwise returns 0.
+- **Any Pressed**: Returns 1 if at least one selected key is pressed; otherwise returns 0.
+
+## Detection Types
+- **Physical State**: The player's actual key state (operated by fingers on the keyboard).
+- **Logical State**: The key state operated by physical input or macro commands.
+> tip: Macro drivers like Logitech also belong to Physical State.
+
+## Result Variable
+When the key detection condition is met, the `结果变量` value is 1; otherwise, it is 0.

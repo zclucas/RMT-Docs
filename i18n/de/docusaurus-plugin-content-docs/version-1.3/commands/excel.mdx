@@ -1,0 +1,89 @@
+---
+title: "32 Excel"
+sidebar_position: 33
+---
+Kategorie: Erweiterung
+
+![Excel-Konfigurationsinterface](/img/1.3/MacroCMD/Excel.png)
+
+### 📌 Funktionen
+Lesen, Schreiben oder Markieren von Excel-Arbeitsbüchern, unterstützt Zellen, Zeilen, Spalten und bestimmte Bereiche. Die zugrundeliegende Lese-/Schreibfähigkeit wird mit «Dateiverwaltung» geteilt; ein separates Excel-Parameterinterface wird verwendet.
+
+### 🧩 Typen-Erklärung
+
+| Betriebsmodus | Arbeitsblattverhalten |
+| --- | --- |
+| **Zelle lesen** | Gegebene Zelle lesen und in eine Variable speichern. |
+| **Gegebenen Zeilen lesen / Gegebenen Spalten lesen** | Von der Startzelle entlang der Zeile oder Spalte lesen und in ein Array speichern; bei Erreichen des Stopptextes durch aufeinanderfolgende Leerzeichen wird die Operation beendet. |
+| **Gegebenen Bereich lesen-zeilenweise / Gegebenen Bereich lesen-spaltenweise** | Rektangulären Bereich von Start- bis Endzeilen und -spalten lesen und das Ergebnis entsprechend der gewählten Zeilen- oder Spaltenrichtung organisieren. |
+| **Zelle schreiben** | Inhalt in die gegebene Zelle schreiben. |
+| **Zeilennummer inkrementieren / Spaltennummer inkrementieren** | Von der angegebenen Zelle nach unten oder nach rechts nach Leerstelle suchen und schreiben. |
+| **Gegebenen Bereich schreiben-zeilenweise / Gegebenen Bereich schreiben-spaltenweise** | Array in Richtung Zeilen oder Spalten in ein Bereich schreiben; ein eindimensionales Array kann als eine Zeile oder eine Spalte geschrieben werden. |
+| **Zielmarkierung** | Nach dem angegebenen Bereich werden Zellen einzeln geprüft; Zellen oder ganze Zeilen, die den Bedingungen entsprechen oder nicht, werden umgefärbt. |
+
+### ⚙️ Konfigurationsparameter
+1. **Dateipfad**: Bestehende `.xlsx`- oder `.xls`-Arbeitsmappen, wobei der Pfad mit `{变量名}` erstellt werden kann.
+2. **Tabelle-Name oder Nummer**: Eingabe des Tabellennamens oder einer von 1 beginnenden Nummer; auch kann eine Variable aus dem Dropdown-Menü ausgewählt werden.
+3. **Zeilen- und Spaltennummern**: Bei der Angabe von Zeilen beginnt die Suche mit der angegebenen Spaltennummer; bei der Angabe von Spalten beginnt die Suche mit der angegebenen Zeilennummer. Die Zeilennummern reichen von 1 bis 1.048.576, die Spaltennummern von 1 bis 16.384; Variablen können verwendet werden. Bei der Lesebereichs-Angabe werden die Start- und Endzeilen- bzw. -spaltennummern eingegeben; das Ende darf nicht vor dem Anfang liegen. Bei der Schreibbereichs-Angabe wird nach der Größe des Arrays `ArrName` ausgebreitet.
+4. **Inhalt / Array**: Für das Schreiben in eine Zelle wird der Inhalt verwendet; für das Schreiben in Zeilen, Spalten oder Bereiche wird ein Array verwendet.
+5. **Ergebnisvariable / Ergebnisarray**: Die Zellenleseoperation speichert standardmäßig in der Variable `Content`; die Leseoperationen für Zeilen, Spalten und Bereiche speichern standardmäßig im Array `ResArr`.
+6. **Hinweis**: Zur besseren Erkennbarkeit der Befehle.
+
+### Zielmarkierung
+- Der Zielbereich beginnt an den angegebenen Zeilen- und Spaltenpositionen. Eine Zelle wird nur auf eine Stelle geprüft; bei der Angabe einer Zeile wird die Endspaltennummer eingegeben, bei der Angabe einer Spalte wird die Endzeilennummer eingegeben; bei der Angabe eines Bereichs werden zwei Endpositionen eingegeben.
+- Die Match-Modus-Option kann auf «Numerische Bedingung» oder «Reguläre Übereinstimmung» gesetzt werden. Bei numerischen Bedingungen wird der Wert einer Zelle oder das Ergebnis einer Formel verglichen; bei regulären Übereinstimmungen wird der angezeigte Text verwendet. Vereinigte Bereiche, die vollständig im Prüfbereich liegen, werden anhand des Werts in der linken oberen Ecke bewertet; über den Bereich hinausreichende Vereinigte Bereiche werden übersprungen.
+- Klicken Sie auf «+», um eine numerische Bedingung hinzuzufügen. Der Vergleichswert kann eine Zahl sein oder eine Variable ausgewählt werden. «Und» erfordert, dass alle Bedingungen erfüllt sind; «Oder» reicht aus, wenn eine einzige Bedingung erfüllt ist.
+- Die Markierungskategorie kann auf «Bedingung erfüllt» oder «Bedingung nicht erfüllt» gesetzt werden. Im letzteren Fall wird das Ergebnis der gesamten Gruppe negiert. Bei der Auswahl von «Gesamtreihe» wird die Hintergrundfarbe aller Spalten einer Reihe geändert, sobald mindestens eine Zelle innerhalb des Bereichs die gewählte Kategorie erfüllt.
+- Beispiel: Prüfen Sie B2 bis B20, wählen Sie «Numerische Bedingung», fügen Sie «Größer oder gleich 60» und «Kleiner als 90» hinzu und setzen Sie die Bedingungsbeziehung auf «Und». Wählen Sie dann «Bedingung erfüllt» und «Gesamtreihe», um Reihen in der Spalte B zu markieren, deren Noten 60 Punkte oder höher und unter 90 Punkten liegen.
+- Wählen Sie eine Farbe über einen Farbbereich aus oder geben Sie #RRGGBB ein. Nach der Ausführung wird das Arbeitsblatt gespeichert; Ziele, die nicht getroffen wurden, behalten ihren ursprünglichen Hintergrund bei.
+
+### 💡 Wichtige Hinweise
+- Das lokale System muss eine verfügbare Excel-Automatisierungsumgebung besitzen. Das Lesen, Schreiben und das Zielmarkieren öffnen das Arbeitsblatt gemäß den Einstellungen über C# DLL oder AHK (kompatibel).
+- Bei mehreren Makrooperationen an derselben Arbeitsmappe werden Befehle nacheinander ausgeführt. Zwischen zwei Befehlen, die zuerst lesen und dann schreiben, können weitere Makrooperationen eingefügt werden. Für die Hinzuführung von Aufzeichnungen können „Zeilennummer automatisch erhöhen" oder „Spaltennummer automatisch erhöhen" verwendet werden. Bei Schreibvorgängen in dieselbe Zelle gilt der letzte Schreibvorgang.
+- Ein bestimmter Bereich kann eine Zeile oder eine Spalte überschreiten und das Ergebnis ist ein eindimensionales Array. Überschreitet sowohl Zeile als auch Spalte die Zellen, wird ein zweidimensionales Array in der gewählten Richtung generiert. Bei der Lesevorgang einer einzigen Zelle wird der „Zelle"-Modus verwendet.
+- Das Lesen gibt den Text zurück, der in der Zelle angezeigt wird, einschließlich Formatierungen wie Datum und Währung. Bei der Lesevorgang einer zusammengeführten Zelle wird der Inhalt der oberen linken Zelle zurückgegeben.
+- Es können direkt geöffnete Arbeitsmappen gelesen und geschrieben werden. Bei der Zugriffsverwaltung mit Administratorrechten wird nach einer Autorisierung gemäß den Systemhinweisen gefragt.
+
+### 🧾 Befehlsformat
+- Parameter werden in der Konfiguration gespeichert. In Makros wird `Excel序号` oder `Excel序号_备注` geschrieben.
+- Beispiel: `Excel1`, `Excel1_读取订单`
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "Excel",
+  "config": {
+    "FilePath": "C:\\Example\\book.xlsx",
+    "OperType": "读取Excel",
+    "OperMode": "单元格",
+    "NameOrSerial": "Sheet1",
+    "RowVar": 1,
+    "ColVar": 1,
+    "SaveName": "Cell"
+  }
+}
+```
+
+`OperType` kann das Lesen von Excel, das Schreiben in Excel oder das Zielmarkieren auswählen. Zeilen- und Spaltennummern beginnen mit 1. `NameOrSerial` gibt den Tabellenblattname oder die Nummer an.
+
+Um Zellen in B2 bis B50, die unter 60 liegen, rot zu markieren, können Befehle wie folgt generiert werden.
+
+```json
+{
+  "kind": "Excel",
+  "config": {
+    "FilePath": "C:\\Example\\book.xlsx",
+    "OperType": "目标标记",
+    "OperMode": "数值条件",
+    "MarkRange": "指定列",
+    "RowVar": 2,
+    "ColVar": 2,
+    "RowEndVar": 50,
+    "MarkConditions": [{"Op": "小于", "Value": 60}],
+    "MarkScope": "单元格",
+    "MarkColor": "#FF0000"
+  }
+}
+```
+
+---

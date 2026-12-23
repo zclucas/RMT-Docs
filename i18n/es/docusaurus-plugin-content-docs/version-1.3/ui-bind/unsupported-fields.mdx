@@ -1,0 +1,17 @@
+---
+title: "6. Campos no soportados"
+sidebar_position: 7
+---
+Los siguientes comandos o datos no están actualmente en la lista blanca de campos. No aparecerán automáticamente en el selector solo porque existan como propiedades en el objeto de datos.
+
+| Comando / Campo | Razón de la falta de soporte temporal |
+|---|---|
+| Tiempo | `SubMode` corresponde a varios modos; el mismo campo tiene diferentes significados |
+| Comentarios | No participan en la ejecución; el enlace solo cambia el texto de visualización |
+| Si / Si Pro: campo de condición | El tipo de comparación y los valores de variable poseen semántica de patrón e índice de array; el contenedor de rama en sí mismo puede expandirse |
+| Operación / Procesamiento de texto / Array / Gestión de archivos | Los campos están relacionados con el modo de operación y la estructura del array; aún no existe especificación por campo individual |
+| Captura de imagen / Nodo gráfico / Nodo de inicio gráfico | Utiliza objetos de ruta o arrays de nodos; una escritura en un solo campo no es suficiente para expresar una configuración completa |
+| Gestión de ventanas | Los parámetros están acoplados a tipos de acción como movimiento, redimensionamiento y cierre |
+| Ratón en segundo plano / Tecla (ventana objetivo) / Timing / Detección de teclas / Detección de control | La estructura de datos y la semántica de escritura aún no están incluidas en la lista blanca |
+| Campo objetivo de la operación de macro | Se vincula por tipo de macro e ID de objetivo; debe seleccionarse en el editor de operaciones de macro |
+| Datos de muestreo de captura de imagen de múltiples puntos dentro de la búsqueda | Pertenece a datos de array; la edición en un solo campo puede destruir la estructura de muestreo |

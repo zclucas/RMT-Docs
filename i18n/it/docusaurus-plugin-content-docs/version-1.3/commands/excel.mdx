@@ -1,0 +1,89 @@
+---
+title: "32 Excel"
+sidebar_position: 33
+---
+Categoria: Estensioni
+
+![Interfaccia di configurazione Excel](/img/1.3/MacroCMD/Excel.png)
+
+### 📌 Funzionalità
+Lettura, scrittura o marcatura di un foglio di calcolo Excel, supportando celle, righe, colonne e aree specifiche. Condivide la capacità sottostante di lettura e scrittura con «Gestione file», ma utilizza un'interfaccia di parametri Excel separata.
+
+### 🧩 Descrizione dei tipi
+
+| Modalità di operazione | Comportamento del foglio |
+| --- | --- |
+| **Lettura cella** | Legge la cella specificata e salva il valore in una variabile. |
+| **Lettura riga specificata / colonna specificata** | Legge lungo la riga o la colonna partendo dalla cella di inizio, salvando i dati in un array; termina quando incontra spazi consecutivi che soddisfano la condizione di arresto. |
+| **Scrittura area specificata - riga / area specificata - colonna** | Legge un'area rettangolare definita da righe e colonne di inizio e fine, organizzando i risultati secondo la direzione della riga o della colonna selezionata. |
+| **Scrittura cella** | Scrive il contenuto nella cella specificata. |
+| **Incremento numero riga / incremento numero colonna** | Cerca spazi vuoti verso il basso o verso destra partendo dalla cella specificata per eseguire la scrittura. |
+| **Scrittura area specificata - riga / area specificata - colonna** | Scrivere un array in una regione nella direzione righe o colonne; un array unidimensionale può essere scritto in una riga o in una colonna. |
+| **Segno di obiettivo** | Verificare ogni cella nella regione specificata, cambiando il colore delle celle o delle righe intere che soddisfano o non soddisfano le condizioni. |
+
+### ⚙️ Parametri di configurazione
+1. **Percorso del file**: un foglio di calcolo `.xlsx` o `.xls` esistente; il percorso può essere costruito utilizzando `{变量名}`.
+2. **Nome foglio o numero**: inserire il nome del foglio o un numero che inizia da 1, oppure selezionare una variabile dal menu a tendina.
+3. **Numero riga e colonna**: quando si specifica una riga, iniziare dal numero di colonna di partenza; quando si specifica una colonna, iniziare dal numero di riga di partenza. I numeri di riga vanno da 1 a 1048576, i numeri di colonna da 1 a 16384; è possibile utilizzare delle variabili. Per la lettura della regione, inserire i numeri di riga e colonna di inizio e fine; la fine non può essere prima dell'inizio. Per la scrittura della regione, espandere in base alle dimensioni dell'array specificato da `ArrName`.
+4. **Contenuto / Array**: per la scrittura in una singola cella utilizzare il contenuto; per la scrittura in riga, colonna o regione utilizzare l'array.
+5. **Variabile risultato / Array risultato**: la lettura di una cella salva di default nella variabile `Content`; la lettura di riga, colonna e regione salva di default nell'array `ResArr`.
+6. **Note**: per facilitare l'identificazione del comando.
+
+### Segno di obiettivo
+- L'intervallo di obiettivo inizia dalla posizione di riga e colonna specificata. La cella viene verificata in una sola posizione; per la riga specificata inserire il numero di colonna di fine, per la colonna specificata inserire il numero di riga di fine, per la regione specificata inserire due posizioni di fine.
+- Il metodo di corrispondenza può essere impostato su «Condizione numerica» o «Corrispondenza regolare». La condizione numerica confronta il valore o il risultato di una formula in una cella; la corrispondenza regolare utilizza il testo visualizzato. Le aree fuse completamente contenute nell'intervallo di controllo vengono valutate in base al valore nell'angolo in alto a sinistra; le aree fuse che si estendono oltre l'intervallo vengono saltate.
+- Cliccando su «+» si aggiunge una condizione numerica; il valore da confrontare può essere un numero o una variabile selezionata. «E» richiede che tutte le condizioni siano soddisfatte, mentre «O» richiede solo che una qualsiasi condizione sia soddisfatta.
+- La categoria di marcatura può essere impostata su «Corrisponde» o «Non corrisponde»; quest'ultima inverte il risultato per l'intero gruppo. Selezionando «Tutta la riga», se almeno una cella nell'intervallo soddisfa la categoria selezionata, il colore di sfondo di tutte le colonne di quella riga verrà modificato.
+- Ad esempio, controllando da B2 a B20, selezionando «Condizione numerica», aggiungendo «Maggiore o uguale a 60» e «Minore di 90», impostando la relazione delle condizioni su «E», e poi scegliendo «Corrisponde» e «Tutta la riga», vengono marcate le righe della colonna B con un punteggio tra 60 e 90.
+- È possibile selezionare un colore cliccando su un blocco di colore o inserendo #RRGGBB. Dopo l'esecuzione, viene salvato il foglio di lavoro; le target non corrispondenti mantengono il loro sfondo originale.
+
+### 💡 Note importanti
+- È necessario un ambiente di automazione Excel disponibile sul computer locale. La lettura, la scrittura e la marcatura delle target vengono eseguite selezionando C# DLL o AHK (compatibile) per aprire il foglio di lavoro.
+- Quando più macro operano sullo stesso foglio di lavoro, le istruzioni vengono eseguite in sequenza. Tra due istruzioni che leggono e scrivono potrebbero essere inserite altre operazioni macro. Per aggiungere registrazioni si può utilizzare l'aumento automatico del numero di riga o della colonna. Quando si scrive nella stessa cella, prevale l'ultima scrittura.
+- L'area specificata può attraversare una riga o una colonna, risultando in un array unidimensionale. Se l'area attraversa sia righe che colonne, viene generato un array bidimensionale nella direzione selezionata. Quando si opera su una singola cella, utilizzare il modalità "Cella".
+- La lettura restituisce il testo visualizzato nella cella, inclusi formati come data e valuta. Per le celle fuse, viene letto il contenuto visualizzato nella cella in alto a sinistra.
+- È possibile scrivere direttamente su fogli di lavoro già aperti. Quando si accede a Excel eseguito con privilegi di amministratore, seguire le istruzioni del sistema per l'autorizzazione.
+
+### 🧾 Formato comando
+- I parametri vengono salvati nella configurazione; nelle macro scrivere `Excel序号` o `Excel序号_备注`.
+- Esempio: `Excel1`, `Excel1_读取订单`
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "Excel",
+  "config": {
+    "FilePath": "C:\\Example\\book.xlsx",
+    "OperType": "读取Excel",
+    "OperMode": "单元格",
+    "NameOrSerial": "Sheet1",
+    "RowVar": 1,
+    "ColVar": 1,
+    "SaveName": "Cell"
+  }
+}
+```
+
+`OperType` può essere lettura Excel, scrittura Excel o marcatura obiettivo. Le righe e le colonne partono da 1; `NameOrSerial` specifica il nome del foglio o il numero.
+
+Per evidenziare in rosso le celle inferiori a 60 nell'intervallo B2:B50, è possibile generare un comando come segue.
+
+```json
+{
+  "kind": "Excel",
+  "config": {
+    "FilePath": "C:\\Example\\book.xlsx",
+    "OperType": "目标标记",
+    "OperMode": "数值条件",
+    "MarkRange": "指定列",
+    "RowVar": 2,
+    "ColVar": 2,
+    "RowEndVar": 50,
+    "MarkConditions": [{"Op": "小于", "Value": 60}],
+    "MarkScope": "单元格",
+    "MarkColor": "#FF0000"
+  }
+}
+```
+
+---

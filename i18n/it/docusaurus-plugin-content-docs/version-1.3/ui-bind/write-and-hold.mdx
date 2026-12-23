@@ -1,0 +1,8 @@
+---
+title: "7. Scrittura e occupazione"
+sidebar_position: 8
+---
+- Le modifiche ai controlli aggiornano prima la memoria di runtime; vengono salvate nel file di testo macro o nei dati di comando solo dopo aver utilizzato l'operazione di scrittura macro fornita dall'interfaccia.
+- La scrittura viene rifiutata in caso di overflow intero o formato non valido; i campi testo sono vincolati dalle regole di lunghezza e separatore.
+- Il selettore localizza la fonte in base al tipo macro e alla macro specifica; l'identità di binding utilizza l'ID macro, il passo/campo e il percorso di nidificazione necessario.
+- Gli elementi candidati già bound ad altri pannelli vengono marcati come occupati; è consentito un binding ripetuto nello stesso pannello, ad esempio utilizzando contemporaneamente un campo di input e un testo solo in lettura.

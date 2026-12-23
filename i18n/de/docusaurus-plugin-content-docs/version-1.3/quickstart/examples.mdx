@@ -1,0 +1,227 @@
+---
+title: "Beispielbeschreibung"
+sidebar_position: 3
+---
+### 1️⃣. Tasten-Auslöser für Rapid-Fire
+
+**Funktionsbeschreibung**: Wenn Sie die Auslösetaste drücken, unterstützt die RMT-Software Ihnen dabei, Tasten schnell und kontinuierlich zu klicken.
+
+**Schritt-für-Schritt-Anleitung**:
+
+1. Klicken Sie im Tab «Makro» im Modul «Auslöser-Makro» auf «Makro hinzufügen» und wählen Sie die Auslösequelle als «Tastatur/Maus».
+2. Auslösetaste festlegen: Klicken Sie auf den `Edit`-Button des Auslöse-Editor-Fensters, wählen Sie in dem neuen Fenster die Auslösetaste (z. B. `F6`) und klicken Sie auf `OK`.
+3. Öffnen Sie den Makro-Editor, wählen Sie «Taste», und aktivieren Sie A. Wählen Sie die Tastenoperation als «Klicken», geben Sie die Klickdauer als 100 Millisekunden ein, die Anzahl der Klicks als 10 und den Intervall zwischen den Klicks als 200 Millisekunden ein. Bestätigen Sie nacheinander das Tastenfenster und das Makro-Editor-Fenster.
+![Schematische Darstellung der Konfiguration eines Auslöser-Makros](/img/1.3/Quickly/KeyMacro.png)
+ ***Abbildung: Schnittstelle zur Bearbeitung von Trigger-Makros***
+
+![Schnittstelle zur endgültigen Tastaturkonfiguration](/img/1.3/Quickly/MultiplyClickSet.png)
+***Abbildung: Tastenlayout der alten Version; das aktuelle Feld lautet „Anzahl der Klicks".***
+4. Klicken Sie auf die untere linke Ecke des Hauptfensters und drücken Sie die Schaltfläche `Speichern`.
+
+**Konfigurationswirkung**: Beim Drücken des Trigger-Tastens `F6` unterstützt das Software das Drücken des `A`-Tastens `10` Mal, wobei die Zeit pro Tastendruck `100ms` beträgt, der Intervall zwischen den Drücken `200ms` beträgt und die Gesamtdauer des Befehls `2800ms` beträgt.
+
+---
+
+### 2️⃣. Trigger-Makros mit Kombinationstasten
+
+**Funktionsbeschreibung**: Ein Makro wird nur ausgelöst, wenn eine bestimmte Kombination von Tasten gleichzeitig gedrückt wird.
+
+**Schritt-für-Schritt-Anleitung**:
+
+1. Klicken Sie im Tab «Makro» im Modul «Auslöser-Makro» auf «Makro hinzufügen» und wählen Sie die Auslösequelle als «Tastatur/Maus».
+2. Trigger-Tasten festlegen: Wählen Sie in der `Triggerschlüssel`-Bearbeitungsschnittstelle die gewünschten Kombinationstasten aus, z. B. `Ctrl + Alt + A`.
+![Schnittstelle zur Konfiguration von Trigger-Tasten](/img/1.3/Quickly/ComTriggerSet.png)
+***Abbildung: Schnittstelle zur Konfiguration von Trigger-Tasten***
+
+3. Makro-Befehle festlegen: In der `宏指令`-Bearbeitungsschnittstelle → im Befehlsbereich auf `aus` klicken → im Feld `Outputinhalt` `RMT` eingeben → auf den `OK`-Button in der Ausgabe-Bearbeitungsschnittstelle klicken → auf den `OK`-Button in der Makro-Befehl-Bearbeitungsschnittstelle klicken.
+![Finales Tastaturkonfigurationsinterface](/img/1.3/Quickly/OutputSet.png)
+***Abbildung: Konfigurationsinterface für Ausgabebefehle***
+
+4. Klicken Sie auf die untere linke Ecke des Hauptfensters und drücken Sie die Schaltfläche `Speichern`.
+
+**Konfigurationswirkung**: Beim Drücken des Auslöse-Tastensatzes `Ctrl + Alt + A` unterstützt die Software das Ausgeben des Textes `RMT`.
+
+---
+
+### 3️⃣. Tasten-Auslöse-Kombinationssteuerung
+
+**Funktionsbeschreibung**: Drücken Sie eine Taste, um eine Reihe von Kombinationssteuerungsbewegungen automatisch auszuführen, z. B. beim Drücken von `F9` automatisch `Ctrl + V` senden.
+
+**Schritt-für-Schritt-Anleitung**:
+
+1. Klicken Sie im Tab «Makro» im Modul «Auslöser-Makro» auf «Makro hinzufügen» und wählen Sie die Auslösequelle als «Tastatur/Maus».
+2. Auslöse-Taste einrichten: Klicken Sie auf den `Triggerschlüssel`-Button, wählen Sie in einem neuen Fenster die Auslöse-Taste aus, z. B. `F9`.
+3. Makro-Befehle einrichten: Im `宏指令`-Editor → unter Befehls-Optionen auf `Schlüssel` klicken → auf `Ctrl` klicken → auf `V` klicken → Bestätigen → auf den Makro-Befehls-Editor-`OK`-Button klicken.
+![Finales Konfigurationsinterface](/img/1.3/Quickly/ComMacro.png)
+***Abbildung: Kombinationssteuerung-Konfigurationsinterface***
+
+4. Klicken Sie auf die untere linke Ecke des Hauptfensters und drücken Sie die Schaltfläche `Speichern`.
+
+**Konfigurationswirkung**: Beim Drücken der Auslöse-Taste `F9` unterstützt die Software das Drücken von `Ctrl + V`.
+
+---
+
+### 4️⃣. Befehlsaufzeichnung (Makro-Aufzeichner)
+
+**Funktionsbeschreibung**: Automatisiert das Aufzeichnen Ihrer Eingaben an Tastatur und Maus und generiert automatisch Makro-Befehle.
+
+**Schritt-für-Schritt-Anleitung**:
+
+1. Makro-Editor öffnen: Hauptinterface → Makro-Editier-Button
+2. Aufzeichnung starten: Makro-Editor → `Aufzeichnung` aktivieren
+3. Führen Sie die Aktionen aus, die Sie aufzeichnen möchten (Tasten drücken, klicken, etc.).
+4. Aufzeichnung beenden: Editor → `Aufzeichnung` deaktivieren (Die aufgezeichneten Befehle werden automatisch in das Befehlsfeld eingefügt und in die Zwischenablage kopiert)
+![Befehlsaufzeichnung](/img/1.3/Quickly/RecordSet.png)
+***Abbildung: Befehlsaufzeichnungsoberfläche***
+
+5. Klicken Sie auf den `OK`-Button im Makro-Befehlseditor.
+6. Auslösetaste konfigurieren: Klicken Sie auf den `Triggerschlüssel`-Button, wählen Sie in dem neuen Fenster die Auslösetaste aus, z. B. `F9`.
+7. Klicken Sie unten links im Hauptfenster auf den `Speichern`-Button.
+
+**Konfigurationswirkung**: Beim Drücken der Auslösetaste `F9` wird der aufgezeichnete Inhalt automatisch ausgeführt.
+📌 Der Aufzeichner eignet sich zum schnellen Aufbau von Ablaufabfolgen, die später manuell feinjustiert werden können.
+
+---
+
+### 5️⃣. Zeichenketten-Makro
+
+**Funktionsbeschreibung**:
+- Wenn eine Reihe von festgelegten Zeichenketten eingegeben wird, wird das Makro ausgelöst.
+- Beispielsweise die Zeichenfolge `wasd、word、aa、aaaa` eingeben
+- Der Unterschied zwischen Zeichenketten-Makros und Tasten-Makros besteht darin, dass Zeichenketten-Makros auf eingegebene Zeichenketten reagieren, während Tasten-Makros auf Tastenzustände reagieren.
+
+**Schritt-für-Schritt-Anleitung**:
+1. Unter dem Reiter «Makro» den Modulschaltkreis «Makro auslösen» finden.
+2. Auf «Makro hinzufügen» klicken und die Auslösequelle auf «Zeichenfolge» setzen.
+3. Auslösetaste konfigurieren: Klicken Sie auf den `Triggerschlüssel`-Button und klicken Sie in dem neuen Fenster zweimal auf `按钮A`.
+![Endgültige Tastaturkonfigurationsoberfläche](/img/1.3/Quickly/StrTriggerSet.png)
+***Abbildung: Konfigurationsoberfläche für Trigger-Taste von Zeichenzeichen-Makros***
+
+3. Makro-Befehle einrichten: Auf den Button `宏指令` klicken → In der Befehls-Option auf `Lauf` klicken → Im Ziel-Feld `notepad.exe` eingeben → Auf den `OK`-Button der Bearbeitungsoberfläche klicken → Auf den `OK`-Button der Makro-Befehlsbearbeitungsoberfläche klicken.
+![Endgültige Tastaturkonfigurationsoberfläche](/img/1.3/Quickly/RunSet.png)
+***Abbildung: Konfigurationsoberfläche für Ausführungs-Befehl***
+
+4. Klicken Sie auf die untere linke Ecke des Hauptfensters und drücken Sie die Schaltfläche `Speichern`.
+
+**Konfigurationswirkung**: Beim Doppelklicken auf `按键A` öffnet die Software notepad.exe.
+
+---
+
+### 6️⃣. Zeitgesteuerte Makros (Auslösung zu einem bestimmten Zeitpunkt)
+
+**Funktionsbeschreibung**: Wenn die festgelegte Zeit erreicht ist, wird das Makro ausgelöst.
+
+**Schritt-für-Schritt-Anleitung**:
+
+1. Klicken Sie im Reiter «Makro» im Modul «Makro auslösen» auf «Makro hinzufügen», wählen die Auslösequelle «Zeitgesteuert».
+2. Klicken Sie auf den Button «Zeitgesteuert», wählen «Einmalig», setzen die Startzeit auf zwei Minuten später. Bei Bedarf für wiederholte Ausführungen können Sie «Periodische Auslösung» wählen und einen Intervall festlegen oder «Beim Start der Software» auswählen.
+3. Nach Bedarf Endzeit und Dauer der Aufgabe festlegen. Die feste Dauer wird bei jeder Auslösung neu berechnet; bei Ablauf wird nur die aktuelle Ausführung gestoppt. Vor dem Speichern können Sie in der Editoroberfläche die nächste Auslösezeit einsehen.
+![Endgültige Tastaturkonfigurationsoberfläche](/img/1.3/Quickly/TimingSet.png)
+***Abbildung: Konfigurationsoberfläche für Zeitintervalle von Zeitungs-Makros***
+
+4. Klicken Sie auf „Makro-Befehl", fügen Sie einen „Hinweis" hinzu, wählen Sie „Software-Dialogfenster", geben Sie den zu zeigenden Text ein und speichern Sie den Makro-Befehl.
+![Endgültige Tastaturkonfigurationsoberfläche](/img/1.3/Quickly/TimingOutputSet.png)
+***Abbildung: Konfigurationsinterface für Ausgabebefehle***
+
+5. Klicken Sie in der linken unteren Ecke der Hauptoberfläche auf „Anwenden und speichern".
+
+**Konfigurationswirkung**: Wenn die festgelegte Zeit erreicht ist, wird der angegebene Textinhalt im Software-Dialogfenster angezeigt.
+
+---
+
+### 7️⃣. Bildsuche (Bilderkennung)
+
+**Funktionsbeschreibung**: Suchen Sie nach einem bestimmten Bild auf dem Bildschirm und führen Sie nach dem Finden eine Klickaktion aus. (Tastatursteuerung für Daumen hoch auf Bilibili)
+
+**Schritt-für-Schritt-Anleitung**:
+1. Klicken Sie im Tab «Makro» im Modul «Auslöser-Makro» auf «Makro hinzufügen» und wählen Sie die Auslösequelle als «Tastatur/Maus».
+2. Einstellungs-Tastatur für Auslöser: Klicken Sie auf den `Triggerschlüssel`-Button, wählen Sie in dem neuen Fenster die Auslöser-Taste, z. B. `F7`.
+3. Einstellung des Makro-Befehls: Im `宏指令`-Bearbeitungsinterface → Klicken Sie in den Befehloptionen auf `Suchen`.
+4. Öffnen Sie das Bilibili-Video des UP-Players: https://www.bilibili.com/video/BV1oWVRzaEzk
+5. Einstellung des Bildes: Klicken Sie auf den `Bildschirmfoto`-Button, fangen Sie das Bild ab, das Sie erkennen möchten; es muss nur die erkennbaren Merkmale des Bildes enthalten.
+![Screenshot](/img/1.3/Quickly/Star.png)
+***Abbildung: Screenshot-Inhalt (Bitte selbst aufnehmen, da Farbtonunterschiede und Skalierungseinstellungen des Computers variieren können)***
+
+6. Suchbereich einrichten (optional): Nach Drücken von `F1` mit der `鼠标左键` einen rechteckigen Bereich ziehen
+7. Klick einrichten: Nach dem Haken setzen den Mauszeiger zum Ziel bewegen und anklicken
+![Endeinstellung der Suchkonfiguration](/img/1.3/Quickly/SearchSetting.png)
+ ***Abbildung: Konfigurationsinterface für Suchbefehle***
+
+8. Einstellungen bestätigen: Auf den `OK`-Button im Suchbearbeitungsinterface klicken → dann auf den `OK`-Button im Makro-Befehlsbearbeitungsinterface klicken.
+9. Klicken Sie unten links im Hauptfenster auf den `Speichern`-Button.
+
+**Konfigurationswirkung**: Wenn die Auslösetaste `F7` gedrückt wird, hilft die Software, das Like-Symbol zu finden und klickt automatisch dorthin.
+
+📌 Hinweis: Bilder dürfen nicht skaliert sein; die Erkennungseffektivität ist bei einer Bildgröße von 48*48 optimal. Eine Verringerung des Suchbereichs reduziert den Leistungsaufwand und erhöht die Suchgeschwindigkeit.
+
+---
+
+### 8️⃣. Farbsuche
+
+**Funktionsbeschreibung**: Suchen Sie in einem bestimmten Bildschirmbereich nach einer bestimmten Farbe (z. B. zum Erkennen von UI-Zuständen).
+
+**Schritt-für-Schritt-Anleitung**:
+
+1. Klicken Sie im Tab «Makro» im Modul «Auslöser-Makro» auf «Makro hinzufügen» und wählen Sie die Auslösequelle als «Tastatur/Maus».
+2. Auslösetaste einrichten: Klicken Sie auf den `Triggerschlüssel`-Button, wählen Sie in dem neuen Fenster eine Auslösetaste aus, z. B. `F6`.
+3. Einstellung des Makro-Befehls: Im `宏指令`-Bearbeitungsinterface → Klicken Sie in den Befehloptionen auf `Suchen`.
+4. Suchtyp einrichten: Wählen Sie für den Suchtyp Farbe.
+5. Farbwahl: Bewegen Sie den Mauszeiger zum Farbwahlschritt und drücken Sie `F3`, um die Farbwahl abzuschließen; der Farbtextfeld wird automatisch den Farbwert ausfüllen.
+6. Befehl nach dem Finden einrichten: Konfigurieren Sie beliebige Befehle.
+7. Nach der Konfiguration keine Befehle mehr anzeigen: Konfigurieren Sie beliebige Befehle.
+![Ende der Suchkonfigurationsoberfläche](/img/1.3/Quickly/SearchColorSet.png)
+***Abbildung: Konfigurationsinterface für Suchbefehle***
+
+8. Konfiguration bestätigen: Klicken Sie auf den `OK`-Button im Ausgabe-Editor → Klicken Sie auf den `OK`-Button im Makro-Befehls-Editor.
+9. Klicken Sie im Hauptfenster links auf den `Speichern`-Button.
+
+**Konfigurationswirkung**: Wenn der Auslöse-Taste `F6` gedrückt wird, führt das Programm den Befehl nach dem Finden aus, sonst den Befehl nach dem Nicht-Finden aus.
+
+📌 Hinweis: Eine Verringerung des Suchbereichs reduziert die Leistungsaufnahme und erhöht die Suchgeschwindigkeit. Wenn kein Suchbereich festgelegt ist, wird jede Farbe auf dem Bildschirm ausgelöst, was möglicherweise unerwünscht ist.
+
+---
+
+### 9️⃣. Suchtext (OCR-Erkennung)
+
+**Funktionsbeschreibung**: Erkennen Sie Textinhalte auf dem Bildschirm und führen Sie bedingte Aktionen basierend darauf aus.
+
+**Schritt-für-Schritt-Anleitung**:
+
+1. Klicken Sie im Tab «Makro» im Modul «Auslöser-Makro» auf «Makro hinzufügen» und wählen Sie die Auslösequelle als «Tastatur/Maus».
+2. Auslöse-Taste konfigurieren: Klicken Sie auf den `Triggerschlüssel`-Button, wählen Sie in einem neuen Fenster eine Auslöse-Taste aus, z. B. `F3`.
+3. Einstellung des Makro-Befehls: Im `宏指令`-Bearbeitungsinterface → Klicken Sie in den Befehloptionen auf `Suchen`.
+4. Suchtyp konfigurieren: Wählen Sie im Suchtyp Text.
+5. Text konfigurieren: Geben Sie im Text-Editor den zu suchenden Text ein (z. B.: Testtext).
+6. Suchbereich einrichten (optional): Nach Drücken von `F1` mit der `鼠标左键` einen rechteckigen Bereich ziehen
+7. Befehle nach dem Finden konfigurieren: Konfigurieren Sie beliebige Befehle.
+8. Befehle nach dem Nicht-Finden konfigurieren: Konfigurieren Sie beliebige Befehle.
+![Ende der Suchkonfigurationsoberfläche](/img/1.3/Quickly/SearchTextSet.png)
+***Abbildung: Konfigurationsinterface für Suchbefehle***
+
+9. Einstellungen bestätigen: Klicken Sie auf den Button `OK` im Such- und Bearbeitungsinterface → Klicken Sie auf den Button `OK` im Makro-Befehlsbearbeitungsinterface.
+10. Klicken Sie einfach auf den Button `Speichern` im linken Bereich des Hauptfensters.
+
+**Konfigurationswirkung**: Wenn der Auslöse-Taste `F3` gedrückt wird, führt die Software nach der Texterkennung den nachfolgenden Befehl aus, der gefunden wurde; andernfalls führt sie den Befehl aus, der nicht gefunden wurde.
+
+---
+
+### 🔟. Bewegen
+
+**Funktionsbeschreibung**: Verschiebt den Mauszeiger zu einem bestimmten Koordinatenpunkt. Bei absolutem Verschiebung werden Bildschirmkoordinaten eingegeben, bei relativem Verschiebung die Abweichung vom aktuellen Zeiger. Für Koordinatenvariablen, Klicks nach dem Verschieben, Fensterkoordinaten-Referenzen oder realistische Trajektorien verwenden Sie «Maus»; für das Drehen der Kamera im Spiel verwenden Sie «inkrementelles Verschieben». Weitere Details finden Sie in der Befehlsdokumentation.
+
+**Schritt-für-Schritt-Anleitung**:
+
+1. Klicken Sie im Tab «Makro» im Modul «Auslöser-Makro» auf «Makro hinzufügen» und wählen Sie die Auslösequelle als «Tastatur/Maus».
+2. Auslöse-Taste einstellen: Klicken Sie auf den Button `Triggerschlüssel`, wählen Sie im neuen Fenster eine Auslöse-Taste, z. B. `F4`.
+3. Makro-Befehl einstellen: Klicken Sie auf den Button `宏指令` → Klicken Sie im Bereich der Befehloptionen auf `Bewegung`.
+4. Verschiebungs-Koordinaten einstellen: Ändern Sie `坐标位置x` und `坐标位置y`.
+5. Verschiebungsgeschwindigkeit einstellen: Ändern Sie die Verschiebungsgeschwindigkeit (100 bedeutet Teleportation).
+![Ende der Bewegungs-Konfiguration](/img/1.3/Quickly/MoveSet.png)
+***Abbildung: Konfigurationsinterface für den Bewegungs-Befehl***
+
+6. Klicken Sie auf den Button `OK` im Bewegungs-Bearbeitungsinterface → Klicken Sie auf den Button `OK` im Makro-Befehlsbearbeitungsinterface.
+7. Klicken Sie einfach auf den Button `Speichern` im linken Bereich des Hauptfensters.
+
+**Konfigurierteffekte**: Wenn der Auslöse-Taste `F4` gedrückt wird, verschiebt die Software die Maus zum Desktop-Koordinatenpunkt (100, 100).
+
+---

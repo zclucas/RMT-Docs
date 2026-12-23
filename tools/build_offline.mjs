@@ -38,6 +38,12 @@ const versionsFile = path.join(siteRoot, 'versions.json');
 const versions = fs.existsSync(versionsFile)
   ? JSON.parse(fs.readFileSync(versionsFile, 'utf8'))
   : [];
+const selected = version || versions[0] || 'current';
+const development = ['next', 'current'].includes(selected.toLowerCase());
+if (!development && !versions.includes(selected)) {
+  throw new Error(`未知文档版本：${selected}`);
+}
+const docsPath = development ? 'docs' : `versioned_docs/version-${selected}`;
 
 const usage = `用法: npm run build:offline -- [版本]
   不传        → 最新已发布版本（${versions[0] ?? '无'}）

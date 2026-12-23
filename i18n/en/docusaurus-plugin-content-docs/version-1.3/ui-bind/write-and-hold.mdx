@@ -1,0 +1,8 @@
+---
+title: "7. Write and occupancy"
+sidebar_position: 8
+---
+- Control modifications first update runtime memory; saving to macro text or command data files occurs only after using the macro write operation provided by the interface.
+- Writes are rejected for integer out-of-bounds or invalid formats; text fields are constrained by length and delimiter rules.
+- Pickers locate sources by macro type and macro individually; binding identity uses macro ID, step/field, and necessary nested paths.
+- Other candidates already bound to other panels are marked as occupied; duplicate binding within the same panel is allowed, such as using both input fields and read-only text simultaneously.

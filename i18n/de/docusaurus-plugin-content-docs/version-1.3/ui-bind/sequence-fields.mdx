@@ -1,0 +1,32 @@
+---
+title: "3. Feld Sequenzbefehle"
+sidebar_position: 4
+---
+Die Felder von Sequenzbefehlen werden in den entsprechenden Befehlsdatenobjekten gespeichert. Die maximale Länge von Textfeldern beträgt 500 Zeichen; „Trennzeichen erlauben" bedeutet, dass dieses Feld Makro-Trennzeichen und `_` enthalten kann.
+
+| Befehlstyp | Feld (Speicherpfad) | Typ / Bereich | Kandidaten-Steuerungselemente | Bedingungen und Anmerkungen |
+|---|---|---|---|---|
+| Variablen | Zuweisungsinhalt (`VariableArr.1`) | Text | Eingabefeld | Nur der erste Variablen-Slot ist verfügbar |
+| Variablen | Zufallsbereich Untergrenze (`MinVariableArr.1`) | Ganzzahl `0–999999999` | Eingabefeld |  |
+| Variablen | Zufallsbereich Obergrenze (`MaxVariableArr.1`) | Ganzzahl `0–999999999` | Eingabefeld |  |
+| Schleife | Schleifenanzahl (`LoopCount`) | Ganzzahl `-1–999999` | Eingabefeld | `-1` steht für unendliche Schleife |
+| Ausführen | Ziel (`Target`) | Text | Eingabefeld |  |
+| Warten | Timeout in Millisekunden (`TimeoutMs`) | Ganzzahl `0–4294967295` | Eingabefeld | `0` bedeutet keine Zeitbegrenzung |
+| Warten | Hauptparameter (`Param1`) | Text | Eingabefeld | Die Bedeutung hängt vom Wartemodus ab |
+| Suche / Suche Pro / Suche Combo / Kombisuche / Suche Multi | Ähnlichkeitsgrad (`Similar`) | Ganzzahl `50–100` | Eingabefeld | Nur Suchtyp Bild |
+| Suche / Suche Pro / Suche Combo / Kombisuche / Suche Multi | Suchtext (`SearchText`) | Text | Eingabefeld | Nur Suchtyp Text; Trennzeichen erlauben |
+| Suche / Suche Pro / Suche Combo / Kombisuche / Suche Multi | Suchanzahl (`SearchCount`) | Ganzzahl `-1–9999` | Eingabefeld | `-1` bedeutet unendlich |
+| Suche / Suche Pro / Suche Combo / Kombisuche / Suche Multi | Suchintervall (`SearchInterval`) | Ganzzahl `0–60000` | Eingabefeld |  |
+| Ausgabe | Ausgabeinhalt (`Text`) | Text | Eingabefeld | Trennzeichen erlauben |
+| Mausbewegung / Bewegen | Ziel X (`PosX`) | Ganzzahl `0–65535` | Eingabefeld |  |
+| Mausbewegung / Bewegen | Ziel Y (`PosY`) | Ganzzahl `0–65535` | Eingabefeld |  |
+| Mausbewegung / Bewegen | Bewegungsgeschwindigkeit (`Speed`) | Ganzzahl `0–100` | Eingabefeld |  |
+| Inkrementelle Bewegung | Laterale Verschiebung (`DeltaX`) | Text | Eingabefeld | Unterstützt `{变量}`; Trennzeichen erlauben |
+| Inkrementelle Bewegung | Vertikale Verschiebung (`DeltaY`) | Text | Eingabefeld | Unterstützt `{变量}`; Trennzeichen erlauben |
+| Inkrementelle Bewegung | Anzahl der Verschiebungen (`Count`) | Text | Eingabefeld | Unterstützt `{变量}`; Trennzeichen erlauben |
+| Inkrementelle Bewegung | Intervall pro Mal (`Interval`) | Text | Eingabefeld | Unterstützt `{变量}`; Trennzeichen erlauben |
+| Countdown | Sekunden (`Seconds`) | Ganzzahl `1–86400` | Eingabefeld |  |
+| RMT-Befehl | Befehl (`CmdStr`) | Enumerierung, insgesamt 27 Einträge | Dropdown-Menü | Standardeinstellungen stimmen mit dem RMT-Befehleditor überein |
+| RMT-Befehl | Menünummer (`MenuIndex`) | Ganzzahl `1–99` | Eingabefeld | Hat nur dann Bedeutung, wenn «Menü anzeigen» aktiv ist |
+
+Suchfeld wird nach `SearchType` des Datenobjekts gefiltert: Ähnlichkeit gilt nur für Bildsuche, Textsuche nur für Textsuche; Suchanzahl und Suchintervall sind immer optional. Bei alten Datenobjekten ohne `SearchType` behält der Auswahler diese Kandidaten bei, um ein versehentliches Verstecken von Feldern zu vermeiden.

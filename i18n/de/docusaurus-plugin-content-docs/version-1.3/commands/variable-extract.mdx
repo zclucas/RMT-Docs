@@ -1,0 +1,85 @@
+---
+title: "13 Extrakt"
+sidebar_position: 14
+---
+Kategorie: Variablen/Daten
+
+![Konfigurationsinterface für Variablenerkennung](/img/1.3/MacroCMD/Extract.png)
+
+### 📌 Funktionen
+1. **Text extrahieren**: Zuerst wird Text vom Bildschirm, der Zwischenablage oder einem Fenster abgerufen, danach werden Zahlen oder Texte nach einem Template extrahiert und in Variablen geschrieben.
+2. **Wiederholbar**: Bei Erkennungsfailure oder fehlender Template-Übereinstimmung können weitere Versuche nach Anzahl und Intervall gestartet werden.
+
+### 🧩 Typen-Erklärung
+
+| Quelle | Extraktionsmethode |
+| --- | --- |
+| **Bildschirm** | OCR wird auf ein rechteckiges Gebiet auf dem Bildschirm ausgeführt, danach wird nach Template extrahiert. |
+| **Zwischenablage** | Keine Bilderkennung auf dem Bildschirm; Text wird direkt aus dem vorhandenen Text in der Zwischenablage extrahiert. |
+| **Fenster** | Extrahieren Sie nach der OCR-Analyse des angegebenen Fensters den Inhalt. Das Fenster muss nicht im Vordergrund sein. |
+
+### ⚙️ Konfigurationsparameter
+1. **Quellen**: Bildschirm / Zwischenablage / Fenster.
+2. **Textextraktion**: Klicken Sie auf den rechten Bearbeitungsbutton, um das Template zu bearbeiten. Wenn es leer gelassen wird, wird der erste Variable-Platzhalter den gesamten Text übernehmen. Die Option «Zeilenumbrüche unterstützen» aktivieren, behält Zeilenumbrüche bei und ermöglicht das Übertreffen von Zeilen; deaktiviert wird eine Zeile für Zeile extrahiert, wobei der gesamte Ausgabe-Text alle Zeilen zusammenfasst. `&x` extrahiert Zahlen, `&c` extrahiert Text. Die `{变量名}`-Platzhalter im Template werden zuerst ersetzt und dann extrahiert.
+3. **Extraktionsanzahl / Intervall zwischen einzelnen Extraktionen**: Nur für Bildschirm- und Fensterextraktionen sichtbar. Wird eine Extraktion nicht erfolgreich durchgeführt, wird erneut versucht, bis der Erfolg erzielt oder die Anzahl erschöpft ist. Das Intervall wird durch «Intervall-Schwankung pro Extraktion» beeinflusst.
+4. **Fensterinformationen**: Nur bei der Fensterextraktion verwenden. Hier können Sie einen Handle eingeben oder nach `标题⎖类名⎖进程名` suchen. Wenn mehrere Fenster gleichzeitig gefunden werden, wird jedes Fenster separat verarbeitet.
+5. **OCR-Modell**: Für Bildschirm- und Fensterextraktionen wird immer die globale OCR-Einstellung verwendet.
+6. **Extraktionsbereich**: Bei Bildschirmextraktionen werden Bildschirmkoordinaten verwendet; bei Fensterextraktionen werden Kundenbereichs-koordinaten. Mit F1 kann ein Bereich markiert werden.
+7. **Ergebnisspeicherung**: Standardmäßig wird var1 angezeigt. Klicken Sie im Editor auf «+», um die extrahierten Inhalte nacheinander einzutragen (maximal 6 Einträge). Nach der Bestätigung werden die entsprechenden Variablen in der Reihenfolge angezeigt. Bei erfolgreicher Extraktion werden Variablen mit demselben Namen überschrieben; bei fehlgeschlagener Extraktion werden vorhandene Werte beibehalten.
+8. **Hinweis**: Nach der Seriennummer des Befehlsfolgen schreiben, dient nur zur Unterscheidung.
+
+### 💡 Wichtige Hinweise
+
+> 💡 **Mögliche Fehler**
+> Wenn OCR falsch gelesen hat oder das Erkennungsresultat nicht zum Template passt, wird dieser Extraktionsversuch fehlschlagen und kein extrahierter Wert geschrieben.
+
+1. **Wie Variablen bei Fehlern zu definieren**:
+   - Variable existiert noch nicht und dieser Versuch scheitert: Erstellen Sie diese Variable mit dem Wert `0`
+   - Variable existiert bereits und dieser Versuch scheitert: Ändern Sie den ursprünglichen Wert nicht
+   - Extraktion erfolgreich: Schreiben Sie den extrahierten Wert dieses Versuchs
+2. **Template-Beispiel**:
+   - `&x`: Erstes Zahlentag auslesen
+   - `&c`: Ersten Textabschnitt auslesen
+   - `HP：&x`: Aus `HP：3,000` den Wert `3000` auslesen
+   - `坐标(&x,&x)`: Aus `坐标(10.5,8.6)` zwei Zahlen auslesen
+   - `{Title}：&x`: Wenn die Variable `Title` aktuell `血量` ist, dann `血量：20.5` abgleichen und den Wert extrahieren
+3. **Unbegrenzte Wiederholungen**: Wird solange wiederholt, bis Erfolg erzielt wird; Pausieren oder Beenden kann unterbrechen.
+
+### ⌨️ Tastenkürzel
+1. **F1**: Linksklick zum Auswählen des Extraktionsbereichs.
+
+### 🧾 Befehlsformat
+- Die Parameter dieses Befehls werden in der Konfiguration gespeichert; im Makro schreiben Sie nur die Seriennummer.
+- Format: `变量提取序号`, mit Hinweis: `变量提取序号_备注`
+- Beispiel: `变量提取1`, `变量提取1_读血量`
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "变量提取",
+  "config": {
+    "ExtractType": "剪切板",
+    "ExtractStr": "HP：&x",
+    "VariableArr": [
+      "HP",
+      "var2",
+      "var3",
+      "var4",
+      "var5",
+      "var6"
+    ],
+    "ToggleArr": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
+```
+
+Template verwendet &x zum Auslesen von Zahlen und &c zum Auslesen von Text; Arrays behalten sechs Elemente.
+
+---

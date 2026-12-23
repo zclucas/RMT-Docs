@@ -1,0 +1,44 @@
+---
+title: "11 Aviso"
+sidebar_position: 12
+---
+Categoría: Entrada/Salida
+
+![Configuración de la interfaz de aviso (resaltado de área)](/img/1.3/MacroCMD/Prompt.png)
+
+En el editor de macros, seleccione la categoría «Entrada/Salida» y luego «Aviso», y después el tipo de aviso. El contenido del aviso soporta `{变量名}` y `{ε数组名}`. También se pueden referenciar variables para campos numéricos como coordenadas y duración.
+
+| Tipo | Acción y parámetros |
+| --- | --- |
+| **Ventana de software** | Muestra el contenido del aviso y el macro continúa ejecutándose. Para que se requiera confirmación manual, use «Esperar → Confirmar». |
+| **Audio** | Seleccione el sonido del sistema, la voz del sistema o un audio personalizado. El sonido de notificación filtra elementos vacíos y duplicados según el esquema de sonido de Windows actual. La voz del sistema lee el «texto de voz». El audio personalizado se reproduce por defecto en segundo plano; puede elegir si esperar a que termine o dejarlo al reproductor predeterminado del sistema. |
+| **Nota temporal** | Muestra texto o imágenes junto al ratón. Puede seleccionar el portapapeles como fuente y especificar la duración de la visualización. |
+| **Burbuja de software** | Muestra texto en la esquina inferior derecha de la pantalla seleccionada. Puede elegir pantalla principal, secundaria o un número de pantalla personalizado, y configurar la duración de visualización y el sonido de notificación. |
+| **Pegado libre** | Pega texto o imágenes en el escritorio. Puede arrastrar, hacer zoom con la rueda del ratón o hacer doble clic para cerrar. Si se introduce un nombre, reemplaza las pegatinas con el mismo nombre; si se deja vacío en «Cerrar», cierra la última pegatina; si se deja vacío en «Cerrar todas», cierra todas las pegatinas. |
+| **Resaltado de área** | En «Mostrar» se pueden configurar coordenadas de inicio y fin, duración y descripción, además de mostrar un borde naranja transparente. La selección de áreas con el mismo nombre reemplaza la anterior y reinicia el temporizador. En «Cerrar», se cierra según el nombre; si se deja vacío, cierra la última área seleccionada mostrada. |
+| **Parpadeo en los bordes de la pantalla** | Puede seleccionar pantalla principal, secundaria, todas las pantallas o un número de pantalla personalizado. Los múltiples números se separan con comas. El color del parpadeo se desvanece desde el borde hacia el interior, volviéndose completamente transparente al 10% del ancho o alto de la pantalla. Se puede configurar el color, la duración por ciclo y el número de ciclos; el selector de color en el título permite rellenar el color. |
+| **Cuenta regresiva** | Al seleccionar los menús desplegantes para «Duración» y «Hora», configure segundos, minutos y horas respectivamente. Para «Marca de tiempo», puede seleccionar una variable mediante el menú desplegable o escribir directamente. Al mostrar, puede escribir un nombre; los contadores regresivos con el mismo nombre o coordenadas serán reemplazados. Para «Cerrar», busque por nombre; si el nombre está vacío, busque por X/Y. «Cerrar todos» cierra todos los contadores regresivos. |
+
+- «Resaltar zona» puede seleccionarse arrastrando un cuadro después de pulsar F1. Haga clic en la etiqueta junto a las coordenadas de inicio o fin para previsualizar el rango y ajuste arrastrando los bordes o esquinas del cuadro de previsualización. Si la pantalla secundaria está a la izquierda o arriba de la principal, puede introducir números negativos.
+- La fuente del archivo puede ser una ruta absoluta o una ruta relativa al directorio de trabajo de RMT. El ordenador que ejecute esta macro debe poder acceder al archivo correspondiente.
+- Al actualizar la configuración, las ventanas de software, mensajes temporales y voz de sistema de la salida de versiones anteriores, así como los pasos de pegatinas libres y contadores regresivos de versiones anteriores, se migrarán automáticamente a «Notificación».
+- La «Posición del ratón» de las pegatinas libres se centra en el cursor al momento de la ejecución. En «Posición fija» o en los contadores regresivos, pulse F1 para registrar directamente las coordenadas actuales del ratón; también puede hacer clic para tomar puntos en la pantalla después de hacer clic en el botón de selección de la barra de título. Para pegar imágenes del portapapeles, seleccione la operación como «Imagen» y la fuente del contenido como «Portapapeles».
+- El formato de la orden es `提示序号`, por ejemplo `提示1_标出匹配区域`.
+
+![Interfaz de configuración de notificación (contador regresivo)](/img/1.3/MacroCMD/CountDown.png)
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "提示",
+  "config": {
+    "Type": "临时提示",
+    "Text": "完成",
+    "Duration": 800
+  }
+}
+```
+
+La duración se mide en milisegundos; el aviso temporal no es igual al cuadro de diálogo de software de salida.
+
+---

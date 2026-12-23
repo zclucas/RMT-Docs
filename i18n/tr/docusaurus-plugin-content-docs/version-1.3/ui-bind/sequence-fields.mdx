@@ -1,0 +1,32 @@
+---
+title: "3. Sıralı Komut Alanı"
+sidebar_position: 4
+---
+Sıralı komutların alanları ilgili komut veri nesnesinde saklanır. Metin alanlarının uzunluk limiti 500 karakterdir; "Ayrayıcı İzin Ver" bu alanın makro ayrayıcıları ve `_` karakterini içerebileceğini gösterir.
+
+| Komut Tipi | Alan (Depolama Yolu) | Tür / Aralık | Uygun Kontrol Elemanı | Şart ve Notlar |
+|---|---|---|---|---|
+| Değişken | Atanma İçeriği (`VariableArr.1`) | Metin | Giriş Kutusu | Sadece 1. Değişken Yatağı Açık |
+| Değişken | Rastgele Alt Sınır (`MinVariableArr.1`) | Tam Sayı `0–999999999` | Giriş Kutusu |  |
+| Değişken | Rastgele Üst Sınır (`MaxVariableArr.1`) | Tam Sayı `0–999999999` | Giriş Kutusu |  |
+| Döngü | Döngü Sayısı (`LoopCount`) | Tam Sayı `-1–999999` | Giriş Kutusu | `-1` sonsuz döngüyü temsil eder |
+| Çalıştır | Hedef (`Target`) | Metin | Giriş Kutusu |  |
+| Bekle | Süre Aşımı Milisaniye (`TimeoutMs`) | Tam Sayı `0–4294967295` | Giriş Kutusu | `0` sınırsız anlamına gelir |
+| Bekle | Ana parametre (`Param1`) | Metin | Giriş Kutusu | Anlamı bekleme moduna göre değişir |
+| Arama / Pro Arama / Combo Arama / Kombin Arama / Çoklu Arama | Benzerlik (`Similar`) | Tam sayı `50–100` | Giriş Kutusu | Sadece resim arama türü |
+| Arama / Pro Arama / Combo Arama / Kombin Arama / Çoklu Arama | Aranan metin (`SearchText`) | Metin | Giriş Kutusu | Sadece metin arama türü; ayırıcı kabul edilir |
+| Arama / Pro Arama / Combo Arama / Kombin Arama / Çoklu Arama | Arama sayısı (`SearchCount`) | Tam sayı `-1–9999` | Giriş Kutusu | `-1` sonsuz anlamına gelir |
+| Arama / Pro Arama / Combo Arama / Kombin Arama / Çoklu Arama | Arama aralığı (`SearchInterval`) | Tam sayı `0–60000` | Giriş Kutusu |  |
+| Çıktı | Çıktı içeriği (`Text`) | Metin | Giriş Kutusu | Ayırıcı kabul edilir |
+| Fare hareketi / Hareket | Hedef X (`PosX`) | Tam sayı `0–65535` | Giriş Kutusu |  |
+| Fare hareketi / Hareket | Hedef Y (`PosY`) | Tam sayı `0–65535` | Giriş Kutusu |  |
+| Fare hareketi / Hareket | Hareket hızı (`Speed`) | Tam sayı `0–100` | Giriş Kutusu |  |
+| Artan hareket | Yatay kayma (`DeltaX`) | Metin | Giriş Kutusu | `{变量}` desteklenir; ayıracı izin verir |
+| Artan hareket | Dikey kayma (`DeltaY`) | Metin | Giriş Kutusu | `{变量}` desteklenir; ayıracı izin verir |
+| Artan hareket | Kaydırma sayısı (`Count`) | Metin | Giriş Kutusu | `{变量}` desteklenir; ayıracı izin verir |
+| Artan hareket | Her seferde aralık (`Interval`) | Metin | Giriş Kutusu | `{变量}` desteklenir; ayıracı izin verir |
+| Geri sayım | Saniye (`Seconds`) | Tam sayı `1–86400` | Giriş Kutusu |  |
+| RMT komutu | Komut (`CmdStr`) | 27 öğelik liste | Aşağıya Kaydırma Menüsü | Varsayılan değerler ve RMT komut editörü ile aynıdır |
+| RMT komutu | Menü numarası (`MenuIndex`) | Tam sayı `1–99` | Giriş Kutusu | Sadece "Menüyü Göster" durumunda anlamlıdır |
+
+Arama alanı veri nesnesinin `SearchType`'sına göre filtrelenir: Benzerlik sadece resim araması için, metin araması için sadece metin kullanılır; arama sayısı ve arama aralığı her zaman seçilebilir. Eski veri nesnelerinde `SearchType` yoksa, yanlış gizlemeyi önlemek için seçici bu adayları korur.

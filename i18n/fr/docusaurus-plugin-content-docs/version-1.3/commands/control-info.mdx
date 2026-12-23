@@ -1,0 +1,51 @@
+---
+title: "26 Informations du contrôle"
+sidebar_position: 27
+---
+Catégorie : Processus/Fenêtre
+
+Interroger les contrôles de bureau via Windows UI Automation, également supporté pour les cellules Excel. Sélectionner « Informations de base » ou « Position/Dimensions du contrôle », chaque instruction exécute uniquement l'opération sélectionnée, sans délai, réessai ou variable d'erreur fourni.
+
+### ⚙️ Contrôle cible
+
+Cliquer sur le bouton de localisation, déplacer vers la prévisualisation du contrôle cible mis en surbrillance, valider avec Entrée, annuler avec Échap ; le bouton de détails permet de visualiser le sélecteur. On peut également sélectionner une variable de contrôle enregistrée dans la liste déroulante. Lors de l'exécution, la localisation est réexécutée ; le numéro de séquence dans le chemin de contrôle de même type peut changer avec l'ajout, la suppression ou le réarrangement de l'interface cible, et des conditions de titre doivent être ajoutées lorsque plusieurs fenêtres correspondent.
+
+### 📋 Informations de base
+
+| Paramètres de l'interface | Sortie et valeurs par défaut |
+| --- | --- |
+| **Variables d'existence** | Valeur par défaut `Res` ; écrire `1` si trouvé, `0` sinon ; ne représente pas la visibilité ou l'interactivité du contrôle. |
+| **Variable de valeur de contrôle** | Valeur par défaut `ConValue` ; sauvegarde le texte actuel, l'état, le numéro d'option ou le rapport de plage ; vide si la lecture échoue. |
+| **Variable de contrôle** | Valeur par défaut `TargetCon` ; sauvegarde la référence cible pour les commandes de contrôle ultérieures ; vide si le contrôle n'est pas trouvé. |
+| **Variable d'ID de poignée** | Optionnel, l'invite d'entrée est `ConHwnd` ; sauvegarde la poignée de fenêtre du contrôle lui-même ; `0` s'il n'a pas de poignée indépendante. |
+| **État du contrôle** | Optionnel, l'invite d'entrée est `ConState` ; retourne des états tels que « Interactif-Visible », « Non interactif-Visible » ; « Invisible » si le contrôle n'est pas trouvé. |
+
+Si la variable de sortie est vide, elle n'est pas sauvegardée ; le texte d'invite n'est pas une variable remplie. L'absence de contrôle est un résultat de détection ; écrire `0` si une variable existe, sinon restaurer la valeur par défaut.
+
+**Signification des valeurs de contrôle** : Les cases à cocher ou les interrupteurs retournent `0/1` ; les cases à cocher à trois états retournent `0.5` ; les cases à cocher simples retournent `0/1` ; les contrôles extensibles retournent `0` pour le repliement et `1` pour l'extension ; les listes déroulantes retournent le numéro de l'option à partir de `1`, non sélectionné est `0` ; les contrôles de plage retournent `0～1` pour le ratio. La zone de texte lit le texte actuel, les boutons ou les étiquettes standards peuvent lire le texte du nom. Un texte vide est une valeur valide ; les conteneurs de mise en page ou les contrôles n'ayant pas l'interface correspondante peuvent ne pas pouvoir être lus.
+
+### 📋 Position et dimensions des contrôles
+
+Configurez séparément les coordonnées d'écran X/Y, les coordonnées de fenêtre X/Y, les variables de largeur et les variables de hauteur. Les noms par défaut sont `ConX`, `ConY`, `ConWinX`, `ConWinY`, `ConWidth`, `ConHeight`. Les coordonnées sont prises au centre du contrôle et arrondies vers le bas ; les coordonnées de fenêtre utilisent le coin supérieur gauche de la zone client de la fenêtre principale comme origine, en pixels physiques. Laissez vide pour sauter, chaque variable de sortie ne peut pas avoir le même nom.
+
+Cette opération ne défile pas et ne met pas le contrôle en focus ; une erreur est affichée si le contrôle n'est pas trouvé ou si aucun rectangle valide n'est détecté. Les positions et dimensions de sortie configurées sont définies sur `0`. La fusion de zones Excel est calculée sur l'ensemble de la zone ; les informations de base sont lues depuis la cellule en coin supérieur gauche, et la cible ne peut pas lire une position d'écran valide si elle se trouve dans une feuille de calcul ou une grille invisible.
+
+### 🧾 Format de l'instruction
+
+`控件信息序号[_备注]`, par exemple `控件信息1_读取保存按钮`. Le bouton d'exécution de la barre de titre ou `Alt+L` permet de tester et de visualiser la sortie. Les anciennes opérations de lecture de valeur de contrôle rééditées sont intégrées dans les « Informations de base » et ne sont plus traitées séparément.
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "控件信息",
+  "config": {
+    "ActionType": "检测控件存在",
+    "Selector": "{\"version\":1,\"exe\":\"notepad.exe\",\"windowClass\":\"Notepad\",\"titleContains\":\"记事本\",\"path\":[{\"type\":50004,\"index\":1,\"id\":\"\",\"name\":\"文本编辑器\",\"class\":\"Edit\"}]}",
+    "ResultVar": "Exists"
+  }
+}
+```
+
+Selector est le JSON complet retourné par la sélection d'un contrôle ou d'une liste de contrôles, ne supportant pas ce type de devinette name=. Cet exemple illustire seulement la structure ; l'exécution réelle nécessite d'abord de sélectionner.
+
+---

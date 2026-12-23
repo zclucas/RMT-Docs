@@ -1,0 +1,59 @@
+---
+title: "14 Calculation"
+sidebar_position: 15
+---
+Category: Variable/Data
+
+![Operation Configuration Interface](/img/1.3/MacroCMD/Operation.png)
+
+### 📌 Function
+1. **Expression Evaluation**: Calculate a new value based on the entered expression and write it to the "Save Result Variable".
+2. **Do Not Modify Source Variables**: Variables appearing in the expression are only read; they themselves are not modified.
+
+### ⚙️ Configuration Parameters
+
+| Parameters | Entry Method |
+| --- | --- |
+| **Operation Row** | Click "＋" to add a row; enabled rows execute from top to bottom. Subsequent rows can read results written by previous rows. Disabled rows remain in the configuration. |
+| **Operation Expression** | Variables are referenced with curly braces, e.g., `{HP}-10`, `({A}+{B})*2`. Supports `+ - * / % ^`, parentheses, `abs`, `min`, `max`, `round`, `ceil`, `floor`, `sqrt`, and the constant `π`. |
+| **Save Result Variable** | Used to store the calculated value. To modify the original variable, enter the same name in the result variable field. |
+| **Remarks** | Written after the command string serial number, used only for identification. |
+
+### 💡 Special Note
+
+> 💡 **Result Variables**
+> When using `{HP}` in an expression and saving the result as `HP2`, the original `HP` is retained. If the expression is invalid or results in division by zero, skip the line and keep the existing result.
+
+1. **Variable Name**: Result variables cannot be empty, cannot consist solely of numbers, and cannot contain `_`.
+2. **Exponentiation and Rounding**: Exponentiation is calculated before the negative sign; `-2^2` results in `-4`, and negative bases must be enclosed in parentheses. Use `round({金额}, 2)` to retain two decimal places.
+3. **Distance Page**: Enter or select the X and Y coordinates for the start and end points to calculate the straight-line distance, defaulting to two decimal places. For example, `distance(0,0,3,4)` yields `5.00`.
+4. **Geometry Page**: The angle between three points is calculated with the second point as the vertex; you can select degrees or radians. For example, `angle(1,0,0,0,0,1)` equals 90°. You can also use sine, cosine, tangent, and inverse trigonometric functions, or convert between degrees and radians. Both `sin(π/2)` and `sind(90)` return 1; the unit option for inverse trigonometric functions specifies the output unit. In degree mode, entering `180` represents 180°. Circumference and area calculations require a non-negative radius; you can enter a numeric value or select a custom variable. For example, `circumference(3)` returns 6π, and `circlearea(3)` returns 9π.
+5. **Time Page**: When selecting "Time", the macro converts the local date and time for the current day into an RMT millisecond timestamp. When selecting "Timestamp", you can enter a millisecond value or select a variable. The timestamp below is used for addition or subtraction; `60000` is a placeholder prompt that requires an actual value. For example, `clock(8,30,0)+60000` returns the timestamp for 08:31:00 on the current day, and `timestamp({结束})-{开始}` returns the difference in milliseconds.
+6. **Result Processing**: Options include keeping the original value, rounding to an integer, or retaining 1, 2, or n decimal places. Custom precision is an integer from 0 to 17, with trailing zeros appended. For example, `fixed(sqrt(2),4)` yields `1.4142`, and `fixed(5,2)` yields `5.00`. Precision settings apply only to the final result and cannot increase the effective precision of floating-point numbers.
+
+### 🧾 Command Format
+- This command's parameters are saved in the configuration; macros only write the sequence number.
+- Format: `运算序号`; with a note, use `运算序号_备注`
+- Examples: `运算1`, `运算1_HP减伤`
+### MCP Generation Example
+
+```json
+{
+  "kind": "运算",
+  "config": {
+    "ExpressionArr": [
+      "2+3"
+    ],
+    "UpdateNameArr": [
+      "Total"
+    ],
+    "ToggleArr": [
+      1
+    ]
+  }
+}
+```
+
+The three arrays must be of equal length.
+
+---

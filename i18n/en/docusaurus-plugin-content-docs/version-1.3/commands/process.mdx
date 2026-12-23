@@ -1,0 +1,45 @@
+---
+title: "23 Process Management"
+sidebar_position: 24
+---
+Category: Process/Window
+
+UI macros and newly generated commands use the "Process" name; legacy "Process Management" commands and configurations remain compatible. When the remark is empty, it is auto-generated based on the operation, matching method, and target, for example `检测进程（进程名）：notepad.exe`.
+
+Query and terminate processes via Windows process names or PIDs, supporting background programs without windows.
+
+- **Detect Process**: Returns `1` if a match is found, `0` otherwise.
+- **Process Info**: Reads the process name, PID, and program path of a matched process; default variable names are `Name`, `PID`, and `Path`. It can also save existence status, state, start time, runtime, CPU/GPU usage, and permission level. When matching by process name or regular expression, it selects the first or last by PID in ascending order. When matching by window, it follows the window matching order, counting the same process only once.
+- **List Processes**: Saves all matched PIDs to a result array and does not provide a PID matching method. When matching by process name, leaving the target empty lists all processes.
+- **End Process**: Does not provide a result variable or an option to end all processes. If multiple processes are matched, a specific PID must be specified.
+- **Regular Expression Matching**: Matches process names (including extensions), for example `i)^notepad\.exe$`, and does not match program paths.
+- **Full Path**: Enter the full path to the executable file, case-insensitive, to avoid matching processes with the same name in other directories; supports `{变量}`. If left empty, a fill-in prompt is displayed.
+
+When matching by process name, enter the full filename; matching is case-insensitive. Regular expression matching targets the process filename; by default, it is case-sensitive. Use `i)` to ignore case, for example `i)^notepad\.exe$`. The target supports `{变量}`; in regular expression mode, a variable can be used to store the full expression. When creating a new command, the target is pre-filled with `notepad.exe`, and the result variable is pre-filled with `Res`.
+
+When selecting "Window Binding", you can choose the window binding for the current window, macro settings, or module, or specify a window using the Edit button. For other modes, the target dropdown can be manually entered, or a process or variable can be selected. When matching by process name or PID, move the mouse over the target window and press F1, or click the window pickup button on the title bar and select the target window to fill in the process name or PID.
+
+"Exists" returns `1` or `0`. If the process does not exist or certain data cannot be queried, the corresponding other results are empty. Status can return "Normal", "No Response", "Blocked", "Loading", or "Suspended". "Blocked" is determined based on readable thread wait chains; "Loading" indicates that Windows is still waiting for the GUI program to enter the initial input idle state.
+
+Start time uses local time in the format `yyyy-MM-dd HH:mm:ss`. Run duration is measured in seconds. CPU usage is calculated based on the total capacity of all logical processors, while GPU usage reflects the busiest engine within the process. Permission level reads the Windows access token's integrity level. When saving a macro, only additional metrics with configured result variables are queried.
+
+Click the Execute button in the top-right corner of the title bar to run a trial and view results; a confirmation prompt will appear before ending the trial process.
+
+### 🧾 Command Format
+
+`进程序号[_备注]`, for example `进程1_读取记事本信息`; the legacy `进程管理序号` is retained for compatibility.
+### MCP Generation Example
+
+```json
+{
+  "kind": "进程管理",
+  "config": {
+    "Action": "列出进程",
+    "ResultArray": "Processes"
+  }
+}
+```
+
+The array returned by listing processes is named ResultArray; a process can only be terminated if there is a clear target.
+
+---

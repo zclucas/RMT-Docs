@@ -1,0 +1,11 @@
+---
+title: "Command not found or started an old version"
+sidebar_position: 19
+---
+Execute `where.exe rmt` in a new terminal to check the launcher's search order. If the first result points to an old installation, it may fail to find the exe and return `9009`. First, normally open the desired RMT version, then directly verify the launcher for the current user in PowerShell:
+
+```powershell
+& "$env:APPDATA\RMT\rmt.cmd" -help
+```
+
+If this command succeeds but `rmt -help` still fails, check for old launchers prioritized earlier in the PATH. When multiple installations coexist, use the launcher corresponding to the running instance.

@@ -1,0 +1,44 @@
+---
+title: "11 Prompt"
+sidebar_position: 12
+---
+Categoria: Input/Output
+
+![Interfaccia di configurazione degli avvisi (evidenziazione dell'area)](/img/1.3/MacroCMD/Prompt.png)
+
+Nell'editor macro, nella categoria «Ingressi/Uscite», selezionare «Avviso», quindi il tipo di avviso. Il contenuto dell'avviso supporta `{变量名}` e `{ε数组名}`. Anche campi numerici come coordinate e durata possono fare riferimento a variabili.
+
+| Tipo | Azione e parametri |
+| --- | --- |
+| **Finestra del software** | Mostra il contenuto dell'avviso; la macro prosegue l'esecuzione. Per la conferma manuale, utilizzare «Aspetta → OK». |
+| **Audio** | Seleziona il suono di sistema, la voce di sistema o un audio personalizzato. Il suono di sistema filtra voci vuote e duplicate in base allo schema audio Windows corrente. La voce di sistema legge il «testo vocale». L'audio personalizzato riproduce di default in background; è possibile scegliere di attendere la fine o affidarlo al lettore audio predefinito del sistema. |
+| **Avviso temporaneo** | Mostra testo o immagini accanto al cursore. È possibile selezionare l'incastrello come fonte e specificare la durata di visualizzazione. |
+| **Bolla software** | Mostra testo nell'angolo in basso a destra dello schermo selezionato. È possibile scegliere lo schermo principale, lo schermo secondario o un numero di schermo personalizzato, impostare la durata di visualizzazione e il suono di avviso. |
+| **Sticky note** | Incolla testo o immagini sul desktop. È possibile trascinare, zoomare con la rotella o chiudere con un doppio clic. Inserendo un nome si sostituisce la nota con lo stesso nome; lasciando vuoto «Chiudi» chiude l'ultima nota, mentre «Chiudi tutto» chiude tutte le note. |
+| **Evidenziazione area** | In «Visualizza» è possibile impostare coordinate di inizio e fine, durata e descrizione, visualizzando un bordo tratteggiato arancione. La selezione di un'area con lo stesso nome sostituisce quella precedente e riavvia il timer. In «Chiudi» si chiude per nome; lasciando vuoto si chiude l'ultima area visualizzata. |
+| **Scintillio bordo schermo** | È possibile scegliere lo schermo principale, lo schermo secondario, tutti gli schermi o un numero di schermo personalizzato. I numeri multipli sono separati da virgole. L'effetto di scintillio sfuma dal bordo verso l'interno, diventando completamente trasparente al 10% della larghezza o altezza dello schermo. È possibile impostare colore, durata singola e numero di ripetizioni; il selettore colori nell'intestazione può aggiornare il colore corrente. |
+| **Contatore inverso** | Per «Durata» e «Ora» seleziona separatamente minuti, secondi e decimi di secondo. Per «Timestamp» puoi selezionare una variabile dal menu a tendina o inserirla direttamente. Durante l'esecuzione puoi inserire un nome; i contatori temporali con lo stesso nome o le stesse coordinate verranno sostituiti. Per «Chiudi», cerca per nome; se il campo nome è vuoto, cerca per X/Y. «Chiudi tutti» disattiva tutti i contatori temporali. |
+
+- «Evidenzia area» può essere selezionato trascinando un rettangolo dopo aver premuto F1. Cliccando sull'etichetta accanto alle coordinate di inizio o fine, puoi visualizzare l'area e regolare il riquadro di anteprima trascinando i bordi o gli angoli. Per i monitor secondari posizionati a sinistra o sopra il monitor principale, inserisci numeri negativi.
+- La fonte del file può essere un percorso assoluto o un percorso relativo alla directory di lavoro di RMT. Il computer che esegue la macro deve poter accedere al file corrispondente.
+- Durante l'aggiornamento della configurazione, le finestre di dialogo del software, i messaggi temporanei, le voci vocali del sistema presenti nell'output della versione precedente, nonché i passaggi dei post-it liberi e dei contatori temporali verranno automaticamente migrati nella sezione «Messaggi».
+- La posizione del «Mouse» per i post-it liberi è centrata sul cursore all'esecuzione. In «Posizione fissa» o nei contatori temporali, premendo F1 si registra direttamente la coordinata attuale del mouse; cliccando anche sul pulsante di selezione nella barra dei titoli, puoi selezionare punti direttamente sullo schermo. Per incollare immagini dal buffer, seleziona l'operazione come «Immagine» e la fonte del contenuto come «Buffer».
+- Il formato dell'istruzione è `提示序号`, ad esempio `提示1_标出匹配区域`.
+
+![Interfaccia di configurazione dei messaggi (contatore temporale)](/img/1.3/MacroCMD/CountDown.png)
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "提示",
+  "config": {
+    "Type": "临时提示",
+    "Text": "完成",
+    "Duration": 800
+  }
+}
+```
+
+Duration è misurato in millisecondi; il messaggio temporaneo non è uguale al popup software generato dall'output.
+
+---

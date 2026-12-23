@@ -1,0 +1,61 @@
+---
+title: "5  Vérification des clés"
+sidebar_position: 6
+---
+Catégorie : Clavier/Souris/Manette
+
+![Interface de configuration de la détection de touche](/img/1.3/MacroCMD/KeyListen.png)
+
+### 📌 Fonctionnalités
+1. **Lire l'état de la touche** : Détecter si une ou plusieurs touches du clavier ou de la souris sont actuellement enfoncées.
+2. **Écrire dans une variable** : Écrire `1` si la condition de détection est remplie, sinon écrire `0`. Cette instruction ne touche aucun bouton par elle-même.
+3. **Sans manette** : Pour les touches de manette, utilisez l'instruction « Détection de manette ».
+
+### 🧩 Explications de type
+
+| Mode de détection | Condition d'écriture de 1 |
+| --- | --- |
+| **Enfoncer simultanément** | Les boutons cochés doivent tous être enfoncés pour que le résultat soit `1`. |
+| **Un bouton enfoncé** | Si au moins un des boutons cochés est enfoncé, le résultat est `1`. |
+
+### ⚙️ Paramètres de configuration
+1. **Bouton** : Vous pouvez sélectionner plusieurs touches de clavier ou de souris à détecter. La disposition est identique à celle de l'instruction « Bouton ».
+2. **Mode de détection** : Enfoncer simultanément / Au moins un enfoncé.
+3. **Type de détection** :
+   - **État physique** : Le doigt est physiquement appuyé, ou l'appui est simulé par un pilote comme AHI ; les deux comptent. Les simulations ordinaires telles que AHK Send ne sont généralement pas considérées comme physiques.
+   - **État logique** : Lecture de l'état de la touche signalé par le système, ce qui peut inclure des touches simulées ordinaires. Les messages de touche envoyés en arrière-plan vers la fenêtre ne modifient pas l'état global de la touche.
+4. **Variable de résultat** : Utilisée pour stocker `1` ou `0`.
+5. **Note** : Saisie après le numéro de séquence de la chaîne de commande, utilisée uniquement pour l'identification.
+
+### 💡 Notes importantes
+
+> 💡 **Détection immédiate**
+> Une seule lecture est effectuée à chaque exécution. Pour attendre un appui, un relâchement d'une touche ou une entrée instantanée comme un défilement de la molette, veuillez utiliser le type « Bouton » de l'instruction « Attendre ».
+
+1. **En accord avec l'instruction Bouton** : Cette instruction ne lit que l'état ; elle n'appuie ni ne relâche aucune touche.
+2. **En accord avec Si** : En transmettant la variable de résultat à « Si », vous pouvez suivre des branches différentes selon qu'une touche est actuellement maintenue enfoncée ou non.
+3. **Touche non sélectionnée** : Si la liste des touches est vide, cette ligne n'écrit pas la variable.
+
+### 🧾 Format de l'instruction
+- Les paramètres de cette commande sont sauvegardés dans la configuration ; dans la macro, écrivez uniquement le numéro de série.
+- Format : `按键检测序号`, avec une note : `按键检测序号_备注`
+- Exemple : `按键检测1`, `按键检测1_是否按住Shift`
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "按键检测",
+  "config": {
+    "KeyArr": [
+      "b"
+    ],
+    "StateType": "物理状态",
+    "CheckType": "同时按下",
+    "VarName": "Pressed"
+  }
+}
+```
+
+KeyArr est un tableau de noms de touches, VarName stocke le résultat de la détection.
+
+---

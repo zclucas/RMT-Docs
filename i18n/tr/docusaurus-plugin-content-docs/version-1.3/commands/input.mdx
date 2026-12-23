@@ -1,0 +1,59 @@
+---
+title: "9 Giriş"
+sidebar_position: 10
+---
+Kategori: Giriş/Çıktı
+
+![Giriş penceresi ayarlanma arayüzü](/img/1.3/MacroCMD/Input.png)
+
+![Çalışma zamanı giriş penceresi ve ses giriş düğümü](/img/1.3/MacroCMD/InputVoice.png)
+
+![Dosya seçme ayarlanma arayüzü](/img/1.3/MacroCMD/InputFile.png)
+
+### 📌 Özellikler
+Makro burada kullanıcı girişine bekler, metni, seçim sonucunu veya dosya yolunu değişkene kaydeder.
+
+### 🧩 Type Descriptions
+
+| Etkileşim yöntemi | Değişkene yazılan içerik |
+| --- | --- |
+| **Penceme** | Kullanıcının girdiği içeriği değişkene yazan bir giriş kutusu açar. Yazı gerektiren durumlar (örneğin miktar veya isim) için uygundur. |
+| **Durum** | Doğru/Yanlış iki butonu açar. Doğru seçilirse `1` yazılır, yanlış seçilirse `0` yazılır. Bir kişinin evet/hayır kararı vermesi için uygundur. |
+| **Tek Seçim** | Seçim listesinden bir öğe seçilip seçilen metin kaydedilir. Eski yapılandırma uyumlu "Seç" özelliğini destekler. |
+| **Dosya Seçimi** | Sistem dosya seçme penceresini açar, seçilen dosyanın tam yolunu kaydeder. İptal edilirse sonuç değişkeninin orijinal değeri korunur. |
+| **Klasör Seçimi** | Sistem klasör seçme penceresini açar, seçilen klasörün tam yolunu kaydeder. İptal edilirse sonuç değişkeninin orijinal değeri korunur. |
+| **Çoklu Seçim** | Seçim listesinden birden fazla öğe seçilir, seçilen metinler virgülle birleştirilip kaydedilir. |
+
+### ⚙️ Parametre Ayarları
+1. **İpucu**: Kullanıcıya gösterilen metin. "Dosya seçimi", "Klasör seçimi" gibi durumlar için pencere başlığı olarak kullanılır.
+2. **Etkileşim sırasında**: "Tüm makroları durdur" seçeneği seçildiğinde, pencere kapatıldığında diğer makroların çalışması geri getirilir.
+3. **Değişken Kaydı**: Kullanıcının girdiği metin, yol veya durum değerini alır.
+4. **Varsayılan Değer**: Penceme, tek seçim ve çoklu seçim için başlangıç içeriği.
+5. **Not**: Komut sıralamasının sonuna yazılır, kolayca tanınmasını sağlar.
+6. **Seçenekler**: Tek seçim ve çoklu seçimde satır sonu, Türkçe virgül veya İngilizce virgül ile ayırma yapılabilir. Sonuç olarak seçenek metinleri kaydedilir.
+
+### 💡 Önemli Notlar
+- "Açılır pencere" sesli giriş destekler. Sesli giriş kısayolunu basılı tutarak konuşun, bırakıldığında tanıma sonucu giriş kutusuna eklenir. Varsayılan olarak sesli giriş kısayolu bağlanmamıştır; "Ayarlar → Kısayollar → Araçlar" bölümünde ayarlanabilir. Enter ile onaylayın, Shift+Enter ile satır başına geçin.
+- Eski makrolardaki "Devam et" ve "Devam et & İptal" komutları çalışmaya devam eder. Yeni manuel onay adımları "Bekle" komutunun "Onay" türü olarak kullanılabilir.
+- Komut girişi zaman aşımı yoktur; kullanıcı işlemin tamamlanmasını bekler. Dosya veya klasör seçimini iptal ettiğinizde sonuç değişkeni orijinal değerini korur.
+
+### 🧾 Komut formatı
+- Bu komut parametreleri ayarlarda saklanır; makroda sadece seri numarası yazılır.
+- Format: `输入序号`, not varsa `输入序号_备注`
+- Örnek: `输入1`, `输入1_问数量`
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "输入",
+  "config": {
+    "Type": "弹窗",
+    "Prompt": "请输入内容",
+    "SaveName": "Answer"
+  }
+}
+```
+
+- İpucu metni Prompt kullanır; Title alanı yoktur.
+
+---

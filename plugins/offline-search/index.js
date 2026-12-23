@@ -21,7 +21,8 @@ module.exports = function offlineSearchPlugin(context, options) {
   const siteDir = context.siteDir;
   const docsPath = (options && options.docsPath) || 'docs';
   const versionLabel = (options && options.versionLabel) || '';
-  // 多语言：每门语言一个桶，UI 按当前 hash 前缀挑。没传就退回单语言的老形状。
+  // Docusaurus 分语言构建，每次的 routes 只包含当前语言。
+  const current = context.i18n.currentLocale;
   const locales = (options && options.locales) || [
     {code: context.i18n.defaultLocale, docsPath, versionLabel},
   ];
@@ -43,15 +44,16 @@ module.exports = function offlineSearchPlugin(context, options) {
       const {byLocale, missing} = buildIndex({
         routes: props.routes,
         siteDir,
-        locales: locales.map((item) => ({
+        locales: locales.filter((item) => item.code === current).map((item) => ({
           ...item,
+          sourcePath: docsPath,
           versionLabel: item.versionLabel ?? versionLabel,
         })),
         defaultLocale: context.i18n.defaultLocale,
       });
 
       const payload = {
-        defaultLocale: context.i18n.defaultLocale,
+        defaultLocale: current,
         locales: byLocale,
       };
 

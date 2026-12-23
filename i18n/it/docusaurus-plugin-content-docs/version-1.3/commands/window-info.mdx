@@ -1,0 +1,47 @@
+---
+title: "24 Informazioni sulla finestra"
+sidebar_position: 25
+---
+Categoria: processo/fine finestra
+
+![Interfaccia di configurazione delle informazioni finestra](/img/1.3/MacroCMD/WindowManage.png)
+
+Trova la finestra tramite il vincolo finestra e scrivi i risultati della ricerca in una variabile o un array. I vincoli possono corrispondere in base a titolo, nome della classe e nome del processo, oppure possono fare riferimento a variabili. Cliccando il pulsante Modifica accanto al vincolo, puoi selezionare la finestra con il mouse.
+
+
+### 📋 Risultati della ricerca
+
+| Tipo di ricerca | Contenuto da scrivere |
+| --- | --- |
+| **Posizione e dimensioni** | Restituisce le coordinate X e Y dello schermo nell'angolo in alto a sinistra della finestra, nonché le dimensioni contenenti la barra del titolo e i bordi. I campi di risultato lasciati vuoli vengono saltati. |
+| **Titolo, classe e nome della maniglia** | Restituiscono rispettivamente il titolo della finestra, il nome della classe e la maniglia. |
+| **Informazioni processo** | Restituisce nome processo, PID e percorso del programma. |
+| **Stato della finestra** | Restituisce lo stato di presenza, attivazione, minimizzazione, massimizzazione, anteprima, visibilità e penetrazione del mouse. Lo stato di interruttori è rappresentato da `0` o `1`; la visibilità è compresa tra 0 e 100. |
+| **Elenco finestre corrispondenti** | Restituisce un array di gestori di finestra; se non viene trovata una finestra corrispondente, viene restituito un array vuoto. |
+
+Permette di selezionare la prima o l'ultima finestra corrispondente, oppure tutte le finestre corrispondenti. L'ordine è determinato dall'ordine di sovrapposizione delle finestre. Le corrispondenze basate su titolo, classe e nome processo saltano le finestre nascoste.
+
+> 💡 **Verifica la presenza di una finestra**
+> Seleziona «Stato della finestra». Se non viene trovata una finestra corrispondente, «Presenza» restituisce `0`. Se la variabile di risultato è lasciata vuota, questo elemento viene saltato.
+
+### 🧾 Formato comando
+
+- Nella macro scrivi `窗口信息序号`, ad esempio `窗口信息1_查询窗口位置`.
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "窗口信息",
+  "config": {
+    "SearchValue": "记事本⎖⎖",
+    "ActionType": "标题类名句柄",
+    "ResultVar1": "Title",
+    "ResultVar2": "Class",
+    "ResultVar3": "Hwnd"
+  }
+}
+```
+
+Titolo, nome della classe e handle vengono scritti rispettivamente in `ResultVar1`, `ResultVar2` e `ResultVar3`. Le informazioni della finestra e le operazioni sulla finestra sono entrambe legate a `SearchValue`. Quando è noto l'handle, inserire la stringa decimale, ad esempio `"123"`; per più handle usare il carattere `|`. Per cercare per titolo, usa `标题⎖类名⎖进程名` (titolo, classe, processo). Mantieni i campi vuoti. Per una finestra con titolo 123, scrivi `"123⎖⎖"`.
+
+---

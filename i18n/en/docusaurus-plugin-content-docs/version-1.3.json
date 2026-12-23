@@ -1,0 +1,38 @@
+{
+  "version.label": {
+    "message": "1.3 Beta",
+    "description": "The label for version 1.3"
+  },
+  "sidebar.rmtSidebar.category.软件介绍": {
+    "message": "Overview",
+    "description": "The label for category '软件介绍' in sidebar 'rmtSidebar'"
+  },
+  "sidebar.rmtSidebar.category.快速上手": {
+    "message": "Quick Start",
+    "description": "The label for category '快速上手' in sidebar 'rmtSidebar'"
+  },
+  "sidebar.rmtSidebar.category.指令手册": {
+    "message": "Command Reference",
+    "description": "The label for category '指令手册' in sidebar 'rmtSidebar'"
+  },
+  "sidebar.rmtSidebar.category.命令行": {
+    "message": "Command Line",
+    "description": "The label for category '命令行' in sidebar 'rmtSidebar'"
+  },
+  "sidebar.rmtSidebar.category.界面宏字段绑定": {
+    "message": "UI Macro Field Bindings",
+    "description": "The label for category '界面宏字段绑定' in sidebar 'rmtSidebar'"
+  },
+  "sidebar.rmtSidebar.category.常见问题": {
+    "message": "FAQ",
+    "description": "The label for category '常见问题' in sidebar 'rmtSidebar'"
+  },
+  "sidebar.rmtSidebar.category.常见报错": {
+    "message": "Common Errors",
+    "description": "The label for category '常见报错' in sidebar 'rmtSidebar'"
+  },
+  "sidebar.rmtSidebar.category.开发指南": {
+    "message": "Developer Guide",
+    "description": "The label for category '开发指南' in sidebar 'rmtSidebar'"
+  }
+}

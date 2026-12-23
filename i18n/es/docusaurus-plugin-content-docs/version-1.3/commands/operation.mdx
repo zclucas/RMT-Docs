@@ -1,0 +1,59 @@
+---
+title: "14 Calc"
+sidebar_position: 15
+---
+Categoría: Variable/Datos
+
+![Interfaz de configuración de operaciones](/img/1.3/MacroCMD/Operation.png)
+
+### 📌 Funcionalidad
+1. **Evaluación de expresión**: Calcule un nuevo valor según la expresión de operación ingresada y guárdelo en «Variable de resultado».
+2. **No modificar la variable de origen**: Las variables que aparecen en la expresión solo se leen; no se modifican en sí mismas.
+
+### ⚙️ Parámetros de configuración
+
+| Parámetros | Método de entrada |
+| --- | --- |
+| **Fila de operación** | Haga clic en «+» para agregar una fila; las filas activadas se ejecutan de arriba hacia abajo. Las filas posteriores pueden leer resultados ya escritos en las filas anteriores. Las filas desactivadas se mantienen en la configuración. |
+| **Expresión de operación** | Las variables se citan con llaves, por ejemplo `{HP}-10`, `({A}+{B})*2`. Se soportan `+ - * / % ^`, paréntesis y `abs`, `min`, `max`, `round`, `ceil`, `floor`, `sqrt` y la constante `π`. |
+| **Variable de resultado** | Se utiliza para almacenar el valor calculado en esta operación. Para modificar la variable original, ingrese el mismo nombre en la variable de resultado. |
+| **Notas** | Escriba después del número de serie de la cadena de comandos, solo para identificación. |
+
+### 💡 Notas especiales
+
+> 💡 **Variables de resultado**
+> Al usar `{HP}` en la expresión y guardar el resultado como `HP2`, se conserva el valor original de `HP`. Si la expresión es inválida o hay división por cero, se saltea esta línea y se mantiene el resultado existente.
+
+1. **Nombre de variable**: Las variables de resultado no pueden estar vacías, no pueden ser números puros y no pueden contener `_`.
+2. **Potenciación y redondeo**: La potenciación se calcula antes que el signo negativo; el resultado de `-2^2` es `-4`. Los números negativos como base deben estar entre paréntesis. Puede usar `round({金额}, 2)` para conservar dos decimales.
+3. **Página de distancia**: Introduzca o seleccione las coordenadas X e Y del punto de inicio y del punto final para calcular la distancia en línea recta, conservando por defecto dos decimales. Por ejemplo, `distance(0,0,3,4)` devuelve `5.00`.
+4. **Página geométrica**: El ángulo entre tres puntos tiene como vértice el segundo punto; se puede elegir grados o radianes. Por ejemplo, `angle(1,0,0,0,0,1)` es 90°. También se pueden usar funciones trigonométricas, funciones inversas trigonométricas o convertir entre grados y radianes. Tanto `sin(π/2)` como `sind(90)` dan 1; la opción de unidad para las funciones inversas trigonométricas especifica la unidad de salida. En modo grados, ingresar `180` significa 180°. El perímetro de un círculo y el área de un círculo usan un radio no negativo; se puede ingresar un valor numérico o seleccionar una variable personalizada. Por ejemplo, `circumference(3)` da 6π y `circlearea(3)` da 9π.
+5. **Página temporal**: Al seleccionar «Hora», el macro convierte la fecha local del día en que se ejecuta el macro en un timestamp de milisegundos de RMT con hora, minuto y segundo. Al seleccionar «Timestamp», se puede ingresar un número de milisegundos o seleccionar una variable. El timestamp inferior se usa para sumar o restar; `60000` es solo una indicación de marcador de posición y debe reemplazarse con un valor real. Por ejemplo, `clock(8,30,0)+60000` da el timestamp de 08:31:00 del mismo día, y `timestamp({结束})-{开始}` da la diferencia en milisegundos.
+6. **Procesamiento de resultados**: Puede mantener el valor original, redondear a entero, o conservar 1, 2 o n decimales. El número de decimales personalizado debe ser un entero entre 0 y 17; se rellenarán con ceros al final. Por ejemplo, `fixed(sqrt(2),4)` devuelve `1.4142` y `fixed(5,2)` devuelve `5.00`. La configuración de número de decimales solo afecta al resultado final y no mejora la precisión significativa de los números de punto flotante.
+
+### 🧾 Formato de la instrucción
+- Los parámetros de este comando se guardan en la configuración; en la macro solo escriba el número de serie.
+- Formato: `运算序号`, con nota: `运算序号_备注`
+- Ejemplos: `运算1`, `运算1_HP减伤`
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "运算",
+  "config": {
+    "ExpressionArr": [
+      "2+3"
+    ],
+    "UpdateNameArr": [
+      "Total"
+    ],
+    "ToggleArr": [
+      1
+    ]
+  }
+}
+```
+
+Los tres arrays deben tener la misma longitud.
+
+---

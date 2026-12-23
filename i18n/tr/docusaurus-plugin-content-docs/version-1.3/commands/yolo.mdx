@@ -1,0 +1,170 @@
+---
+title: "36 YOLO"
+sidebar_position: 37
+---
+Kategori: Genişletme
+
+### 📌 Özellikler
+1. **Hedefi Tanıma**: Ekran veya pencere alanından ekran görüntüsü alın veya resim dosyasını okuyun; bunu YOLO modeline gönderin ve modelin hedefin konumunu, kategorisini ve puanını çıkarın.
+2. **Modelle Görevi Takın**: Model hangi görevi yapıyorsa, komut parametreleri ve çıktısı da o seti kullanın — algılama için kutu, instance segmentasyon için mask alan yüzdesi, pose için kritik noktalar, rotation box için açı, sınıflandırma için olasılık sıralaması, semantic segmentasyon için her sınıfın kaplama oranı ve ağırlık merkezi, derinlik tahmini için mesafe. Komutta görev seçeneğini kullanmayın.
+3. **İşlem ve Sonuç**: Bir hedef eşleşirse hareket ettirebilir veya tıklayabilirsiniz; tüm hedefler eşleşirse koordinat dizisini kaydedebilirsiniz. Her iki modda da bulundu ve bulunmadı dallarını ayarlayabilirsiniz.
+
+### ⚙️ Görevlerin Parametreleri ve Çıktıları
+
+| Görev | Sadece bu görevde bulunan parametreler | Çıktı değişkenleri |
+|---|---|---|
+| Hedef Algılama | Benzerlik | Arama sonuçları ve hedef koordinatları veya sayı ve koordinat dizisi |
+| Instance Segmentasyon | Yukarıdakiler + **Mask Alt Sınırı** | Hedef Algılama ile aynı |
+| Pose Tahmini | Hedef Algılama parametreleri + **Kritik Nokta Eşiği**, **Tıklama Köşesi** | Hedef Algılama ile aynı |
+| Rotation Box | Hedef Algılama ile aynı | Hedef Algılama ile aynı |
+| Sınıflandırma | Benzerlik, **Top-K** | Kategori, Benzerlik, Sonuç |
+| Semantic Segmentasyon | **Kaplama Oranı Alt Sınırı** | Hedef Algılama ile aynı, kaplama oranına göre hedef seç |
+| Derinlik tahmini | **Örnek nokta sayısı** | Mesafe, sonuç |
+
+Her YOLO komutu ve YOLO izleme penceresi bağımsız olarak model seçilebilir; cihaz ayarlar tarafından merkezi olarak yönetilir. Yukarıdaki tablo ekran ve pencere çıktılarını listeler; resim algılama işlemi sadece sayı değişkenini doldurmak için yeterlidir. Sınıflandırma ve derinlik modelleri hedef çerçeve içermez, kendi çıktılarını korurlar.
+
+### ⚙️ Parametre açıklamaları
+
+- **Arama türü**: «Resim», «Ekran hedefi» veya «Pencere hedefi» seçilir. Resim yolu değişkenlere atıf yapılabilir, dosya doğrudan okunur ve filtreleme sonrası hedef sayısı istatistiklenir; tıklama yapılmaz. Pencere hedefi, hedef pencere ayarlarına göre arama yapar ve ilk en küçüklenmemesini eşleşen pencereyi kullanır.
+- **Bir eşleştirme**: Bulunan hedef için 1 yazılır; X ve Y koordinatları aynı anda kaydedilebilir. Tüm denemeler başarısız olursa 0 yazılır, orijinal koordinatlar korunur.
+- **Tüm eşleştirme**: Arama sırasına göre koordinat dizisi kaydedilir; her eleman `[X, Y]` formatındadır. Ayrıca eşleşme sayısı da kaydedilebilir. Bulunamazsa dizisi boş kalır, sayı 0 olur. Bu modda fare hareketi yapılmaz.
+- **Arama sayısı**: Varsayılan 1 karedir. Birden fazla veya sonsuz arama için yeniden deneme aralığı ayarlanabilir; birim milisaniyedir. Eşleşme anında yeniden denemeler durdurulur; bulunan dal sadece bir kez çalışır. Sınırlı sayıda deneme tükenmeden önce bulunamayan dal çalışmaz. Sonsuz arama, makronun durdurulmasıyla sonlandırılabilir.
+- **Eski komutlarla uyumluluk**: Düzenlenmemiş eski yapılandırma, orijinal eylemleri ve çıktıları korur. Hedef algılama komutunu yeniden kaydederken, fare eylemlerini, sonuçları ve koordinat değişkenlerini kontrol edin; eski tıklama kaydırma, JSON sonuçları ve hata değişkenleri yeni düzenlemeye uygulanmaz.
+
+1. **Model**: Komut açılır menüsünde modeli seçin. "Ayarlar → Genişletme → YOLO" bölümünde model eğitimi, dışa aktarma ve içe aktarma işlemleri yapılır. Model belirtilmemişse eski komutlar orijinal ayarları kullanır. Görev türü değiştirildikten sonra komut parametrelerini ve çıktı değişkenlerini doğrulayın.
+2. **Hedef Tanıma**: Varsayılan olarak "Tümü"dir. YOLO26n, 80 hedefi 12 sınıfa ayırır; üzerine gelerek sınıftaki hedefleri görüntüleyebilirsiniz. Özel modellerde, modeldeki hedef isimleri sırayla gösterilir ve birden fazla seçim yapılabilir. "Tümü" kutusunu işaretleyin veya son işaretlenmiş kutuyu kaldırarak tüm sınıfları geri yükleyin. Derinlik tahmini bu öğeyi göstermez.
+3. **Cihaz**: "Ayarlar → Genişletme → YOLO" bölümünden çıkarım cihazı seçin. Varsayılan olarak "Otomatik" seçeneği, doğrudan ML (DirectML) kullanabilen ve daha büyük özel belleğe sahip ekran kartını önceliklendirir; yükleme veya çıkarım başarısız olduğunda CPU'ya geri döner. Ayrıca kullanılabilir ekran kartı veya CPU da belirtilmelidir. Bu ayar model eğitimi üzerinde etki etmez.
+4. **Benzerlik (%)**: Kaydırıcıyı sürükleyerek 1-100 aralığında bir değer seçin, varsayılan 40'dır. 80 seçildiğinde sadece model puanı 0.8'den yüksek olan adaylar saklanır. Eski komutlardaki 0.25 değeri 25 olarak görüntülenir, ancak model puanı ve sınıflandırma çıktısı hala 0-1 aralığında kaydedilir.
+5. **Hedef Çakışması**: Her komut ve izleme ekranı için ayrı ayrı ayarlanır, aralık 0%-100%, varsayılan 80%'dir. Aynı tür hedef kutularının çakışma derecesi (IoU) eşik değerini aştığında puanı yüksek kutu saklanır. Çakışan kutular çok olduğunda değeri düşürün, yoğun hedeflerde kaçırma durumunda değeri yükseltin. Kaydırıcının sağ tarafındaki soru işareti üzerine gelerek açıklamayı görebilirsiniz.
+6. **En Çok Hedef Sayısı**: "Ayarlar → Genişletme → YOLO" ayarlarında her tespitte saklanacak maksimum hedef sayısını belirleyin, aralık 1-100, varsayılan 10'dur. Sadece izleme ekranında tanımlanan sonuçlar kırmızı kutu ile işaretlenir, komut çalıştırıldığında kutu çizilmez.
+7. **Sınıf Eşleşmesi**: Tespit ederken önce işaretli sınıflar filtrelenir, ardından hedef seçilir. Sınıflandırma modeli sadece döndürülen Top-K sonuçlarında filtreleme yapar. Model değiştirildikten sonra komutu yeniden açın ve sınıfları doğrulayın.
+8. **Maske Alt Sınırı**: Örnek bölme için kullanılır. Maske alanının görüntü yüzdesinin alt sınırı, `0~1` aralığında. Uzak küçük hedeflerin maske parçacıkları yanlış tespit edilebilir, `0.01` girildiğinde görüntü yüzdesi %1'den büyük olan hedefler saklanır.
+9. **Anahtar Nokta Eşiği**: Poz için kullanılır. Anahtar noktaların güvenilirliği bu değerden düşük olduğunda görülmüş sayılmaz, `0~1` aralığında.
+10. **Ankora Tıkla**: Pozisyon için kullanılır. Hangi anahtar nokta tıklama konumu olarak kullanılacak, `-1` kutunun merkezini kullanır. COCO 17 nokta modeli: `0` burun, `1` sol göz, `2` sağ göz, `5` sol omuz, `6` sağ omuz, `9` sol bilek, `10` sağ bilek. Başa vurmak için `0` girin, güvenilir olmayan anahtar noktalar otomatik olarak kutunun merkezine geri döner.
+11. **Top-K**: Sınıflandırma için kullanılır. Kaç tane aday tutulacak, `1~20`.
+12. **Kapsama Alt Sınırı**: Semantik segmentasyon için kullanılır. Belirli bir piksel oranı bu değerin altında kalırsa çıktı verilmeyecek, `0~1`. Varsayılan `0.005`.
+13. **Örnek Noktası**: Derinlik için kullanılır. Ekran koordinatları `X`, `Y` girilir (iki kutu için ayrı ayrı), çıktı bu noktanın mesafesi verilecektir, nişan ayarlı mesafe ölçümü için uygundur. Boş bırakılırsa tüm alanın ortalama mesafesi verilir.
+14. **Arama Aralığı**: Yeni komut varsayılan olarak (0, 0) ana ekran genişliğinden ve yüksekliğinden başlar. Başlangıç ve bitiş koordinatları tam sayı, değişken veya başlık çubuğu butonları ile seçilebilir. Değişkenler çalıştırma anında değer alır. Koordinat sayı ise, koordinat etiketini tıklayarak aralığı önizleyebilir ve çerçeveyi sürükleyerek ayarlayabilirsiniz. Boş bırakılırsa tüm masaüstü veya pencere müşteri alanı taranır. Pencere modunda köşe nokta müşteri alanının sol üst köşesidir, çerçeve seçimi otomatik olarak dönüştürülecektir. Örnek noktaları bölge içinde olmalıdır.
+15. **Eşleşen birini seçin**: Yeni komutlar varsayılan olarak en yüksek benzerliğe sahip hedefi seçer. Semantik segmentasyon, kaplama oranına göre sıralanır; eski komutlar mevcut seçim kurallarını korur.
+16. **Fare hareketi**: Hareket yok, sadece hareket, hareket ve sol tıklama, hareket ve sağ tıklama seçeneklerini seçebilirsiniz. Ekran hedefi için hareket hızı ayarlanabilir, tıklama için tıklama sayısı girilebilir. Pencere hedefi için arka plan fare mesajları müşteri alanı koordinatları ile gönderilir.
+
+### 💡 Önemli Notlar
+
+> 💡 **Eski komutlar ve doğrudan çağrılan JSON sonuç örneği**
+> Hedef algılama / Örnek bölme / Poz (Poz çok keypoints, segmentasyon çok maskRatio)
+> ```json
+> {"task":"detect","count":1,"items":[
+>   {"cls":0,"name":"person","conf":0.91,"box":[120,80,240,400],
+>    "cx":180,"cy":240,"w":120,"h":320,"anchor":[180,240]}
+> ]}
+> ```
+>
+> Döndürme kutusu: Bir angle (radyan) eklenir
+> ```json
+> {"task":"obb","count":1,"items":[{"cls":0,"name":"ship","conf":0.88,"cx":300,"cy":200,
+>   "w":120,"h":40,"angle":0.35,"box":[250,180,350,220],"anchor":[300,200]}]}
+> ```
+>
+> Görsel sınıflandırma: count anlamı yoktur, sadece olasılık sıralaması vardır
+> ```json
+> {"task":"classify","top1":{"cls":3,"name":"cat","conf":0.97},
+>  "probs":[{"cls":3,"name":"cat","conf":0.97},{"cls":5,"name":"dog","conf":0.02}]}
+> ```
+>
+> Semantik segmentasyon: Her sınıfın kaplama oranı, piksel sayısı, dış çevre kutusu ve ağırlık merkezi
+> ```json
+> {"task":"semantic","count":1,"items":[
+>   {"cls":0,"name":"road","ratio":0.25,"area":76800,"box":[0,360,640,480],
+>    "cx":320,"cy":420,"anchor":[320,420]}
+> ]}
+> ```
+>
+> Derinlik: Birim metre; örnek noktalar girilmeden point yoktur
+> ```json
+> {"task":"depth","depth":{"min":0.4,"max":3.2,"mean":1.8,
+>   "point":1.6,"pointX":320,"pointY":240}}
+> ```
+> Ekran hedefi ekran mutlak koordinatları döndürür, pencere hedefi müşteri alanı koordinatları döndürür. Pencere tıklamaları arka plan mesajları ile gönderilir; bazı programlar yanıt vermemeyebilir.
+
+**Ana Ekran Alt Çubuğu → YOLO İzleyici (Değişken İzleyici'nin Solunda)**: Varsayılan olarak ana ekranda tüm hedefleri eşleştirir; benzerlik oranı varsayılan olarak %40'dır. Kaydırıcıyı sürükleyerek benzerlik oranını ve hedef örtüşmesini ayarlayabilirsiniz. Çoklu fotoğraf çekimlerinde karakterler küçük olduğunda, F1 tuşuna basarak fotoğrafı tek başına seçerek tanıma oranını artırabilirsiniz. Pencereye geçiş yapabilir, modeli ve tanıma hedefini seçebilirsiniz. Başlangıç ve bitiş koordinatları sadece tam sayı kabul eder; ayrıca F1 tuşuna basarak alanı seçebilirsiniz. Yenileme aralığını ayarladıktan sonra "Yürüt" butonuna tıklayın. Aralık 1~60000 milisaniye arasında doldurulabilir, varsayılan 100 milisaniyedir; gerçek yenileme hızı çıkarım süresine bağlıdır. Kırmızı çerçeve hedefi işaretler, küçük kurt'un sağ üst köşesindeki hedef sayısı, sağ alt köşedeki göz YOLO İzleyici'ni gösterir. Küçük kuru sürükleyerek yüzen pencereyi hareket ettirebilir ve konumunu hatırlatabilirsiniz. Sol tıkla küçük kurt ayarlarını değiştirin, sağ tıkla izlemeyi durdurun. Araçlar hedefi tıklamaz. İzleme günlükleri varsayılan olarak kapalıdır. "Sistem Günlüğüne Yaz" seçeneğini seçtiğinizde, ilk tespit temel olarak alınır; hedef sayısı değiştiğinde zaman ve yeni miktar kaydedilir. Sistem günlükleri kapalıyken kaydedilmez.
+
+**Model Dışa Aktarma ve İçe Aktarma** "Ayarlar → Genişlemeler → YOLO" bölümünde "Dışa Aktar" butonuna tıklayın, bir veya birden fazla modeli seçin ve .rmtyolo dosyası olarak kaydedin. YOLO26n dahili model dışa aktarılmaz. Varsayılan olarak sadece ONNX ağırlıkları dışa aktarılır. "Eğitim verilerini dahil et (orijinal görseller ve etiketler)" seçeneğini işaretlediğinizde, seçilen modelin eğitim orijinal görselleri ve etiketleri de birlikte dışa aktarılır; sadece eğitim verisi içeren bir proje seçebilirsiniz. "İçe Aktar" butonuna tıklayarak model paketini veya tek bir ONNX dosyasını açabilirsiniz. Aynı isimli bir modelle karşılaşırsanız, "Yazma" veya "Atla" seçeneklerini tek tek seçebilirsiniz.
+
+**Manuel Etiketleme ve Eğitim**
+
+"Ayarlar → Genişletmeler → YOLO → Model Eğitimi" bölümünde eğitim penceresini açın. Manuel etiketleme için RMT veya yerel görsel modeli çalıştırmaya gerek yoktur. Eğitim yerel olarak bilgisayarınızda yapılır ve 64-bit Windows gereklidir.
+
+1. **Model ve Hedef Oluşturma** "Model Oluştur" butonuna tıklayın veya mevcut bir modeli seçin. Örneğin "Kazıma" adında bir model oluşturun ve ardından hedef listesindeki artı işaretine tıklayarak "Kazı" hedefini ekleyin. Eski örnekler varsayılan modele dahil edilir.
+2. **Resim Ekleme** "Kazı" hedefini seçin ve birden fazla resmi sürükleyip bırakın veya galerideki artı işaretine tıklayın. Hedefin sağ tarafındaki küçük yazı, henüz etiketlenmemiş resimleri de içeren toplam resim sayısını gösterir. Hedefe sağ tıklayarak yeniden adlandırma veya silme yapabilirsiniz; resme sağ tıklayarak örneği silebilirsiniz. Yeniden adlandırma, aynı modeldeki YOLO komutunu ve izleyicideki hedef seçimini senkronize olarak günceller.
+3. **Kare seçip kaydet** Resme tıklayın, fareyi sürükleyerek kutuyu hazineye çevirin. Kutunun içinde sürükleyerek seçimi taşıyın, köşelerini sürükleyerek boyutunu ayarlayın. Shift tuşuna basılı tutarak mevcut kutunun içinde yeni bir seçim kutusu oluşturabilirsiniz. "Kaydet"e tıklayın, ardından bir sonraki resmi işleyin.
+4. **Eğitimi Başlat** "Eğitimi Başlat"a tıklayın. Sadece kaydedilmiş etiketli resimler eğitime katılır. Aynı orijinal resim birden fazla hedef altında etiketlenirse etiketler birleştirilir. Aynı isimli bir modelle karşılaşıldığında, yazılım önce üzerine yazılıp yazılmayacağını sorar. İlk eğitimde ortam eksikse, "Otomatik Kurulum"a tıklayın; kurulum tamamlandığında eğitim otomatik olarak başlayacaktır. Pencerede tur sayısı ve ilerleme durumu görüntülenecektir; eğitim sırasında iptal edebilirsiniz.
+5. **Model Kullanımı** 30 tur eğitimin tamamlandıktan sonra, yazılım ONNX'ı dışa aktaracak ve doğrulama yapacaktır. Doğrulama başarılı olduğunda, YOLO komutlarında "Hazine Arama" modelini seçin ve ardından tanımlanmak istenen hedefi "Hazine Kutusu" olarak işaretleyin.
+
+Resim kopyaları yazılım dizininin `YoloTraining` altında saklanır; etiketler resim kopyasının yanına aynı isimde bir JSON dosyası olarak saklanır. Örnekler silindiğinde kopyalar Çöp Kutusu'na taşınır. Otomatik kurulum, uyumlu 64-bit Python'ı öncelikli olarak yeniden kullanır; Python, eğitim bağımlılıkları ve YOLO26n ön eğitilmiş ağına ihtiyaç duyulduğunda indirmeyi sağlar. İndirilen dosyalar `Cache/YoloTrainer` altında saklanır ve sistem ortam değişkenlerini değiştirmez.
+
+**Eğitim Sonuçlarını İnceleme**
+
+Sağ taraftaki küçük yazı, toplam materyal sayısını gösterir; renkli kutu içindeki değer, o hedefin AP50'sidir. Bu, tahmin kutusu ve etiket kutusu arasındaki Intersection over Union (IoU) en az %50 olduğunda algılama performansını ölçer. Model yanındaki mAP50, tüm hedeflerin AP50 ortalamasıdır. Puanlar ne kadar yüksek olursa o kadar iyidir; tek bir resmin tanıma başarısını doğrudan kullanılamaz.
+
+Hedef puanına üzerine gelindiğinde, hassasiyet, geri çağırma oranı ve eğitim/validasyon resim sayıları görüntülenir. Hassasiyet düşükse yanlış tanımları kontrol edin, geri çağırma oranı düşükse kaçırılan tanımları kontrol edin. Eğitimden önce aynı orijinal resme sahip görseller birleştirilir ve etiketlenmiş görsellerden yaklaşık %20'si validasyon için ayrılmıştır. Validasyon görselleri az olduğunda, puanlarda büyük dalgalanmalar görülebilir.
+
+- Eğitim yapılmamış veya değerlendirme kaydı bulunmamışsa puanlama rengi bloğu gösterilmez.
+- **…** bağımsız validasyon görseli yetersiz olduğunu gösterir. Her hedef için en az 2 bağımsız validasyon görseli varsa AP50 gösterilir; tüm hedefler için puanlama varsa mAP50 gösterilir.
+- **↻** materyal veya etiket değişikliklerini gösterir; yeniden eğitim gereklidir. Üzerine gelindiğinde son eğitim verileri görüntülenebilir.
+
+**Materyal Puanlama ile Etiket Kontrolü**
+
+Eğitim tamamlandıktan sonra, yazılım bu seki model ile etiketlenmiş tüm resimleri tek tek değerlendirecektir. Aynı resim birden fazla hedef içerebilir ve her hedefin altında yer alan malzemeler ayrı ayrı puanlanır. Önizlemelerin sol üst köşesindeki etiketleme simgesinin altında 0-100 arası bir puan gösterilir; etiketlenmemiş veya henüz değerlendirilmemiş resimler için puan gösterilmez. Puan üzerine gelindiğinde, ait olduğu veri seti, etiketleme sayısı, doğru sayı, kaçırma sayısı, yanlış tespit sayısı, hassasiyet, geri çağırma oranı, F1 ve ortalama IoU bilgileri görüntülenebilir.
+
+1. "Varsayılan sıralama" seçeneğini "Puan sırasına göre artan" olarak değiştirin veya "Düşük puanlı malzemeler (70 altı)", "Kaçırma var", "Yanlış tespit var" filtrelerini uygulayın. Ayrıca etiketlenmemiş resimleri veya etiketlenmiş ancak henüz değerlendirilmemiş resimleri ayrı ayrı görüntüleyebilirsiniz.
+2. Resmi tıklayıp "Tahmin kutucuklarını göster" seçeneğini işaretleyin. Yeşil düz çizgi düzenlenebilir manuel etiketlemeyi, kırmızı kesikli çizgi model tahminini, yüzde değeri ise güven seviyesini temsil eder. Etiketlenmemiş nesneler olup olmadığı, kutucukların yerinin doğru olup olmadığı ve kategorinin yanlış olup olmadığına bakın. Görünmezlik veya karmaşık arka planlar da düşük puana neden olabilir; doğru etiketlenmiş zor örnekleri korumayı öneririz.
+3. Etiketlenmeyi düzenleyip kaydettikten sonra, o resmin eski puanı ve tahmin kutucukları geçersiz hale gelir. Bir sonraki eğitim tamamlandığında otomatik olarak güncellenir. Sadece model ağırlıklarını dışa aktarırken tek resim değerlendirme kayıtları taşınmaz; bunları korumak istiyorsanız "Eğitim verilerini dahil et (orijinal resim ve etiketleme)" seçeneğini işaretleyin.
+
+Tek resim değerlendirmesi için %40 güven eşiği kullanılır. Tahmin kutuları, güven derecesine göre en yüksekten en düşüğe sıralanarak aynı kategorideki etiket kutuları ile birebir eşleştirilir; eşleşme doğru kabul edilebilmesi için IoU'nun en az %50 olması gerekir. Puan, F1 skoru (%60) ve doğru eşleştirilmiş kutuların ortalama IoU'su (%40) ağırlıklı olarak hesaplanır. Modelin genel performansını değerlendirmek için eğitim setindeki resimlerin model tarafından görülmüş olduğu göz önüne alındığında, bağımsız doğrulama setindeki AP50 ve mAP50 değerlerine bakılmalıdır.
+
+**İsteğe bağlı: RMT ile etiketleme asistanı kullanma**
+
+Bilgisayarın yerel modeli çalıştırarak resimlere bakabilmesi durumunda, RMT önce kutu çizebilir, ardından manuel olarak kontrol edilebilir. Bilgisayar yerel görsel modeli çalıştıramıyorsa, yukarıdaki adımları doğrudan model eğitimi için kullanın.
+
+1. RMT'de yerel modeli seçin ve en fazla 12 adet PNG, JPEG veya BMP resmini ekleyin veya yapıştırın. İlk resim incelemesi sırasında gerekli görsel bileşenleri otomatik olarak indirilir.
+2. Tam erişim modunda model adı ve hedef adını belirtin; örneğin: "Bu ekran görüntülerindeki hazineleri kutula al, modeli 'Hazine Avı'na ekle, hedef 'Hazine' olsun". RMT resimleri yerel eğitim dizinine kopyalar; aynı isimli kopyalar otomatik olarak yeniden isimlendirilir.
+3. Açık eğitim penceresinde aday kutuları tek tek kontrol edin; yanlış kutuları düzeltin, eksik kutuları tamamlayın ve kaydedin. Onayladıktan sonra yukarıdaki 4. ve 5. adımları takip ederek modeli eğitin ve kullanın.
+
+**Dikkat Edilmesi Gerekenler**
+
+1. **Yapılandırılmış Modeller**: Yazılım, YOLO26n ve çıkarım bileşenlerini içerir; ilk kullanımda da çevrimdışı algılama yapılabilir, ayrıca indirmeye gerek yoktur. Özel modeller "Ayarlar → Genişletme → YOLO" bölümünden yüklenir veya eğitilir.
+2. **Dosya Düzeltme**: Yapılandırılmış modeller veya bileşenler eksik olduğunda, Araç sayfasında "Dosya Doğrulama" aracını çalıştırarak düzeltin.
+3. **İlk Çıkarım Yavaş Olabilir**: Model yükleme ve ısınma ilk çağrıda tamamlanır; sonrasında aynı model önbellekten kullanılır. Farklı bir model seçimi, hedeflerin örtüşmesini değiştirme veya cihaz değişikliği yapma durumunda yeniden yüklenir.
+4. **YOLO İzleme**: "Hedefleri Tanı" açılır listesinden bir veya birden fazla hedefi işaretleyin; "Tümü" seçeneğini seçmek filtrelemeyi kaldırır.
+5. **Maske Oranı Nispetidir**: Örnekleme bölme için `maskRatio` parametresi, model giriş ölçeğinde hesaplanır ve letterbox siyah kenarlarını da içerir; "çok küçükse atla" karşılaştırması için kullanılır, kesin piksel alanı değildir.
+6. **Lisans**: Çıkarım çekirdeği Ultralytics'in Rust kütüphanesine dayanır (AGPL-3.0). RMT'nin lisanslama koşullarının uyumluluğunu doğruladığınızdan emin olun.
+
+### 🧾 Komut formatı
+- `ConfLevel` ve `Iou` oranı kullanır; arayüzde %40 ve %80 sırasıyla `"0.4"` ve `0.8` olarak yazılır. Benzerlik mutlaka 0'dan büyük olmalıdır, hedef örtüşme 0 olabilir. Eski benzerlik yüzdelik değerleriyle uyumludur, hedef örtüşme %80 gibi yüzdelik değerleri kabul etmez.
+- `SearchCount` pozitif tam sayı veya `-1` (sınırsız) olabilir, `SearchInterval` 0~999999 milisaniye aralığında, varsayılan 1000'dir. Alan `Region`, `x1,y1,x2,y2` şeklinde İngilizce virgülle ayrılmış olarak, `{变量}` desteğiyle birlikte tanımlanır.
+- Ekran veya pencere eşleşmesi tek bir durumdayken, `CoordXName` ve `CoordYName` çiftle doldurulur veya birlikte boş bırakılır. Ekran hareket hızı `Speed` 0~100 aralığında, tıklama sayısı `ClickCount` 1~9999 aralığında olabilir. Tüm eşleşmeleri `AllSaveName` ile koordinat dizisi olarak kaydedin. Resim dosyaları için yukarıdaki koordinat çıktıları ve fare hareketleri doldurulmaz.
+- Bu komut parametreleri ayarlarda saklanır; makroda sadece seri numarası yazılır.
+- Format: `YOLO序号`, not varsa `YOLO序号_备注` şeklindedir.
+- Örnek: `YOLO1`, `YOLO1_找敌人`
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "YOLO",
+  "config": {
+    "ModelName": "YOLO26n",
+    "Source": "屏幕",
+    "MatchMode": "匹配一个",
+    "ConfLevel": "0.4",
+    "Iou": 0.8,
+    "SearchCount": 3,
+    "SearchInterval": 500,
+    "MouseActionType": "无动作",
+    "CountVar": "found"
+  }
+}
+```
+
+- Komutu çalıştırmadan önce modelin yüklendiğini ve mevcut görevle eşleştiğini doğrulayın.
+
+---

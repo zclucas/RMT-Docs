@@ -1,0 +1,48 @@
+---
+title: "3 Search"
+sidebar_position: 4
+---
+**Command Interface**  
+![Configuration Interface](/img/1.2.2/MacroCMD/Search.png)  
+
+## Function Description
+Search for **images, colors, or text** on the screen and execute different branch commands based on the search results.
+
+## Special Notes
+1. Mouse actions and branch commands execute simultaneously; add a delay before branch commands if necessary to allow the mouse action to complete first.
+2. Text search supports regular expressions.
+3. The smaller the search area, the faster the search speed.
+4. The smaller the search image, the faster the search speed.
+5. When searching for images, only capture the feature content; do not include background elements that may change (recommended: 32*32 or 48*48).
+6. If a DLL loading failure occurs during image search, browse the **Troubleshooting and Solutions** section, or download and patch the DLL yourself from the internet.
+
+## Keyboard Shortcuts
+- **F1**: Enable selection range (deactivates upon left-click release).
+- **F2**: Capture a screenshot as search image material and automatically select the search range based on the image position and size.
+- **F3**: Select the color value at the current mouse position as material for color search.
+
+## Coordinate Picker
+Allows for more precise coordinate determination and color picking.
+
+## Search Types
+1. **Image**: Match target images within the range; you can select local images or screenshots.
+2. **Color**: Search for colors within the range; enter color values or use the **F3** shortcut to pick a color.
+3. **Text**: Match text within a range; input text to match (supports regular expressions).
+
+## Search Range
+A rectangular area defined by start and end coordinates.
+
+## Search Target
+- **Search Image**: Select a local image or take a screenshot.
+- **Search Color**: Move mouse to the target point and press `F3` to select the color.
+- **Search Text**: Input the text to search.
+
+## Mouse Actions
+- **No Action**: Do not operate the mouse.
+- **Move to Target**
+- **Move and Click 1 Time**
+- **Move and Click 2 Times**
+
+## Branch Commands
+- **Found Target** → Execute the command after finding the target (optional).
+- **Target Not Found** → Execute the command after the target is not found (optional).

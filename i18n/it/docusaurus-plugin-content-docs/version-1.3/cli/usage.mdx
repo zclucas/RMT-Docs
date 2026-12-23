@@ -1,0 +1,26 @@
+---
+title: "📌 Istruzioni d'uso"
+sidebar_position: 2
+---
+Apri prima normalmente RMT. Il software scriverà il percorso del programma nella variabile d'ambiente `rmt` e aggiungerà il comando `rmt` al PATH dell'utente corrente. Dopo di che **riapri il terminale**, potrai digitare i comandi direttamente da qualsiasi directory.
+
+| Progetto | Descrizione |
+|------|------|
+| 🔤 **Variabile d'ambiente `rmt`** | La versione compilata punta all'eseguibile; la versione sorgente punta al file `rmt.cmd` dell'utente corrente, che chiama AutoHotkey. |
+| 🖥️ **Comando `rmt`** | Usabile direttamente nel terminale appena aperto, senza dover prima entrare nella directory del software. |
+| 🔢 **Posizione `m-n`** | `m` indica il numero della scheda e `n` quello della macro nella scheda. Entrambi partono da **1**. Non contare i titoli dei moduli. Verifica i numeri dopo ogni riordino. Ad esempio, `1-2` seleziona la seconda macro della prima scheda. |
+| ✅ **Codice di uscita `0`** | Esecuzione riuscita. Il risultato dei comandi di tipo query viene scritto nello standard output. |
+| ❌ **Codice di uscita `1`** | Parametri errati, o scheda, macro, variabile o array non esistenti. La causa viene scritta nello standard output. |
+| ⏱️ **Codice di uscita `2`** | Timeout di attesa per l'avvio dell'istanza persistente (massimo 120 secondi), fallimento dell'avvio, o timeout per il risultato del comando di attesa (15 secondi). Dopo il timeout il comando potrebbe comunque essere eseguito; prima di ri-provare, verifica lo stato. |
+
+> Se RMT è già aperto, il comando viene eseguito dall'istanza corrente senza interrompere le macro in esecuzione. Se RMT non è aperto, il comando avvia prima il software ed esegue poi il comando.
+
+> Durante l'esecuzione con privilegi di amministratore, le variabili con lo stesso nome vengono scritte anche nelle variabili d'ambiente del sistema e l'ingresso dei comandi del sistema viene aggiornato.
+
+Ogni chiamata esegue un comando. Se il valore contiene spazi, racchiudilo tra virgolette doppie. Gli switch di avvio `-min`, `-admin`, `-elevated` vengono analizzati separatamente per evitare di passare queste stringhe complete come parametri indipendenti a `-set` o `-get`.
+
+```bat
+rmt -set 标题 "第一行 内容"
+```
+
+---

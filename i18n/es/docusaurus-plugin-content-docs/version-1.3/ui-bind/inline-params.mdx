@@ -1,0 +1,17 @@
+---
+title: "2. Parámetros en línea"
+sidebar_position: 3
+---
+Los parámetros en línea se escriben directamente en el texto del paso de la macro. Solo se listan los parámetros que realmente existen en el paso y que permiten asignaciones; no se completarán automáticamente los parámetros faltantes.
+
+| Instrucción | Parámetros | Tipo / Rango | Descripción |
+|---|---|---|---|
+| Intervalo | 2.º segmento: Duración | Entero `0–3600000` | Si el valor actual es un entero puro, se valida como entero |
+| Intervalo | 2.º segmento: Duración ~ Límite máximo | Texto | `N~M` Toda la sección se procesa como texto |
+| Tecla | 2.º segmento: Nombre de tecla | Texto | Los nombres de tecla especiales registrados permiten incluir `_` |
+| Tecla | 4.º segmento: Duración de clic | Entero `0–60000` | Si el valor actual no es un entero puro, se procesa como texto |
+| Tecla | 5.º segmento: Número de clics | Entero `1–9999` | Si el valor actual no es un entero puro, se procesa como texto |
+| Tecla | 6. Intervalo entre repeticiones | Entero `0–60000` | Si el valor actual no es un entero puro, se procesa como texto |
+| Otros pasos en línea | Parámetros reales a partir del párrafo 2 | Texto | La etiqueta se muestra como «Párrafo N» |
+
+El tercer párrafo «Acción» del botón y el tercer párrafo en las notas dentro del intervalo/tecla no admiten asignación. El texto en línea no admite por defecto la entrada de `_`, comas, comas chinas, saltos de línea o `⫶` para evitar romper la estructura de pasos y parámetros.

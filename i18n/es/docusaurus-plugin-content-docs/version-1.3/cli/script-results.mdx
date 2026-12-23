@@ -1,0 +1,17 @@
+---
+title: "Leer el resultado en el script"
+sidebar_position: 18
+---
+En PowerShell se pueden leer por separado la salida estándar y el código de salida. El siguiente ejemplo muestra un mensaje cuando la macro se pausa y la razón por la que RMT devuelve un error cuando la consulta falla.
+
+```powershell
+$status = rmt -status 1-2
+$code = $LASTEXITCODE
+if ($code -ne 0) {
+    Write-Error "查询失败（退出码 $code）：$status"
+} elseif ($status -eq '2') {
+    Write-Output '宏已暂停'
+}
+```
+
+En un archivo de lote de CMD, use `call rmt.cmd -status 1-2`; en la siguiente línea obtenga el código de salida con `%ERRORLEVEL%`. Cuando se lea una variable, una salida estándar vacía y un código de salida de 0 indican que la variable existe y tiene un valor vacío.

@@ -1,0 +1,26 @@
+---
+title: "📌 Usage Instructions"
+sidebar_position: 2
+---
+First, normally open RMT once. The software will write the program path to the environment variable `rmt` and add the `rmt` command to the current user's PATH. After that, **reopen the terminal**; you can then directly input commands from any directory.
+
+| Project | Description |
+|------|------|
+| 🔤 **Environment Variable `rmt`** | The compiled version points to the exe; the source version points to the current user's `rmt.cmd`, which calls AutoHotkey. |
+| 🖥️ **Command `rmt`** | Use directly in a newly opened terminal; no need to enter the software directory first. |
+| 🔢 **Location `m-n`** | `m` is the tab number and `n` is the macro number within that tab. Both start at **1**. Skip module headings and check the numbers again after reordering. For example, `1-2` selects the second macro on the first tab. |
+| ✅ **Exit code `0`** | Execution successful. Results for query commands are written to standard output. |
+| ❌ **Exit code `1`** | Invalid parameters, or the tab, macro, variable, or array does not exist. The reason is written to standard output. |
+| ⏱️ **Exit code `2`** | Startup wait timeout for the persistent instance (maximum 120 seconds), startup failure, or timeout waiting for command results (15 seconds). After the timeout, the command may still execute; please check the status before retrying. |
+
+> If RMT is already open, the command is executed by the current instance without closing running macros. If RMT is not open, the command will launch the software first and then execute.
+
+> When running as Administrator, the same-named variable is also written to the system environment variables, and the system command entry is updated.
+
+Each call executes one command. If the value contains spaces, enclose it in double quotes. The startup switches `-min`, `-admin`, and `-elevated` are parsed separately to avoid passing these full strings as independent arguments to `-set` or `-get`.
+
+```bat
+rmt -set 标题 "第一行 内容"
+```
+
+---

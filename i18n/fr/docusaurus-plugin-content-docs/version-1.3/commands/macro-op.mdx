@@ -1,0 +1,62 @@
+---
+title: "28 Ctrl"
+sidebar_position: 29
+---
+Catégorie : Régulation
+
+![Interface de configuration des actions de macro](/img/1.3/MacroCMD/MacroAction.png)
+
+### 📌 Fonctionnalités
+1. **Réutilisation de macro** : Rattachez les commandes d'une autre macro au flux actuel pour les exécuter ensuite, ou lancez une macro séparée en parallèle.
+2. **Gestion de macro** : Mettez en pause, réactivez ou terminez une macro déjà spécifiée.
+
+### 🧩 Explications de type
+
+| Opération | Mode d'exécution |
+| --- | --- |
+| **Boucle - Sortir de la boucle actuelle** | Sauter les commandes restantes de la boucle actuelle du niveau de boucle le plus proche. Seule la « Macro actuelle » est sélectionnable. |
+| **Boucle - Sortir** | Terminer la boucle de niveau précédent et continuer à exécuter les commandes après la boucle. Disponible uniquement pour la « macro actuelle ». |
+| **Saut de branche** | Quitter la branche actuelle et continuer le flux externe. Lorsqu'il est utilisé au niveau supérieur, cela termine les commandes restantes de la présente itération. Disponible uniquement pour la « macro actuelle ». |
+| **Appel** | Exécuter les commandes de la macro cible, puis continuer le flux actuel. Le nombre d'appels peut être défini. |
+| **Déclenchement** | Démarrer une autre macro cible qui s'exécute simultanément avec la macro actuelle (ceci occupera un autre fil d'exécution). |
+| **Pause** | Mettre en pause la macro spécifiée en cours d'exécution. Si la cible n'est pas actuellement en cours d'exécution, cette commande n'aura aucun effet. |
+| **Annuler la pause** | Rétablir la macro spécifiée qui a été mise en pause. Si la cible n'est pas actuellement en état de pause, cette commande n'aura aucun effet. |
+| **Termination** | Terminer la macro spécifiée qui est en cours d'exécution ou en pause. Si la cible n'est ni en cours d'exécution ni en pause, cette commande n'aura aucun effet. |
+
+### ⚙️ Paramètres de configuration
+1. **Méthode d'opération** : Par défaut lors de la création, « Appel » est sélectionné avec un nombre d'appels de 1. Le type de module ne liste que les cibles supportées par cette opération. Lorsque « Appel » ou « Déclenchement » est sélectionné, le message correspondant s'affiche.
+2. **Groupe** : Par défaut « Tous ». Après avoir sélectionné un groupe, seuls les numéros de macro de ce groupe conformes au type de module sont listés. Lors d'une nouvelle édition, les informations sont remplies en fonction du groupe de la macro cible.
+3. **Type de module** : Les appels, pauses et terminations supportent la macro actuelle, les macros déclenchées, les macros de roue et les macros de fenêtre flottante. Lors de la création d'opérations de déclenchement et d'annulation de pause, la macro actuelle ne peut pas être sélectionnée ; les combinautions sauvegardées avant la version 1.2.2 peuvent toujours être utilisées. Le remplacement de touche ne peut pas être une cible.
+4. **Numéro de macro** : Lors de la création, la première macro disponible est sélectionnée par défaut ; lors de l'édition, l'objectif initial est conservé. Une fois développé, vous pouvez rechercher par numéro, nom de macro, module ou déclencheur ; plusieurs mots-clés sont séparés par des espaces. Le titre du module peut être cliqué pour le rétracter ou l'ouvrir. Utilisez ↑ ↓ pour sélectionner et Entrée pour confirmer, Esc pour annuler. Après sauvegarde, localisez-vous par l'ID de l'entrée ; l'objectif peut être trouvé même si sa position change.
+5. **Nombre d'appels** : Affiché uniquement lors de « Appeler ». Entrez un entier non négatif ou une variable ; 0 signifie sauter. Évitez d'appeler directement votre propre contenu dans le texte de l'objectif.
+6. **Note** : À écrire après le numéro de séquence de la chaîne d'instructions, uniquement pour l'identification.
+
+### 💡 Notes importantes
+
+> 💡 **Appel et déclenchement**
+> L'appel s'exécute dans l'ordre dans le flux actuel. Le déclenchement démarre une macro qui s'exécute en parallèle.
+
+1. **Macro actuelle** : Lorsque le type de module est défini sur « Macro actuelle », les groupes et les numéros de macro sont désactivés (gris). Seules les notes et les méthodes d'opération sont conservées pour les trois types de sauts. En revenant à « Terminer », le type de module externe est restauré et vous pouvez à nouveau sélectionner un objectif.
+2. **Macro sous-ordonnée** : Dans le module « Déclencher une macro », définissez l'origine du déclencheur de l'entrée sur « Macro ». Cette entrée n'a pas de raccourci clavier indépendant ; elle peut être appelée ou déclenchée par d'autres macros.
+3. **Importation et fusion** : Cochez à la fois l'élément appelant et la macro cible ; après l'importation, ils seront réaffectés à la cible d'importation. Lorsqu'on colle individuellement une macro provenant d'une autre configuration ou d'une session, il faut à nouveau sélectionner la cible.
+4. **Sauts de version précédente** : Lors de la mise à niveau de la configuration, « Saut » est converti en l'opération correspondante de « Macro actuelle » dans « Opération de macro ».
+
+### 🧾 Format de l'instruction
+- Les paramètres de cette commande sont sauvegardés dans la configuration ; dans la macro, écrivez uniquement le numéro de série.
+- Format : `宏操作序号`, with notes as `宏操作序号_备注`
+- Example : `宏操作1`, `宏操作1_插入登录`
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "宏操作",
+  "config": {
+    "CallType": "暂停",
+    "MacroType": "当前宏"
+  }
+}
+```
+
+When operating the current macro, set MacroType to "Current Macro" and do not fill in MacroSerial. When operating other macros, use the corresponding module and the macro ID from the actual configuration. Avoid self-insertion to prevent recursion.
+
+---

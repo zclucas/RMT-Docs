@@ -1,0 +1,73 @@
+---
+title: "8 Kombisuche"
+sidebar_position: 9
+---
+「Combo-Suche」verwendet einen separaten Editor: Links werden die allgemeinen Kombinationsbedingungen festgelegt, rechts werden die einzelnen Suchziele mit Karten konfiguriert. Die Eingabefelder, Icons und Button-Stile entsprechen denen von «Suche». Bei Platzmangel wird die obige Information automatisch umgebrochen.
+
+Kategorie: Suche / Bilderkennung
+
+![Konfigurationsinterface für Combo-Suche](/img/1.3/MacroCMD/SearchCombo.png)
+
+### 📌 Funktionen
+Mehrere Suchziele können in einer einzigen Anweisung konfiguriert werden. Der Erfolg der aktuellen Suche wird anhand der Anzahl der erfüllten Kriterien bewertet. Jedes Ziel kann separat mit Bildern, Farben oder Text gesucht werden; alle Ziele verwenden einheitlich die Suche im Bildschirm oder Fenster.
+
+### ⚙️ Konfigurationsparameter
+
+| Konfigurationsparameter | Kombinationsregel |
+| --- | --- |
+| **Suchtyp / Ziel-Fenster** | Im rechten Bereich wird einheitlich ein Bildschirm oder ein Fenster ausgewählt. Nach der Fensterauswahl wird das Ziel-Fenster angezeigt, das von allen Zielen gemeinsam genutzt wird. Alte Konfigurationen werden nach dem ersten Ziel initialisiert und nach dem Speichern vereinheitlicht. |
+| **Ziel-Liste** | Hinzufügen, Löschen und Auswahl des aktuell bearbeiteten Ziels. Jedes Ziel kann unabhängig vom Typ (Bild/Farbe/Text), dem Bereich, dem Zielinhalt und der Ähnlichkeit eingestellt werden. |
+| **Erfüllte Anzahl** | Die Auswahl «Alle» bedeutet, dass alle Ziele gefunden werden müssen. Eine Eingabe einer positiven ganzen Zahl bedeutet, dass mindestens diese Anzahl an Zielen gefunden werden muss. Gezählt werden die Einträge, die die Bedingung erfüllen. |
+| **Mausaktionen** | Einstellung der maximalen Anzahl von Versuchen und der Wartezeit zwischen den Runden. Bei Auswahl von «Unendlich» wird kontinuierlich versucht, bis die Bedingung erfüllt ist oder die Makro abgebrochen wird. |
+| **Mausaktionen** | Die Aktion wird erst ausgeführt, wenn die Gesamtvoraussetzung erfüllt ist. Für Bildschirmziele kann ein beweglicher Zeiger verwendet werden; für Fensterziele kann eine Hintergrundklick-Funktion genutzt werden. Bei der Auswahl von "Zur Ziel bewegen" werden Fensterziele nur zur Suche herangezogen. |
+| **Ergebnisse speichern / Zielpositionen speichern** | Erfolg oder Misserfolg kann in eine benannte Variable geschrieben werden. Für Bildschirmziele werden Bildschirmkoordinaten geschrieben; für Fensterziele werden Kundenbereichskoordinaten geschrieben. Bei einem Gesamtmisserfolg werden die vorhandenen Koordinatenwerte beibehalten. |
+| **Nach dem Finden / Nach dem Nicht-Finden** | Der entsprechende Zweig wird ausgeführt, wenn die Gesamtvoraussetzung erfüllt ist oder wenn die Aktion nach einer begrenzten Anzahl von Versuchen dennoch nicht erfolgreich war. Beide Abschnitte können leer gelassen werden. |
+
+### 💡 Wichtige Hinweise
+- In jeder Runde werden nach der Reihenfolge der Zielliste gesucht. Sobald die erforderliche Anzahl erreicht ist, endet die Runde; es wird nicht garantiert, dass nachfolgende Ziele weiter gesucht werden.
+- Nach Erfüllung der Gesamtvoraussetzung wird der "Nach dem Finden"-Zweig nur einmal ausgeführt. Bei mehreren Positionen werden die Koordinatenvariablen derselben Gruppe nacheinander geschrieben; am Ende wird die zuletzt geschriebene Position gespeichert.
+- Die Auswahl eines Bereichs, das Screenshot-Erstellen und die Farbwahl wirken sich auf das aktuell ausgewählte Ziel aus. Nach dem Wechsel zum Ziel werden die entsprechenden Parameter überprüft, um sicherzustellen, dass der Bereich eines Ziels nicht auf ein anderes Ziel angewendet wird.
+- Beispiel: Ziel A wurde nicht gefunden, Ziel B wurde gefunden. Bei einer erforderlichen Anzahl von `1` ist die gesamte Runde erfolgreich; bei "Alle" ist die gesamte Runde fehlgeschlagen.
+- Bei der Suche nach nur einem Ziel wird "Suchen" verwendet. Die alte Mehrziel-Suche Pro kann in diesem Editor weiterhin bearbeitet werden.
+
+### ⌨️ Tastenkürzel
+- **F1**: Suchbereich des aktuellen Ziels auswählen.
+- **F2**: Screenshot des aktuellen Ziels erstellen.
+- **F3**: Farbwahl.
+
+### 🧾 Befehlsformat
+- Parameter werden in der Konfiguration gespeichert. In der Makro `搜索Combo序号` oder `搜索Combo序号_备注` schreiben.
+- Beispiel: `搜索Combo1`, `搜索Combo1_检查多个按钮`
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "搜索Combo",
+  "config": {},
+  "options": {
+    "targets": [
+      {
+        "text": "按钮一",
+        "mouse": "无动作",
+        "x1": 0,
+        "y1": 0,
+        "x2": 640,
+        "y2": 480
+      },
+      {
+        "text": "按钮二",
+        "mouse": "无动作",
+        "x1": 0,
+        "y1": 0,
+        "x2": 640,
+        "y2": 480
+      }
+    ],
+    "satisfy": "所有"
+  }
+}
+```
+
+Für mehrere Ziele verwenden Sie das Top-Level-Array targets; jedes Ziel kann mit Abkürzungen wie text, image oder color angegeben werden; es ist nicht erforderlich, die Standardfelder von SearchTargetArr vollständig zu kopieren.
+
+---

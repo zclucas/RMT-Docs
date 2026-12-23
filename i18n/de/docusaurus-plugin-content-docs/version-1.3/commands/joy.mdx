@@ -1,0 +1,52 @@
+---
+title: "2 Joystick"
+sidebar_position: 3
+---
+Kategorie: Tastatur/Maus/Gamepad
+
+![Gamepad-Konfigurationsinterface](/img/1.3/MacroCMD/Joy.png)
+
+### 📌 Funktionen
+1. **Taste / Richtungssteuerung**: Klicken Sie auf die Taste oder den Pfeil im Gamepad-Bild, um Drücken, Loslassen oder Klicken auszuführen. Mehrere Tasten können kombiniert werden.
+2. **Joystick / Trigger-Achse**: Klicken Sie auf den Joystick-Disk oder die Trigger-Achsenleiste, um den Achswert einzustellen und zu halten, bis eine folgende Anweisung für dieselbe Achse diesen überschreibt (Wert 0 bedeutet Rückstellung in die Mitte).
+
+### 🧩 Typen-Erklärung
+
+| Eingabetypen | Werte und Aktionen |
+| --- | --- |
+| **Drücken / Loslassen / Klicken** | Gleiche Wirkung wie die Anweisung **Taste**, jedoch nur auf Gamepad-Tasten und Richtungssteuerungen anwendbar. |
+| **Achswert** | Die Achsbereiche für Joystick-LX/LY, RX/RY liegen bei `-100 ~ 100` (0 ist der Mittelpunkt). Die beiden Achsen eines echten Gamepads sind unabhängig gesättigt; der zusammengesetzte Vektor wird nach einem runden Limit (Radius ca. 125) begrenzt. Daher kann `LX:100_LY:67` auftreten, aber nicht `LX:100_LY:100`. Der Bereich für die Trigger LT/RT liegt bei `0 ~ 100`. |
+
+### 💡 Wichtige Hinweise
+1. Vor der Nutzung muss **ViGEmBus.exe** unter **`Plugins/ViGEm/installer/`** installiert sein, sonst können Gamepad-Tasten nicht gesendet werden.
+2. Die **Gamepad-Typ-Einstellung** in den Einstellungen (Oberflächenoption Xbox / PS5, kompatibel mit älteren DS4-Konfigurationen) bestimmt, welche virtuelle Tastatur das Spiel tatsächlich erhält; die **Gamepad-Zuordnung** ändert nur die Bezeichnungen der Tasten auf der Oberfläche (z. B. ob A oder × angezeigt wird), nicht aber die tatsächliche Ausgabe.
+3. Die Ausgabe des Gamepads erfolgt über den ViGEm-Virtual-Gamepad und nicht über die AHK/AHI-Tastaturkanäle.
+4. Gamepad-Tasten, die in alten Makros in «Taste»-Befehlen angegeben waren, können weiterhin ausgeführt werden; beim Neuanpassen werden sie als «Gamepad»-Befehle gespeichert.
+5. Nach dem Öffnen des Editors werden die entsprechenden Werte automatisch ausgewählt und geschrieben, wenn man echte Gamepad-Tasten drückt oder einen Joystick bewegt.
+6. Ein Befehl kann gleichzeitig Achswerte setzen und Tasten steuern. Bei der Ausführung werden zuerst die Achsen gesetzt, dann werden die Tasten nach der gewählten Methode bearbeitet. Die Haltezeit und der Intervall der Tasten werden in Millisekunden angegeben.
+7. Um Zwischenwerte wie `LT:50` zu speichern, schalten Sie in den Einstellungen «LT/RT-Tastenumwandlung» oder «L2/R2-Tastenumwandlung» aus. Beim Neuspeichern im Tastenmodus werden positive Achswerte in Trigger-Tasten umgewandelt, die bei Betätigung den vollen Messbereich ausgeben.
+
+### 🧾 Befehlsformat
+- Taste: `手柄_A_点击_点击时间_点击次数_每次间隔`. Zeit und Intervall werden in Millisekunden angegeben; bei wiederholten Klicks wird das letzte Intervall weggelassen, was ein Intervall von 0 bedeutet.
+- Kombination: `手柄_A+B_按下`
+- Richtung: `手柄_上_按下`
+- Joystick: `手柄_LX:80`, `手柄_LX:80_LY:20`
+- Trigger: `手柄_LT:50`
+- Beispiel: `手柄_A_点击_100`, `手柄_LB_按下`, `手柄_RT:100`
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "手柄",
+  "config": {
+    "KeyName": "JoyA",
+    "KeyType": "点击",
+    "Count": 1,
+    "HoldTime": 100
+  }
+}
+```
+
+Gamepad-Konfiguration: Wiederverwendung von Tastenfeldern (z. B. KeyName=JoyA/JoyB); für generate_rmt_instruction: kind=Gamepad, config wie im Beispiel; für Simulation einer Achse: IsAxis=1 und KeyName=JoyAxisLX, AxisValue ist ein numerischer Wert.
+
+---

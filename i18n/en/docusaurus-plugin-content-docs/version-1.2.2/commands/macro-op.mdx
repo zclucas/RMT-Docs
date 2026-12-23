@@ -1,0 +1,23 @@
+---
+title: "10 Macro Control"
+sidebar_position: 11
+---
+**Command Interface**  
+![Configuration Interface](/img/1.2.2/MacroCMD/SubMacro.png)
+
+## Function Description
+Manage operations on running macros.
+
+## Special Notes
+Insert into Current Macro: Insert a specified macro based on the loop count (inserts only once for infinite loops).
+
+## Basic Parameters
+1. **Macro Type**: The type of macro to operate on.
+2. **Macro Index**: The index of the macro to operate on.
+
+## Operation Types
+1. **Insert into Current Macro**: Insert the specified macro into the current macro's command list; this can simplify logic modules during configuration.
+2. **Trigger**: Run the specified macro; both the specified macro and the current macro execute simultaneously.
+3. **Pause**: Pause the running specified macro (the command is invalid if the specified macro is not running).
+4. **Resume**: Restore the paused specified macro (the command is invalid if the specified macro is not paused).
+5. **Terminate**: Terminate the running specified macro (the command is invalid if the specified macro is not running or paused).

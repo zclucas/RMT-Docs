@@ -1,0 +1,45 @@
+---
+title: "30 Courez"
+sidebar_position: 31
+---
+Catégorie : Régulation
+
+![Interface de configuration d'exécution](/img/1.3/MacroCMD/Run.png)
+
+### 📌 Fonctionnalités
+1. **Ouvrir la cible** : Exécuter un fichier, un processus ou un script, ou ouvrir une URL via la méthode par défaut du système.
+2. **Paramètres avancés** : Pour attendre la fin, définir la méthode d'affichage de la fenêtre ou pour l'écriture/lecture des entrées/sorties standards, cocher « Avancé » dans l'éditeur. La fonction « Exécution Pro » a été fusionnée ici.
+
+### ⚙️ Paramètres de configuration
+1. **Cible** : Remplir le chemin, l'URL ou la ligne de commande. Les `{变量名}` dans le contenu seront remplacés avant l'exécution ; si le chemin contient des espaces, l'entourer de guillemets doubles.
+2. **Compote** : Utilisée pour identifier cette commande.
+3. **Mode d'exécution** : Les paramètres avancés prennent en charge « Sans attente », « Attente + retour de valeur », « Sans attente + entrée », « Attente + entrée/sortie ».
+4. **Mode fenêtre** : En arrière-plan (caché) / Par défaut / Minimisé / Maximisé.
+5. **Entrée standard** : Utilisé uniquement pour « Sans attente + entrée » et « Attente + entrée/sortie » ; le contenu peut faire référence à des `{变量名}` définis.
+6. **Variable de résultat** : « Attente + retour de valeur » écrit le code de sortie ; « Attente + entrée/sortie » écrit successivement le code de sortie, la sortie standard et l'erreur standard.
+7. **Encodage** : « Sans attente + entrée » définit l'encodage d'entrée ; « Attente + entrée/sortie » permet de définir séparément les encodages d'entrée, de sortie et d'erreur, qui doivent correspondre à celui de la cible.
+
+### 💡 Notes importantes
+- Le mode « Sans attente » continue immédiatement après le lancement ; le mode d'attente continue après la fin du processus cible.
+- Cette ligne échoue si la cible est vide ou reste vide après la substitution de variables, sans lancer le programme.
+- La commande « Lancer Pro » des anciennes configurations reste compatible ; il n'est pas nécessaire de créer une nouvelle commande similaire.
+
+### 🧾 Format de l'instruction
+- Les paramètres sont sauvegardés dans la configuration ; la macro ne contient que le numéro de série et des notes facultatives.
+- Exemple : `运行1`, `运行1_打开记事本` ; compatible avec le format ancien `运行Pro1`.
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "运行",
+  "config": {
+    "Target": "C:\\Windows\\System32\\notepad.exe",
+    "Mode": "不等待",
+    "Option": "默认"
+  }
+}
+```
+
+Target est le chemin de la cible ; Mode est Sans attente/Attente + retour de valeur, etc.
+
+---

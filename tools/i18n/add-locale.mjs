@@ -95,7 +95,7 @@ function main() {
        npm run build
 
 当前语言: ${locales.all.map((item) => item.code).join(', ')}
-提示: 历史版本默认不翻（只翻 current + 最新已发布版），需要时加 --all-versions。`);
+提示: 可在 locales.json 的 versions 数组指定要翻译的版本。`);
   return 0;
 }
 

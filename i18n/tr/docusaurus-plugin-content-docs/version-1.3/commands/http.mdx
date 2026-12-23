@@ -1,0 +1,63 @@
+---
+title: "37 HTTP isteği"
+sidebar_position: 38
+---
+Kategori: Genişletme
+
+![Web İsteği Yapılandırma Arayüzü](/img/1.3/MacroCMD/HttpRequest.png)
+
+HTTP/HTTPS hizmetine istek gönderir; webhook, yerel hizmetler ve yapılandırma okuma için uygundur. GET, POST, PUT, DELETE desteklenir; GET istekte Body göndermez.
+
+
+### ⚙️ Parametre Ayarları
+
+| İstek Yapılandırması | Davranış |
+| --- | --- |
+| **URL / Header / Body** | URL, istek başlıklarının değeri ve Body `{变量名}` formatını destekler; çalıştırma sırasında değiştirilir. Her satırda `名称: 值` formatında başlık girilir. |
+| **Body Tipi** | JSON, form, raw text. JSON and raw text are sent based on the replaced content; each line in the form is filled as `名称=值`, where both name and value are automatically UTF-8 URL encoded, and duplicate fields with the same name are allowed. |
+| **Content-Type** | Automatically set based on Body type; if explicitly filled in Header, the filled value takes precedence. |
+| **Timeout** | Total time limit per attempt, in milliseconds, default 5000, range 1～3600000. |
+| **Timeout handling** | Options include stop, ignore, retry once, retry twice, or infinite retry, default is retry once. After a request timeout (including HTTP 408, 504), retry attempts are spaced by approximately 500 ms; after finite retries are exhausted, the current macro stops. POST retries may result in duplicate submissions. |
+| **Timeout status** | Default writes to `OverState`. Final timeout writes `1`, no timeout writes `0`. |
+| **Status code variable / Response body variable / Error body variable** | Default writes to `HTTP状态码`, `HTTP响应体`, `HTTP错误信息`. If no response is received, the status code is `0`. Even for HTTP error responses, the body is saved; the error body variable records the HTTP error status or request failure information, and is empty if there is no error. |
+| **Redirect** | Returns original 3xx, does not follow automatically to avoid forwarding authentication headers to other hosts. HTTPS uses system certificate verification. |
+
+### 🧪 Örnek İstek
+
+Örneğin POST ayarlayın, URL'yi kendi webhook'unuz yapın, Header'a şunları girin:
+
+```text
+Authorization: Bearer {服务密钥}
+```
+
+JSON Body：
+
+```json
+{"text":"{识别结果}"}
+```
+
+Daha sonra "Eğer" ile `HTTP状态码`'nun 200 olup olmadığını kontrol edin, ardından "Değişken Çıkarma" ile `HTTP响应体` işleyin. JSON içindeki değişken yer tutucuları otomatik olarak escape edilmez; değişkenler tırnak içine veya satır sonu içine sahipse önce geçerli bir JSON oluşturmanız gerekir. Ayrıca gövdeyi `{请求JSON}` olarak genel olarak atıfta bulunabilirsiniz veya otomatik kodlanmış bir form kullanabilirsiniz.
+
+Anahtar, çalıştırma sırasında girme gibi yollarla değişkene yerleştirilmelidir. Değişken atıfı, bu komuta gerçek değeri geri yazmaz; ancak anahtar başka bir komutta veya değişken başlangıç değerinde hala yazılıysa, yapılandırma dışa aktarılırken yine de içerebilir. Makro durdurulduğunda bekleyen istek iptal edilir; sunucuya zaten ulaşan işlemler geri alınamaz.
+
+### 🧾 Komut formatı
+
+- Parametreler yapılandırmede saklanır; makroda `网络请求序号` veya `网络请求序号_备注` yazın.
+- Örnek: `网络请求1_读取本地服务`.
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "网络请求",
+  "config": {
+    "Method": "GET",
+    "Url": "https://example.com",
+    "TimeoutMs": 5000,
+    "TimeoutAction": "停止"
+  }
+}
+```
+
+HTTP Sonucu StatusVar/YanıtVar/HataVar sırasıyla durum kodu, gövde ve hatayı saklar. 2xx olmayan durum kodu işlemin başarılı olduğunu göstermez.
+
+---

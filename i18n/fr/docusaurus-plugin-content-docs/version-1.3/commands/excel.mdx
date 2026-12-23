@@ -1,0 +1,89 @@
+---
+title: "32 Excel"
+sidebar_position: 33
+---
+Catégorie : Extension
+
+![Interface de configuration Excel](/img/1.3/MacroCMD/Excel.png)
+
+### 📌 Fonctionnalités
+Lecture, écriture ou marquage d'un classeur Excel, supportant les cellules, lignes, colonnes et zones spécifiées. Partage les capacités de lecture/écriture sous-jacentes avec « Gestion des fichiers » et utilise une interface de paramètres Excel distincte.
+
+### 🧩 Explications de type
+
+| Mode d'opération | Comportement de la feuille de calcul |
+| --- | --- |
+| **Lecture de cellule** | Lecture d'une case spécifiée et sauvegarde dans une variable. |
+| **Lecture d'une ligne spécifiée / d'une colonne spécifiée** | Lecture depuis la case de départ le long d'une ligne ou d'une colonne, sauvegarde dans un tableau ; la lecture s'arrête lorsqu'une série d'espaces consécutifs atteint la condition d'arrêt. |
+| **Écriture d'une zone spécifiée - ligne / d'une zone spécifiée - colonne** | Lecture d'une zone rectangulaire selon les lignes et colonnes de départ et fin, et organisation des résultats selon la direction des lignes ou colonnes sélectionnées. |
+| **Écriture de cellule** | Écriture du contenu dans une case spécifiée. |
+| **Incrémentation du numéro de ligne / incrémentation du numéro de colonne** | Recherche d'une case vide vers le bas ou vers la droite depuis une case spécifiée pour y écrire. |
+| **Écriture d'une zone spécifiée - ligne / d'une zone spécifiée - colonne** | Écrire un tableau dans une zone selon l'axe des lignes ou des colonnes ; un tableau unidimensionnel peut être écrit sur une seule ligne ou une seule colonne. |
+| **Marqueur cible** | Vérifier chaque cellule dans la zone spécifiée et changer la couleur des cellules ou des lignes complètes qui correspondent ou ne correspondent pas aux conditions. |
+
+### ⚙️ Paramètres de configuration
+1. **Chemin du fichier** : Un classeur `.xlsx` ou `.xls` existant, avec la possibilité d'utiliser `{变量名}` pour générer le chemin.
+2. **Nom du tableau ou numéro** : Saisir le nom de la feuille de calcul ou un numéro commençant par 1, ou sélectionner une variable dans la liste déroulante.
+3. **Numéros de ligne et de colonne** : Lorsque la ligne est spécifiée, commencer par le numéro de colonne de départ ; lorsque la colonne est spécifiée, commencer par le numéro de ligne de départ. Les numéros de ligne vont de 1 à 1 048 576, les numéros de colonne de 1 à 16 384, et des variables peuvent être utilisées. Lors de la lecture d'une zone, saisir les numéros de ligne et de colonne de début et de fin, la fin ne doit pas être antérieure au début. Lors de l'écriture dans une zone, étendre selon la taille du tableau spécifiée par `ArrName`.
+4. **Contenu / Tableau** : L'écriture dans une seule cellule utilise le contenu, l'écriture dans des lignes, des colonnes ou une zone utilise un tableau.
+5. **Variable de résultat / Tableau de résultat** : La lecture de cellules est par défaut sauvegardée dans la variable `Content`, la lecture de lignes, de colonnes et de zones est par défaut sauvegardée dans le tableau `ResArr`.
+6. **Remarques** : Pour faciliter l'identification de l'instruction.
+
+### Marqueur cible
+- La plage cible commence à la position de ligne et de colonne spécifiée. La cellule ne vérifie qu'une seule case ; pour la ligne spécifiée, saisir le numéro de colonne de fin, pour la colonne spécifiée, saisir le numéro de ligne de fin, pour la zone spécifiée, saisir deux positions de fin.
+- Le mode de correspondance peut être « Condition numérique » ou « Correspondance régulière ». La condition numérique compare la valeur d'une cellule ou le résultat d'une formule ; la correspondance régulière utilise le texte affiché. Les zones fusionnées entièrement comprises dans la plage de vérification sont jugées selon la valeur en haut à gauche ; les zones fusionnées dépassant la plage sont ignorées.
+- Cliquez sur « + » pour ajouter une condition numérique. La valeur à comparer peut être un chiffre ou une variable sélectionnée. « Et » exige que toutes les conditions soient satisfaites ; « Ou » n'exige que qu'une seule condition soit satisfaite.
+- La catégorie de marquage peut être « Conforme » ou « Non conforme » ; la dernière option inverse le résultat pour l'ensemble du groupe. Si « Toute ligne » est sélectionnée, dès qu'une cellule dans la zone satisfait la catégorie choisie, la couleur de fond de toutes les colonnes de cette ligne est modifiée.
+- Par exemple, vérifiez B2 à B20, sélectionnez « Condition numérique », ajoutez « Supérieur ou égal à 60 » et « Inférieur à 90 », et choisissez la relation « Et ». Ensuite, sélectionnez « Conforme » et « Toute ligne » pour marquer les lignes de la colonne B dont la note est de 60 ou plus et de moins de 90.
+- Vous pouvez sélectionner une couleur en cliquant sur un bloc de couleur ou en entrant #RRGGBB. Après exécution, sauvegardez le classeur ; les cibles non correspondantes conservent leur fond d'origine.
+
+### 💡 Notes importantes
+- L'ordinateur local doit disposer d'un environnement d'automatisation Excel disponible. La lecture, l'écriture et le marquage des cibles s'effectuent selon les paramètres en ouvrant le classeur avec C# DLL ou AHK (compatible).
+- Lors de l'exécution de plusieurs macros sur le même classeur, les commandes sont traitées séquentiellement. D'autres macros peuvent être insérées entre deux commandes de lecture suivies d'une écriture. L'ajout d'enregistrements peut être effectué via « Augmenter le numéro de ligne » ou « Augmenter le numéro de colonne ». Lorsqu'une même cellule est écrite plusieurs fois, la dernière écriture prévaut.
+- La zone spécifiée peut s'étendre sur une ligne ou une colonne, produisant un tableau unidimensionnel. Si l'extension concerne à la fois les lignes et les colonnes, un tableau bidimensionnel est généré selon la direction sélectionnée. Pour accéder à une seule cellule, utilisez le mode « Cellule ».
+- La lecture retourne le texte affiché dans la cellule, incluant les formats d'affichage tels que les dates ou les devises. Pour les cellules fusionnées, le contenu affiché dans la cellule en haut à gauche est retourné.
+- Vous pouvez lire et écrire directement dans des classeurs déjà ouverts. Si Excel est exécuté avec des privilèges d'administrateur, autorisez l'accès selon les instructions du système.
+
+### 🧾 Format de l'instruction
+- Les paramètres sont sauvegardés dans la configuration. Dans la macro, écrivez `Excel序号` ou `Excel序号_备注`.
+- Exemple : `Excel1`, `Excel1_读取订单`
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "Excel",
+  "config": {
+    "FilePath": "C:\\Example\\book.xlsx",
+    "OperType": "读取Excel",
+    "OperMode": "单元格",
+    "NameOrSerial": "Sheet1",
+    "RowVar": 1,
+    "ColVar": 1,
+    "SaveName": "Cell"
+  }
+}
+```
+
+`OperType` peut être configuré pour lire Excel, écrire Excel ou marquer une cible. Les lignes et colonnes commencent à 1. `NameOrSerial` spécifie le nom de la feuille ou son numéro.
+
+Pour mettre en rouge les cellules inférieures à 60 dans la plage B2 à B50, vous pouvez générer une commande comme suit.
+
+```json
+{
+  "kind": "Excel",
+  "config": {
+    "FilePath": "C:\\Example\\book.xlsx",
+    "OperType": "目标标记",
+    "OperMode": "数值条件",
+    "MarkRange": "指定列",
+    "RowVar": 2,
+    "ColVar": 2,
+    "RowEndVar": 50,
+    "MarkConditions": [{"Op": "小于", "Value": 60}],
+    "MarkScope": "单元格",
+    "MarkColor": "#FF0000"
+  }
+}
+```
+
+---

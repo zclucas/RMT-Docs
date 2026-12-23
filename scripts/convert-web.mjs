@@ -15,7 +15,13 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 
 // 源目录按顺序找，第一个存在就用：新版本直接放进 versioned_docs/version-<ver>/Web 即可
-const TARGETS = [
+// 可选参数只更新 1.3，避免覆盖其他版本。
+const webSource = process.argv[2];
+const TARGETS = webSource ? [{
+  srcs: [path.relative(ROOT, path.resolve(webSource))],
+  out: 'versioned_docs/version-1.3',
+  img: '1.3',
+}] : [
   {
     srcs: ['versioned_docs/version-1.1.2/Web', '_demo-template/Web-1.1.2'],
     out: 'versioned_docs/version-1.1.2',
@@ -56,6 +62,26 @@ const FILES = [
 
 // 章节名 -> 英文文件名。没写到的就用中文标题兜底。
 const SLUGS = {
+  鼠标: 'move-pro',
+  提示: 'prompt',
+  流程控制: 'jump',
+  进程管理: 'process',
+  窗口信息: 'window-info',
+  窗口操作: 'window-manage',
+  控件信息: 'control-info',
+  控件操作: 'control-action',
+  浏览器: 'browser',
+  文件管理: 'file-io',
+  AI判断: 'ai',
+  YOLO: 'yolo',
+  网络请求: 'http',
+  翻译: 'translate',
+  区块: 'block',
+  版本: 'version',
+  在脚本中读取结果: 'script-results',
+  找不到命令或启动到了旧版本: 'troubleshooting',
+  如何迁移旧配置或导入分享包: 'migrate-config',
+  为什么会看到给RMT用户的一封信: 'user-letter',
   全局操作: 'global-actions',
   页签说明: 'tabs',
   宏模块: 'macro-module',
@@ -272,10 +298,14 @@ for (const t of TARGETS) {
   const srcRel = t.srcs.find((s) => fs.existsSync(path.join(ROOT, s)));
   const outDir = path.join(ROOT, t.out);
   if (!srcRel) {
+    if (webSource) throw new Error(`找不到 1.3 Docs/Web 目录：${webSource}`);
     console.log(`跳过（源不存在）：${t.srcs.join(' / ')}`);
     continue;
   }
   const srcDir = path.join(ROOT, srcRel);
+  if (webSource && !FILES.every(({file}) => fs.existsSync(path.join(srcDir, file)))) {
+    throw new Error('请指定完整的 1.3 Docs/Web 目录');
+  }
 
   // 图片
   const imgSrc = path.join(srcDir, 'Images');
@@ -289,8 +319,10 @@ for (const t of TARGETS) {
     if (!fs.existsSync(srcFile)) continue;
 
     let raw = fs.readFileSync(srcFile, 'utf8');
-    raw = raw.replace(/\/RMT\/Web\/Images\//g, `/img/${t.img}/`);
-    raw = proofread(raw);
+    raw = raw.replace(/\/RMT\/(?:Docs\/)?Web\/Images\//g, `/img/${t.img}/`);
+    raw = raw.replace(/<!-- 指令分类：(.*?) -->/g, '所属分类：$1')
+      .replace('](图片资源.md)', '](https://github.com/zclucas/RMT/blob/Dev/Docs/Web/图片资源.md)');
+    raw = proofread(raw).replaceAll('低分素材（<70）', '低分素材（小于 70 分）');
     raw = fixMdx(raw);
 
     const groupDir = f.root ? path.join(ROOT, f.dir) : path.join(outDir, f.dir);
@@ -311,8 +343,9 @@ for (const t of TARGETS) {
     const items = [];
     if (f.split === false) {
       const lines = raw.split(/\r?\n/);
-      const h1 = lines.find((l) => /^#\s/.test(l));
-      const body = lines.filter((l) => !/^#\s/.test(l)).join('\n');
+      // 只取文档标题，保留 PowerShell 示例中以 # 开头的注释。
+      const h1 = /^#\s/.test(lines[0]) ? lines.shift() : undefined;
+      const body = lines.join('\n');
       const file = path.join(groupDir, 'index.mdx');
       writePage(file, toDisplay(h1 ?? f.label), body, 1);
       items.push(`${f.dir}/index`);

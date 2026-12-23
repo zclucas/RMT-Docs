@@ -1,0 +1,19 @@
+---
+title: "📚 Configurar un array"
+sidebar_position: 15
+---
+Escriba una serie de valores en la variable de array de RMT. Si no existe este array, se creará directamente.
+
+```bat
+rmt -setarr 名单 [1,2,3,4]
+```
+
+| Proyecto | Descripción |
+|------|------|
+| 🏷️ **key** | Nombre del array. |
+| 🧩 **value** | Envuélvalo en corchetes cuadrados, separando los elementos con comas en inglés, por ejemplo `[1,2,3,4]`. |
+| 🔤 **Elementos** | Los elementos se guardan como cadenas. Los espacios en `[1, 2, 3]` se eliminarán. |
+
+> Ejemplo de array anidado: `rmt -setarr 分组 "[1,[2,3],4]"`. El paréntesis izquierdo del subarray debe ir pegado al coma de separación; escribir `[1, [2,3],4]` hará que los paréntesis internos se consideren texto de elemento. Para escribir comas literales dentro de un elemento, escriba `\,`; para escribir corchetes literales, escriba `\[` y `\]`.
+
+---

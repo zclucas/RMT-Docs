@@ -1,0 +1,56 @@
+---
+title: "19 Loop"
+sidebar_position: 20
+---
+Category: Flow
+
+![Loop Configuration Interface](/img/1.3/MacroCMD/Loop.png)
+
+### 📌 Function
+1. **Repeat Execution**: Execute the section of instructions inside the loop body repeatedly a specified number of times.
+2. **Conditional Control**: You can evaluate a condition at the start of each round to decide whether to run that round, or whether to exit the loop.
+
+### 🧩 Type Descriptions
+
+| Condition Types | Execute this round? |
+| --- | --- |
+| **None** | No conditions set; execute solely based on "Loop Count". Execution stops once the count is reached. |
+| **Continue Condition** | Evaluate at the start of each round. Execute the loop body only if the condition is met; otherwise, exit the loop. |
+| **Exit Condition** | Evaluate at the start of each round. If the condition is met, exit the loop immediately without executing the current round's loop body. |
+
+### ⚙️ Configuration Parameters
+1. **Loop Count**: Set the maximum number of rounds the loop body executes. You can enter a number, select a variable, or choose "Infinite". Conditions can still cause the loop to end early.
+2. **Loop Condition**: None / Continue Condition / Exit Condition. You may add any number of them; the comparison method and "If" logic apply identically.
+3. **Logical Relationship**: Between multiple conditions, use "AND" (all must be true) or "OR" (at least one must be true).
+4. **Loop Body**: The combination of commands to execute during each round.
+5. **Note**: Written after the command sequence number; used only for identification.
+
+### 💡 Special Note
+
+> 💡 **Loop Count Variable**
+> The loop body can read the system variable "Loop Count". It starts at `1` for the first round. This variable is updated at the start of each round before condition evaluation.
+
+1. **Jump**: Add a "Macro Operation" to the loop body, select a jump action, and apply it directly to the current macro. "Loop - Break Current Round" proceeds to the next round; "Loop - Break" exits the nearest nested loop. When a condition check is required, place the macro operation within the branch of an "If / If Pro" block.
+2. **Outer Loop**: The "Loop Count" setting on the macro configuration repeats the entire macro from the start; this command nests an additional loop inside the macro.
+3. **Pause / Terminate**: The loop can be paused or terminated during execution.
+4. **Variable Fetch Failure**: If the variable required by the condition cannot be retrieved, the loop ends. To check if a variable exists, select "Variable Exists".
+
+### 🧾 Command Format
+- This command's parameters are saved in the configuration; macros only write the sequence number.
+- Format: `循环序号`; with a note, use `循环序号_备注`
+- Examples: `循环1`, `循环1_点十次`
+### MCP Generation Example
+
+```json
+{
+  "kind": "循环",
+  "config": {
+    "LoopCount": "3",
+    "LoopBody": "间隔_50"
+  }
+}
+```
+
+Use config.LoopCount for fixed iterations; simple loop bodies can use native strings like interval_50, while complex loop bodies should use the top-level loop_commands instruction array. Do not invent body_type/body_config.
+
+---

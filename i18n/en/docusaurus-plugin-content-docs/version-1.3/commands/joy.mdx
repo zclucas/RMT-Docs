@@ -1,0 +1,52 @@
+---
+title: "2 Gamepad"
+sidebar_position: 3
+---
+Category: Keyboard/Mouse/Gamepad
+
+![Gamepad Configuration Interface](/img/1.3/MacroCMD/Joy.png)
+
+### 📌 Function
+1. **Buttons / Directional Pad**: Click a button on the gamepad diagram to execute press, release, or click actions. Multiple buttons can be combined.
+2. **Joysticks / Trigger Axes**: Click a joystick disc or trigger axis bar to set and hold an axis value until the next command for the same axis overrides it (axis value 0 returns to center).
+
+### 🧩 Type Descriptions
+
+| Input Types | Values and Actions |
+| --- | --- |
+| **Press / Release / Click** | Identical to the **Key** command, but applies only to gamepad buttons and directional pad inputs. |
+| **Axis Values** | Joystick LX/LY, RX/RY axis ranges: `-100 ~ 100` (0 is center). Real gamepads have independent saturation per axis, with synthesized vectors limited by a circular boundary (radius ~125), so `LX:100_LY:67` can occur, but `LX:100_LY:100` cannot. Trigger LT/RT range: `0 ~ 100`. |
+
+### 💡 Special Note
+1. Before use, install **ViGEmBus.exe** located in `Plugins/ViGEm/installer/`; otherwise, gamepad inputs will not be sent.
+2. The **Macro Gamepad Type** setting in the interface options (Xbox / PS5, compatible with legacy DS4 configurations) determines which virtual gamepad the game actually receives; the **Gamepad Mapping** only changes how button names are displayed on the interface (e.g., A vs ×) and does not alter actual output.
+3. Gamepad output routes through ViGEm virtual gamepad, bypassing AHK/AHI keyboard channels.
+4. Gamepad keys written as "Key" commands in old macros remain executable; upon re-editing, they will be saved as "Gamepad" commands.
+5. After opening the editor, pressing a real gamepad button or moving a joystick will automatically select and write the corresponding value.
+6. A single command can set axis values and operate buttons simultaneously. During execution, axes are set first, followed by button handling via the selected method. Button press duration and intervals are measured in milliseconds.
+7. To save intermediate values like `LT:50`, disable "LT/RT Key Mapping" or "L2/R2 Key Mapping" in the settings. Saving again in button mode will convert positive axis values into trigger buttons, outputting full scale upon press.
+
+### 🧾 Command Format
+- Button: `手柄_A_点击_点击时间_点击次数_每次间隔`. Duration and interval are in milliseconds; omitting the final segment in repeated clicks indicates an interval of 0.
+- Combo: `手柄_A+B_按下`
+- Direction: `手柄_上_按下`
+- Joystick: `手柄_LX:80`, `手柄_LX:80_LY:20`
+- Trigger: `手柄_LT:50`
+- Example: `手柄_A_点击_100`, `手柄_LB_按下`, `手柄_RT:100`
+### MCP Generation Example
+
+```json
+{
+  "kind": "手柄",
+  "config": {
+    "KeyName": "JoyA",
+    "KeyType": "点击",
+    "Count": 1,
+    "HoldTime": 100
+  }
+}
+```
+
+Gamepad configuration reuses native key fields; KeyName=JoyA/JoyB, etc.; generate_rmt_instruction passes kind=gamepad and config as in this example; simulated axes with IsAxis=1 and KeyName=JoyAxisLX, etc., have AxisValue as a number.
+
+---

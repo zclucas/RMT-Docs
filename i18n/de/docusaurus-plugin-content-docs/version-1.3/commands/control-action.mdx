@@ -1,0 +1,51 @@
+---
+title: "27 Steuerelementaktionen"
+sidebar_position: 28
+---
+Kategorie: Prozess/Fenster
+
+Interaktion, Schreiben oder Warten auf Desktop-Steuerelemente über Windows UI Automation; auch Excel-Zellen unterstützt. Die Auswahl- und Referenzmethode für das Zielsteuerelement finden Sie unter «Steuerungsinformationen».
+
+### 🧩 Operation und Parameter
+
+| Operation | Aktuelle Interface-Parameter |
+| --- | --- |
+| **Steuerung des Steuerelements** | Die Operationstypen sind linksklick, doppelter Klick, langdrücken, rechtsklick, doppelter Klick, langdrücken sowie Hover, Fokus und Scrollen zum Ziel. Nur bei Langdrücken wird die Haltezeit angezeigt, Standardwert `500` Millisekunden, Bereich `1～3600000`, Unterstützung für `{变量}`. |
+| **Änderung des Steuerelementwerts** | Nach Auswahl des Ziels Text, Status oder Wert eingeben; bei Unkenntnis Wartezeit auswählen. Textkonstruktion und `{变量}` unterstützt. |
+| **Wartebedingung** | Warte auf Erscheinen, Verschwinden, Verfügbarkeit, Deaktivierung, Wertänderung, Wertbedingung erfüllen oder Wertbedingung nicht erfüllen; Wertbedingungen unterstützen Hinzufügen/Löschen mehrerer Zeilen und Kombinationen von «UND / ODER». |
+
+Neue Befehle liefern keine Ergebnis- und Fehlervariablen; zum Lesen von Werten sollte „Steuerungsinformationen" verwendet werden. Außer der Bedingungswartezeit werden alle anderen Aktionen nur einmal versucht, ohne dass ein Timeout-Modul angezeigt wird.
+
+### ⚙️ Steuerungswert ändern
+
+- **Text**: Fügen Sie mehrzeiligen Text ein; lassen Sie es leer, um den Schreibtext zu löschen, und lesen Sie nicht schreibbare Texte von normalen Buttons oder Labels nicht erzwungend.
+- **Status**: Geben Sie `0/1` ein, um Auswählen/Entauswählen oder Aufklappen/Zusammenklappen anzugeben; der aufgeklappte Status ist standardmäßig `1`, aber die zwingende Einschränkung für das Ziel selbst bleibt wirksam.
+- **Abfrageoptionen**: Geben Sie eine Nummer ab, die mit `1` beginnt; bei Überschreiten des verfügbaren Bereichs der Optionen wird ein Fehler angezeigt.
+- **Bereichswert**: Geben Sie ein Verhältnis von `0～1` ein, das automatisch in den ursprünglichen Bereich der Steuerung umgerechnet wird; lesegeschützte Steuerungen, in die nicht geschrieben werden kann, zeigen einen Fehler an.
+
+Nach der Auswahl werden die Steuerungsinformationen und der automatisch erkannte Schreibtyp angezeigt; Texteingaben unterstützen Textkonstruktion. Wenn das Ziel nicht erkannt wird, müssen Sie den Werttyp manuell auswählen; bei der Ausführung wird dies jedoch erneut validiert.
+
+### ⚙️ Warten und Timeout
+
+„Wertänderung" basiert auf dem Wert zum Zeitpunkt des Beginns dieser Anweisung. Die Wertbedingung kann Texte, Zahlen oder Status vergleichen; während der Ausführung wird der aktuelle Wert als `{运行时控件值}` verwendet; Texte unterstützen Prüfungen wie Enthält, Beginnt mit, Endet mit, Leer, Zahlen unterstützen Vergleiche größer/kleiner.
+
+Nur auf das Anzeigen des allgemeinen Timeout-Moduls warten: Standardmäßig `5000` Millisekunden, Standardmäßig 1 Mal wiederholen, unterstützt Stoppen, Ignorieren, 2 Mal wiederholen oder unendliches Wiederholen. Die Statusvariable ist standardmäßig `OverState`, der finale Timeout ist `1`, Erfolg ist `0`. Wenn das Laden abgeschlossen sein muss, führen Sie zuerst das Warten aus, bevor Sie interagieren oder Werte ändern.
+
+### 🧾 Befehlsformat
+
+`控件操作序号[_备注]`, z. B. `控件操作1_点击保存`. Die Titelleiste oder `Alt+L` können zum Testlauf ausgeführt werden. Alte „Fokussiertes Steuerungselement"-Bearbeitungen werden in Steuerungselement-Interaktionen aufgenommen; alte, entfernte Operationen bleiben für die Kompatibilität ausführen, bei neuen Schritten sollten die aktuellen drei Operationstypen ausgewählt werden.
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "控件操作",
+  "config": {
+    "ActionType": "点击控件",
+    "Selector": "{\"version\":1,\"exe\":\"notepad.exe\",\"windowClass\":\"Notepad\",\"titleContains\":\"记事本\",\"path\":[{\"type\":50004,\"index\":1,\"id\":\"\",\"name\":\"文本编辑器\",\"class\":\"Edit\"}]}"
+  }
+}
+```
+
+Der Selector muss aus den tatsächlichen Ergebnissen der Steuerungselement-Auswahl stammen und nicht erfunden werden; bei einmaligen Operationen wird zuerst die Steuerungselement-Liste abgefragt.
+
+---

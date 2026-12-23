@@ -1,0 +1,43 @@
+---
+title: "25 Opérations des fenêtres"
+sidebar_position: 26
+---
+Catégorie : Processus/Fenêtre
+
+![Interface de configuration des opérations de fenêtre](/img/1.3/MacroCMD/WindowAdjust.png)
+
+Utilisez la même association de fenêtre que celle de « Informations sur la fenêtre », puis sélectionnez l'opération sur toutes les fenêtres correspondantes, la première ou la dernière. Lorsque la correspondance est effectuée par titre, nom de classe ou nom de processus, seules les fenêtres visibles sont prises en compte.
+
+
+| Type d'opération | Actions exécutables |
+| --- | --- |
+| **Opérations sur la fenêtre** | Activer ou fermer la fenêtre. |
+| **Déplacer la fenêtre** | Définir des coordonnées absolues sur l'écran, déplacer la fenêtre en fonction d'un décalage relatif, ou centrer-la sur la zone de travail de l'afficheur où se trouve la fenêtre. Les déplacements relatifs supportent les nombres négatifs, par exemple `X=-20` pour déplacer la fenêtre de 20 pixels vers la gauche. |
+| **Ajuster la taille** | Modifier uniquement la largeur et la hauteur, ou modifier simultanément la position ainsi que la largeur et la hauteur. Les dimensions incluent la barre de titre et les bordures. |
+| **Afficher l'état** | Maximiser, minimiser ou restaurer la fenêtre. |
+| **Aperçu et pénétration de la souris** | Activer, désactiver ou basculer l'état. |
+| **Modifier le titre et la visibilité** | Supporte les variables ; la plage de visibilité est de 0 à 100. |
+
+> ⚠️ **Arrêter le processus**
+> Si cette option est cochée, le processus associé à la fenêtre correspondante sera terminé ; toutes les autres fenêtres de ce processus seront également fermées.
+
+### 🧾 Format de l'instruction
+
+- Écrivez `窗口操作序号` dans le macro, par exemple `窗口操作1_居中`. Les anciens macros `调整窗口序号` et `窗口管理序号` sont automatiquement convertis lors de la mise à niveau de la configuration.
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "窗口操作",
+  "config": {
+    "SearchValue": "记事本⎖⎖",
+    "ActionType": "移动窗口",
+    "PosX": 50,
+    "PosY": 80
+  }
+}
+```
+
+L'association de fenêtre est identique à celle des informations sur la fenêtre ; sélectionnez un type d'action déjà existant.
+
+---

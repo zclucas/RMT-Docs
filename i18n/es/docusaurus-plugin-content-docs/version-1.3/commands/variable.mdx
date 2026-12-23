@@ -1,0 +1,79 @@
+---
+title: "12 Var"
+sidebar_position: 13
+---
+Categoría: Variable/Datos
+
+![Interfaz de configuración de variables](/img/1.3/MacroCMD/Var.png)
+
+### 📌 Funcionalidad
+1. **Leer y escribir variables**: Asignar valores a variables, obtener números aleatorios, escribir cadenas de texto, leer variables del sistema o eliminar variables.
+2. **Compartición global**: Todas las variables creadas aquí son variables globales; todas las macros pueden leer y escribir con el mismo nombre.
+
+### 🧩 Explicación de tipos
+
+| Tipo de operación | Regla de escritura |
+| --- | --- |
+| **Asignación** | Introducir directamente un número o texto; `A` representa texto, `{A}` lee una variable, y `你好，{A}` reemplaza y escribe después. |
+| **Valor aleatorio** | Elegir un número aleatorio entre el valor mínimo y el máximo, y asignarlo a la variable objetivo. |
+| **Sistema** | Leer el valor actual de las variables internas del sistema y escribirlo en la variable objetivo. Las variables del sistema son de solo lectura; intentar asignarles un valor no las modificará. |
+| **Hora** | Leer los campos de fecha, hora o texto formateado del tiempo actual. |
+| **Eliminar** | Eliminar la variable especificada. Si la variable objetivo no existe originalmente, no se realizará ninguna eliminación. |
+
+### ⚙️ Parámetros de configuración
+1. **Ignorar si la variable existe**: Al marcar esta opción, si la variable objetivo ya existe, esta ruta no la modificará. Es adecuado para funciones de «inicialización solo en la primera vez».
+2. **Fila de variables**: Hacer clic en «+» para agregar una fila de variables, o hacer clic en el botón de eliminar al final de la fila para removerla. Solo el valor aleatorio muestra el mínimo y el máximo; para otros tipos, se amplían los campos de entrada de la nueva variable y su valor.
+3. **Nombre de la variable**: No puede estar vacío, no puede ser puramente numérico, no puede contener `❖` ni `_`, y no puede coincidir con un nombre reservado del sistema.
+4. **Notas**: Se escriben después del número de serie de la cadena de comandos, solo para identificación.
+
+### 💡 Notas especiales
+
+> 💡 **Variables del sistema son solo de lectura**
+> Las variables del sistema llevan la marca `❖` de forma uniforme y aparecen por defecto después de las variables personalizadas en la lista desplegable. Las variables del sistema no pueden ser objetivos de guardado; sin embargo, los números y valores siguen siendo ingresables directamente en el cuadro de lectura.
+> 1.2.2 La actualización convertirá las referencias a variables del sistema antiguas y los formatos de vinculación de ventanas, manteniendo los nombres de variables personalizadas y el texto común. Las configuraciones antiguas continuarán ejecutándose; al editar y guardar, se validarán según las nuevas reglas de nombrado.
+
+1. **Recordatorio de variables ausentes**: Cuando una instrucción posterior hace referencia a una variable inexistente, la decisión de mostrar o no una ventana emergente depende de la configuración «Recordatorio de variables ausentes». Al desactivar el recordatorio, parecerá que esa instrucción no se ha ejecutado.
+2. **Resumen de variables del sistema**:
+   - **❖Número de iteraciones**: La ronda actual de la instrucción «Bucle» más reciente
+   - **❖Número de iteraciones de la macro**: El número de rondas ya ejecutadas por esta macro en su capa externa (desde 1)
+   - **❖ID de manija en tiempo de ejecución**: La manija de ventana donde se encuentra el ratón al momento de la ejecución
+   - **❖Color del ratón en tiempo de ejecución**: Por ejemplo `EEFF44`
+   - **❖Coordenadas X en tiempo de ejecución / ❖Coordenadas Y en tiempo de ejecución**: Coordenadas de pantalla del ratón
+   - **❖Coordenadas X de ventana en tiempo de ejecución / ❖Coordenadas Y de ventana en tiempo de ejecución**: Coordenadas relativas a la esquina superior izquierda de la zona de cliente de la ventana donde se encuentra el ratón
+   - **❖Portapapeles en tiempo de ejecución**: Texto del portapapeles
+   - **❖Marca de tiempo en tiempo de ejecución**: Milisegundos calculados desde el 1970-01-01 00:00:00 de la hora local
+3. **Resumen de variables de tiempo**:
+   - **❖ Año en ejecución / ❖ Mes en ejecución / ❖ Día en ejecución**: Campos de año, mes y día.
+   - **❖ Semana en ejecución / ❖ Día de la semana en ejecución**: Número de semana en el año y día de la semana, con lunes como `1`.
+   - **❖ Hora en ejecución / ❖ Minuto en ejecución / ❖ Segundo en ejecución**: Campos de hora, minuto y segundo.
+   - **❖ Texto de fecha / ❖ Texto de hora / ❖ Texto de hora y segundo**: Por ejemplo, `2026-04-12`, `19:46`, `19:46:58`.
+
+### 🧾 Formato de la instrucción
+- Los parámetros de este comando se guardan en la configuración; en la macro solo escriba el número de serie.
+- Formato: `变量序号`, con nota como `变量序号_备注`.
+- Ejemplo: `变量1`, `变量1_初始化HP`.
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "变量",
+  "config": {
+    "VariableArr": [
+      "Value"
+    ],
+    "ToggleArr": [
+      1
+    ],
+    "OperaTypeArr": [
+      "赋值"
+    ],
+    "CopyVariableArr": [
+      "7"
+    ]
+  }
+}
+```
+
+Las longitudes de todos los arrays son consistentes; \{变量} indica una referencia, el texto normal es un valor literal.
+
+---

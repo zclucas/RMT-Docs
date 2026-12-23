@@ -1,0 +1,17 @@
+---
+title: "▶️ Start a specified macro"
+sidebar_position: 6
+---
+Run macro `n` on tab `m`.
+
+```bat
+rmt -run 1-2
+```
+
+| Project | Description |
+|------|------|
+| 📍 **Parameters** | `m-n`. `1-2` represents the 2nd macro under the 1st tab. |
+| ✅ **Success** | Exit code `0` indicates the trigger request has been processed. The command returns immediately; use `-status` to query whether the macro is still running. |
+| 🚫 **Disable** | If this macro or the module it belongs to is disabled, it will not start and will return "This macro is disabled". |
+
+---

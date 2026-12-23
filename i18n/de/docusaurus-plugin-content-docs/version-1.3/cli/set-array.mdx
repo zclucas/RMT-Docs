@@ -1,0 +1,19 @@
+---
+title: "📚 Array festlegen"
+sidebar_position: 15
+---
+Eine Reihe von Werten in die Array-Variablen von RMT schreiben. Falls kein solches Array existiert, wird es direkt neu erstellt.
+
+```bat
+rmt -setarr 名单 [1,2,3,4]
+```
+
+| Projekt | Beschreibung |
+|------|------|
+| 🏷️ **key** | Arrayname. |
+| 🧩 **value** | In eckige Klammern setzen, die Elemente durch englische Kommas trennen, z. B. `[1,2,3,4]`. |
+| 🔤 **Element** | Elemente werden als String gespeichert. Leerzeichen in `[1, 2, 3]` werden entfernt. |
+
+> Beispiel für ein verschachteltes Array: `rmt -setarr 分组 "[1,[2,3],4]"`. Das linke Klammerzeichen eines Unterarrays muss direkt an das Trennkomma anstoßen; `[1, [2,3],4]` würde die inneren Klammern als Textelemente interpretieren. Für Literalkommas in Elementen `\,` verwenden, für Literalklammern `\[` und `\]`.
+
+---

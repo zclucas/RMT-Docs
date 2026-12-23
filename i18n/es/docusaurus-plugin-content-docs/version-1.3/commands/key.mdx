@@ -1,0 +1,98 @@
+---
+title: "1 Clave"
+sidebar_position: 2
+---
+Categoría: Teclado/Ratón/Controlador
+
+![Interfaz de configuración de tecla](/img/1.3/MacroCMD/Key.png)
+
+### 📌 Funcionalidad
+1. **Presionar / Soltar / Hacer clic**: Ejecuta la acción correspondiente en las teclas marcadas en la interfaz.
+2. **Tecla combinada**: Se pueden marcar varias teclas. Al ejecutar, presiona todas en el orden marcado; al soltar, levántelas en orden inverso.
+
+### 🧩 Explicación de tipos
+
+| Acción | Método de ejecución |
+| --- | --- |
+| **Presionar** | Después de presionar la tecla especificada, continúa inmediatamente con la siguiente (instantáneo, no consume tiempo en esta línea). |
+| **Soltar** | Después de soltar la tecla especificada, continúa inmediatamente con la siguiente (instantáneo). |
+| **Hacer clic** | Primero presiona, espera el «tiempo de clic» y luego suelta; se puede repetir consecutivamente varias veces. |
+
+### ⚙️ Parámetros de configuración
+1. **Tipo de operación**: Por defecto «Pantalla», envía la entrada según el tipo de tecla establecido en la macro. Al seleccionar «Ventana objetivo», elija la ventana mediante «Editar» o herede la vinculación de ventana de la macro, y puede rellenar notas.
+2. **Operación de tecla**: Presionar / Soltar / Hacer clic. Solo cuando se selecciona «Hacer clic», las siguientes tres opciones son válidas.
+3. **Tiempo de clic**: El tiempo que transcurre desde la presión hasta la suelta (milisegundos). Si se omite, el valor por defecto es `100`.
+4. **Número de clics**: Cuántas veces se hace clic consecutivamente. Si se omite, el valor por defecto es `1`.
+5. **Interval between clicks**: El tiempo de espera entre dos clics. El editor nuevo prellena `200` milisegundos; si la instrucción ya existe y omite esta sección, se ejecuta como `0`. Escriba un entero no negativo para múltiples clics.
+
+### 💡 Notas especiales
+
+> 💡 **Pair release**
+> Después de usar «Press», se recomienda añadir una instrucción «Release» después. Si solo presiona sin soltar, presione de nuevo; los clics posteriores podrían ser inválidos (input sticky).
+
+1. **Instant**: Presionar y soltar se ejecutan inmediatamente, pasando a la siguiente instrucción sin esperar.
+2. **Rapid fire**: Para repetir claramente los eventos de presionar y soltar, use «Click» y establezca el número de clics. «Press» solo envía el evento de presionar.
+3. **Click and hold**: El tiempo de clic controla el intervalo entre presionar y soltar. El programa objetivo decide cómo identificar clics simples y mantenidos.
+4. **Click duration**: El tiempo real ocupado por esta instrucción ≈ (tiempo de clic + intervalo entre clics) × número de clics − intervalo entre clics. Después del último soltar, no se espera el «intervalo entre clics».
+5. **Float**: El tiempo de clic está influenciado por la configuración «Float de tiempo de clic (%)»; el intervalo entre clics está influenciado por «Float de intervalo entre clics (%)». Presionar y soltar son instantáneos y no están influenciados por el float de tiempo de clic. Estas dos opciones tampoco son «Float de intervalo de instrucción».
+6. **Terminación de la liberación de la tecla**: Esto se refiere al **tipo de disparo** de la macro (Presión / Liberación / Doble clic / Mantener presionado / Interruptor), no a la acción de Presión / Liberación / Clic de este comando. Cuando el tipo de disparo es Presión, Liberación, Doble clic o Mantener presionado, la macro **terminará su ejecución normalmente sin** liberar automáticamente la tecla que se mantenga presionada. Solo se liberará si se interrumpe o si el tipo de disparo es **Interruptor** al finalizar. Por lo tanto, «Presionar sin liberar» parece funcionar en macros de Interruptor, pero con otros tipos de disparo es fácil atascarse en la tecla.
+7. **Tipo de tecla en el modo de pantalla**: Determinado por la «Configuración de la macro» de esta macro.
+   - **AHK Send**: General, adecuado para oficina y la mayoría de los juegos (con permisos de administrador puede funcionar en más juegos).
+   - **keybd_event**: Interfaz del sistema, adecuado para software antiguo o juegos (requiere permisos de administrador).
+   - **AHI**: Utiliza el driver de Interception (requiere permisos de administrador e instalar Interception).
+   - **VIIPER**: Envía entrada de teclado y ratón a través de un dispositivo USB virtual; requiere instalar usbip-win2 e iniciar el servicio VIIPER.
+   Cuando el Bloc de notas lo detecta pero es ineficaz en el juego, seleccione primero «Iniciar como administrador», luego cambie el tipo de tecla de esta macro en lugar de cambiar el tiempo de clic de este comando.
+8. **Presión al presionar**: La macro ya tiene pulsada una tecla; al ejecutar otra vez el comando «Presión», se decide según la configuración «Presión al presionar»: soltar automáticamente (por defecto, soltar antes de volver a pulsar), ignorar pulsaciones repetidas o permitir pulsaciones repetidas.
+9. **Auto-disparador**: Las teclas simuladas por keybd_event o AHI pueden funcionar como teclas de disparo de la macro. La tecla de disparo no debe coincidir con la tecla que este comando emite, de lo contrario se disparará a sí mismo y se formará un bucle infinito.
+10. **Recomendación de tiempo de clic**: Se recomienda no menos de **100ms**; por debajo de **30ms** es fácil que se pierdan comandos posteriores. Si no se persigue la velocidad máxima, añadir una pausa después del clic hace que sea más estable.
+11. **Controlador**: Para teclado y ratón use este comando. Para controladores virtuales use el comando «Controlador».
+
+### Modo de ventana objetivo
+
+Envía mensajes de teclado a la ventana coincidente, soporta combinaciones de teclas, clics, pulsaciones y soltados. El modo de ventana objetivo oculta el ratón, la rueda de desplazamiento, las teclas de medios y las teclas de sistema. Algunos juegos y programas ignoran los mensajes de teclado de ventana. Después de usar «Presión», envíe el comando correspondiente «Soltar» a la misma ventana.
+
+El ventana objetivo se guarda con el `按键序号`, se puede añadir una nota, por ejemplo `按键1_记事本回车`. Los parámetros se guardan en `KeyDataFile.toml`. Al actualizar desde 1.2.2 o 1.3F6, los antiguos «Teclas de fondo» se convertirán a este modo.
+
+### Detección de teclas de teclado
+1. Haga clic en el cuadro de entrada en la interfaz.
+2. Presione el botón o combinación de teclas objetivo que desea simular.
+3. Haga clic en «Aceptar»; el software seleccionará automáticamente los botones correspondientes sin necesidad de buscarlos uno por uno en la lista.
+
+### 🧾 Formato de la instrucción
+- Presionar: `按键_按键名_按下`
+- Soltar: `按键_按键名_松开`
+- Clic: `按键_按键名_点击_点击时间_点击次数_每次间隔`
+- Múltiples teclas: Conecte los nombres de las teclas con `⎖`, por ejemplo `按键_Ctrl⎖a_点击_100`
+- Ejemplo: `按键_a_按下`, `按键_a_点击_100`, `按键_a_点击_100_10_200`. Las teclas de botones de pantalla en versiones antiguas deben reescribirse en formato inline tras la edición.
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "按键",
+  "config": {
+    "KeyName": "b",
+    "KeyType": "点击",
+    "Count": 3,
+    "HoldTime": 80,
+    "IntervalTime": 200
+  }
+}
+```
+
+Las combinaciones de teclas en modo de pantalla se conectan con `⎖`; el modo de ventana objetivo utiliza `KeyArr`. Al ejecutar directamente `execute_instruction`, puede pasar la `hwnd` devuelta por la lista de ventanas para enviar mensajes de teclado a esa ventana.
+
+Ejemplo de modo de ventana objetivo. Puedes añadir notas en options.remark.
+
+```json
+{
+  "kind": "按键",
+  "config": {
+    "OperationType": "目标窗口",
+    "FrontStr": "记事本⎖⎖",
+    "Type": "点击",
+    "KeyArr": ["Enter"]
+  }
+}
+```
+
+---

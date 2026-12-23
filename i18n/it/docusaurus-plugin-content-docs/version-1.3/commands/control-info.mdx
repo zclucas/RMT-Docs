@@ -1,0 +1,51 @@
+---
+title: "26 Informazioni controllo"
+sidebar_position: 27
+---
+Categoria: processo/fine finestra
+
+Consultare i controlli desktop tramite Windows UI Automation, supporta anche le celle Excel. Selezionare «Informazioni di base» o «Posizione/controllo/Dimensioni», ogni comando esegue solo l'operazione selezionata, senza fornire timeout, tentativi di recupero o variabili di errore.
+
+### ⚙️ Controllo di destinazione
+
+Cliccare il pulsante di posizionamento per spostare il controllo di destinazione in anteprima evidenziata, premere Invio per confermare, Esc per annullare; il pulsante Dettagli può visualizzare il selettore. È possibile anche selezionare una variabile di controllo salvata dall'elenco a discesa. Durante l'esecuzione, riposizionare; i numeri di sequenza nella stessa percorso di controlli simili possono cambiare con l'aggiunta, rimozione o riordinamento dell'interfaccia di destinazione. Quando più finestre corrispondono, aggiungere condizioni di titolo.
+
+### 📋 Informazioni di base
+
+| Parametri dell'interfaccia | Output e valori predefiniti |
+| --- | --- |
+| **Variabili esistenti** | Valore predefinito `Res`, imposta a `1` se trovato, a `0` se non trovato; non indica la visibilità o l'interattività del controllo. |
+| **Variabile valore controllo** | Valore predefinito `ConValue`, salva il testo corrente, lo stato, l'indice di opzione o il rapporto di scala; rimane vuoto se non può essere letto. |
+| **Variabile controllo** | Valore predefinito `TargetCon`, salva un riferimento target per l'uso da parte di comandi di controllo successivi; viene cancellato se non trovato. |
+| **Variabile ID maniglia** | Opzionale, suggerimento input `ConHwnd`; salva la maniglia finestra del controllo stesso, impostata a `0` se non ha una maniglia indipendente. |
+| **Stato controllo** | Opzionale, suggerimento input `ConState`; restituisce stati come «Interattivo-Visibile», «Non interattivo-Visibile», ecc.; se non trovato restituisce «Non visibile». |
+
+Se la variabile di output è vuota, non viene salvata; il testo di suggerimento non è una variabile già inserita. La mancanza di un controllo è un risultato di rilevamento: se esiste una variabile, scrivi `0`, altrimenti ripristina i valori predefiniti.
+
+**Significato dei valori dei controlli**: Le caselle di controllo o i toggle restituiscono `0/1`; la selezione a tre stati restituisce `0.5`; le opzioni singole restituiscono `0/1`; i controlli espandibili restituiscono `0` per lo stato ripiegato e `1` per lo stato aperto; le caselle a discesa restituiscono il numero di opzione partendo da `1`, con `0` se nessuna è selezionata; i controlli di intervallo restituiscono il rapporto `0～1`. La casella di testo legge il testo corrente; i pulsanti normali o le etichette possono leggere il testo del nome. Un testo vuoto è un valore valido; i contenitori di layout o i controlli che non supportano l'interfaccia corrispondente potrebbero non essere leggibili.
+
+### 📋 Posizione/Dimensioni del controllo
+
+Configura separatamente le coordinate dello schermo X/Y, le coordinate della finestra X/Y, le variabili di larghezza e altezza. I nomi predefiniti sono `ConX`, `ConY`, `ConWinX`, `ConWinY`, `ConWidth`, `ConHeight`. Le coordinate sono prese dal centro del controllo e arrotondate verso il basso; le coordinate della finestra usano l'angolo in alto a sinistra della zona cliente della finestra principale come origine, con unità in pixel fisici. Lasciare vuoto salta la configurazione; le variabili di output non possono avere nomi duplicati.
+
+Questa operazione non scorre né focalizza il controllo; se non viene trovato o non esiste un rettangolo valido, viene mostrata un errore; le posizioni e le dimensioni impostate vengono impostate a `0`. L'area Excel viene calcolata per l'intera area; le informazioni di base vengono lette dalla cella in alto a sinistra; la posizione dello schermo non può essere letta se il foglio di lavoro o la finestra target sono invisibili.
+
+### 🧾 Formato comando
+
+`控件信息序号[_备注]`, ad esempio `控件信息1_读取保存按钮`. Il pulsante di esecuzione nella barra dei titoli o `Alt+L` permette di eseguire una prova e visualizzare l'output. Le operazioni di lettura valori vecchi dei controlli, quando vengono riedite, vengono incorporate in «Informazioni di base» e non più elencate separatamente.
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "控件信息",
+  "config": {
+    "ActionType": "检测控件存在",
+    "Selector": "{\"version\":1,\"exe\":\"notepad.exe\",\"windowClass\":\"Notepad\",\"titleContains\":\"记事本\",\"path\":[{\"type\":50004,\"index\":1,\"id\":\"\",\"name\":\"文本编辑器\",\"class\":\"Edit\"}]}",
+    "ResultVar": "Exists"
+  }
+}
+```
+
+Selector è il JSON completo restituito dal controllo selezionato o dall'elenco dei controlli, non supporta la deduzione del tipo name=. Questo esempio illustra solo la struttura; l'esecuzione reale richiede prima la selezione.
+
+---

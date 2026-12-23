@@ -1,0 +1,17 @@
+---
+title: "2. Inline Parameters"
+sidebar_position: 3
+---
+Inline parameters are written directly within the macro step text. Only parameters that actually exist in the step and are allowed to be bound will be listed; missing parameters will not be automatically filled in.
+
+| Command | Parameters | Type / Range | Description |
+|---|---|---|---|
+| Interval | 2nd Segment: Duration | Integer `0–3600000` | If the current value is a pure integer, it is validated as an integer |
+| Interval | 2nd Segment: Duration ~ Max | Text | `N~M` The entire segment is processed as text |
+| Key | 2nd Segment: Key Name | Text | Registered special key names allow the inclusion of `_` |
+| Key | 4th Segment: Click Duration | Integer `0–60000` | If the current value is not a pure integer, it is processed as text |
+| Key | 5th Segment: Click Count | Integer `1–9999` | If the current value is not a pure integer, it is processed as text |
+| Key | 6th Segment: Interval Between Each | Integer `0–60000` | If the current value is not a pure integer, it is processed as text |
+| Other inline steps | Actual parameters starting from the 2nd segment | Text | Labels display as "Segment N" |
+
+The 3rd segment "Action" of the key, and the 3rd segment used as a comment within the key, are not bindable. Inline text cannot contain `_`, commas, Chinese commas, newlines, or `⫶` by default to avoid breaking the step and parameter structure.

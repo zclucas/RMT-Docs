@@ -11,7 +11,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-import {siteDir, loadLocales, listDocSources, targetPathFor} from './locales.mjs';
+import {siteDir, loadLocales, docSourcesFor, targetPathFor} from './locales.mjs';
+import {protect} from './markdown.mjs';
 
 const CACHE_FILE = path.join(siteDir, '.i18n-cache.json');
 const CJK = /[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]/;
@@ -40,22 +41,11 @@ function loadCache() {
   }
 }
 
-function selectVersions(allVersions) {
-  if (allVersions) return null;
-  const versions = ['current'];
-  try {
-    const released = JSON.parse(fs.readFileSync(path.join(siteDir, 'versions.json'), 'utf8'));
-    if (released[0]) versions.push(`version-${released[0]}`);
-  } catch {
-    // 没有 versions.json 就只查 current
-  }
-  return new Set(versions);
-}
-
 // 译文里还残留大段中文，通常意味着机翻漏了或者整段回退了原文
 function looksUntranslated(text, isTargetCjk) {
   if (isTargetCjk) return false;
-  const cjkCount = (text.match(new RegExp(CJK, 'g')) ?? []).length;
+  // 命令行示例和 MCP 参数中的中文值必须保留。
+  const cjkCount = (protect(text).text.match(new RegExp(CJK, 'g')) ?? []).length;
   return cjkCount > 20;
 }
 
@@ -63,7 +53,6 @@ function main() {
   const options = parseArgs(process.argv.slice(2));
   const locales = loadLocales();
   const cache = loadCache();
-  const versionFilter = selectVersions(options.allVersions);
 
   const wanted = options.locales.length
     ? locales.targets.filter((item) => options.locales.includes(item.code))
@@ -74,16 +63,13 @@ function main() {
     return 0;
   }
 
-  const sources = listDocSources().filter(
-    (entry) => !versionFilter || versionFilter.has(entry.versionKey),
-  );
-
   const report = [];
   let missingTotal = 0;
   let staleTotal = 0;
   let suspiciousTotal = 0;
 
   for (const locale of wanted) {
+    const sources = docSourcesFor(locale, options.allVersions);
     const isTargetCjk = CJK.test(locale.label) || /^(ja|ko|zh)/i.test(locale.code);
     const missing = [];
     const stale = [];
@@ -97,7 +83,7 @@ function main() {
         continue;
       }
       const raw = fs.readFileSync(entry.abs, 'utf8');
-      if (cache.files?.[key]?.src !== sha1(raw)) {
+      if (cache.files?.[key]?.src !== sha1(raw.replaceAll('\r\n', '\n'))) {
         stale.push(entry.rel);
       }
       if (looksUntranslated(fs.readFileSync(target, 'utf8'), isTargetCjk)) {

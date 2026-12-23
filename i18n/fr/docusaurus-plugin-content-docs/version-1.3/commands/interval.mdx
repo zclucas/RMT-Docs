@@ -1,0 +1,51 @@
+---
+title: "17 Intervalle"
+sidebar_position: 18
+---
+Catégorie : Flux
+
+![Interface de configuration des intervalles](/img/1.3/MacroCMD/Delay.png)
+
+### 📌 Fonctionnalités
+1. **Insérer un intervalle** : Inséré entre deux instructions. Lorsqu'on exécute cette ligne, on attend d'abord avant de continuer avec les instructions suivantes.
+2. **Intervalles de boucle** : Placez cette ligne à la fin de la macro. Après que chaque tour de boucle de l'extérieur ait exécuté toutes ses instructions, on attend d'abord cette durée avant de commencer le tour suivant. Elle ne modifie pas le nombre de « Tours de boucle » dans la configuration de la macro.
+
+### 🧩 Explications de type
+
+| Mode | Règles de valeur |
+| --- | --- |
+| **Fixe** | On attend toujours la même durée. |
+| **Aléatoire** | On sélectionne une durée entre le temps A et le temps B. À chaque exécution, on redéfinit la sélection, puis on applique la « Flottation des instructions d'intervalle ». |
+
+### ⚙️ Paramètres de configuration
+1. **Entier** : Durée d'attente en millisecondes. Par exemple `3000` représente 3 secondes, `0` équivaut à ne pas attendre.
+2. **Variable** : Lit la valeur actuelle de la variable et l'utilise comme durée d'attente (en millisecondes).
+
+### 💡 Notes importantes
+
+> 💡 **Flottation de l'instruction d'intervalle**
+> La page de configuration « Flottation de l'instruction d'intervalle (%) » ne s'applique qu'à cette instruction. En l'absence de signe +/-, la flottation est symétrique (haut et bas) ; par exemple, avec un intervalle de `3000` et une flottation de `10`, la valeur réelle est d'environ `2700～3300` ms. Les temps d'attente entre le clignotement de boutons ou les recherches multiples suivent la « Flottation d'intervalle par cycle » et ne concernent pas cet élément.
+
+1. **Intervalle de boucle** : Le nombre de fois que la macro doit se répéter est déterminé par le « Nombre de cycles » configuré sur cette macro ; cette instruction ne peut pas modifier ce chiffre. Le placer à la fin permet d'attendre après chaque cycle avant de passer au suivant ; l'intervalle aléatoire est recalculé à chaque cycle.
+2. **Interruption** : La macro peut être suspendue ou terminée pendant l'attente. Pour attendre une condition spécifique ou obtenir un résultat de délai d'expiration, utilisez l'instruction « Attendre ».
+
+### 🧾 Format de l'instruction
+- Fixe : `间隔_时间A_备注`
+- Aléatoire : `间隔_时间A~时间B_备注`
+- Exemple : `间隔_500`, `间隔_500_等待`, `间隔_500~1000`, `间隔_500~1000_随机等待`
+- Les anciennes configurations utilisant `间隔序号` restent fonctionnelles ; après édition et sauvegarde, utilisez le format ci-dessus.
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "间隔",
+  "config": {
+    "Type": "固定",
+    "Time1": "250"
+  }
+}
+```
+
+Time1 est en millisecondes ; lors d'un choix aléatoire, remplissez Time1 et Time2.
+
+---

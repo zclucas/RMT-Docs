@@ -1,0 +1,11 @@
+---
+title: "Befehl nicht gefunden oder alte Version gestartet"
+sidebar_position: 19
+---
+Führen Sie `where.exe rmt` in einem neuen Terminal aus, um die Suchreihenfolge des Starters zu überprüfen. Wenn das erste Ergebnis auf eine alte Installation hinweist, kann ein Fehler "Befehl nicht gefunden" angezeigt und `9009` zurückgegeben werden. Öffnen Sie zuerst die gewünschte RMT-Version normal, validieren Sie dann den Starter des aktuellen Benutzers direkt in PowerShell:
+
+```powershell
+& "$env:APPDATA\RMT\rmt.cmd" -help
+```
+
+Wenn dieser Befehl erfolgreich ist, aber `rmt -help` weiterhin fehlschlägt, überprüfen Sie, ob ein alter Starter in PATH an erster Stelle steht. Wenn mehrere Installationen nebeneinander existieren, verwenden Sie den Starter, der zum laufenden Instanz entspricht.

@@ -1,0 +1,16 @@
+---
+title: "📖 Variable abrufen"
+sidebar_position: 14
+---
+Lesetätigkeit der globalen Variablen von RMT; das Ergebnis ist immer eine Zeichenkette.
+
+```bat
+rmt -get 次数
+```
+
+| Projekt | Beschreibung |
+|------|------|
+| 📤 **Ausgabe** | Aktueller Text der Variable, z. B. `3`. |
+| ❌ **Nicht vorhanden** | Exit-Code `1` und Meldung, dass die Variable nicht vorhanden ist. Eine leere Zeichenkette ist ein gültiger Wert; prüfen Sie den Exit-Code ebenfalls. |
+
+---

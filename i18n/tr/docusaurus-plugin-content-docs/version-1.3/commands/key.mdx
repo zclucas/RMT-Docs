@@ -1,0 +1,98 @@
+---
+title: "1 Tuş"
+sidebar_position: 2
+---
+Kategori: Klavye/Fare / El kontrol cihazı
+
+![Anahtar Yapılandırma Arayüzü](/img/1.3/MacroCMD/Key.png)
+
+### 📌 Özellikler
+1. **Basılı Tutma / Basılı Bırakma / Tıklama**: Arayüzde işaretli olan anahtarlar için ilgili eylemi uygular.
+2. **Kombinasyon Anahtarı**: Birden fazla anahtar işaretlenebilir. Çalıştırma sırasında işaretli sırayla birlikte basılır; bırakma sırasında ters sırayla kalkılır.
+
+### 🧩 Type Descriptions
+
+| Eylem | Çalıştırma Yöntemi |
+| --- | --- |
+| **Basılı Tutma** | Belirtilen anahtar basıldıktan hemen sonra bir sonraki satıra geçer (anlık, bu satır zaman harcamaz). |
+| **Basılı Bırakma** | Belirtilen anahtar bırakıldıktan hemen sonra bir sonraki satıra geçer (anlık). |
+| **Tıklama** | Önce basılır, "Tıklama Süresi" beklenir, ardından bırakılır; ardışık olarak tekrarlanabilir. |
+
+### ⚙️ Parametre Ayarları
+1. **İşlem Tipi**: Varsayılan olarak "Ekran"dır; makro ayarlarına göre anahtar türü ile giriş gönderilir. "Hedef Pencere" seçildiğinde, "Düzenle" ile pencere seçilir veya makronun pencere bağlaması devredilir ve not alanı doldurulabilir.
+2. **Anahtar İşlemi**: Basılı tutma / Basılı bırakma / Tıklama. Sadece "Tıklama" seçildiğinde aşağıdaki üç öğe geçerli olur.
+3. **Tıklama Süresi**: Basılı tutmadan bırakana kadar geçen süre (milisaniye). Belirtilmezse varsayılan `100` olur.
+4. **Tıklama Sayısı**: Kaç kez ardışık tıklanır. Belirtilmezse varsayılan `1` olur.
+5. **Arası Bekleme**: Tıklama arası bekleme süresi. Yeni düzenleyici varsayılan olarak `200` milisaniye ile başlatılır; mevcut komutlar bu bölümü atlayıp `0` değeri kullanır. Birden fazla tıklama için negatif olmayan bir tam sayı girin.
+
+### 💡 Önemli Notlar
+
+> 💡 **Eşleştirme ve Sıvınlama**
+> "Bas" komutundan sonra, önerilen bir sonraki komut "Sıvınlama"dır. Basıp sıvınlamadan sonra tekrar basmak, sonraki basma işlemlerinin geçersiz kılınmasına (tuş takılması) neden olabilir.
+
+1. **Anında Çalıştırma**: Basıp sıvınlama tamamlandığında hemen bir sonraki komuta geçilir; bu komut kendi bekleme süresini kullanmaz.
+2. **Sıralı Gönderme**: Basma ve sıvınlama olaylarını tekrar tekrar göndermek istiyorsanız, "Tıkla" komutunu kullanın ve tıklama sayısını ayarlayın. "Bas" komutu sadece basma olayını gönderir.
+3. **Tıkla ve Uzun Basma**: Tıklama süresi, basma ve sıvınlama arası süreyi kontrol eder. Hedef program, tek tıklamayı ve uzun basmayı nasıl algılayacağını kendi belirler.
+4. **Tıklama Süresi**: Bu komutun gerçek olarak kapladığı süre ≈ (Tıklama süresi + Arası Bekleme) × Tıklama sayısı − Arası Bekleme. Son sıvınlamadan sonra "Arası Bekleme" beklenmez.
+5. **Yüzey**: Tıklama süresi "Tıklama Süresi Yüzde (%)", arası bekleme süresi ise "Arası Bekleme Yüzde (%)" ayarlarını etkiler. Basma ve sıvınlama anında çalışır ve tıklama süresi yüzdesi etkilenmez. Bu iki ayar da "Arası Komut Yüzde" değildir.
+6. **Sonuçta tuşa bırakma**: Burada söylenecek olan, makronun **tetik türüdür** (basılı tutma / bırakma / çift tıklama / uzun basma / açı-kapa), bu komutun basılı tutma / bırakma / tıklama değildir. Tetik türü basılı tutma, bırakma, çift tıklama veya uzun basma olduğunda, makro **normal şekilde tamamlanırsa** basılı tutulan tuşu otomatik olarak bırakmaz. Sadece makro sonlandırıldığında veya tetik türü **açı-kapa** olduğunda ve bitiş sağlandığında, tuşu otomatik olarak bırakma (fallback) mekanizması devreye girer. Bu nedenle "basılı tutma bırakma" sadece açı-kapa makrolarında sorun yaratmaz; diğer tetik türlerinde tuşun takılı kalmasına neden olabilir.
+7. **Ekran modundaki tuş türü**: Bu makronun "Makro Ayarları" bölümü tarafından belirlenir.
+   - **AHK Send**: Genel amaçlıdır, ofis işleri ve çoğu oyun için uygundur (yönetici izni ile daha fazla oyunda çalışabilir).
+   - **keybd_event**: Sistem arayüzüdür, eski yazılımlar veya oyunlar için uygundur (yönetici izni gerektirir).
+   - **AHI**: Interception sürücüsünü kullanır (yönetici izni gerektirir ve Interception yüklü olmalıdır).
+   - **VIIPER**: Tuş ve fare girişlerini sanal USB cihazı üzerinden gönderir; usbip-win2 yüklü olmalı ve VIIPER servisi çalıştırılmış olmalıdır.
+   Not defteri'nin tetiklendiği ancak oyun içinde çalışmadığı durumlarda, öncelikle "Yönetici olarak başlatma" seçeneğini işaretleyin, ardından bu komutun tıklama süresini değil, bu makronun tuş türünü değiştirin.
+8. **Tıkladığında Tıklama**: Makro, belirli bir tuşa basılı tuttuğu halde tekrar "Tıkladığında" komutunu çalıştırdığında, ayarlardaki "Tıkladığında Tıklama" seçeneğine göre davranır: Otomatik olarak bırak (varsayılan, önce bırak sonra bas), Tekrarlanan basmayı görmezden gel, Tekrarlanan basmayı izin ver.
+9. **Otomatik Tetikleme**: keybd_event ve AHI ile simüle edilen tuşlar, makronun tetikleme tuşu olarak kullanılabilir. Tetikleme tuşu, bu komutun çıkardığı tuşla aynı olmamalıdır; aksi takdirde kendisini tetikleyerek sonsuz döngü oluşur.
+10. **Tıklama Süresi Önerisi**: En az **100ms** olmalıdır. **30ms**'in altında kalındığında sonraki komutlar kaybolma riski yüksektir. Sınırlı hız hedeflenmiyorsa, tıklamadan sonra daha uzun bir aralık eklemek daha stabil olur.
+11. **Oyuncu Kontrolleri**: Klavye ve fare için bu komutu kullanın. Sanal oyuncu kontrolleri için "Oyuncu Kontrolü" komutunu kullanın.
+
+### Hedef Pencere Modu
+
+Uyumlu pencereye klavye mesajları gönderir. Tuş kombinasyonları ve tıklama, basılı tutma ve bırakma işlemlerini destekler. Hedef pencere modu fare, tekerlek, medya ve sistem fonksiyon tuşlarını gizler. Bazı oyunlar ve programlar pencere klavye mesajlarını görmezden gelebilir. "Basılı Tutma" komutundan sonra, aynı pencereye karşılık gelen "Bırakma" komutunu gönderin.
+
+Hedef pencere `按键序号` ile kaydedilir, açıklama eklenebilir (örnek: `按键1_记事本回车`). Parametreler `KeyDataFile.toml` dosyasında saklanır. 1.2.2 veya 1.3F6'ya yükseltildiğinde, eski "Arka Plan Tuşları" bu moda dönüştürülür.
+
+### Klavye Tuşu Algılama
+1. Arayüzdeki giriş kutusuna tıklayın.
+2. Simülelemek istenen tuşu veya tuş kombinasyonunu basın.
+3. "Tamam"a tıklayın; yazılım ilgili tuşları otomatik olarak işaretler, listeden tek tek aramanıza gerek yoktur.
+
+### 🧾 Komut formatı
+- Basılı tutma: `按键_按键名_按下`
+- Sıvırlama: `按键_按键名_松开`
+- Tıklama: `按键_按键名_点击_点击时间_点击次数_每次间隔`
+- Çoklu Tuş: Tuş isimleri `⎖` ile bağlanır; örneğin `按键_Ctrl⎖a_点击_100`
+- Örnek: `按键_a_按下`, `按键_a_点击_100`, `按键_a_点击_100_10_200`. Eski sürümde ekran tuşları yeniden düzenlendiğinde iç satır formatı olarak yazılır.
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "按键",
+  "config": {
+    "KeyName": "b",
+    "KeyType": "点击",
+    "Count": 3,
+    "HoldTime": 80,
+    "IntervalTime": 200
+  }
+}
+```
+
+Ekran modu tuş kombinasyonları `⎖` ile bağlanır; hedef pencere modu `KeyArr` kullanır. `execute_instruction` doğrudan çalıştırılan tuşlar için, pencere listesinden dönen `hwnd` değeri o pencereye klavye mesajı gönderilebilir.
+
+Hedef pencere modu örneği. Notlar options.remark dosyasına eklenebilir.
+
+```json
+{
+  "kind": "按键",
+  "config": {
+    "OperationType": "目标窗口",
+    "FrontStr": "记事本⎖⎖",
+    "Type": "点击",
+    "KeyArr": ["Enter"]
+  }
+}
+```
+
+---

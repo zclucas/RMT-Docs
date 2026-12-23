@@ -1,0 +1,51 @@
+---
+title: "27 Actions du contrôle"
+sidebar_position: 28
+---
+Catégorie : Processus/Fenêtre
+
+Interagir, écrire ou attendre les contrôles de bureau via Windows UI Automation, y compris les cellules Excel. La méthode de sélection et de référence du contrôleur cible est décrite dans « Informations sur le contrôleur ».
+
+### 🧩 Opérations et paramètres
+
+| Opération | Paramètres de l'interface actuelle |
+| --- | --- |
+| **Interaction avec le contrôleur** | Le type d'opération peut être un clic gauche, un double-clic, un clic long, un clic droit, un double-clic, un clic long, ainsi que survol, mise au point, défilement vers la cible. Seuls les clics longs affichent la durée du clic long ; la valeur par défaut est `500` ms, la plage est `1～3600000`, et le support de `{变量}` est disponible. |
+| **Modification de la valeur du contrôleur** | Saisir le texte, l'état ou la valeur affiché par la cible sélectionnée ; si la reconnaissance échoue, choisir le type de valeur. La construction de texte et le support de `{变量}` sont disponibles. |
+| **Condition d'attente** | Sélectionner l'apparition, la disparition, la disponibilité, la désactivation, le changement de valeur, la satisfaction de la condition de valeur ou le non-satisfaction de la condition de valeur ; les conditions de valeur supportent l'ajout, la suppression de plusieurs lignes et la combinaison « ET / OU ». |
+
+Les nouvelles commandes ne fournissent pas de variables de résultat ni de variables d'erreur ; lisez les valeurs en utilisant « Informations du contrôleur ». Sauf pour les conditions d'attente, toutes les autres opérations sont tentées une seule fois sans afficher le module de délai d'expiration.
+
+### ⚙️ Modifier la valeur du contrôleur
+
+- **Texte** : Saisissez un texte multi-lignes ; laissez-le vide pour effacer le texte modifiable. Le texte de lecture seule des boutons ou étiquettes standards ne peut pas être modifié de force.
+- **État** : Saisissez `0/1`, indiquant désélectionné/sélectionné, replié/déplié ; l'état déplié est par défaut `1`, mais les restrictions obligatoires sur la cible elle-même restent en vigueur.
+- **Options déroulantes** : Saisissez un numéro commençant par `1` ; une erreur est affichée si le numéro dépasse la plage des options disponibles.
+- **Valeur de plage** : Saisissez un rapport `0～1`, converti automatiquement en plage originale du contrôleur ; les contrôleurs de lecture seule non modifiables afficheront une erreur.
+
+Après sélection, les informations du contrôleur et le type de saisie automatique sont affichés ; la saisie de texte supporte la construction de texte. Si la cible ne peut pas être reconnue, il faut sélectionner manuellement le type de valeur ; lors de l'exécution, une vérification sera toujours effectuée.
+
+### ⚙️ Attente et délai d'expiration
+
+« Changement de valeur » prend la valeur au moment de l'exécution de cette ligne comme référence. Les conditions de valeur peuvent comparer du texte, des nombres ou des états ; la valeur actuelle en cours d'exécution utilise `{运行时控件值}` ; le texte supporte les jugements de contenu, débutant par, finissant par, vide, etc., et les nombres supportent les comparaisons de taille.
+
+Attendre uniquement l'affichage du module de délai générique : délai par défaut de `5000` ms, tentative de réessai par défaut de 1, support de l'arrêt, de l'ignorance, de 2 réessais ou de réessais illimités. La variable d'état par défaut est `OverState`, la valeur de délai final est `1`, succès est `0`. Pour attendre le chargement, exécuter d'abord l'attente, puis interagir ou modifier la valeur.
+
+### 🧾 Format de l'instruction
+
+`控件操作序号[_备注]`, par exemple `控件操作1_点击保存`. Le bouton d'exécution du titre ou `Alt+L` permet un essai. Les anciennes « opérations de focalisation de contrôle » modifiées sont intégrées aux interactions de contrôle ; les anciennes opérations supprimées conservent l'exécution compatible, les nouvelles étapes doivent sélectionner l'une des trois catégories d'opérations actuelles.
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "控件操作",
+  "config": {
+    "ActionType": "点击控件",
+    "Selector": "{\"version\":1,\"exe\":\"notepad.exe\",\"windowClass\":\"Notepad\",\"titleContains\":\"记事本\",\"path\":[{\"type\":50004,\"index\":1,\"id\":\"\",\"name\":\"文本编辑器\",\"class\":\"Edit\"}]}"
+  }
+}
+```
+
+Le sélecteur doit provenir des résultats de sélection de contrôle réels et ne peut pas être inventé ; pour une opération unique, interroger d'abord la liste des contrôles.
+
+---

@@ -1,0 +1,16 @@
+---
+title: "📖 Get variable"
+sidebar_position: 14
+---
+Reads RMT's global variable; the result is always a string.
+
+```bat
+rmt -get 次数
+```
+
+| Project | Description |
+|------|------|
+| 📤 **Output** | The current text of the variable, for example `3`. |
+| ❌ **Not found** | Exit code `1`, with a message indicating the variable does not exist. An empty string is a valid value; please also check the exit code. |
+
+---

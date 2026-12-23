@@ -1,0 +1,92 @@
+---
+title: "20 If"
+sidebar_position: 21
+---
+Category: Flow
+
+![If Configuration Interface](/img/1.3/MacroCMD/If.png)
+
+### 📌 Function
+1. **Conditional Branching**: Execute the "True" or "False" instruction block based on the evaluation result. Both blocks may be left empty to perform only a check without branching.
+2. **Conditional Jump**: Add a "Macro Operation" to the corresponding branch, select the jump action, and apply it directly to the current macro.
+
+### 🧩 Type Descriptions
+
+| Comparison Method | Judgment Content |
+| --- | --- |
+| **Greater Than / Greater Than or Equal / Equal / Not Equal / Less Than or Equal / Less Than** | Compares the numeric values on both sides. |
+| **String Contains** | Checks if the text on the right is contained within the text on the left. |
+| **Variable Exists** | Checks if the variable name on the left currently exists. |
+| **Regular Expression Match** | Checks if the left value matches the regular expression on the right, e.g., `^OK` matches text starting with `OK`. |
+
+### ⚙️ Configuration Parameters
+1. **Condition**: Default to one; add or remove using the plus and delete buttons. Both sides reference variables using `{变量名}`; omitting parentheses indicates text or numbers.
+2. **Logical Relationship**: "AND" means all conditions must be true; "OR" means any condition can be true.
+3. **Branch Commands**: Both the "If True" and "If False" sections can be left empty.
+4. **Result Save**: When checked, writes the configured "True" or "False" value to a specified variable based on the condition result. Both values are customizable, e.g., `通过` and `拒绝`.
+5. **Note**: Written after the command sequence number; used only for identification.
+
+### 💡 Special Note
+
+> 💡 **Variable Value**
+> Generally, if a required variable cannot be found, this condition stops without saving a result or executing branches. Use "Variable Exists" to treat a missing variable as a branchable result.
+>
+> `{A} 等于 {B}` compares variable values; `{A} 等于 B` compares variable A with the text "B"; `{A} 大于 10` compares numbers. System variables are written as `{❖运行时坐标X}`. The candidate list displays only names; after selection, the name is filled with parenthesized references. Loop conditions and If Pro use the same rules.
+>
+> When upgrading from 1.2.2, the system first scans the variables defined in this configuration: existing names are supplemented with parentheses, undefined names remain as text, and numeric values remain unchanged.
+
+1. **Execution Order**: First write to the result variable, then execute the commands within the corresponding branch. Branches can use the just-saved result; jumps take effect when execution reaches that location.
+2. **Jump Command Actions**:
+   - **Loop - Break Current Iteration**: Immediately end the remaining commands in the current loop body and proceed to the next iteration.
+   - **Loop - Exit**: Leave the current level of the "Loop" command. If not currently inside a loop command, it terminates the outer loop of the entire macro.
+   - **Branch Exit**: Skip the remaining commands in the current branch and return to the parent level to continue. When used at the top level, it ends the remaining commands of the current iteration.
+3. **And If Pro**: This command represents two paths based on conditions (true/false). When multiple different branches need to be traversed based on priority, use "If Pro".
+
+### 🧾 Command Format
+- This command's parameters are saved in the configuration; macros only write the sequence number.
+- Format: `如果序号`; with a note, use `如果序号_备注`
+- Examples: `如果1`, `如果1_血量不足`
+### MCP Generation Example
+
+```json
+{
+  "kind": "如果",
+  "config": {
+    "ToggleArr": [
+      1
+    ],
+    "NameArr": [
+      "{Value}"
+    ],
+    "CompareTypeArr": [
+      "大于"
+    ],
+    "VariableArr": [
+      "5"
+    ],
+    "ConditionOperandsVersion": 1,
+    "TrueMacro": [
+      {
+        "type": "输出",
+        "config": {
+          "OutputType": "宏监视器",
+          "Text": "满足"
+        }
+      }
+    ],
+    "FalseMacro": [
+      {
+        "type": "输出",
+        "config": {
+          "OutputType": "宏监视器",
+          "Text": "不满足"
+        }
+      }
+    ]
+  }
+}
+```
+
+Compare array lengths; use \{名称} for variables in NameArr, and VariableArr as the right-hand operand. TrueMacro/FalseMacro can use command object arrays; MCP will generate records and fill in the sequence code; do not invent fields or treat branch control actions as popups.
+
+---

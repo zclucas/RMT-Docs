@@ -1,0 +1,82 @@
+---
+title: "7 Ricerca"
+sidebar_position: 8
+---
+Categoria: Cerca / Riconosci immagine
+
+![Interfaccia di configurazione della ricerca](/img/1.3/MacroCMD/Search.png)
+
+### 📌 Funzionalità
+1. **Ricerca a schermo**: Cerca immagini, colori o testo in un'area specifica dello schermo.
+2. **Esecuzione condizionale**: Esegui comandi diversi in base al risultato della ricerca (trovato o non trovato); lascia vuoto per eseguire solo la ricerca senza ramificazione.
+3. **Entrata indipendente**: «Cerca» gestisce l'abbinamento di un singolo obiettivo (uno o tutti); «Cerca Combo» gestisce combinazioni di più obiettivi. Entrambi supportano l'abbinamento di immagini, colori e testo sia a schermo che nelle finestre.
+
+### Modalità di ricerca
+
+- **Abbinamento singolo**: Abbinati una posizione di obiettivo, esegui azioni del mouse e salva le coordinate X e Y.
+- **Abbinamento completo**: Restituisce tutte le coordinate di abbinamento per lo stesso obiettivo, scrivendo le coordinate nell'array nell'ordine di ricerca; se non viene trovato, l'array viene cancellato.
+
+Quando si cerca un'immagine, apri l'editor immagini dalla matita nell'angolo in alto a destra della anteprima. Seleziona gli strumenti nella colonna sinistra e regola i parametri nella parte superiore. Durante il ritaglio, puoi applicare la selezione con la spunta nell'angolo in alto a destra del canvas; prima di cambiare strumento, puoi scegliere di applicare o annullare il ritaglio in corso. Gli strumenti "Multi-point" e "Multi-point avanzato" nella colonna sinistra possono selezionare punti rispettivamente. Le immagini originali vengono visualizzate con punti blu e quadrati viola per due gruppi di punti. Per ripristinare il match dell'immagine originale, cancella il gruppo di punti attualmente in uso. Clicca su OK per scrivere indietro l'obiettivo corrente.
+Per le condizioni multi-obiettivo, utilizza il comando indipendente "Cerca Combo", configura le condizioni separatamente nell'elenco degli obiettivi e imposta almeno il numero di hit.
+
+I nuovi comandi per gli obiettivi singoli utilizzano `搜索序号`, i nuovi comandi per gli obiettivi multipli utilizzano `搜索Combo序号`. I dati di ricerca Pro, All e i dati multi-obiettivo salvati precedentemente in "Cerca" possono continuare a essere modificati ed eseguiti; all'apertura, seleziona l'editor corrispondente in base al modello effettivo.
+
+### 🧩 Descrizione dei tipi
+
+| Cerca obiettivi | Metodo di input |
+| --- | --- |
+| **Immagine schermo** | Cerca l'immagine dell'obiettivo entro un intervallo. L'immagine può essere un file locale o catturata sul campo con F2. |
+| **Colore schermo** | Cerca un colore specifico entro un intervallo. Il colore può essere inserito manualmente in formato HEX o prelevato con F3 dalla posizione attuale del mouse. |
+| **Testo schermo** | Cerca testo entro un intervallo, supporta le espressioni regolari. |
+
+### ⚙️ Parametri di configurazione
+1. **Intervallo di ricerca**: Inserire quattro coordinate dello schermo intere nell'editor. Il punto di partenza deve essere a sinistra e sopra il punto di fine o coincidere con esso. L'intervallo deve contenere almeno il materiale per la ricerca di immagini; per l'OCR è necessario un'area con larghezza e altezza. L'intervallo supporta coordinate variabili; il comportamento specifico è soggetto alla validazione dell'editor corrente.
+2. **Obiettivo di ricerca**: Selezionare un file locale o uno screenshot per le immagini; inserire un codice HEX per i colori o usare F3 per il campionamento; per il testo inserire direttamente il testo (supporta le espressioni regolari e può richiamare variabili). La ricerca del testo può selezionare un modello OCR, che di seguito segue le impostazioni globali.
+3. **Azione del mouse**: Cosa fare con il mouse dopo aver trovato l'obiettivo: nessun'azione / spostarsi verso l'obiettivo / spostarsi verso l'obiettivo e cliccare una volta / spostarsi verso l'obiettivo e cliccare due volte.
+4. **Comandi di rami**: Entrambi i segmenti di comando «dopo aver trovato» e «dopo non aver trovato» possono essere lasciati vuoti. Lasciarli vuoti indica che, dopo la ricerca, si continua direttamente con il flusso principale successivo.
+5. **Note**: Scrivere dopo il numero di sequenza della stringa di comando, utilizzato solo per l'identificazione e non influisce sulla ricerca.
+
+### 💡 Note importanti
+
+> 💡 **Aggiungere un intervallo prima dei rami**
+> Dopo aver trovato l'obiettivo, si eseguirà prima l'azione del mouse e poi il ramo «dopo aver trovato». Quando il programma obiettivo risponde lentamente, è necessario aggiungere un intervallo all'inizio del ramo per evitare di eseguire immediatamente il passo successivo dopo il clic.
+
+1. **Metodo di corrispondenza**: La ricerca di immagini e la ricerca di colori confrontano le caratteristiche dei pixel; la ricerca del testo esegue prima l'OCR e poi corrisponde il testo. In caso di variazioni delle dimensioni dell'obiettivo, dello zoom o dello sfondo, potrebbe essere necessario selezionare nuovamente l'immagine.
+2. **Supporto per espressioni regolari**: la ricerca del testo può corrispondere a espressioni regolari.
+3. **Intervallo e risorse**: un intervallo più piccolo e immagini più piccole risultano in velocità maggiori. Per le screenshot, seleziona solo la parte caratterizzante, senza sfondi variabili (consigliato 32×32 o 48×48).
+4. **Caricamento DLL fallito**: in caso di errore DLL durante la ricerca per immagine o testo, consulta la sezione «Problemi e contromisure» o esegui la verifica e il ripristino dei plugin dalla pagina Strumenti.
+5. **Immagine mancante**: in caso di avviso di immagine non trovata, se la directory del software è stata modificata, esegui la «Calibrazione configurazione» dalla gestione delle impostazioni.
+6. **Capacità di ricerca unificata**: la ricerca attuale supporta schermo o finestra, numero di tentativi e intervallo, salvataggio di successo/insuccesso e coordinate; i risultati completi vengono ricevuti tramite array di coordinate. «Ricerca Pro» e «Ricerca All» sono nomi compatibili con configurazioni precedenti; per le nuove funzionalità utilizza «Ricerca» o «Ricerca Combo».
+
+### ⌨️ Scorciatoie da tastiera
+1. **F1**: attiva la selezione dell'intervallo (disattiva dopo aver rilasciato il tasto sinistro).
+2. **F2**: utilizza la screenshot come risorsa per la ricerca e seleziona automaticamente l'intervallo di ricerca in base alla posizione e alle dimensioni dell'immagine.
+3. **F3**: seleziona il valore del colore alla posizione attuale del mouse come risorsa per la ricerca per colore.
+4. **Posizionatore e estrattore colore**: determina con maggiore precisione le coordinate e estrae il colore.
+5. **Anteprima intervallo**: clicca sull'etichetta delle coordinate per alternare l'anteprima; trascinando i bordi dell'anteprima è possibile aggiornare l'intervallo.
+
+### 🧾 Formato comando
+- I parametri di questo comando vengono salvati nella configurazione; nella macro scrivere solo il numero di serie.
+- Formato: `搜索序号`, con nota `搜索序号_备注`.
+- Esempio: `搜索1`, `搜索1_找血条`
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "搜索",
+  "config": {
+    "SearchType": "屏幕文本",
+    "SearchText": "按钮",
+    "StartPosX": 0,
+    "StartPosY": 0,
+    "EndPosX": 640,
+    "EndPosY": 480,
+    "SearchCount": 1,
+    "MouseActionType": "无动作"
+  }
+}
+```
+
+SearchText è una regex. MouseActionType=NoAction non sposta il mouse. Cercare All salva l'array dei risultati con AllSaveName.
+
+---

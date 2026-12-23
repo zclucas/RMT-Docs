@@ -1,0 +1,42 @@
+---
+title: "⚙️ Configuración del software"
+sidebar_position: 8
+---
+Parámetros globales para ajustar el comportamiento general y la simulación de realismo:
+
+| Elementos de configuración | Descripción |
+|--------|------|
+| ⏱️ **Variación del tiempo de clic (%)** | Rango de variación del tiempo de clic de la tecla. Por ejemplo: si se establece en 10, un clic original de 50 ms resultará en aproximadamente 45–55 ms. |
+| ⏳ **Variación del intervalo entre clics (%)** | Rango de flotación para múltiples clics, búsquedas y extracciones. Por ejemplo: si se establece en 10, 500 ms originales → aproximadamente 450～550 ms reales. |
+| ⌛ **Flotación de intervalo de comando (%)** | Rango de flotación del intervalo de comando. Por ejemplo: si se establece en 10, 3000 ms originales → aproximadamente 2700～3300 ms reales. |
+| ↔️ **Flotación de coordenada X (px)** | Rango de flotación de la coordenada X al simular clics. Por ejemplo: si se establece en 30, X=900 originales → aproximadamente 870～930 reales. |
+| ↕️ **Flotación de coordenada Y (px)** | Rango de flotación de la coordenada Y al simular clics. Por ejemplo: si se establece en 50, Y=400 originales → aproximadamente 350～450 reales. |
+| 🧵 **Número de hilos** | `-1`: expansión según demanda, cola cuando los recursos son insuficientes; `0`: un solo hilo; `n`: múltiples hilos fijos en n. |
+| ⚡ **Inicio automático al encender** | Ejecutar el software automáticamente al encender el equipo. |
+| 🛡️ **Inicio como administrador** | Elevar los privilegios del software a administrador tras su ejecución. |
+| ⌨️ **Soltar automáticamente las teclas de modificación** | Al activar un macro con teclas de modificación + teclas normales, soltar automáticamente las teclas de modificación. |
+| 🔁 **Activación continua** | Los clics, interruptores y pulsaciones largas pueden mantenerse presionados para activación continua. (Las teclas sin eventos de soltado, como las ruedas de desplazamiento, no se ven afectadas por esta opción). |
+| 💬 **Aviso sin variables** | Mostrar una ventana emergente cuando se utilice una variable que no existe. |
+| 🪟 **Subventana modal** | Solo se puede operar la ventana principal si se cierra la subventana. |
+| 🌐 **Idioma / Lang** | Establecer el idioma de visualización del software. |
+| 🔤 **Fuente del software** | Establecer la fuente de la interfaz. |
+| 🧩 **Editor predeterminado** | Establecer el tipo de editor que se abrirá cuando el contenido de la macro esté vacío. |
+| 📸 **Método de captura** | Establecer el método de implementación de la captura; si la captura genera un error, cambie a otro método de captura. |
+| 🎮 **Tipo de mando** | Establecer el tipo de tecla para las macros de mando. |
+| ⌨️ **Al pulsar** | Opciones de ajuste especiales al pulsar nuevamente la tecla de la macro después de que esta haya sido pulsada. |
+| 🎨 **Tema** | Configurar la paleta de colores de todo el software. |
+| ⌨️ **Atajos de teclado** | Modificar los atajos de teclado de todo el software. |
+| ⏺️ **Grabación de comandos** | Establecer algunos detalles de grabación durante la grabación de comandos. |
+| 🎡 **Rueda** | Establecer el tamaño de la rueda del menú, el método de activación y la posición de visualización. |
+| 🪟 **Ventana flotante de la interfaz** | Establecer la posición predeterminada, el tamaño y otros parámetros de las macros de ventana flotante. |
+| 📺 **Monitor de macros** | Muestra las instrucciones ejecutadas, con soporte para acortarlas en una ventana flotante de estado en tiempo real. |
+
+### Configuración y monitor
+
+- **Extensión → Configuración de módulos**: Configuración centralizada de la herramienta de captura de pantalla, OCR, método de apertura de Excel y reconocimiento de imágenes. La traducción, los dispositivos y la tabla de términos se configuran de forma unificada en el módulo de traducción; tras aplicar y guardar, están disponibles para todas las instrucciones de traducción.
+- **Atajos de teclado**: Divididos en globales, herramientas y depuración; la entrada de voz, extracción de texto, captura de pantalla, pegado libre y la "niña del tablero" están en el grupo de herramientas, sin asignación predeterminada, pero se conservan las asignaciones personalizadas antiguas.
+- **Interfaz**: La configuración del "rueda" se denomina "Macro de rueda - Rueda"; la "Ventana flotante de macros" se configura primero para mostrarse al activar la interfaz, sin configurar por separado el tamaño de fuente.
+- **Ventana flotante del monitor**: El punto de la barra de título se acorta; al hacer clic en la ventana flotante se expande, y se guarda la posición al arrastrar. El icono es un conejo con una etiqueta circular en la esquina inferior derecha; el monitor de variables usa `{x}`, y el monitor de macros muestra los estados de listo, ejecutando, pausado o suspendido. El contenido de las variables atraviesa por defecto, la barra de título siempre es operable; al habilitar la interacción, se puede hacer doble clic para editar las variables.
+- **Registro**: El "Monitor de macros" controla el registro de flujo ordinario; "Monitor de macros destacado" registra mensajes destacados de forma independiente, con la opción predeterminada seleccionada. Los registros se guardan por fecha, el centro de registros proporciona filtros por fecha y nivel en chino, se actualiza automáticamente, y se puede limpiar o exportar.
+- **Extensión → RMT**: En la sección de permisos de escritura se pueden actualizar la base de conocimientos, añadir archivos o carpetas, abrir la lista de índices y carpetas. Los datos se copian en Docs/MyKnowledge; tras la actualización, se indexan automáticamente. Se admiten texto, reconocimiento de texto en imágenes y documentos de Office. Al usar un modelo de API, los fragmentos coincidentes y las fuentes se envían junto con la consulta.
+- **Restauración y permisos**: Cada módulo ofrece un botón de restauración en la esquina superior derecha (apagado por defecto); está marcado por defecto cuando lo inicia el administrador. Configure los permisos de escritura en «Configuración → Extensión → RMT».

@@ -1,0 +1,73 @@
+---
+title: "8 Search Combo"
+sidebar_position: 9
+---
+Use the independent editor for "Search Combo": configure overall combination conditions on the left, and set up each search target as cards on the right. Input fields, icons, and button styles remain consistent with "Search"; top-level information automatically wraps when space is insufficient.
+
+Category: Search / Image Recognition
+
+![Search Combo Configuration Interface](/img/1.3/MacroCMD/SearchCombo.png)
+
+### 📌 Function
+Configure multiple search targets within a single command. The search round is considered successful if the number of matched targets meets the "Count Requirement". Each target can independently use image, color, or text search; all targets share the same screen or window selection.
+
+### ⚙️ Configuration Parameters
+
+| Configuration Items | Combination Rules |
+| --- | --- |
+| **Search Type / Target Window** | Select the screen or window uniformly on the right; after selecting a window, the target window is displayed for all targets to share. Legacy configurations are initialized based on the first target and then unified upon saving. |
+| **Target List** | Add, remove, and select the currently edited target. Each target independently sets its image/color/text type, scope, target content, and similarity threshold. |
+| **Count Requirement** | Select "All" to require finding every target; enter a positive integer to require finding at least that many targets. The count refers to the number of target entries meeting the conditions. |
+| **Mouse Actions** | Set the maximum number of attempts and the delay between them. Select Unlimited to keep trying until the conditions are met or the macro stops. |
+| **Mouse action** | Execution occurs only when the overall condition is met. Screen targets allow movable cursors, while window targets support background clicks. When "Move to Target" is selected, window targets participate only in the search phase. |
+| **Result Save / Target Point Save** | Success or failure can be written to a specified variable. Screen targets write screen coordinates, while window targets write client area coordinates. If the overall search fails, existing coordinate values are retained. |
+| **After Found / After Not Found** | Execute the corresponding branch if the overall condition is met or if the limited number of attempts is exhausted without success. Both branches may be left empty. |
+
+### 💡 Special Note
+- Search targets in list order per round; once the required count is met, the round ends, and subsequent targets are not guaranteed to be searched.
+- After the overall condition is met, the "After Found" branch executes only once; if multiple positions are found, coordinate variables for the same group are written sequentially, with the final position retained.
+- Selection range, screenshot, and color picking apply to the currently selected target. Parameters are checked after switching targets to prevent assigning one target's range to another.
+- For example, if Target A is not found and Target B is found, the round succeeds when the count is set to `1`, but fails when set to "All".
+- When searching only one target, use "Search". The legacy multi-target search Pro can still be edited within this editor.
+
+### ⌨️ Keyboard Shortcuts
+- **F1**: Select the search range for the current target.
+- **F2**: Take a screenshot of the current target.
+- **F3**: Pick color.
+
+### 🧾 Command Format
+- Parameters are saved in the configuration; write `搜索Combo序号` or `搜索Combo序号_备注` in the macro.
+- Example: `搜索Combo1`, `搜索Combo1_检查多个按钮`
+### MCP Generation Example
+
+```json
+{
+  "kind": "搜索Combo",
+  "config": {},
+  "options": {
+    "targets": [
+      {
+        "text": "按钮一",
+        "mouse": "无动作",
+        "x1": 0,
+        "y1": 0,
+        "x2": 640,
+        "y2": 480
+      },
+      {
+        "text": "按钮二",
+        "mouse": "无动作",
+        "x1": 0,
+        "y1": 0,
+        "x2": 640,
+        "y2": 480
+      }
+    ],
+    "satisfy": "所有"
+  }
+}
+```
+
+- Use the top-level targets array for multiple targets; each target uses abbreviations like text/image/color; there is no need to copy the full default fields of SearchTargetArr.
+
+---

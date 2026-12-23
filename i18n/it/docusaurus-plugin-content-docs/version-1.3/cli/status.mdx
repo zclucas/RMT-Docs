@@ -1,0 +1,17 @@
+---
+title: "📊 Consulta lo stato"
+sidebar_position: 17
+---
+Verifica lo stato di la macro `n` della scheda `m`.
+
+```bat
+rmt -status 1-2
+```
+
+| Valore di restituzione | Significato |
+|--------|------|
+| `0` | Inattivo: non è attualmente in esecuzione. |
+| `1` | In esecuzione. |
+| `2` | In pausa. |
+
+> Qualsiasi altro software può leggere questo numero dallo standard output. Il codice di uscita è `0` in caso di successo. Il codice di uscita è `1` se la scheda o la macro non esistono.

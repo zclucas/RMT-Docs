@@ -1,0 +1,98 @@
+---
+title: "18 Warten"
+sidebar_position: 19
+---
+Kategorie: Workflow
+
+![Konfigurationsinterface für Warten (Variablenbedingung)](/img/1.3/MacroCMD/Wait.png)
+
+### 📌 Funktionen
+Wird wiederholt geprüft, bis die angegebene Bedingung erfüllt ist, um dann den nächsten Befehl auszuführen. Geeignet zum Warten auf Änderungen von Fenstern, Dateien oder Interface-Zuständen, um das bloße Raten einer festen Intervallzeit zu vermeiden.
+
+### 🧩 Typen-Erklärung
+
+| Warteobjekt | Erfüllte Bedingung |
+| --- | --- |
+| **Variabel** | Ermöglicht den Vergleich von Variablenwerten, die Prüfung der Existenz einer Variabeln sowie die Kombination mehrerer Bedingungen mit „UND" oder „ODER". |
+| **Taste** | Warten auf den Drücken oder Loslassen einer Tastatur-, Maus- oder Gamepad-Taste; mehrere Tasten können konfiguriert werden. |
+| **Bildänderung** | Warten auf eine Änderung des Bildschirms. |
+| **Maus** | Warten auf Mausbewegung oder das Aufhören der Mausbewegung. |
+| **Datei** | Warten auf das Vorhandensein, Löschen oder Ändern einer Datei. |
+| **Zwischenablage** | Warten auf die Aktualisierung des System-Clipboards; das Wiederholen desselben Inhalts kann ebenfalls auslösen. |
+| **Prozess** | Auf das Vorhandensein oder Schließen eines Prozesses warten, entweder nach Prozessname oder PID; beide Methoden erlauben die Verwendung von Variablen. |
+| **Fenster** | Auf das Vorhandensein, Aktivieren, Bildschirmauftritt, Größenänderung, Verschieben, Schließen oder Minimieren eines Fensters warten. |
+| **Zeit** | Unterstützt feste oder zufällige Millisekunden, Dauer, Zeitpunkte und Zeitstempel. Für zufällige Millisekunden können Mindest- und Maximalwerte angegeben oder Variablen verwendet werden. Zeitstempel werden einheitlich in Millisekunden angegeben und sind mit alten Sekundenwerten kompatibel. Die Wartezeit auf einen Zeitstempel wird standardmäßig auf eine Minute im Voraus gefüllt; Intervallzeitstempel werden standardmäßig auf 06:00 bis 18:00 desselben Tages gefüllt. |
+| **Bestätigen** | Zeigt eine Meldung und wartet auf den Benutzer, um die Makro fortzusetzen, abzubrechen oder zu pausieren. |
+
+### ⚙️ Konfigurationsparameter
+
+> 💡 **Zeitüberschreitung und Statusvariablen**
+> Unter «Zeit» ist «Warten» keine Zeitüberschreitung unterworfen und schreibt keinen Zeitüberschreitungszustand. «Intervallprüfung» und andere Wartebedingungen können eine Zeitüberschreitung eingestellt werden; standardmäßig beträgt die Versuchsdauer 5000 Millisekunden mit einer Wartezeit von ca. 500 Millisekunden vor jedem Neustart. Bei Auswahl von «Keine Begrenzung» oder Eingabe von 0 wird die Zeitüberschreitungsbearbeitung ausgeblendet. Die Zeitüberschreitungsbearbeitung versucht standardmäßig einmal neu zu starten; alternativ können Stoppen, Ignorieren, 2 Neustarts oder unendliche Neustarts gewählt werden. Nach Erschöpfung der begrenzten Neustarts wird das aktuelle Makro gestoppt. Die Statusvariable ist standardmäßig `OverState`; bei Zeitüberschreitung wird `1` geschrieben, bei fehlender Zeitüberschreitung `0`.
+
+1. **Warteobjekt**: Zuerst Objekt auswählen, dann die entsprechende Bedingung auswählen.
+2. **Parameterbedingungen**: Geben Sie Variablennamen und erwartete Werte, Tasten, Prozessnamen, Fensterinformationen, Dateipfade oder Daten nach Typ ein.
+3. **Erkennungsbereich**: Für Bildänderungen werden Start- und Endkoordinaten verwendet. Klicken Sie auf das Koordinaten-Label, um die Vorschau einzuschalten oder auszuschalten. Ziehen Sie an den Rändern oder Ecken, um die Koordinaten anzupassen, oder klicken Sie oben rechts auf das Symbol, um den Bereich neu auszuwählen.
+4. **Hinweis**: Geben Sie dies in der ersten Zeile ein, um den Zweck der Wartezeit leicht zu erkennen.
+5. **Variablenbedingungen**: Wählen Sie in «Bedingungsbeziehung» entweder „Alle Bedingungen erfüllt" oder „Jede Bedingung erfüllt". Die Liste kann gleichzeitig bis zu fünf Bedingungen anzeigen. Klicken Sie unten auf das Hinzufügen-Symbol, um weitere Bedingungen hinzuzufügen. Geben Sie beim Prüfen, ob eine Variable existiert, den vollständigen \{变量名} ein.
+6. **Erkennungsintervall**: Standardmäßig `500` Millisekunden, für die regelmäßige Überprüfung von normalen Bedingungen. Die maximale Einmal-Schlafzeit für Tastenwartungen beträgt etwa 16 Millisekunden.
+7. **Tastenauswahl**: Rechts im Tastenfeld können Sie zwischen Tastatur und Gamepad wählen. Bei schrägem Schieben des Joysticks verwenden Sie „Richtung vergleichen", um separat positive und negative Schwellenwerte zu bestimmen.
+
+![Wartungskonfigurationsinterface (Tastenumgebung)](/img/1.3/MacroCMD/WaitKey.png)
+
+### 💡 Wichtige Hinweise
+- Bedingungen vom Typ „Änderung" basieren auf dem Zustand zum Zeitpunkt der Ausführung dieser Regel und warten auf die darauf folgende Änderung.
+- „Taste loslassen warten" erfordert zunächst die Erkennung einer Drucklese. Bereits gedrückte Tasten können direkt darauf warten, dass sie losgelassen werden.
+- Die Maus bleibt standardmäßig 500 Millisekunden unbewegt, bevor sie weitergeht.
+- Standardmäßig wartet das Intervall bis zum Eintritt in das Intervall; nach Aktivieren von "Außerhalb des Intervalls warten" wird auf Warten bis zum Austritt aus dem Intervall umgestellt.
+- Zeitintervalle können die Mitternachtslinie überschreiten, z. B. von `22:00:00` bis `06:00:00`.
+
+### 🧾 Befehlsformat
+- Parameter werden in der Konfiguration gespeichert; in Makros `等待序号` oder `等待序号_备注` verwenden.
+- Beispiel: `等待1`, `等待1_等待下载完成`
+
+### Bestätigung der Wartezeit
+
+![Konfigurationsinterface für Bestätigung der Wartezeit](/img/1.3/MacroCMD/WaitConfirm.png)
+
+Wählen Sie im Editor "Warten" den Typ "Bestätigung" aus.
+
+#### 📌 Funktionsbeschreibung
+Zeigt eine Benachrichtigung an, die den Benutzer auffordert, die Makro-Abfolge fortzusetzen, abzubrechen oder zu pausieren. Geeignet für manuelle Prüfungen vor kritischen Schritten; Aktionen nach Ablauf der Zeit können ebenfalls konfiguriert werden.
+
+#### 🧩 Typbeschreibung
+1. **Fortsetzen**: Zeigt eine Bestätigungsoberfläche für die Fortsetzung der Ausführung.
+2. **Fortsetzen & Abbrechen & Pausieren**: Bietet die Optionen zum Fortsetzen, Abbrechen und Pausieren.
+
+#### ⚙️ Parameteranalyse
+1. **Hinweis**: Anzuzeigender Text für den Benutzer, der Variablen auflösen kann.
+2. **Interaktion**: Die aktuelle Makro-Abfolge wird nur pausiert oder alle Makro-Abfolgen während der Interaktion werden pausiert.
+3. **Zeitüberschreitung**: Verwendet die Zeitüberschreitung, die Zeitüberschreitungsbehandlung und die Zeitüberschreitungsstatus-Einstellungen der Warte-Anweisung.
+4. **Abbruch-/Pausenbereich**: Bestimmt separat, ob die Tastenoperationen sich auf die aktuelle Makro-Abfolge oder alle Makro-Abfolgen beziehen.
+5. **Anmerkung**: Erleichtert die Erkennung dieses manuellen Bestätigungssteps.
+
+#### 💡 Wichtige Hinweise
+- Nach dem Klicken auf "Weiter" wird die Ausführung fortgesetzt; bei Auswahl von "Abbrechen" oder "Pausieren" wird nach der Konfiguration behandelt.
+- Wenn alle Makros während der Interaktion pausiert sind, werden sie nach dem Fortsetzen wiederhergestellt; bei Abbruch oder Pausierung wird nach der Auswahl behandelt.
+- Für Eingaben von Text oder Optionen durch den Benutzer verwenden Sie "Eingabe"; diese Anweisung ist für die Bestätigung und die Ausführungskontrolle verantwortlich.
+
+#### 🧾 Anweisungsformat
+- Neue gespeicherte Makros verwenden `等待序号`, z. B. `等待1_确认提交`.
+- `等待确定序号` in alten Makros kann weiterhin ausgeführt werden; nach der Neubearbeitung und dem Speichern wird es in eine Warte-Anweisung umgewandelt.
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "等待",
+  "config": {
+    "WaitType": "等待时间",
+    "TimeConfig": {
+      "Param1": "250",
+      "Param2": "毫秒"
+    }
+  }
+}
+```
+
+TimeConfig ist ein verschachteltes Objekt; die Wartezeit wird als Param1 Millisekunden und Param2=Millisekunden geschrieben.
+
+---

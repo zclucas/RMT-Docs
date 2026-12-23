@@ -1,0 +1,371 @@
+---
+title: "Geliştirici kılavuzu"
+sidebar_position: 1
+---
+Bu doküman, RMT geliştirme katılımcıları için kaynak kodu girişi, modül sorumlulukları, yeni komut akışı ve doğrulama ile yayınlama yöntemlerini tanıtmaktadır. Spesifik fonksiyon imzaları, kaynak sınıflandırması ve iş akışı parametreleri mevcut kaynak koduna göre belirlenmiştir.
+
+## Geliştirme ve PR Sunma Başlangıcı
+
+1. En son `Dev` dalından özellik veya düzeltme dalı oluşturun; değişiklik yapmadan önce proje kök dizinindeki `AGENTS.md` dosyasını okuyun.
+2. Mevcut uygulamaları önceden arayın; özellik tekrarı yapmayacağınızı doğrulayın. İlgili mantığı ayarlarken eski veya tekrar eden uygulamaları temizleyin.
+3. Değişiklik kapsamına göre kaynak kodunu çalıştırın, derleyin veya işlev doğrulamasını tamamlayın; PR'de değişiklik amacı, etki alanı ve doğrulama sonuçlarını açıklayın.
+4. **PR'nin hedef dalı (base) `Dev` olarak seçilmelidir; `master`'ye gönderilemez.** PR oluşturulduktan sonra tekrar hedef dalını kontrol edin.
+
+Sürüm numarası `RMT.ahk` içindeki `RMT_VERSION` değerine göre belirlenir. Yeni özellikler, iyileştirmeler ve düzeltmeler `Docs/Web/更新日志.md` dosyasındaki ilgili sürüm bölümüne yazılır; maddeler sürüm sırasına göre ters sırada listelenir; maddeler kısa tutulur ve uygulama detayları açılmaz.
+
+## Geliştirme Ortamı ve Dizin Yapısı
+
+- Windows: Ana program AutoHotkey v2 kullanır; arayüz AHK-XAML / WPF tabanlıdır.
+- AutoHotkey v2 ve Ahk2Exe: Kaynak kod çalıştırmak için v2 yorumlayıcısı gereklidir; derleme için Ahk2Exe ve ilgili mimariye uygun temel program gereklidir. Oluşturma betiği varsayılan olarak `C:\Program Files\AutoHotkey` klasörünü arar.
+- .NET Framework 4.8 veya üzeri: Arayüz ve ilgili bileşenlerin çalışma ortamı; başlatma aşamasında ön kontrol mantığı tarafından kontrol edilir.
+- Node.js: Çevrimiçi olmayan yardım dokümanlarını yeniden oluştururken kullanılır.
+- Eklenti DLL'leri, modeller ve sürücüler: Gerçek kullanılan işlevlere göre hazırlanır; bağımlılıklar ve indirme kuralları `Main/SelfCheck.ahk` ile kaynak strateji dosyasında belirtilmiştir. x64 veya x86 kullanıldığında karşılık gelen ikili bileşenlerle eşleştirilmelidir; işlevsellik ayrıca eklentinin mimari desteği ile sınırlıdır.
+
+- Ana dizinler:
+
+- `RMT.ahk`: Ana program girişi ve sürüm numarası.
+- `Main/`: Veri modelleri, tetikleyiciler, programlama, çalışma zamanı ve ana pencere.
+- `Main/Shared/`: Ana program ve Worker'ın ortak kullandığı yapılandırma, komut verisi ve çalışma zamanı mantığı.
+- `Main/Util/`: Makro çalıştırma, yapılandırma okuma/yazma, girdi simülasyonu, algılama, ağ ve diğer araçlar.
+- `Gui/`: Komut editörü, yapılandırma penceresi ve diğer işlevsel arayüzler.
+- `Thread/` : İşçi, güncelleme programı ve diğer yardımcı süreçlerin giriş noktaları.
+- `Plugins/` : Eklentilerin sarmalığı, ikili bağımlılıklar ve bazı eklenti kaynak kodları.
+- `Lang/` : Dil metinleri ve bayrak kaynakları; Basit Çince metinler kaynak kodu içinde yerleşiktir.
+- `Images/`, `Audio/` : Arayüz görselleri ve ses efektleri.
+- `Images/Avatars/` : Gömülü katkıda bulunanların avatarları ve üçüncü taraf projelerin logoları; kaynaklar ve tam liste [Görsel kaynakları](https://github.com/zclucas/RMT/blob/Dev/Docs/Web/图片资源.md) sayfasında belirtilmiştir.
+- `Setting/` : Çalışma zamanı kullanıcı ayarları; şu anda temel olarak TOML formatında kullanılır; eski formatlar uyumluluk mantığı ile taşınmıştır.
+- `Log/`, `Cache/` : Program çalışma günlükleri ve önbellek dosyaları.
+- `Scripts/`: Derleme, paketleme ve çeviri denetimi için kullanılan betikler ile kaynak yönetimi kuralları.
+- `.github/`: CI ve sürüm yayımlama iş akışları ile yardımcı betikleri.
+- `Docs/` : GitHub çoklu dil README'i; `Docs/Web/` içinde yardım dokümanları, oluşturucu ve oluşturulan `index.html` bulunur.
+- `ReleaseX64/`、`ReleaseX86/` : Paketleme sırasında otomatik oluşturulan geçici yayın dizini, önceden saklanmaya gerek yoktur.
+- `Test/` : Geçici doğrulama içeriği, `.gitignore`'ye dahil edilmiştir.
+
+Test betiklerini, test verilerini, referans sayfalarını, arayüz prototiplerini, ekran görüntülerini ve test çıktılarını `Test/` altında saklayın. Amacına göre `Test/scripts/`, `Test/reference/` ve `Test/output/` gibi alt dizinler kullanın. Bunları Git’e zorla eklemeyin ve ana kaynak kodu, belgeler veya paket kaynaklarına karıştırmayın.
+
+## Başlatma ve Makro Çalıştırma
+
+### Ana Programı Başlatma
+
+`RMT.ahk` : Program başlatma girişi (ortam ön kontrolü, yapılandırma yükleme, arayüz başlatma ve tetikleyici hizmet başlatma).
+
+Ana başlatma sırası:
+
+1. Başlatma dizini ve güncelleme geri yükleme durumunu kontrol edin; mevcut örneği ve komut yönlendirmesini `EnsureSingleInstance()` ile işleyin.
+2. Komut satırı girişini kaydedin; `RuntimePrecheck()`, yazı tipi kontrolü ve XAML konuk ön ısıtmasını çalıştırın.
+3. `InitFilePath()`, `LoadCurMacroSetting()`, `HandleOpenArg()`'ı çağırın; yol, mevcut yapılandırma ve başlatma parametrelerini hazırlayın.
+4. Yerel kaydırma çubuğu korumasını kaydedin, ardından `InitData()`, `InitUI()` ve `SetEditData()` çağırın.
+5. `PluginInit()` çağırarak eklenti ve işçi havuzunu başlatın; bu işlem mevcut yapılandırma yüklenmesinden sonra yapılmalıdır, çünkü işçi yapılandırmayı okur.
+6. Periyodik programlayıcıyı, ağ tetikleyicisini ve ses tetikleyicisini başlatın, ardından `BindKey()` çağırarak sıcak tuşu kaydedin.
+7. Komut kuyruğunu dinlemeyi başlatın; ana pencere hazır olduğunda başlatma komutunu ve gecikme kontrolünü çalıştırın.
+
+`SelfCheckMissingFiles()` mevcut giriş noktasında her zaman ilk adım olarak çalışmaz; dosya kontrolü ve gerektiğinde tamamlama, gerçek çağrı giriş noktasını takip ederek araştırılmalıdır.
+
+### Makro Çalışma Yolu
+
+```text
+热键 / 热字串 / 定时 / 网络 / 语音等触发
+    ↓
+各触发模块与任务分发
+    ├─ 主进程执行
+    └─ WorkPool → Thread/Work.exe 执行
+           ↓
+RunMacroTrigger（触发初始化、循环与收尾）
+    ↓
+RunMacroBodyOnce（线性宏体）/ GraphMacroUtil（流程图）
+    ↓
+ExecuteMacroCmdOnce → MacroCommandActions → 各指令处理函数
+```
+
+Arayüzdeki "Çoklu İşi" bağımsız işçi süreçleri ile paralel çalışmayı sağlar. Ana program ve işçi, ortak bellek, döngüsel hafıza ve mesaj bildirimleri ile işbirliği yapar; ana süreçteki küresel nesneleri çapraz süreç paylaşımlı durum olarak kullanamazsınız.
+
+## Ana Modüller
+
+Aşağıdaki dosya adları ilgili dizine göre konumlanır. Basit modüller tek satırda açıklanır; çalışma sınırlarını veya çoklu dosya işbirliğini içeren modüller için ek bilgiler sunulur.
+
+### Yükleme Giriş Noktası ve Veri Modeli (`Main/`)
+
+- `AssetUtil.ahk`: Ana program ve Worker'ın ortak yükleme giriş noktası (yürütme aracı, ortak modüller ve IPC mesaj numaralarını dahil eder).
+- `GlobalUtil.ahk`: Ana program modül referansları ve küresel başlatma (GUI, tetikleyici hizmetleri ve ana işlemci nesnesini yükler).
+- `MainGlobalUtil.ahk`: Ana işlemciye özel başlatma ve yardımcı mantık.
+- `DataClass.Ahk`: Yapılandırma, makro tablosu girişleri ve çeşitli komutların veri modeli.
+- `SelfCheck.ahk`: Çalışma bağımlılıklarını kontrol etme ve eksik kaynakları tamamlama.
+
+Ortak yürütme mantığı `AssetUtil.ahk` ile dahil edilir; ana pencere, kontrol elemanı işlemleri ve yalnızca ana işlemci tarafından kullanılan başlatma ana program yükleme zincirinde yer alır. Yeni ortak fonksiyonlar eklenirken, Worker'ın ana programdan bağımlı olmasını önlemek için `Thread/Work.ahk`'ın referans zincirini kontrol edilmelidir.
+
+### Ortak Modüller (`Main/Shared/`)
+
+- `MainSettings.ahk`: Genel ayar okuma, varsayılan değerler ve `InitDataFilePaths()` yol kaydı.
+- `RuntimeStartup.ahk`: Çalışma verisi başlatma ve komut dosyası, veri sınıfı eşleştirmeleri.
+- `MacroTableStorage.ahk`：TOML formatında makro tablosu, modüller ve girişlerin okuma/yazma işlemleri.
+- `MacroTableRuntime.ahk`：Makro tablosu çalışma durumu ve tuş geri çağırma işlemleri.
+- `CommandData.ahk`：Komut parçalama, parametre veri okuma/yazma ve gösterim işaretleme işlemleri.
+- `VariableResolution.ahk`：Değişken çözümleme ve koşul değerlendirmesi işlemleri.
+- `WindowBinding.ahk`：Pencere bağlaması ile ilgili ortak mantık işlemleri.
+- `Hotkeys.ahk`：Sıcak tuş ile ilgili ortak araç işlemleri.
+- `ThemeSettings.ahk`：Tema ayarları ile ilgili mantık işlemleri.
+- `OfficialLanguages.ahk`：Resmi diller ve dil dosyaları kaydı işlemleri.
+
+### Çalıştırma ve Araçlar (`Main/Util/`)
+
+- `MacroUtil.ahk`：Makro tetikleme, makro gövdesi çalıştırma ve tek komut dağıtma işlemleri.
+- `GraphMacroUtil.ahk`：Akış diyagramı makro çalıştırma işlemleri.
+- `MacroClipboardUtil.ahk`：Makro kopyalama, yapıştırma ve içe/ dışa aktarma işlemleri.
+- `SerialUtil.ahk`：Komut seri numarası atama ve kaydı işlemleri.
+- `ConfigUtil.ahk`、`TomlUtil.ahk`: Konfigürasyon erişimi ve TOML okuma/yazma sarmalığı.
+- `JsonUtil.ahk`: JSON çözümleme ve seriye alma.
+- `InputUtil.ahk`: Girdi komutları ve ilgili girdi işlemleri.
+- `TextOpsUtil.ahk`: Metin işleme komutlarının çalıştırılması.
+- `SearchUtil.ahk`、`SearchAllUtil.ahk`: Görsel arama ve çoklu sonuç arama.
+- `SearchImageAssetUtil.ahk`: Arama komutu görsel varlık yönetimi.
+- `CompareUtil.ahk`、`ExpressUtil.ahk`: Koşul karşılaştırması ve ifade hesaplama.
+- `FileIOUtil.ahk`、`ExcelUtil.ahk`: Dosya ve Excel okuma/yazma.
+- `HttpRequestUtil.ahk`、`BrowserUtil.ahk`: Ağ istekleri ve tarayıcı otomasyonu.
+- `WindowControlUtil.ahk`、`ProcessManageUtil.ahk`: Pencere kontrolü otomasyonu ve işlem yönetimi.
+- `AiDecisionUtil.ahk`、`YoloUtil.ahk`、`TranslateCommand.ahk`: Yapay zeka karar verme, YOLO ve komut çevirisi.
+- `PressKeyUtil.ahk`、`HumanMouse.ahk`: Alt katman tuş simülasyonu ve insanlaştırılmış fare hareketi.
+- `SharedMemory.ahk`、`RingBuffer.ahk`: Süreç iletişimi için kullanılan paylaşılan bellek ve halka içi hafıza.
+- `ShmVariableMap.ahk`: Ana program ve işçilerin paylaşılan değişken haritalaması.
+- `PluginUtil.ahk`: Eklentiyi başlatma ve yükleme.
+- `LangUtil.ahk`: Dil metinleri araması ve değiştirme.
+- `LogUtil.ahk`、`ErrorHandler.ahk`: Günlük kayıtlama ve genel hata yönetimi.
+- `RmtCmdUtil.ahk`: Komut satırı, tek örnek ve komut dizisi ile ilgili mantık.
+- `RmtUpdate.ahk`、`RmtDownloadManager.ahk`: Program güncellemesi ve arka planda indirme yönetimi.
+- `Gdip_All.ahk`: GDI+ görüntü işleme sarmalığı.
+- `XamlText.ahk` : XAML metni kaçış aracı.
+
+`MacroUtil.ahk`'in ana girişi:
+
+- `RunMacroTrigger()` : Bir tetikleme başlatma, döngü, ön ve arka hook'lar ile bitirme yönetimi.
+- `RunMacroBodyOnce()` : Koşul dallanmaları ve döngü blokları dahil olmak üzere doğrusal bir makro gövdesi çalıştırma.
+- `ExecuteMacroCmdOnce()` : Tek bir komutu çalıştırma; doğrusal makrolar ve akış diyagramı düğümleri paylaşılan.
+- `MacroCommandActions()` : Komut isimlerini ve işleme fonksiyonlarını merkezi olarak kaydetme; çalışma zamanı ve statik kontrol için paylaşılan.
+
+Uyumluluk mantığı iki kategoriye ayrılır: `FixCompatUtil.ahk` eski yapılandırma klasörleri ve dosyalarının taşınmasını yönetir ve yalnızca ana program yüklenirken çalışır; `CompatDataUtil.ahk` çalışma zamanı verilerindeki eski alanları tamamlar ve hem ana program hem de Worker için paylaşılan. Eski yapılandırma ile ilgili işlemlerde ilgili sürümün `Compatv*.ahk` dosyasını kontrol edin ve Worker içinde taşınma yazma işlemini gerçekleştirmeyin.
+
+### Tetikleme, programlama ve diğer modüller (`Main/`)
+
+- `WorkPool.ahk` : Worker işçi havuzu (işçi oluşturma, görev sıralama, dağıtım ve iletişim).
+- `BindUtil.ahk`：Kapsalıcı kısayollar, sıcak dizin kaydı ve tetikleme yönlendirmesi.
+- `TimingScheduler.ahk`：Zamanlanmış makro programlaması.
+- `NetworkUtil.ahk`：Ağ tetikleyici hizmeti.
+- `GestureUtil.ahk`、`GestureTouchpad.ahk`：Jest ve dokunmatik tabla ile ilgili mantık.
+- `VariableUtil.ahk`：Makro değişken kaydı ve ilgili işlemler.
+- `RecordUtil.ahk`：Tuş ve fare makro kaydı.
+- `RecordJoyUtil.ahk`：Kontrolcü makro kaydı.
+- `JoyMacro.ahk`：Kontrolcü girişi ve makro desteği.
+- `TriggerKeyData.ahk`：Basılı, serbest bırakılmış, uzun basılı, çift tıklama gibi tetikleyici durum yönetimi.
+- `WindowHotkeyManager.ahk`：Pencere kısayol yöneticisi (belirli bir pencereye kısayol bağlama).
+- `FolderPackager.ahk`：Yedekleme için yapılandırma dışa aktarma kullanılan klasör paketleme aracı.
+- `UIUtil.ahk`：Ana program UI kontrolleri referansı, pencere hazır koordinasyonu ve arayüz yardımcı mantığı.
+- `VirtualListHost.ahk`：Ana pencere sanal liste konuk.
+
+## Arayüz Modülü (`Gui/` ve `Main/MainWindow/`)
+
+- `Main/MainWindowXaml.ahk`: Ana pencirenin giriş noktası (yapılandırma, pencere yaşam döngüsü ve sekme değiştirme).
+- `Main/MainWindow/`: Ana pencirinin yan menü, yapay zeka oturumu, makro listesi, ayarlar ve statik sayfalar ile ayrılmış yöntemlerin yerleştirildiği klasör.
+- `Gui/MacroEditGui.ahk`: Doğrusal makro editörünün giriş noktası.
+- `Gui/MacroEditor/`: Komut dizini, ağaç etkileşimi, düzenleme, geri alma ve debuglama yöntemleri.
+- `Gui/MacroEditModel.ahk`: Makro editör ağaç modeli.
+- `Gui/ImageProcessGui.ahk`: Örnek hizalama ve kesim işlemi.
+- `Gui/ImageEditor/`: Çizim alanı, nokta seçimi, mask, silme ve örnek hizalama yöntemleri.
+- `Gui/MacroGraph/`: Akış şeması editörünün veri, düğüm, bağlantı, olay, düzen ve düzenleme özellikleri.
+
+Ana pencere, makro editörü ve resim editörü, ayrılmış yöntemleri orijinal sınıfa derlemek için sınıf içi `#Include` kullanır. Bu yöntem dosyalarını bağımsız bir script olarak çalıştıramaz. Sınav kontrolü ve çalıştırma `RMT.ahk` veya ilgili Worker giriş noktasından yapılmalıdır.
+
+Yaygın değiştirme konumları:
+
+- AI mesaj gösterimi: `Main/MainWindow/AiMessageMarkup.ahk`。
+- Makro listesi şablonu: `Main/MainWindow/MacroListTemplates.ahk`。
+- Komut girişi ve alt editör kaydı: `Gui/MacroEditor/CommandCatalog.ahk`。
+- Duraklatma ve adım adım debug: `Gui/MacroEditor/Debugger.ahk`。
+- Görsel örnek hizalama: `Gui/ImageEditor/SampleAlignmentQueue.ahk` (planlama), `SampleAlignmentWorkers.ahk` (iletişim), `SampleAlignmentMatching.ahk` (eşleştirme)。
+
+Komut editörü genellikle `*Gui.ahk` olarak adlandırılır; örneğin `KeyGui.ahk` (tuş), `RunGui.ahk` (yürüt), `RunProGui.ahk` (Pro yürüt), `SearchGui.ahk` (arama), `HttpRequestGui.ahk` (web isteği), `YoloGui.ahk` (YOLO). Yapılandırma ve araç pencereleri `SettingMgrGui.ahk` (yapılandırma yönetimi), `TriggerKeyGui.ahk` (tetik tuş ayarları), `TimingGui.ahk` (zamanlama ayarları) ve `VarListenGui.ahk` (değişken dinleme) içerir. Tam editör listesini `CommandCatalog.ahk` ve gerçek referanslarla doğrulayın.
+
+### XAML form sözleşmeleri
+
+- Tek satır giriş kutusu eklemek için `Style="{StaticResource RmtSingleLineTextBox}"` kullanın; metin başlangıcı standart liste kutusuyla hizalıdır.
+- Çoklu satır giriş kutusu için `Style="{StaticResource RmtMultiLineTextBox}"` kullanın; metin üst boşluğu, orijinal komut editörünün çoklu satır giriş kutusundan 6 DIP daha az olsun; mevcut giriş kutu düzenini koruyun.
+- AHK ile kontrol oluştururken `.Style("{StaticResource RmtSingleLineTextBox}")` veya `.Style("{StaticResource RmtMultiLineTextBox}")` ile referans alın.
+- Komut formu ekleme veya düzenleme yaparken, her sütun etiketi 5 Han karakteri ve 1 tam genişlik noktası (:) için genişlik ayırın; etiket boyutu değiştiği zaman da değişsin; etiketleri 5 karakterin altında kısaltın, giriş kontrolü etiket sütununa hemen bitişik olsun ve aynı sütunda hizalanmış başlangıç noktasına sahip olsun.
+- İpucu, kullanım, değer veya kısıtlamaları eklemek için kullanılır.
+- XAML metni birleştirirken `EscapeXamlXml()` kullanılabilir; satır sonu, özellik değeri ve işaret uzantısı kullanım bağlamına göre hala işlenmelidir.
+
+- Tema renk ayarları `Gui/THEME_COLORS.md` dosyasında açıklanmıştır.
+
+## Log
+
+Program içindeki çalışma zamanı günlük kayıtları tek bir yazım yoluyla kaydedilir: `Main/Util/LogUtil.ahk` dosyasındaki `RMTLog(级别, 通道, 来源, 消息)` fonksiyonu. Bir modül için ayrı bir `FileAppend` günlük dosyası oluşturmayın; eklentiler veya C# bileşenlerinin kendi günlüklerini yazmasına izin vermeyin; yeni günlük kayıtlarının mevcut kanallara dahil edilebileceğini doğrulayın.
+
+### Kanal
+
+Her kanal için bir klasör, her gün için bir dosya: `Log/<通道>/<YYYY-MM-DD>.log`:
+
+| Kanal | Klasör | İçerik | Varsayılan Seviye |
+| --- | --- | --- | --- |
+| `system` | `Log/System` | Program çalışması, sıcak tuşlar, başlatma ve çıkış | Uyarı ve üzeri |
+| `ui` | `Log/Ui` | Ana pencere, editör, diyalog kutuları, baloncuklar gibi arayüz bileşenleri | Hata |
+| `macro` | `Log/Macro` | Makro çalıştırma akışı (her komut), bağımsız kanal, kullanıcıya açık olabilir | Kapat |
+| `network` | `Log/Network` | Ağ tetikleme istekleri ve dinleme durumu | Bilgi ve üzeri |
+| `config` | `Log/Config` | Yapılandırma okuma/yazma ve import | Uyarı ve üzeri |
+| `plugin` | `Log/Plugin` | Eklenti başlatma, yerel bileşenler, arayüz motoru | Uyarı ve üzeri |
+| `diag` | `Log/Diagnostic` | Ekran görüntüleme, arama, fare hareketi, pencere tanılama gibi sorun giderme detayları | Uyarı ve üzeri |
+
+Makro İzleyici, kullanıcı tarafından tanımlanan klasörler ve anahtarları korur; satır formatı ve seviyesi diğer kanallarla tamamen aynıdır (`monitor` / `pinned`).
+
+### Sınıflandırma ve Yazım
+
+- Seviyeler sadece `debug` / `info` / `warn` / `error`'dır; seviye, "bu seviye ve üzeri" yazımını ifade eder; kanal seviyesi "Ayarlar → Günlük Kayıtları" menüsünde kanallara göre yapılandırılır.
+- Satır formatı `[来源] [pid] [时间戳] [级别] 消息` olarak sabitlenir; çoklu satır içeriği (istisna yığın) başlık satırından sonra eklenir ve ön ek taşımaz.
+- Yaygın sarmal yapılar: `RMTLogSys` (yazılım çalışması), `RMTLogUi`, `RMTLogBusiness` (makro çalıştırması), `RMTLogNetwork`, `RMTLogConfig`, `RMTLogPlugin`, `RMTLogDiag`. Tanısal giriş noktaları (`JoyDebugLog`, `ShotDebugLog`, `SearchDebugLog`, `MouseMoveLog`, `XamlUiDiag` vb.) zaten ilgili kanala birleştirilmiştir; yeni kod bunları doğrudan çağırın.
+- Çökme öncesi iz bırakmak için `RMTLogDiag` / `RMTLogNow` kullanın (yazma sonrası hemen diske kaydedin); diğer durumlarda tamponlama ve zamanlayıcı ile asenkron diske kaydedilir.
+- `warn` / `error`, "Uyarı balonu" ve "Hata merkezi" anahtarları ile bildirim verir; makro çalıştırma ve tanısal kanallar sadece dosyada kaydedilir, bildirim penceresi açılmaz.
+- Kanal dosyaları otomatik olarak 7 gün saklanır.
+
+### Log dışı ürünler
+
+Derinlemesine analiz, paketleme kayıtları, motor çökmesi dump'ları, durum dump'ları ve başarısız durumların XAML'leri, derleme veya sorun giderme çıktılarını temsil eder; bunlar log değildir: Hepsi `Cache/Build` klasörüne (AHK tarafında `RMTLogBuildDir()`, motor tarafında `RMT_XAML_BUILD_DIR` ortam değişkeni) kaydedilmelidir. Başarısızlık nedeni için ilgili kanala ayrı bir log yazılmalıdır. Derleme ve paketleme logları log merkezine raporlanmaz.
+
+### Log Merkezi ve C# Bileşenleri
+
+`Gui/LogCenterGui.ahk` tüm kanalları «kanal + tarih + seviye» kriterleriyle okur; temizleme ve dışa aktarma özelliklerini destekler. C# bileşenleri `RMT_LOG_DIR` ortam değişkeni ile log kök dizisini alır; satır formatı AHK tarafıyla tutarlı olmalıdır (`XAML_AHK_Bridge.cs` ve `Discourse.cs`'a bakınız).
+
+## İşçi ve Eklenti
+
+### Worker（`Thread/`）
+
+- `Work.ahk`: İşçi girişi; `Work.exe` olarak derlenir; paralel makrolar ve bazı yardımcı görevleri yürütür.
+- `WorkUtil.ahk`: İşçi başlatma, görev işleme ve iletişim araçları.
+- `WorkGlobalUtil.ahk`: İşçi global durumu ve başlatma.
+- `Update.ahk`: Bağımsız güncelleme programı girişi, `Update.exe` olarak derlenir.
+
+Normal makro çalışanları iş dialogu oluşturmaz; etkileşim istekleri ana süreç tarafından görüntülenir ve sonuç geri döndürülür. İletişim protokolünü, paylaşılan yapıyı veya kodu değiştirdiğinizde, ana program ve yeniden derlenen Çalışan'ı senkronize olarak doğrulayın; eski ikili ve yeni kaynak kodunun karışmasını önleyin.
+
+### Eklentiler (`Plugins/`, bazıları listelenmiştir)
+
+- `AHK-XAML/`: XAML / WPF arayüz konuk ve kontrol paketlemesi.
+- `OpenCV/`: Görsel algılama ve eşleştirme.
+- `RapidOcr/`, `TesseractOcr/`: OCR motoru ve model desteği.
+- `ViGEm/`: ViGEmBus üzerinden sanal joystick simülasyonu.
+- `VIIPER/`: Sanal giriş cihazı eklentisi.
+- `AhiDriver/`: Sürücü tabanlı fare ve klavye girişi desteği.
+- `ScreenCapture/`: Ekran görüntüleme yardımcı programı.
+- `CLR/`, `RMT/`: .NET çağrısı ve C# yardımcı bileşenleri.
+- `YOLO/`: Model çıkarımı ve algılama desteği.
+- `Translate/`: Yerel çeviri çıkarımı desteği.
+- `ShmVar/`: Paylaşılan değişken bileşeni.
+- `RMTMcps/`: MCP ile ilgili entegrasyon.
+
+Plugin geliştirme, derleme ve mimari kısıtlamaları için öncelikle ilgili README'leri inceleyin. Klasör varlığına bağlı olarak bağımlılıkların eksiksiz olduğunu varsaymayın; modeller, çalışma ortamları veya sürücüler için ek hazırlık gerekebilir.
+
+## Yeni komut akışı
+
+Aşağıda, bağımsız yapılandırma gerektiren "örnek" komutlar gösterilmiştir. Önce benzer yapıdaki mevcut bir komutu referans olarak seçin ve mevcut yeteneklerin yeniden kullanılabilir olup olmadığını kontrol edin.
+
+1. **Veri modelini tanımlayın.** `Main/DataClass.Ahk` dosyasında veri sınıfı ekleyin, varsayılan alanları ve `SerialStr` gibi gerekli özellikleri tanımlayın. `SerialStr`, kaydedilmiş bir komut yapılandırmasını temsil eder; komut türünün kendisi değildir. `GetCMDSerialStr("示例")` fonksiyonu ile atayın ve numaranın elle birleştirilmesini önleyin.
+2. **Depolama ve türü kaydedin.** `Main/Shared/MainSettings.ahk` dosyasındaki `InitDataFilePaths()` fonksiyonunda yapılandırma dosyası yollarını kaydedin, ardından `Main/Shared/RuntimeStartup.ahk` dosyasındaki `InitData()` fonksiyonunda `DataFileMap` ve `DataClassMap`'ı tamamlayın. Komut türü, yapılandırma dosyası ve veri sınıfı birbirine uymalıdır; ana program ve Worker bu eşleştirmeyi paylaşır.
+3. **Editor'ı Uygula.** `Gui/` klasörüne editor ekleyin; `GetMacroCMDData()` ve `SaveMacroCMDData()` ile parametreleri okuyup kaydedin ve mevcut editor'un ekleme, düzenleme, onaylama ve iptal etme arayüzlerine uyun. Yeni girdi kontrolleri yukarıda belirtilen XAML sözleşmesini gözeten şekilde tasarlanmalıdır.
+4. **Düzenleme Girişünü Kayıt Et.** `Gui/MacroEditGui.ahk` dosyasına editor'u dahil edin; `Gui/MacroEditor/CommandCatalog.ahk` dosyasında komut adı, ikon ve `SubGuiConfig` gibi kayıt öğelerini tamamlayın. Ağaç düğümleri, akış diyagramı, kopyalama/aktarma ve değişim kaydı gibi özelliklerin de buna uyumlu olup olmadığını ihtiyaca göre kontrol edin.
+5. **Yürütme Mantığını Uygula.** `Main/Util/MacroUtil.ahk` dosyasındaki `MacroCommandActions()` fonksiyonuna `"示例", OnExample` eşleştirmesini ekleyin ve ilgili işlevi yerine getiren işlevi tanımlayın. Karmaşık mantık bağımsız araç dosyalarına bölünebilir ve ortak yükleme girişimi üzerinden dahil edilerek ana programın ve Worker'ın her ikisinin de çağırabilmesini sağlayın.
+6. **Uyumluluk ve dokümantasyonu tamamlayın.** Eski verilerdeki eksik alanlara varsayılan değerler atayın; taşınması gereken dosyalar için ana işlemci uyumluluk girişimini kullanın. Komut el kitabını, çeviriyi ve güncel sürüm notlarını senkronize edin. Yeni kaynak eklenirken paketleme kategorisi ve indirme stratejilerini kaydedin.
+7. **Tam bağlantıyı doğrulayın.** Yeni ekleme, kaydetme, yeniden düzenleme, iptal etme, çalıştırma ve import/export işlemlerini kontrol edin; değişken, döngü, akış diyagramı veya Worker içeriyorsa ilgili yolları ayrı ayrı doğrulayın. Bekleme veya zaman alıcı işlemleri içeren komutların durdurma, sonlandırma ve zaman aşımı davranışlarını da kontrol edin.
+
+İç satır parametreli komutlar veya mevcut veri sınıflarını yeniden kullanmak için bağımsız yapılandırma dosyası oluşturulmasına gerek yoktur; benzer uygulamalar için mevcut uygulamayı kullanın; her komut için dosya ekleme işlemine mekanik olarak gerek yoktur.
+
+### Komut açıklaması senkronizasyonu
+
+`Docs/Web/指令手册.md` dosyası `Gui/MacroEditGui.ahk` dosyasındaki `CmdCategory` sırasına göre, her görünür komut girişi için ayrı bir bölüm oluşturulmalı; kategori etiketi, isim ve panel birbirine uygun olmalıdır. Parametreler, mevcut düzenleyicinin görünür alanları, veri varsayılan değerleri ve çalışma dallarıyla birlikte doğrulanmalıdır; eski işlemler sadece uyumluluk açıklaması olarak korunmalı, yeni seçeneklerle karışık listelenmemelidir. Yardım düğmesi `#指令手册/指令名` formatında kullanılmalı, bölüm numarasına bağımlı olmamalıdır.
+
+`node Docs/Web/JS/SingleHtml.js` komutunu çalıştırın ve yazılımın gerçek olarak açtığı `Docs/Web/index.html` dosyasını oluşturun. Oluşturucu, emir bölüm sayısını, sırasını ve sınıflandırmasını doğrular; eksik, tekrar eden veya tutarsız sınıflandırma durumunda oluşturma işlemi durdurur. Eski numara ve eski isimler yolaştırma takma adlarıyla uyumluluk sağlar. Paketleme sırasında bu çevrimdışı sayfa kullanılır; yayın dizinindeki `Docs/index.html` dosyası da aynı anda güncellenmelidir.
+
+## Çalıştırma, Oluşturma ve Doğrulama
+
+### Kaynak Kod Çalıştırma ve Derleme
+
+Proje kök dizinindeki `RMT.ahk` dosyasını AutoHotkey v2 ile çalıştırın. Varsayılan olarak x64 önerilir; farklı mimariler kullanıldığında eklenti uyumluluğunu kontrol edin.
+
+Proje kök dizininde şu komutu çalıştırın:
+
+```powershell
+# 编译 x64 主程序、Worker，并刷新更新程序
+.\Scripts\Build.ps1
+
+# 仅重编 Worker（同时刷新更新程序）
+.\Scripts\Build.ps1 work
+
+# 编译 x86 主程序与 Worker，并刷新更新程序
+.\Scripts\Build.ps1 x86
+```
+
+Ana program kök dizine `RMT.exe` olarak, Worker ise `Thread/Work.exe` olarak yazdırılır. Script, çıktı dosyalarını kullanan mevcut çalışma örneklerini sonlandırabilir; derleme öncesi düzenleme içeriğini kaydedin. `clean`'i normal derleme parametresi olarak kullanmayın: Belirli verileri temizler; aralık belirtilmediğinde `Log/` ve `Setting/` dizinlerini temizler.
+
+`Work.ahk` dosyasındaki komut çalıştırma mantığını, veri yapısını veya iletişim kodunu değiştirdiğinizde, Worker'ı yeniden derlemeniz gerekir. Çoklu iş parçacığını geçici olarak 0'a ayarlamak ana işçinin çalıştırılmasını sorunsuzca test etmeye yardımcı olabilir ancak Worker'ı doğrulamak için bunu yerine geçmez.
+
+Manuel olarak Ahk2Exe kullanıyorsanız, kaynak dosyası olarak `Thread/Work.ahk`'ı seçin, Base olarak gerekli mimariye sahip AutoHotkey v2 temel programını seçin ve ikon olarak `Images/Soft/rabit.ico`'yu kullanın. Geçici derleme çıktısını `Test/output/` klasörüne yerleştirin; başarıyla doğrulandıktan sonra resmi Worker'ı değiştirin.
+
+### Çeviri ve Yardım Dokümanı
+
+```powershell
+# 检查所有语言文件，不自动修复
+.\Scripts\CheckTranslations.ps1
+
+# 严格检查，发现问题时返回失败状态
+.\Scripts\CheckTranslations.ps1 -Strict
+
+# 根据 Markdown 重新生成离线帮助
+node Docs/Web/JS/SingleHtml.js
+```
+
+Dil kayıtları `Main/Shared/OfficialLanguages.ahk` dosyasında tutulur ve şu anda Basit Çince, Geleneksel Çince, İngilizce, İspanyolca, Fransızca, Almanca, İtalyanca ve Türkçe dahil edilmiştir. Arayüz metinlerini ekler veya düzenlerken ilgili dil anahtarlarını senkronize güncelleyin; çeviri kontrol scriptinin `-Fix` özelliği dil dosyalarını düzenler ve ardından farklılıkları kontrol edin.
+
+Yardım içeriğini değiştirmek için `Docs/Web/` altındaki Markdown kaynaklarını düzenleyin. Oluşturucu resimleri ve betikleri ekleyerek `Docs/Web/index.html` dosyasını üretir. Yardım sayfasını açıp bölüm bağlantılarını, aramayı ve değişikliklerinizi kontrol edin. Kaynak koddan çalıştırıldığında `Docs/Web/index.html`, dağıtımda ise `Docs/index.html` kullanılır. Bilgi tabanı `Docs/Knowledge/` dizinine eşitlenir. Paketleme sırasında güncel Markdown kılavuzu ve README, yerleşik yapay zekânın arayabilmesi için `Docs/Knowledge/Manual/` dizinine kopyalanır.
+
+### Göndermeden Önce Doğrulama
+
+Gerçek değişikliklere göre kontrol kapsamını seçin ve PR'de sonucu kaydedin:
+
+- Çalışma Mantığı: Normal giriş, geçersiz parametreler, değişken değiştirme ve ilgili çalışma modlarını kapsayın.
+- Arayüz (GUI): Açma, kaydetme, iptal etme, yazı tipi değişiklikleri, tema ve düzen hizalama kontrollerini yapın.
+- Yapılandırma: Kayıt sonrası yeniden yükleme kontrollerini yapın; eski verilerle ilgili durumlar için geçiş ve varsayılan değerleri doğrulayın.
+- İşçi (Worker): Yeniden derledikten sonra görev çalıştırma, durdurma ve ana işlemci etkileşimini doğrulayın.
+- Belgeler: Yardım sayfasını yeniden oluşturun ve içerik ile navigasyonu kontrol edin.
+
+Mevcut PR CI, x64 ana program ve Worker ile x64/x86 güncelleme programlarının derlenmesini ve AHK kodlama kontrolünü gerçekleştirmektedir; derleme, çalışma zamanı işlev doğrulamasının tamamlandığını göstermez. AHK dosyasının kodlama, BOM ve CRLF kuralları `.github/scripts/check-encoding.ps1` dosyasına göre belirlenmiştir.
+
+## Paketleme ve Kaynak Yayını
+
+### Paketleme Giriş Noktası
+
+`Scripts/PackRMT.ps1`: Derleme, çeviri kontrolü, yardım belgesi oluşturma ve dağıtım paketi paketleme giriş noktasıdır.
+
+```powershell
+.\Scripts\PackRMT.ps1
+```
+
+Varsayılan etkileşim seçimi dağıtım paketi türüdür; etkileşimsiz parametreler, çıktı dizini ve CI seçenekleri script başında yer almaktadır. `Scripts/Build.ps1` geliştirme derlemesi için kullanılır ve tam dağıtım paketini oluşturmaz.
+
+### Kaynak Sınıflandırması ve Doğrulama
+
+Kaynak sınıflandırması `Scripts/ResourceLayout.json` dosyasına göre, istemci indirme stratejisi `Scripts/AssetDownloadPolicy.json` dosyasına göre belirlenmiştir:
+
+- Versiyon etiketi: Dil, arayüz ikonları, ana programla uyumlu bileşenler ve arayüz motoru. `RMT.zip` içinde yerleşik MCP, yardım sayfası ve `Docs/Knowledge` bulunur. `Docs/MyKnowledge` ve `Cache/AI` paketleme, doğrulama veya güncelleme üzerine uygulanmaz.
+- `Common`: Ses, oyun kontrolcü, görüntü, OCR, sesli mesaj, YOLO ve çeviri gibi paylaşılan eklentiler ve modeller.
+- `Patch`: VC++, DirectX, .NET, yazı tipi, sistem düzeltmeleri ve çevrimdışı çalışma ortamı.
+
+Her versiyon ve mimari için `A-Assets.json` dosyası, kaynak adlarını, kategorileri, konumları, boyutları, SHA-256 ve sıkıştırılmış dosya içeriğini kaydeder. Versiyon listesi bu versiyona bağımlılıkları kilitlemiştir; paylaşılan alan güncellemeleri eski versiyonların gerektirdiği içeriği değiştiremez. Audio ve ViGEm paylaşılan paketi kullanır; diğer mimariye özgü paylaşılan paketler `_x64.zip` ve `_x86.zip` stratejisine göre kullanılır; paylaşılan paket yayımlanmadan önce iki mimarinin içeriğinin tutarlı olduğundan emin olunmalıdır.
+
+Müşteri indirme işlemi önce mevcut versiyon eklerini, ardından `Common` veya `Patch` için listeyi kontrol eder. İki sunucunun da açıkça 404 döndürmesi durumunda kurallara göre geriye dönme yapılır; ağ hataları ve doğrulama başarısızlığı kaynak bulunmadığı olarak kabul edilmez. İndirilen içerik listeyi doğrulamalıdır; eski liste adlarına uyumluluk kuralları indirme aracına göre belirlenir.
+
+### Yayın ve Bakım Sınırları
+
+GitHub ve GitCode kaynak yayınları `.github/scripts/resource_layout.py` ve `.github/workflows/` içindeki yayın, eksik tamamlama ve paylaşım kaynak bakım akışlarının işbirliğiyle yönetilir:
+
+- Paylaşılan kaynak değişikliklerinden önce, eski sürümler tarafından bağımlı olan orijinal dosyaları arşivleyin ve iki platformda indirme doğrulayın; başarılı olduğunda paylaşım dosyalarını değiştirin. ZIP içeriği karşılaştırması iç dosya içeriğine dayanır; sadece zaman damgası değişikliği nedeniyle tekrar arşivleme önlenir.
+- Resmi sürüm ve tanımlanmamış etiketler varsayılan olarak korumalıdır; kaynak eklenmesine izin verilirken orijinal dosyalar üzerine yazılamaz, ekler silinemez veya yeniden oluşturulmuş etiketler silinemez; liste sadece eklenir, mevcut bağımlılık kayıtları değiştirilemez. Net F beta etiketi akış kurallarına göre yönetilir.
+- `Common` / `Patch` güncellemeleri "Paylaşılan veya Düzeltici Kaynakları Güncelle" akışını kullanır; yeni kaynak adresi, hedef ek dosya adı ve SHA-256 değerini sağlar; paylaşım ek dosyalarını doğrudan üzerine yazmaz.
+- Otomatik yayın, eksik tamamlama, taşıma ve paylaşım kaynak bakımı `rmt-resource-publication` paralel grubu tarafından paylaşılmaktadır. Yayın kesinti durumunda zaten kilitlemiş bağımlılıklar devam ettirilmeli; paylaşım alanına eski derlemelerle geri dönüş yapılmamalıdır.
+- Yeni kaynak eklenmeden önce kategoriler ve mimari stratejileri kaydetmek ve gerekli x64/x86 indirme paketlerini kontrol etmek gerekir. Paylaşılan dosyalar eksikse, geçerli bir yedek alınıp veya orijinal hash dosyasına geri dönülür; doğrulama aşamasını atlayarak yayınlama yapılamaz.
+- Etiket yeniden düzenleme, liste yeniden adlandırma, kaynak temizleme ve geri yükleme işlemleri özel bakım işlemleridir; mevcut çalışma akışının parametreleri ve koruma kurallarına göre uygulanır; geçmişteki tek seferlik taşıma adımları günlük yayınlama akışı olarak kullanılmamalıdır.
+
+- Yayınlamadan önce çalışma akışı, sürüm numarası, kaynak listesi ve iki istasyon sonuçlarını kontrol edin; özel bakım seçenekleri mevcut çalışma akışı tanımına göre belirlenir.

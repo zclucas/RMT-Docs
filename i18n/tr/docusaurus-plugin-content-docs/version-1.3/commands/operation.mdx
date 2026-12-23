@@ -1,0 +1,59 @@
+---
+title: "14 Hesaplama"
+sidebar_position: 15
+---
+Sınıflandırma: Değişken/Veri
+
+![İşlem yapılandırma arayüzü](/img/1.3/MacroCMD/Operation.png)
+
+### 📌 Özellikler
+1. **İfade Değerlendirme**: Girilen işlem ifadesine göre yeni bir değer hesaplanır ve «Sonucu Kaydet Değişkeni»ne yazılır.
+2. **Kaynak Değişkeni Değiştirme**: İfade içinde geçen değişkenler sadece okunur, kendileri değiştirilmez.
+
+### ⚙️ Parametre Ayarları
+
+| Parametreler | Doldurma Yöntemi |
+| --- | --- |
+| **İşlem Satırı** | «+» butonuna tıklayarak bir satır ekleyin; etkinleştirilen satırlar üstten alta doğru çalışır. Sonraki satırlar, önce yazılmış sonuçları okuyabilir. Etkinleştirilmemiş satırlar yapılandırma içinde tutulur. |
+| **İşlem İfadesi** | Değişkenler parantez içinde kullanılır, örneğin `{HP}-10`, `({A}+{B})*2`. `+ - * / % ^`, parantez ve `abs`, `min`, `max`, `round`, `ceil`, `floor`, `sqrt` fonksiyonları ile sabit `π` desteklenir. |
+| **Sonucu Kaydet Değişkeni** | Bu hesaplanan değeri saklamak için kullanılır. Orijinal değişkeni değiştirmek istiyorsanız, sonuç değişkenine aynı ismi girin. |
+| **Notlar** | Komut dizisi numarasının arkasına yazılır, sadece tanımlama için kullanılır. |
+
+### 💡 Önemli Notlar
+
+> 💡 **Sonuç değişkeni**
+> `{HP}` ifadesi kullanıldığında ve sonuç `HP2` olarak kaydedildiğinde, orijinal `HP` değeri korunur. İfade geçersizse veya bölme sıfır hatası varsa, satır atlanır ve mevcut sonuç korunur.
+
+1. **Değişken adı**: Sonuç değişkeni boş olamaz, saf rakam olamaz ve `_` içereemez.
+2. **Üs alma ve yuvarlama**: Üs alma işlemi eksi işaretinden önce hesaplanır; `-2^2` sonucunda `-4` elde edilir, negatif taban kullanıldığında parantez kullanılmalıdır. `round({金额}, 2)` ile iki ondalık basamak tutulabilir.
+3. **Mesafe sayfası**: Başlangıç ve bitiş noktasının X ve Y koordinatlarını girin veya seçin, doğrudan mesafeyi hesaplayın, varsayılan olarak iki ondalık basamakla saklanır. Örneğin `distance(0,0,3,4)` sonucu `5.00` verir.
+4. **Geometri sayfası**: Üç nokta arasındaki açı, ikinci noktayı tepe noktası olarak kabul eder; derece veya radyan birimi seçilebilir. Örneğin `angle(1,0,0,0,0,1)` 90°'ye eşittir. Sinüs, kosinüs, tanjant ve ters trigonometrik fonksiyonlar da kullanılabilir veya derece ile radyan arasında dönüşüm yapılabilir. `sin(π/2)` ve `sind(90)` her ikisi de 1'e eşittir; ters trigonometrik fonksiyonlar için birim seçeneği çıktı birimini belirtir. Derece modunda `180` girildiğinde 180° anlamına gelir. Daire çevresi ve alanı için negatif olmayan bir yarıçap gereklidir; sayısal değer girilebilir veya özel bir değişken seçilebilir. Örneğin `circumference(3)` 6π, `circlearea(3)` 9π verir.
+5. **Zaman sayfası**: "Zaman" seçeneği seçildiğinde, makro çalıştırıldığı günün yerel tarih, saat, dakika ve saniyeyi RMT milisaniye zaman damgasına dönüştürür. "Zaman damgası" seçeneği seçildiğinde, milisaniye sayısı girilebilir veya bir değişken seçilebilir. Aşağıdaki zaman damgası eklemek veya çıkarmak için kullanılır; `60000` yer tutucu bir ipucu olup gerçek değeri girilmelidir. Örneğin `clock(8,30,0)+60000` o günün 08:31:00 zaman damgasını verir, `timestamp({结束})-{开始}` ise geçen milisaniye sayısını verir.
+6. **Sonuç İşleme**: Orijinal değeri koruyabilir, yuvarlayarak tam sayıya çevirebilir veya 1, 2, n basamaklı ondalık sayı bırakabilirsiniz. Özel basamak sayısı 0~17 arası tam sayıdır, eksik yerlere sıfır eklenir. Örneğin `fixed(sqrt(2),4)` sonucu `1.4142` olarak verir, `fixed(5,2)` sonucu `5.00` olarak verir. Basamak ayarı yalnızca nihai sonuçta geçerlidir, sayısal verinin etkin hassasiyetini artırmaz.
+
+### 🧾 Komut formatı
+- Bu komut parametreleri ayarlarda saklanır; makroda sadece seri numarası yazılır.
+- Format: `运算序号`, not varsa `运算序号_备注`
+- Örnek: `运算1`, `运算1_HP减伤`
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "运算",
+  "config": {
+    "ExpressionArr": [
+      "2+3"
+    ],
+    "UpdateNameArr": [
+      "Total"
+    ],
+    "ToggleArr": [
+      1
+    ]
+  }
+}
+```
+
+Üç dizi eşit uzunluktadır.
+
+---

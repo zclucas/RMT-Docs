@@ -1,0 +1,45 @@
+---
+title: "23 Gestione processi"
+sidebar_position: 24
+---
+Categoria: processo/fine finestra
+
+Interfaccia e nuove istruzioni utilizzano il nome «processo»; le vecchie istruzioni «Gestione processi» e le relative configurazioni rimangono compatibili. Se il campo Note è vuoto, vengono generati automaticamente in base all'operazione, al metodo di corrispondenza e al target, ad esempio `检测进程（进程名）：notepad.exe`.
+
+Cerca e termina i processi tramite il nome del processo Windows o il PID, supportando anche programmi in background senza finestre.
+
+- **Rileva processo**: restituisce `1` in caso di corrispondenza, `0` in caso di nessuna corrispondenza.
+- **Informazioni processo**: legge il nome del processo, il PID e il percorso del programma di un processo corrispondente; i nomi delle variabili predefinite sono rispettivamente `Name`, `PID`, `Path`. È possibile salvare anche l'esistenza, lo stato, l'orario di avvio, la durata di esecuzione, l'utilizzo CPU/GPU e il livello di permessi. Quando si corrisponde per nome processo o tramite espressioni regolari, si seleziona il primo o l'ultimo in ordine crescente di PID. Quando si corrisponde tramite finestra, si mantiene l'ordine di corrispondenza delle finestre; ogni processo viene contato una sola volta.
+- **Elenco processi**: salva tutti i PID corrispondenti in un array di risultati, non fornendo un metodo di corrispondenza per PID. Quando si corrisponde per nome processo, lasciare il target vuoto elenca tutti i processi.
+- **Termina processo**: non fornisce variabili di risultato e l'opzione per terminare tutti. Quando si corrispondono più processi, è necessario specificare il PID.
+- **Corrispondenza regolare**: corrisponde al nome del processo (incluso l'estensione), ad esempio `i)^notepad\.exe$`, non corrispondendo al percorso del programma.
+- **Percorso completo**: Inserisci il percorso completo del file eseguibile, ignorando la maiuscole/minuscola per evitare conflitti con processi con lo stesso nome in altre cartelle; supporta `{变量}`. Se il campo obiettivo è vuoto, viene visualizzato un messaggio di suggerimento.
+
+Quando si seleziona la corrispondenza per nome processo, inserisci il nome completo del file; la corrispondenza ignora la maiuscole/minuscola. La corrispondenza regolare si applica al nome del file del processo, distinguendo per default tra maiuscole e minuscole; puoi usare `i)` per ignorare la maiuscole/minuscola, ad esempio `i)^notepad\.exe$`. Il campo obiettivo supporta `{变量}`; in modalità regolare puoi salvare un'espressione completa in una variabile. Quando si crea un nuovo comando, il campo obiettivo è precompilato con `notepad.exe` e la variabile di risultato con `Res`.
+
+Quando si seleziona «Vincolo finestra», puoi scegliere il vincolo finestra per la finestra corrente, le impostazioni della macro o il modulo, oppure usare il pulsante di modifica per specificare manualmente la finestra. Per gli altri tipi di modalità, il menu a tendina del campo obiettivo può essere compilato manualmente o selezionando un processo o una variabile. Quando si usa il nome del processo o il PID per la corrispondenza, posiziona il cursore sulla finestra obiettivo e premi F1, oppure clicca sul pulsante di selezione finestra nella barra dei titoli e seleziona la finestra obiettivo per inserire il nome del processo o il PID.
+
+«Esiste» restituisce `1` o `0`. Se il processo non esiste o non è possibile interrogare alcuni dati, i risultati correlati sono vuoti. Lo stato può restituire «Normale», «Nessuna risposta», «Bloccato», «Caricamento» o «In sospeso». «Bloccato» è determinato dalla catena di attese dei thread leggibile, mentre «Caricamento» indica che Windows sta ancora aspettando che il programma GUI entri in uno stato di inattività di input iniziale.
+
+Il tempo di avvio utilizza l'orario locale, nel formato `yyyy-MM-dd HH:mm:ss`. La durata di esecuzione è espressa in secondi. L'utilizzo della CPU viene calcolato sulla capacità totale di tutti i processori logici; l'utilizzo della GPU si riferisce al motore più impegnato del processo. Il livello di permessi legge il livello di integrità del token di accesso di Windows. Salvando la macro, vengono interrogati solo gli indicatori aggiuntivi per cui sono stati configurati risultati.
+
+Cliccando il pulsante Esegui nell'angolo in alto a destra della barra dei titoli, è possibile eseguire una prova e visualizzare i risultati; prima della fine della prova, verrà richiesto un conferma.
+
+### 🧾 Formato comando
+
+`进程序号[_备注]`, ad esempio `进程1_读取记事本信息`; il vecchio `进程管理序号` è mantenuto per la compatibilità.
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "进程管理",
+  "config": {
+    "Action": "列出进程",
+    "ResultArray": "Processes"
+  }
+}
+```
+
+L'array restituito dall'elenco dei processi è ResultArray; è possibile terminare il processo solo se esiste un obiettivo specifico.
+
+---

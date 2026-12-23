@@ -1,0 +1,81 @@
+---
+title: "33 Browser"
+sidebar_position: 34
+---
+Category: Extension
+
+Browser commands are divided into seven groups: Webpage, Element Info, Element Interaction, Modify Element Value, Mouse/Keyboard Simulation, Wait Condition, and Page Tools. The operation names below match the current editor. Old formats for Pagination, Input, Clear, Check, Screenshot, etc., are used only for compatibility with existing macros.
+
+### ⚙️ Open URL and CDP
+
+"Web → Open URL" allows selecting the detected browser, default browser, or a custom path, then entering the URL. The open mode can be set to default, new window, or incognito mode. **CDP is unchecked by default**: when unchecked, the browser opens like a regular browser; when checked, it opens or reuses RMT's independent CDP session for use with element, keyboard/mouse, and page tool commands. CDP is the browser debugging protocol; login status in an independent session may differ from the daily browser.
+
+Steps requiring CDP only apply to browsers opened via this command with CDP enabled; they will not automatically authorize or take over regular windows. Click the editor's CDP hint to view the explanation. URL and text parameters can use `{变量}`; custom paths must point to the browser executable.
+
+### 🧩 Web
+
+- **Open URL**: Enter the browser, URL, open mode, and CDP configuration; a custom browser requires the program path.
+- **Tab Information**: Select the source to save the tab ID, URL, title, or loading status; if left blank, the output is skipped. URLs and titles for standard Chrome and Edge can be read directly; tab ID, loading status, and element matching require CDP.
+- **Current Tab**: Select refresh, back, forward, close, or clear cache; clearing cache requires CDP.
+- **Switch Tab**: Select the target by Tab ID, URL, title, URL regex, title regex, or element match.
+- **Close Tab**: In addition to the matching methods above, you can also select the current tab; the close method can be set to match or non-match tabs. Closing the current tab uses standard browser operations, while other targeting methods require a session.
+
+No longer requires the use of the old "Page Number" or the separate insertion of "Get Current Page ID"; when reusing an ID, save it via "Tab Info" to a variable, then reference it in subsequent match values.
+
+### 📋 Element Info
+
+- **Element Info**: Locate by CSS/XPath, save whether `Res` exists, element value `ElValue`, and element reference `TargetEl`; Tab ID, element state, and HTML are optional outputs. Element state is JSON, containing `exists`, `visible`, and `enabled`; values are read as text, checkbox state, option index, or ratio based on element type.
+- **Element Position/Dimensions**: Save the screen X/Y coordinates of the element's center, window X/Y, width, and height. Default variables are `ElX`, `ElY`, `PageX`, `PageY`, `ElWidth`, `ElHeight`. Window coordinates use the top-left corner of the browser client area as the origin, measured in physical pixels, and require a visible browser window. Leaving this blank results in no saving.
+
+When selecting an element reference variable from the dropdown, the selector type automatically adopts the source CSS/XPath and is locked; switching to a direct selector restores the option to be optional. During picking, click to highlight and confirm the element, or press Esc to cancel.
+
+### 🖱️ Element Interaction and Modify Element Value
+
+**Element Interaction** operation types include left-click, double-click, long-press, right-click, double-click, long-press, hover, focus, and scroll to target. Only long-press displays a duration, defaulting to `500` milliseconds, with support for `{变量}`. This group locates the tab page via a uniquely matched element, does not display the target tab page, result variables, or timeout modules.
+
+**Modify Element Value**: Auto-determined input based on element type: text supports multi-line and text construction; leave blank to clear; status uses `0/1`; dropdowns use option indices starting from `1`; range controls use `0～1` ratio; numeric input fields require actual values. Expanded state defaults to `1`. After selection, element description is displayed; value type selection is shown only when the element type cannot be automatically determined. During execution, re-validation is performed without separately listing old inputs, option settings, results, or timeout parameters.
+
+### ⌨️ Keyboard and Mouse Simulation
+
+- **Mouse Drag**: Start point is fixed via element matching; end point can be relative movement, absolute movement-screen, absolute movement-window, or element matching. Relative offsets are based on the center of the start element; screen coordinates use the screen as the origin; window coordinates use the browser client area as the origin. Select the key type: left / right / middle button.
+- **Mouse Wheel**: First locate using current tab, ID, URL, title, regex, or element matching. When not using element matching, specify the scroll position using browser client area coordinates X/Y, then fill in horizontal and vertical scroll offsets.
+- **Key Click / Key Press / Key Release**: After matching the target, perform the selected key or key combination. The key selector allows direct key selection. "Click" displays the click duration, defaulting to `100` milliseconds; it first presses sequentially, then releases in reverse order. Press and release can be configured in steps.
+
+Coordinates, offsets, and duration support variables. When matching elements, hide the positioning coordinates that do not need to be filled; for key positioning without element matching, use window coordinates. The F1/Title Bar Pickup button can collect coordinates from the current form; unsupported regular windows will prompt CDP requirements. The starting point of drag-and-drop preview is fixed; the coordinate endpoint can be dragged to adjust, and the element endpoint is for preview only.
+
+### ⏳ Wait Conditions
+
+Match the element's tab by CSS/XPath, selecting options for appeared, disappeared, visible, invisible, enabled, disabled, value change, value meets condition, or value does not meet condition. An error occurs if multiple tabs match; value change is based on the execution of this rule. Multiple line value conditions can be added or deleted, combined with "AND/OR", and the current value uses `{运行时元素值}`.
+
+Wait uses a generic timeout module, defaulting to `5000` milliseconds, 1 retry, and status variable `OverState`; final timeout writes `1`, success writes `0`. Only form operations that actually display the timeout module use this configuration; regular element reading and interaction do not automatically retry based on wait parameters.
+
+### 🛠️ Page Tools
+
+JS, Cookie, and Storage are located via explicit matching methods, supporting the current tab, ID, URL, title, regex, and element matching.
+
+- **JS**: Enter a JS script, default result variable `JSResult`; if there is no return value, save an empty string.
+- **Cookie**: Actions are Read, Read All, Set, Set All, Clear. Use field and value for single items; domain and path can be configured. Read All returns a JSON array of available cookies for the current webpage. Clear acts on cookies in the current browser session.
+- **Storage**: Provides five actions; first select Local or Session. Read All returns a key-value JSON object. Local saves data long-term per website and shares across same-origin tabs. Session saves per website and tab, typically cleared when the tab is closed.
+
+Only Read and Read All display result variables, defaulting to `CookieResult` and `StorageResult` respectively; Set, Set All, and Clear do not display results. Batch setting retains other items not provided, supporting direct JSON or referencing read result variables.
+
+Cookie example: `[{"name":"theme","value":"dark","path":"/"}]`; Storage example: `{"theme":"dark","language":"zh"}`. Values must be text. Filling `{CookieResult}` or `{StorageResult}` allows reusing results from Read All.
+
+### 🧾 Command Format
+
+`浏览器序号[_备注]`, e.g., `浏览器1_打开工作网页`. Recommended workflow: Open URL and check CDP → Wait for element availability → Modify element value / interact with element → Read element information result.
+### MCP Generation Example
+
+```json
+{
+  "kind": "浏览器",
+  "config": {
+    "ActionType": "打开网址",
+    "Url": "https://example.com"
+  }
+}
+```
+
+Depends on actual browser bridge; Selector must come from real positioning in an existing page.
+
+---

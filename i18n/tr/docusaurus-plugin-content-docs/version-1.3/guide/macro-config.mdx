@@ -1,0 +1,23 @@
+---
+title: "🎯 Makro Yapılandırması"
+sidebar_position: 5
+---
+Tek bir makro için tetiklenme yöntemini ve çalışma davranışını tanımlamak için kullanılır:
+
+| Parametreler | Açıklama |
+|------|------|
+| 📝 **Makro Adı** | Makronun kullanımını açıklayarak yönetimi ve bakımını kolaylaştırır. |
+| ⌨️ **Tetiklemeyi Tetikleyen Tuş Düzenleme** | Tetiklemeyi tetikleyen tuş ayarları ekranını açarak görsel yapılandırma yapın. |
+| 🖼️ **Tetiklemeyi Tetikleyen Tuş Düzenleme (Çark / Arayüz Makrosu)** | Sektör veya arayüz düğmelerindeki ikon ayarlarını açın. |
+| ⏰ **Tetiklemeyi Tetikleyen Tuş Düzenleme (Zamanlama)** | Zamanlama ayarları ekranını açın. |
+| 🎯 **Tetikleme Türü** | Makronun tetiklemeyi tetikleyen tuşunu ve yöntemini ayarlayın:<br/>• **Basılı Tutma**: Basıldığında tetiklenir, bırakılmadığı sürece tekrar tetiklenebilir<br/>• **Bırakma**: Bırakıldığında tetiklenir<br/>• **Basılı Tutma ve Bırakma**: Basılı tutulurken tetiklenir, bırakıldığında durdurulur<br/>• **Aç/Kapa**: İlk tetikleme başlatır, ikinci tetikleme durdurur<br/>• **Uzun Basılı Tutma**: Belirtilen süreye kadar basılı tutulduğunda tetiklenir<br/>• **Çift Tıklama**: Çift tıklamaya tetiklemeyi tetikleyen tuşa tıklandığında tetiklenir |
+| 🔁 **Döngü Sayısı** | Makronun tekrar çalıştırılma sayısını ayarlayın (gerekirse "Sonsuz" seçeneğini aşağıdan seçebilirsiniz). |
+| 🎹 **Makro Ayarları · Tuş Türü** | • **AHK Gönder**: Genel yöntem, ofis yazılımları ve çoğu oyun için uygundur (Yönetici izni ile daha fazla oyunda çalışabilir)<br/>• **keybd_event**: Sistem arayüzü yöntemi, eski yazılımlar veya oyunlar için uygundur (Yönetici izni gerektirir)<br/>• **AHI** : Interception sürücüsünü çağırarak tuş simülasyonu yapar (yönetici yetkisi gerektirir ve Interception yüklü olmalıdır)<br/>⚠️ *keybd_event, AHI ve VIIPER tuşları, makroların tetikleyici tuşları olarak kullanılabilir; kendinizi kendiniz tetikleyerek sonsuz döngüye neden olmaktan kaçının* |
+| 🔊 **Makro Ayarları · Başlangıç Ses** | • **Hiç** : Ses çalmaz<br/>• **Tetikleme Bildirimi** : Tetiklendiğinde bildirir; döngü içinde tekrar tetiklenirse birden fazla bildirir<br/>• **Döngü İlk Bildirimi** : Tetiklendiğinde bildirir; döngü içinde tekrar tetiklenirse bildirmez |
+| 🔊 **Makro Ayarları · Bitiş Ses** | • **Hiç** : Ses çalmaz<br/>• **Bitiş Bildirimi** : Makro bittiğinde bildirir; döngü birden fazla biterse birden fazla bildirir<br/>• **Döngü Bitiş Bildirimi** : Bitişte bildirir; döngü bittiğinde birden fazla bildirmez |
+| ✏️ **Makro Komut Düzenleyici** | Makro komut düzenleyicisini açın ve makro içeriğini düzenleyin. |
+| 📋 **Kopyala** | Mevcut makro içeriğini kopyalayın; modülde yapıştırarak kullanabilirsiniz. |
+| 🚫 **Devre Dışı Bırak** | Mevcut makro yapılandırmasını devre dışı bırakın; tetiklenme ve çalışmaya katılmayın. |
+| 🗑️ **Sil** | Mevcut makro yapılandırmasını silin (geri alınamaz). |
+
+---

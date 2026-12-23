@@ -1,0 +1,51 @@
+---
+title: "17 Intervall"
+sidebar_position: 18
+---
+Kategorie: Workflow
+
+![Konfigurationsinterface für Intervall](/img/1.3/MacroCMD/Delay.png)
+
+### 📌 Funktionen
+1. **Intervall einfügen**: Wird zwischen zwei Befehlen eingefügt. Beim Ausführen dieser Anweisung wird zunächst gewartet, bevor die folgenden Befehle ausgeführt werden.
+2. **Zyklisches Intervall**: Diese Anweisung wird am Ende des gesamten Makros platziert. Nach dem Ausführen aller Befehle in einer äußeren Runde wird zunächst diese Zeitdauer gewartet, bevor die nächste Runde beginnt. Es ändert die Anzahl der «Zyklus-Iterationen» in der Makro-Konfiguration nicht.
+
+### 🧩 Typen-Erklärung
+
+| Modus | Auswahlvorgabe |
+| --- | --- |
+| **Fest** | Jedes Mal wird dieselbe Dauer gewartet. |
+| **Zufällig** | Eine Dauer wird zwischen der Zeit A und der Zeit B ausgewählt. Bei jeder Ausführung wird neu gezogen, und dann wird die «Intervall-Befehls-Schwankung» angewendet. |
+
+### ⚙️ Konfigurationsparameter
+1. **Integer**: Wartezeit in Millisekunden. Beispiel: `3000` entspricht 3 Sekunden, `0` bedeutet keine Wartezeit.
+2. **Variable**: Liest den aktuellen Wert einer Variable und behandelt ihn als Wartezeit (ebenfalls in Millisekunden).
+
+### 💡 Wichtige Hinweise
+
+> 💡 **Interval-Floating Command**
+> Die Einstellung "Interval-Floating (%)" auf der Seite wirkt nur auf diesen Befehl. Wenn kein Vorzeichen angegeben ist, schwankt der Wert nach oben und unten; Beispiel: Intervall `3000` mit Schwankung `10` ergibt effektiv ca. `2700～3300` ms. Die Wartezeit zwischen Tasten-Druck-Verknüpfungen und mehreren Suchvorgängen erfolgt über "Interval-Floating pro Durchlauf" und hat nichts mit diesem Punkt zu tun.
+
+1. **Loop Interval**: Die Anzahl der Durchläufe, die die Makro ausführt, wird durch die "Loop-Anzahl"-Einstellung in diesem Makro bestimmt; dieser Befehl ändert diese Zahl nicht. Plaziert am Ende sorgt er dafür, dass nach jedem Durchlauf gewartet wird, bevor der nächste beginnt; bei zufälligen Intervallen wird pro Durchlauf neu gezogen.
+2. **Interrupt**: Während der Wartezeit kann die Makro-Ausführung pausiert oder abgebrochen werden. Für die Warte auf einen bestimmten Zustand oder ein Zeitlimit verwenden Sie den "Wait"-Befehl.
+
+### 🧾 Befehlsformat
+- Fixed: `间隔_时间A_备注`
+- Random: `间隔_时间A~时间B_备注`
+- Examples: `间隔_500`, `间隔_500_等待`, `间隔_500~1000`, `间隔_500~1000_随机等待`
+- Alte Konfigurationen mit `间隔序号` funktionieren weiterhin; nach Bearbeiten und Speichern verwenden Sie das oben genannte Format.
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "间隔",
+  "config": {
+    "Type": "固定",
+    "Time1": "250"
+  }
+}
+```
+
+Time1 ist in Millisekunden angegeben; bei Zufallszeiten Time1 und Time2 eingeben.
+
+---

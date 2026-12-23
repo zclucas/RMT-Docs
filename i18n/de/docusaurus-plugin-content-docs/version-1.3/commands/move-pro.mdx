@@ -1,0 +1,69 @@
+---
+title: "4 Maus"
+sidebar_position: 5
+---
+Kategorie: Tastatur/Maus/Gamepad
+
+![Mouse Configuration Interface](/img/1.3/MacroCMD/MovePro.png)
+
+### 📌 Funktionen
+Move the mouse by coordinates, and after arrival, click, double-click, or hold down the left button to drag. Supports variable coordinates, window coordinate reference, and realistic trajectories.
+
+The old "Background Mouse" has been merged into the mouse command; select background operations via the current interface. The old "Incremental Move" entry has been hidden; original configurations continue to execute based on relative movement and count; no need to create old commands.
+
+### 🧩 Typen-Erklärung
+
+| Coordinate Reference | Positioning Method |
+| --- | --- |
+| **Screen Reference** | When moving absolutely, position according to screen coordinates; when moving relatively, use the current pointer position as the starting point. |
+| **Window Reference** | Calculate the target point by adding an offset to the top-left corner of the selected window, using absolute movement. |
+
+### ⚙️ Konfigurationsparameter
+1. **Operation Type**: Screen, Foreground Window, or Background Window. Window operations require filling in the target window; the new version defaults to taking points from the client area, while the old window reference retains the outer frame origin.
+2. **Koordinaten X / Y**: Füllen Sie mit einem numerischen Wert oder einer Variablen; die Bedeutung wird durch den Koordinatenbezug, die Bewegungsart und die Mausaktion bestimmt. Bei absolutem Ziehen wird es als „Startpunkt" angezeigt.
+3. **Endpunkt**: Wird nur bei absolutem Ziehen „A nach B" angezeigt; unterstützt numerische Werte und Variablen. Bei normalem „Ziehen" müssen Sie lediglich den Zielpunkt oder die Verschiebung angeben.
+4. **Bewegungsart**: Absolut oder relativ; unter Fensterbezug wird immer absolut bewegt.
+5. **Mausobjekt und Aktion**: Zuerst linke/rechte/mittlere Maustaste oder Scrollrad oder Cursor auswählen, dann Klick, Drücken, Loslassen, Scrollen, Bewegen oder Ziehen auswählen; bei Klick können Anzahl, Zeit und Intervall festgelegt werden.
+   - **Ziehen**: Von der aktuellen Cursorposition mit der linken Maustaste drücken, zum Zielpunkt ziehen oder nach X / Y verschieben und dann loslassen.
+   - **Ziehen von A nach B**: Zuerst zum Startpunkt bewegen, dann mit der linken Maustaste zum Endpunkt ziehen.
+6. **Bewegungsgeschwindigkeit**: 0～100; je höher, desto schneller; 100 bedeutet sofortige Ankunft.
+7. **Realistische Bahn**: Wenn aktiviert, wird nach einer Bahn bewegt, die dem menschlichen Handgriff näher kommt.
+8. **Hinweis**: Hilft bei der Unterscheidung von Befehlen, ändert das Ausführungsverhalten nicht.
+
+### 💡 Wichtige Hinweise
+- Bildschirm- und Vordergrundfensteroperationen bewegen den echten Cursor; Hintergrundoperationen werden im einheitlichen Mauseditor unter „Hintergrundfenster" ausgewählt und über Fenstermitteilungen ausgeführt, ohne den echten Cursor zu bewegen.
+- Bewegung, Klicks und Drag-and-Drop (Drücken und Loslassen) folgen der Tastenart in den Makro-Einstellungen und unterstützen Sendemethoden wie Standard, AHI oder VIIPER.
+- Wenn die realistische Trajektorie aktiviert ist, wird die Mausaktion auf „Bewegen" gesperrt und „Bewegungsart" sowie „Mausaktion" können nicht mehr angepasst werden; nach dem Entfernen der Auswahl wird dies wieder möglich. Unter der AHI-Tastentyp-Einstellung wird mit einer Standardtrajektorie bewegt, ohne realistische Trajektorie zu verwenden.
+- Koordinaten werden von der in den Einstellungen definierten Koordinaten-Schwankung beeinflusst; unter Fensterbasis wird die Anweisung nicht ausgeführt, wenn das Ziel-Fenster nicht gefunden wird oder die Koordinaten einen noch nicht zugewiesenen Variablenwert haben.
+- Nach dem Drag-and-Drop wird die linke Maustaste automatisch gelöst; bei Fehlern oder Unterbrechungen während des Vorgangs wird ebenfalls gelöst, um ein anhaltendes Drücken der linken Maustaste zu vermeiden.
+- In AHI- und VIIPER-Modus erfolgt nach der relativen Bewegung eine kurze Verzögerung, bevor geklickt wird.
+- Die alte Bewegung Pro- und die inkrementelle Bewegung-Konfiguration bleiben kompatibel; der Eintrag für inkrementelle Bewegung wurde ausgeblendet und wird nach der Bearbeitung zu relativer Bewegung und Anzahl zusammengeführt; die aktuelle Oberfläche erfordert keine mehrfachen Koordinatensätze mehr nach Bildschirm-Spezifikationen.
+
+### ⌨️ Tastenkürzel
+- **F1**: Holt die aktuellen Mauskoordinaten. Bei relativer Bewegung werden die eingegebenen Koordinaten in eine Verschiebung umgerechnet; beim Drag-and-Drop wird zuerst auf den Start- oder End-Koordinatenrahmen fokussiert, bevor der entsprechende Punkt abgerufen wird.
+- **Vorschau-Button Leiste**: Umschaltet die Befehlsvorschau und zeigt auf dem Bildschirm fortlaufend Pfeile in der Themenfarbe an; bei erneutem Klick oder Schließen des Editors wird die Vorschau geschlossen. Der Ziehen beginnt an der Position des beleuchteten Buttons und zeigt vom Startpunkt zum Endpunkt; das Fenster-Referenzsystem ist oben links am Ziel-Fenster ausgerichtet. Wenn Koordinaten Variablen sind, kann keine Vorschau erfolgen; es wird eine Meldung angezeigt, dass zuerst auf einen numerischen Wert umgestellt werden muss. Wenn das Ziel-Fenster unter dem Fenster-Referenzsystem nicht gefunden wird, wird ebenfalls eine Meldung angezeigt. Die Vorschau zeichnet nur Linien und bewegt den Mauszeiger nicht tatsächlich.
+
+### 🧾 Befehlsformat
+- Parameter werden in der Konfiguration gespeichert; in der Makro wird die Seriennummer geschrieben.
+- Format: `鼠标序号` oder `鼠标序号_备注`
+- Beispiel: `鼠标1`, `鼠标1_点按钮`
+- Der alte Name `移动Pro序号`, `鼠标移动Pro序号` kann weiterhin erkannt und ausgeführt werden; es wird empfohlen, den neuen Namen zu verwenden.
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "鼠标",
+  "config": {
+    "ActionType": "移动后单击",
+    "MouseObject": "左键",
+    "PosVarX": "200",
+    "PosVarY": "300",
+    "MouseMoveMode": "绝对移动",
+    "RefMode": "屏幕"
+  }
+}
+```
+
+ActionType ist eine Maus-Unteraktion, kind ist Maus; OperationType wählt Bildschirm, Vordergrundfenster oder Hintergrundfenster aus; WindowOrigin bestimmt den Ursprung der Fensterkoordinaten; alte Konfigurationen behalten die semantische Bedeutung des Rahmens.
+
+---

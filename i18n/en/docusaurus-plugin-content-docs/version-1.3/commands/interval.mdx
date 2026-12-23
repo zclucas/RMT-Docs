@@ -1,0 +1,51 @@
+---
+title: "17 Interval"
+sidebar_position: 18
+---
+Category: Flow
+
+![Interval configuration interface ](/img/1.3/MacroCMD/Delay.png)
+
+### 📌 Function
+1. **Insert interval**: Place it between two commands. When execution reaches this line, wait first, then continue with the subsequent commands.
+2. **Loop interval**: Place this line at the end of the entire macro. After each outer loop iteration completes all commands, wait for this duration before starting the next iteration. It does not change the "loop count" setting in the macro configuration.
+
+### 🧩 Type Descriptions
+
+| - Mode | - Value Rules |
+| --- | --- |
+| - **Fixed** | - Waits for the same duration every time. |
+| - **Random** | - Selects a duration randomly between Time A and Time B. A new value is drawn on each execution, then the "Interval Command Float" is applied. |
+
+### ⚙️ Configuration Parameters
+1. **Integer**: Wait duration, measured in milliseconds. For example, `3000` represents 3 seconds, and `0` means no wait.
+2. **Variable**: Reads the current value of a variable and treats it as the wait duration (also in milliseconds).
+
+### 💡 Special Note
+
+> 💡 **Interval Command Float**
+> The "Interval Command Float (%)" setting on the Settings page applies only to this command. If no positive or negative sign is specified, it floats both up and down; for an interval of `3000` with a float of `10`, the actual duration is approximately `2700～3300` ms. Wait times for key repeat and between multiple searches use the "Per-Interval Float" setting, which is unrelated to this item.
+
+1. **Loop Interval**: Determines how many times the macro loops, controlled by the "Loop Count" setting on this macro; this command cannot change that number. Placing it at the end causes the macro to wait after completing each round before entering the next one; random intervals are re-sampled for each round.
+2. **Interrupt**: Pauses or terminates the macro during the wait. Use the "Wait" command to wait for a specific condition or to provide a timeout result.
+
+### 🧾 Command Format
+- Fixed: `间隔_时间A_备注`
+- Random: `间隔_时间A~时间B_备注`
+- Examples: `间隔_500`, `间隔_500_等待`, `间隔_500~1000`, `间隔_500~1000_随机等待`
+- The `间隔序号` from old configurations can still run; after editing and saving, use the format above.
+### MCP Generation Example
+
+```json
+{
+  "kind": "间隔",
+  "config": {
+    "Type": "固定",
+    "Time1": "250"
+  }
+}
+```
+
+Time1 is in milliseconds; fill in Time1 and Time2 for random values.
+
+---

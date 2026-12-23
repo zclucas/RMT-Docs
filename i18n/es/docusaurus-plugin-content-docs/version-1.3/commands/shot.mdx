@@ -1,0 +1,65 @@
+---
+title: "31 Capturar imagen"
+sidebar_position: 32
+---
+Categoría: Extension
+
+![Configuración de captura de pantalla](/img/1.3/MacroCMD/ScreenShot.png)
+
+### 📌 Funcionalidad
+1. **Captura de área**: Captura un rectángulo en la pantalla o dentro de la zona del cliente de una ventana específica.
+2. **Para búsquedas**: Puede escribir la ruta completa de la imagen guardada en una variable para usarla como material de imagen en «Buscar / Buscar Pro» más adelante.
+
+### 🧩 Explicación de tipos
+
+| Tipo de captura | Referencia de coordenadas |
+| --- | --- |
+| **Captura de pantalla** | Se captura según coordenadas de pantalla, independientemente de qué ventana esté en primer plano. |
+| **Captura de ventana** | Se captura según coordenadas de la zona del cliente de la ventana. La ventana puede estar en segundo plano. |
+| **Captura personalizada** | Seleccione el área manualmente al ejecutar; si se deselecciona, se saltará esta captura. |
+
+### ⚙️ Parámetros de configuración
+1. **Tipo de captura**: Puede ser captura de pantalla, captura de ventana o captura personalizada. La captura personalizada ignora las coordenadas predeterminadas.
+2. **Información de ventana**: Solo se usa en captura de ventana y no puede estar vacío. Puede hacer clic en «Editar» para seleccionar con el ratón.
+3. **Coordenadas inicial/terminales**: Puede rellenar variables. Las coordenadas terminales horizontal y vertical deben ser mayores que las iniciales; la diferencia es el ancho y alto de la imagen. La captura de pantalla usa coordenadas de pantalla, la captura de ventana usa coordenadas de zona del cliente.
+4. **Método de nombrado**: al seleccionar "Fijo", `NameType` es `固定名称`, por ejemplo, la captura 3 se guarda como `Shot3.png`. Al seleccionar "Aumentar número automáticamente", `NameType` es `默认`, y se nombra con el siguiente número disponible.
+5. **Variable de resultado**: guarda la ruta completa del archivo de imagen con `ResultSaveName`, por defecto `ImgPath`; si está vacío, solo guarda la imagen.
+6. **Copiar al portapapeles**: corresponde a `ToClipboard=1`, copiando la imagen al mismo tiempo que se guarda el archivo.
+7. **Notas**: se escriben después del número de serie, solo para identificación.
+
+### 💡 Notas especiales
+
+> 💡 **Ubicación de guardado**
+> Se escribe fijo en `Setting\<方案>\Images\TempShot` del esquema actual. Si no hay permisos de escritura en el directorio de instalación, se guarda en el directorio de caché `Cache/RMT_TempShot/<方案>`. No se puede especificar una ruta de guardado en la interfaz.
+
+1. **Buscar referencias**: al rellenar la ruta de imagen de la instrucción con el mismo nombre de variable, se puede buscar con la imagen recién capturada.
+2. **Sobrescribir**: al seleccionar "Fijo" en el método de nombrado, las capturas repetidas sobrescriben los archivos con el mismo nombre.
+3. **Dependencia de OpenCV**: Este comando captura imágenes con OpenCV; fallará y mostrará un mensaje si el plugin no está disponible. No está relacionado con la opción «Método de captura» en Configuración (Microsoft / RMT / SC), ya que esta última solo se usa para «Comando RMT · Captura».
+4. **Captura de ventana**: Solo captura la primera ventana que coincida; no realizará una captura por cada ventana.
+
+### ⌨️ Atajos de teclado
+1. **F1** / **Selección de rango de captura con clic izquierdo**: Tras seleccionar el rango, se escriben las coordenadas de inicio y fin.
+
+### 🧾 Formato de la instrucción
+- Los parámetros de este comando se guardan en la configuración; en la macro solo escriba el número de serie.
+- Formato: `抓图序号`, con nota: `抓图序号_备注`
+- Ejemplo: `抓图1`, `抓图1_当前血条`
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "抓图",
+  "config": {
+    "ScreenShotType": "屏幕抓图",
+    "StartPosX": 0,
+    "StartPosY": 0,
+    "EndPosX": 200,
+    "EndPosY": 150,
+    "ResultSaveName": "ImagePath"
+  }
+}
+```
+
+Se guarda automáticamente en el directorio Images de la configuración actual; ResultSaveName es una variable de ruta, no un nombre de archivo ni un directorio. Para definir una ruta de salida personalizada, use directamente el comando de captura.
+
+---

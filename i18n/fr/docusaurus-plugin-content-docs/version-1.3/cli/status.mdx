@@ -1,0 +1,17 @@
+---
+title: "📊 Vérifier le statut"
+sidebar_position: 17
+---
+Vérifier l’état de la macro `n` de l’onglet `m`.
+
+```bat
+rmt -status 1-2
+```
+
+| Valeur de retour | Signification |
+|--------|------|
+| `0` | Inactif : aucune exécution en cours. |
+| `1` | En cours d'exécution. |
+| `2` | En pause. |
+
+> Les autres logiciels peuvent lire ce numéro dans la sortie standard. Le code de sortie est `0` en cas de succès. Le code de sortie est `1` si l'onglet ou la macro n'existe pas.

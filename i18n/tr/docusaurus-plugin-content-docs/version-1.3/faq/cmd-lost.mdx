@@ -1,0 +1,18 @@
+---
+title: "Komut Kaybı"
+sidebar_position: 9
+---
+Makro komutlarının çok sık çalıştırılması durumunda, bazı komutların sistemin algılamaması veya çalıştırılmamasına neden olabilir.
+Sebep: Sistem komutları işleyerek zaman gerektirir; komutlar arasında yeterli boşluk yoksa, sonraki komutlar atlanabilir.
+### Çözüm
+Komutlar arasında uygun bir **boşluk** eklemek, makro çalıştırma kararlılığını önemli ölçüde artırabilir.
+### Öneriler
+| Senaryolar | Önerilen değerler/yöntemler |
+|------|-------------|
+| Makro tuş basılı tutma süresi (basılı tutma ve bırakma arası) | Önerilen **100ms** |
+| Makro tuş basılı tutma süresi (en düşük önerilen) | **30ms**'den düşük olma riski yüksek |
+| Arama butonu tıklama işlemi (fonksiyonu etkilemeden) | Sonraki komutların yavaş yanıtından kaçınmak için buton yanıt süresini etkilemeden **500ms** veya daha fazla boşluk ekleyin. |
+| Makro sonu (fonksiyonu etkilemeden) | Durum bozukluklarını önlemeye yardımcı olmak için **200ms** boşluk ekleyin. |
+| Genel alışkanlıklar | Maksimum hız hedeflenmediğinde, **100ms** boşluk eklemek iyi bir alışkanlıktır. |
+> İpucu: Boşlukları uygun şekilde artırmak kullanım deneyimini belirgin şekilde etkilemez, ancak makronun güvenilirliğini önemli ölçüde artırır.
+---

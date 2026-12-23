@@ -1,0 +1,89 @@
+---
+title: "32 Excel"
+sidebar_position: 33
+---
+Kategori: Genişletme
+
+![Excel Yapılandırma Arayüzü](/img/1.3/MacroCMD/Excel.png)
+
+### 📌 Özellikler
+Excel çalışma defterini okuma, yazma veya işaretleme; hücre, satır, sütun ve belirtilen alanlar desteklenir. "Dosya Yönetimi" ile aynı alt yapı okuma/yazma yeteneklerini paylaşır, ancak ayrı bir Excel parametre arayüzü kullanır.
+
+### 🧩 Type Descriptions
+
+| İşlem Modu | Çalışma Sayfası Davranışı |
+| --- | --- |
+| **Hücre Okuma** | Belirli bir hücreden okuma, değişkene kaydetme. |
+| **Belirli Satır / Belirli Sütun Okuma** | Başlangıç hücresinden satır veya sütun boyunca okuma, diziye kaydetme; ardışık boşluklar durma koşuluna ulaştığında işlemi sonlandırma. |
+| **Belirli Alan Okuma - Satır / Belirli Alan Okuma - Sütun** | Başlangıç ve bitiş satır-sütunları ile dikdörtgen bir alan okuma, seçilen satır-sütun yönüne göre sonucu düzenleme. |
+| **Hücre Yazma** | İçeriği belirtilen hücreye yazma. |
+| **Satır Numarası Artırma / Sütun Numarası Artırma** | Belirli bir hücreden aşağıya veya sağa boşluk arayarak yazma. |
+| **Belirli Alan Yazma - Satır / Belirli Alan Yazma - Sütun** | Bir diziyi satır veya sütun yönünde bir alana yazdırın; bir boyutlu diziler tek bir satır veya sütun olarak yazılabilir. |
+| **Hedef İşareti** | Belirlenen alana göre her hücreyi tek tek kontrol edin; koşulu sağlayan veya sağlamayan hücreleri veya tüm satırları farklı renklere boyayın. |
+
+### ⚙️ Parametre Ayarları
+1. **Dosya Yolu**: Mevcut `.xlsx` veya `.xls` çalışma defterlerini destekler; yollar `{变量名}` ile oluşturulabilir.
+2. **Tablo Adı veya Sıra No**: Çalışma defteri adını veya 1'den başlayan sıra numarasını girin; ayrıca liste kutusundan bir değişken seçebilirsiniz.
+3. **Satır ve Sütun No**: Satır belirtildiğinde başlangıç sütun numarasından, sütun belirtildiğinde başlangıç satır numarasından başlar. Satır numaraları 1~1.048.576, sütun numaraları 1~16.384 aralığındadır ve değişken kullanılabilir. Okuma alanı için başlangıç ve bitiş satır/sütun numaralarını girin; bitiş noktası başlangıç noktasından önce olamaz. Yazma alanı için `ArrName` tarafından belirtilen dizinin boyutuna göre genişletin.
+4. **İçerik / Diz**: Tek hücreye yazma için içerik kullanın; satır, sütun veya alan yazma için diz kullanın.
+5. **Sonuç Değişkeni / Sonuç Dizisi**: Hücre okuması varsayılan olarak `Content` değişkenine kaydedilir; satır, sütun ve alan okumaları varsayılan olarak `ResArr` dizisine kaydedilir.
+6. **Not**: Komutun kolayca tanınmasını sağlar.
+
+### Hedef İşareti
+- Hedef aralığı belirtilen satır ve sütun konumundan başlar. Hücre sadece bir hücre kontrol eder; satır belirtildiğinde bitiş sütun numarasını, sütun belirtildiğinde bitiş satır numarasını, belirtilen alan ise iki bitiş konumunu girin.
+- Eşleştirme yöntemi "Sayısal Koşul" veya "Düzenli İfade Eşleştirme" olarak seçilebilir. Sayısal koşul, hücre değerini veya formül sonucunu karşılaştırır; Düzenli İfade eşleştirme ise görüntülenen metni kullanır. Kontrol aralığı içinde tamamen yer alan birleştirilmiş alanlar, sol üst köşedeki değere göre değerlendirilir; aralığı aşan birleştirilmiş alanlar atlanır.
+- "＋" butonuna tıklayarak sayısal koşulu ekleyin. Karşılaştırma değeri bir sayı veya değişken seçimi olarak girilebilir. "Ve" koşulu tüm koşulların sağlanmasını gerektirir; "Veya" koşulu ise en az bir koşulun sağlanmasını yeterlidir.
+- İşaretleme kategorisi "Koşulu Sağlanan" veya "Koşulu Sağlanmayan" olarak seçilebilir; ikincisi tüm sonuç grubunu tersine çevirir. "Tüm Satır" seçildiğinde, alan içinde seçilen kategoriye uygun en az bir hücre varsa, satırın tüm sütunlarının arka plan rengi değiştirilir.
+- Örneğin, B2'den B20'ye kadar kontrol edin, "Sayısal Koşul" seçin, "En az 60" ve "90'dan Az" koşullarını ekleyin, koşul ilişkisini "Ve" olarak seçin. Ardından "Koşulu Sağlanan" ve "Tüm Satır" seçin, B sütunundaki 60 puan ve üzeri, 90 puan altındaki satırları işaretleyebilirsiniz.
+- Renk bloğuna tıklayarak renk seçin veya #RRGGBB formatında renk kodu girin. Çalıştırıldıktan sonra çalışma defterini kaydedin; eşleşmeyen hedefler orijinal arka plan rengiyle kalır.
+
+### 💡 Önemli Notlar
+- Yerel makinenin kullanılabilir Excel otomasyon ortamına sahip olması gerekir. Okuma, yazma ve hedef işaretleme işlemleri ayarlara göre C# DLL veya AHK (uyumlu) ile çalışma defterinin açılması seçilir.
+- Birden fazla makro aynı çalışma defterinde çalıştırıldığında, tek komut sırasıyla dizilir. Okuma ve yazma işlemleri arasında diğer makro işlemleri eklenebilir. Kayıt eklemek için «Satır Numarası Otomatik Arttırma» veya «Sütun Numarası Otomatik Arttırma» kullanılabilir. Aynı hücreye yazıldığında, son yazılan değer geçerlidir.
+- Belirlenen alan bir satır veya bir sütunu geçebilir ve sonuç bir boyutlu bir dizi olur. Hem satır hem de sütun geçildiğinde, seçilen yönde iki boyutlu bir dizi oluşturulur. Tek bir hücre okunduğunda «Hücre» modu kullanılır.
+- Okuma işlemi, hücrede görüntülenen metni döndürür; bu, tarih, para birimi gibi görüntüleme formatlarını da içerir. Birleştirilmiş hücrelerde, sol üstteki hücrenin görüntülenen içeriği okunur.
+- Açık olan çalışma defterleri doğrudan okunabilir ve yazılabilir. Yönetici izniyle çalışan Excel'e erişim sağlanırken, sistem talimatlarına göre yetki verilir.
+
+### 🧾 Komut formatı
+- Parametreler yapılandırma dosyasında saklanır; makrolarda `Excel序号` veya `Excel序号_备注` kullanılır.
+- Örnek: `Excel1`, `Excel1_读取订单`
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "Excel",
+  "config": {
+    "FilePath": "C:\\Example\\book.xlsx",
+    "OperType": "读取Excel",
+    "OperMode": "单元格",
+    "NameOrSerial": "Sheet1",
+    "RowVar": 1,
+    "ColVar": 1,
+    "SaveName": "Cell"
+  }
+}
+```
+
+`OperType` seçeneği Excel okuma, Excel yazma veya hedef işaretleme işlemlerini içerir. Satır ve sütun numaraları 1'den başlar, `NameOrSerial` ise çalışma defteri adı veya numarasını belirtir.
+
+B2'den B50'ye kadar 60'dan küçük hücreleri kırmızı işaretlemek için şu komutu oluşturabilirsiniz.
+
+```json
+{
+  "kind": "Excel",
+  "config": {
+    "FilePath": "C:\\Example\\book.xlsx",
+    "OperType": "目标标记",
+    "OperMode": "数值条件",
+    "MarkRange": "指定列",
+    "RowVar": 2,
+    "ColVar": 2,
+    "RowEndVar": 50,
+    "MarkConditions": [{"Op": "小于", "Value": 60}],
+    "MarkScope": "单元格",
+    "MarkColor": "#FF0000"
+  }
+}
+```
+
+---

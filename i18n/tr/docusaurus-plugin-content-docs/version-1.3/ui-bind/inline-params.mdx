@@ -1,0 +1,17 @@
+---
+title: "2. İç Satır Parametre"
+sidebar_position: 3
+---
+İç satır parametreleri, makro adım metninin içine doğrudan yazılır. Sadece adımda gerçekten mevcut ve bağlanmaya izin verilen parametreler listelenir; eksik parametreler otomatik olarak tamamlanmaz.
+
+| Komut | Parametreler | Tür / Aralık | Açıklama |
+|---|---|---|---|
+| Aralık | 2. Bölüm: Süre | Tam sayı `0–3600000` | Geçerli değer saf tam sayı ise tam sayı doğrulaması yapılır |
+| Aralık | 2. Bölüm: Süre~Üst Sınır | Metin | `N~M` Tüm bölüm metin olarak işlenir |
+| Tuş | 2. Bölüm: Tuş Adı | Metin | Kayıtlı özel tuş adları `_` karakterini içerebilir |
+| Tuş | 4. Bölüm: Tıklama Süresi | Tam sayı `0–60000` | Geçerli değer saf tam sayı değilse metin olarak işlenir |
+| Tuş | 5. Bölüm: Tıklama Sayısı | Tam sayı `1–9999` | Geçerli değer saf tam sayı değilse metin olarak işlenir |
+| Tuş | 6. Aralık: Her seferde geçen süre | Tam sayı `0–60000` | Geçerli değer saf tam sayı değilse metin olarak işlenir |
+| Diğer iç adımlar | 2. paragraftan itibaren gerçek parametreler | Metin | Etiketler "N. Paragraf" olarak görünür |
+
+Tuşun 3. paragrafı "İşlem" ve aralık/tuş içinde not olarak kullanılan 3. paragraf bağlayıcıya izin vermez. İç metin varsayılan olarak `_`, virgül, Çin karakterli virgül, satır sonu veya `⫶` girilmesini engeller, böylece adım ve parametre yapısı bozulmaz.

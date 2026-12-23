@@ -1,0 +1,62 @@
+---
+title: "28 Makro işlemi"
+sidebar_position: 29
+---
+Kategori: Düzenleme
+
+![Makro İşlem Ayarları Arayüzü](/img/1.3/MacroCMD/MacroAction.png)
+
+### 📌 Özellikler
+1. **Kullanılan Makro**: Başka bir makronun komutları mevcut akışa eklenip çalıştırılabilir veya ayrı bir pencerede aynı anda çalıştırılabilir.
+2. **Yönetilen Makro**: Belirtilmiş makronun durdurulması, yeniden başlatılması veya iptal edilmesi.
+
+### 🧩 Type Descriptions
+
+| İşlem | Çalıştırma Yöntemi |
+| --- | --- |
+| **Döngü - Bu Döngüden Çıkma** | En son kat döngünün kalan komutları atlanır. Sadece "Mevcut Makro" seçilebilir. |
+| **Döngü - Çıkma** | Sonraki döngüyü sonlandırır ve döngüden sonraki komutları çalıştırır. Sadece "Mevcut Makro" seçilebilir. |
+| **Dalış Atla** | Mevcut dalı terk eder ve dış katmanı devam ettirir. En üst düzeyde kullanıldığında bu turdaki kalan komutları sonlandırır. Sadece "Mevcut Makro" seçilebilir. |
+| **Aç** | Hedef makronun komutlarını çalıştırır, ardından mevcut akışı devam ettirir. "Çağrı sayısı" ayarlanabilir. |
+| **Tetik** | Hedef makronu başlatır ve mevcut makro ile aynı anda çalışır (ek bir çalışma thread'i kaplar). |
+| **Duraklat** | Çalışan belirtilen makronu duraklatır. Hedef şu anda çalışmıyorsa bu komut etki yaratmaz. |
+| **Duraklatmayı İptal Et** | Duraklatılmış belirtilen makronu yeniden başlatır. Hedef şu anda duraklatılmış değilse bu komut etki yaratmaz. |
+| **Sonlandır** | Çalışan veya duraklatılmış belirtilen makronu sonlandırır. Hedef hem çalışıyor hem de duraklatılmış değilse bu komut etki yaratmaz. |
+
+### ⚙️ Parametre Ayarları
+1. **İşlem Yöntemi**: Yeni oluşturulurken varsayılan olarak "Aç" seçilir, çağrı sayısı 1'dir. Modül tipi sadece bu işlemin desteklediği hedefleri listeler. "Aç" veya "Tetik" seçildiğinde ilgili uyarı gösterilir.
+2. **Grup**: Varsayılan olarak "Tümü"dür. Grup seçildiğinde, makro numarası sadece o grupta modül tipine uygun makroları listeler. Tekrar düzenleme yapılırken hedef makronun bulunduğu gruba göre geri yüklenir.
+3. **Modül Tipi**: Aç, duraklatma ve sonlandırma işlemleri Mevcut Makro, Tetik Makro, Tebeşir Makro ve Üstünlük Penceresi Makro'larını destekler. Yeni Tetik ve Duraklatmayı İptal Et işlemleri oluşturulurken Mevcut Makro seçilemez; 1.2.2'de kaydedilen kombinasyonlar hala kullanılabilir. Tuş değiştirme hedef olarak seçilemez.
+4. **Makro Sıra Numarası**: Yeni oluşturulduğunda ilk kullanılabilir makro varsayılan olarak seçilir, düzenlendiğinde orijinal hedef korunur. Genişletildiğinde sıra numarasına, makro adına, modüle veya tetikleyici tuşa göre arama yapılabilir; birden fazla anahtar kelime arka uçlu ayırmak için kullanılır. Modül başlığını tıklayarak katlama veya açma işlemi yapılabilir. Yukarı ve aşağı ok tuşları ile seçim yapın, Enter ile onaylayın, Esc ile iptal edin. Kaydedikten sonra öğe kimliği ile konumlandırma yapın, hedef yer değiştirse bile bulunabilir.
+5. **Çağrılma Sayısı**: Sadece "Çağır" durumunda görünür. Sıfır veya daha büyük tam sayı veya değişken girin, 0 atlayış anlamına gelir. Hedef metin içinde kendinizi doğrudan çağırma yapmayın.
+6. **Not**: Komut zincirinin sıra numarasının arkasına yazılır; sadece tanımlama için kullanılır.
+
+### 💡 Önemli Notlar
+
+> 💡 **Çağırma ve Tetikleme**
+> Çağırma mevcut akış içinde sırayla çalışır. Tetikleme ayrı bir makro olarak paralel çalışır.
+
+1. **Mevcut Makro**: Modül türü "Mevcut Makro" olarak seçildiğinde, grup ve makro sırası numarası gri renkte görünür. Üç tür atlayışta sadece not ve çalışma yöntemi korunur. "Durdur" durumuna geri dönünce dış modül türü geri yüklenir, hedef yeniden seçilebilir.
+2. **Alt Makro**: "Tetikleyici Makro" modülünde öğenin tetikleme kaynağını "Makro" olarak ayarlayın. Bu öğe bağımsız bir kısayol tuşuna sahip değildir, diğer makrolar tarafından çağrılabilir veya tetiklenebilir.
+3. **İçe Aktarma ve Birleştirme**: Çağırıcı ve hedef makroyu birlikte işaretleyin; içe aktarıldığında yeniden hedefe bağlanacaktır. Diğer yapılandırmalardan veya oturumlardan gelen tek makroları yapıştırmak istediğinizde hedefi yeniden seçmeniz gerekir.
+4. **Eski Versiyon Atlayışları**: Yapılandırma güncellendiğinde, "Atlayış" "Makro İşlemleri"ndeki "Mevcut Makro" bölümüne karşılık gelen işlem olarak dönüştürülecektir.
+
+### 🧾 Komut formatı
+- Bu komut parametreleri ayarlarda saklanır; makroda sadece seri numarası yazılır.
+- Format: `宏操作序号`, with notes as `宏操作序号_备注`
+- Example: `宏操作1`, `宏操作1_插入登录`
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "宏操作",
+  "config": {
+    "CallType": "暂停",
+    "MacroType": "当前宏"
+  }
+}
+```
+
+When operating the current macro, set MacroType to "Current Macro" and do not fill in MacroSerial. When operating other macros, use the corresponding module and the macro ID from the actual configuration. Avoid self-insertion to prevent recursion.
+
+---

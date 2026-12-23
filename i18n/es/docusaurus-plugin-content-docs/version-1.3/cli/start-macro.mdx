@@ -1,0 +1,17 @@
+---
+title: "▶️ Iniciar macro específico"
+sidebar_position: 6
+---
+Iniciar la macro `n` de la pestaña `m`.
+
+```bat
+rmt -run 1-2
+```
+
+| Proyecto | Descripción |
+|------|------|
+| 📍 **Parámetros** | `m-n`. `1-2` indica el segundo macro de la primera pestaña. |
+| ✅ **Éxito** | El código de salida `0` indica que la solicitud de activación se ha procesado. El comando se devuelve inmediatamente; se puede consultar si el macro sigue ejecutándose con `-status`. |
+| 🚫 **Deshabilitar** | Si este macro o el módulo al que pertenece está deshabilitado, no se iniciará y se devolverá el mensaje «Este macro está deshabilitado». |
+
+---

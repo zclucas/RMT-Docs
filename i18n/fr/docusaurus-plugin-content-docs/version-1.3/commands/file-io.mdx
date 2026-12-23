@@ -1,0 +1,100 @@
+---
+title: "34 Fichiers"
+sidebar_position: 35
+---
+Catégorie : Extension
+
+![Lecture et écriture de texte dans la gestion des fichiers](/img/1.3/MacroCMD/FileIO.png)
+
+### 📌 Fonctionnalités
+Sélectionnez une catégorie et une action, puis remplissez le chemin. Le chemin prend en charge `{变量名}`. Les feuilles de calcul Excel utilisent l'instruction « Excel » séparée.
+
+| Catégorie | Actions disponibles |
+| --- | --- |
+| Lecture et écriture de fichiers | Lecture ou écriture de texte, avec traitement par ligne. |
+| Opérations sur les fichiers | Création de fichiers par suffixe, copie, déplacement, renommage, envoi à la corbeille. |
+| Opérations sur les dossiers | Création, copie, déplacement, renommage, envoi à la corbeille, ainsi que récupération de la liste. |
+| Informations sur les fichiers | Récupération de l'existence, du nom de fichier, du nom de base, de l'extension, du répertoire contenant, de la taille, de la date de création, de la date de modification et de la date d'accès. |
+| Compression de fichiers | Compression d'un fichier unique ou d'un dossier entier en ZIP, ou décompression d'un fichier ZIP vers un nouveau répertoire. |
+
+### Récupération de la liste
+
+Sélectionnez l'une des actions ci-dessous dans « Opérations sur les dossiers », remplissez le répertoire et le nom de l'array de résultat. La « Plage de recherche » par défaut est « Répertoire courant ». Après avoir sélectionné « Répertoire courant et sous-dossiers », tous les niveaux sont parcourus récursivement, en sautant le contenu interne des dossiers de liaison. Les éléments de l'array sont des chemins complets ; les dossiers vides retournent un array vide.
+
+| Opération | Contenu retourné |
+| --- | --- |
+| Récupération de la liste de fichiers | Fichiers uniquement |
+| Récupération de la liste de dossiers | Dossiers uniquement |
+| Récupération de la liste de tous les fichiers | Fichiers et dossiers, sans inclure le répertoire de départ lui-même |
+
+Par exemple, le répertoire contient `a.txt` et le dossier `图片`, qui contient `b.png`. Lors du choix de « Récupérer la liste de tous les fichiers », deux éléments sont retournés par défaut ; après avoir sélectionné « Répertoire actuel et sous-répertoires », trois éléments sont retournés.
+
+### Chemin et résultats
+
+- Les opérations de fichier, les opérations de dossier, les informations de fichier et la compression de fichier utilisent des chemins absolus. Lors de la copie ou du déplacement, le chemin de destination doit être spécifié dans le nom de fichier ou le nom de dossier final. Lors du renommage, entrez uniquement le nouveau nom ; si le fichier doit conserver son extension, indiquez-la également.
+- Lors de la création d'un fichier, « Extension de fichier » suit par défaut le chemin. Si une extension spécifique est sélectionnée, elle complète ou remplace l'extension du nom de fichier après l'expansion des variables. Par exemple, si vous choisissez xlsx, « Rapport.txt » à la fin du chemin devient « Rapport.xlsx ».
+- Les fichiers txt, csv, md, log, ini sont créés vides ; json, xml, html sont créés avec une structure de base. Les fichiers xlsx, xls, docx, doc, pptx, ppt sont créés par l'application Microsoft Office correspondante sur l'ordinateur. Si une extension n'est pas listée mais que le chemin est suivi, un fichier vide est créé.
+- Supporte la création, la copie, le déplacement, le renommage, la compression et la décompression avec un « traitement des noms identiques ». Par défaut, Windows demande de remplacer ou d'ignorer. Sélectionnez « Fenêtre » pour afficher l'action, le chemin, la taille du fichier et la date de modification dans RMT, avec trois boutons : Remplacer, Ignorer, Renommer automatiquement. La taille du fichier est affichée en unités binaires (1024), avec B, KB, MB ou GB. Fermer la fenêtre équivaut à ignorer.
+- « Remplacer » remplace directement le fichier cible ; pour les dossiers, il fusionne les sous-dossiers identiques et remplace les fichiers identiques, conservant le reste. « Ignorer » ne modifie pas la cible. « Renommer automatiquement » conserve la cible originale et tente successivement les noms « Rapport (1).txt », « Rapport (2).txt », etc.
+- Lors de la compression, indiquez le nouveau chemin du fichier ZIP ; lors de la décompression, indiquez le nouveau chemin du dossier. La compression et la décompression utilisent PowerShell Windows.
+- Les informations de fichier retournent une seule variable. L'existence retourne 1 ou 0, la taille en octets, le format horodatage `yyyyMMddHHmmss`. Par exemple, pour `a.txt`, le nom de base est `a` et l'extension est `txt`.
+
+### 🧩 Mode de lecture/écriture de fichiers
+
+| Mode de lecture/écriture | Comportement des fichiers |
+| --- | --- |
+| **Lire tout le contenu** | Lit l'intégralité du fichier dans une variable. |
+| **Lire ligne par ligne** | Lit les lignes suivantes à partir d'une ligne spécifiée dans un tableau. |
+| **Lire une ligne spécifique** | Lit le contenu d'une ligne dans une variable. |
+| **Écriture par remplacement** | Écriture après avoir vidé le contenu original. |
+| **Écriture d'ajout** | Ajouté à la fin du fichier sans saut de ligne automatique. |
+| **Écriture d'ajout - ligne** | Saut de ligne d'abord, puis ajout du contenu. |
+| **Écriture sur une ligne spécifique** | Réécriture d'une ligne ; si le nombre de lignes est insuffisant, des lignes vides sont ajoutées. |
+| **Augmentation automatique du numéro de ligne** | Recherche d'une ligne vide à partir de la ligne spécifiée vers le bas pour l'écriture ; si nécessaire, ajout d'une nouvelle ligne à la fin. |
+
+### ⚙️ Paramètres de lecture et d'écriture de fichier
+1. **Chemin** : On peut entrer directement un chemin ou construire un chemin en utilisant `{变量名}`. La lecture nécessite l'existence d'un fichier, tandis que l'écriture peut créer un fichier.
+2. **Encodage** : Encodage de texte du fichier ; par défaut UTF-8, doit être identique à l'encodage du fichier réel.
+3. **Mode de lecture/écriture** : La lecture linéaire et l'augmentation automatique du numéro de ligne commencent à partir du « numéro de ligne de départ » ; la ligne spécifique ne lit ni n'écrit que la ligne correspondant au « numéro de ligne spécifique ». Les numéros de ligne commencent à 1.
+4. **Contenu d'écriture** : On peut insérer `{变量名}` ou `{ε数组名}`, qui sont remplacés à l'exécution.
+5. **Variable de résultat / Tableau de résultat** : La lecture linéaire enregistre par défaut dans le tableau `ResArr` ; la lecture du contenu complet ou d'une ligne spécifique enregistre par défaut dans la variable `Content`.
+6. **Remarques** : Pour faciliter l'identification de l'instruction.
+
+### 💡 Notes importantes
+- L'écriture par couverture vide le contenu original et vérifie le chemin cible avant l'exécution.
+- Lors de l'écriture par ligne, si la ligne cible dépasse la fin du fichier, des lignes vides sont ajoutées. L'augmentation automatique du numéro de ligne cherche la première ligne vide à partir de la ligne spécifiée.
+- Les paramètres des fichiers texte et Excel diffèrent ; les opérations Excel dans les anciennes configurations doivent être éditées via l'entrée « Excel ».
+
+### 🧾 Format de l'instruction
+- Utilisez les touches de la configuration originale ; dans la macro, écrivez `文件读写序号` ou `文件读写序号_备注`.
+- Exemple : `文件读写1`, `文件读写1_读配置`
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "文件读写",
+  "config": {
+    "FilePath": "C:\\Example\\input.txt",
+    "OperType": "读取文件",
+    "OperMode": "读取全部内容",
+    "SaveName": "Text"
+  }
+}
+```
+
+`OperType` peut lire un fichier, écrire un fichier, effectuer une opération de fichier, effectuer une opération de dossier, obtenir des informations sur un fichier ou compresser un fichier. `OperMode` sélectionne une opération parmi les catégories correspondantes. Par exemple, la collecte récursive des chemins complets de fichiers et de dossiers dans un sous-dossier peut être configurée comme suit.
+
+```json
+{
+  "kind": "文件管理",
+  "config": {
+    "OperType": "文件夹操作",
+    "OperMode": "获取所有文件列表",
+    "FilePath": "C:\\Example",
+    "IncludeSubdirs": 1,
+    "SaveName": "ResArr"
+  }
+}
+```
+
+---

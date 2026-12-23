@@ -1,0 +1,45 @@
+---
+title: "23 Gestión de procesos"
+sidebar_position: 24
+---
+Categoría: Proceso/Ventana
+
+La interfaz y las nuevas instrucciones utilizan el nombre de «proceso», mientras que las antiguas instrucciones y configuraciones de «Administración de procesos» siguen siendo compatibles. Si el campo de notas está vacío, se genera automáticamente según la operación, el método de coincidencia y el objetivo, por ejemplo `检测进程（进程名）：notepad.exe`.
+
+Consulta y termina procesos mediante el nombre de proceso de Windows o PID, soportando programas de fondo sin ventana.
+
+- **Detectar proceso**: Devuelve `1` si hay coincidencia y `0` si no hay coincidencia.
+- **Información del proceso**: Lee el nombre del proceso, el PID y la ruta del programa de un proceso coincidente; los nombres de variables predeterminados son `Name`, `PID` y `Path`. También puede guardar la existencia, el estado, la hora de inicio, la duración de ejecución, el uso de CPU/GPU y el nivel de permisos. Al coincidir por nombre de proceso o expresión regular, selecciona el primero o el último ordenado por PID de menor a mayor. Al vincular por ventana, se mantiene el orden de coincidencia de ventanas y cada proceso se cuenta una sola vez.
+- **Listar procesos**: Guarda todos los PIDs coincidentes en un array de resultados y no proporciona un método de coincidencia por PID. Al coincidir por nombre de proceso, dejar el objetivo vacío lista todos los procesos.
+- **Terminar proceso**: No proporciona variables de resultado ni la opción de terminar todos. Si se coinciden múltiples procesos, se debe especificar el PID.
+- **Coincidencia regular**: Coincide el nombre del proceso (incluyendo la extensión), por ejemplo `i)^notepad\.exe$`, sin coincidir la ruta del programa.
+- **Ruta completa**: Escriba la ruta completa del archivo ejecutable, ignorando mayúsculas y minúsculas para evitar coincidencias con procesos con el mismo nombre en otras carpetas; admite `{变量}`. Si el objetivo está vacío, se muestra un mensaje de ayuda.
+
+Al coincidir por nombre de proceso, escriba el nombre completo del archivo; la coincidencia es insensible a mayúsculas y minúsculas. La coincidencia regular se aplica al nombre del archivo de proceso; por defecto distingue mayúsculas y minúsculas, pero puede usarse `i)` para ignorarlas, por ejemplo `i)^notepad\.exe$`. El objetivo admite `{变量}`; en modo regular, puede guardar una expresión completa en una variable. Al crear una nueva instrucción, el objetivo se prellena con `notepad.exe` y la variable de resultado con `Res`.
+
+Al seleccionar «Vinculación de ventana», puede elegir la vinculación de ventana del ventana actual, la configuración de macros o el módulo, o usar el botón de edición para especificar una ventana. En otros modos, la lista desplegable de objetivos permite escribir manualmente o seleccionar un proceso o una variable. Al coincidir con el nombre de proceso o PID, mueva el cursor sobre la ventana objetivo y presione F1, o haga clic en el botón de captura de ventana en la barra de título y seleccione la ventana objetivo para rellenar el nombre de proceso o PID.
+
+«¿Existe?» devuelve `1` o `0`. Si el proceso no existe o no se puede consultar algún dato, el resultado correspondiente de otros campos queda vacío. El estado puede devolver «Normal», «Sin respuesta», «Bloqueado», «Cargando» o «Pausado». «Bloqueado» se determina según la cadena de espera de hilos legible; «Cargando» indica que Windows sigue esperando que el programa de interfaz gráfica entre en un estado de inactividad de entrada inicial.
+
+El tiempo de inicio usa la hora local, con formato `yyyy-MM-dd HH:mm:ss`. La duración de ejecución se cuenta en segundos. El uso de CPU se calcula sobre la capacidad total de todos los procesadores lógicos; el uso de GPU se toma del motor más ocupado del proceso. El nivel de permisos lee el nivel de integridad del token de acceso de Windows. Al guardar en un macro, solo se consultan las métricas adicionales para las cuales se ha configurado una variable de resultado.
+
+Haga clic en el botón de Ejecución en la esquina superior derecha de la barra de título para ejecutar una prueba y ver los resultados. Se mostrará una confirmación antes de finalizar el proceso de prueba.
+
+### 🧾 Formato de la instrucción
+
+`进程序号[_备注]`, por ejemplo `进程1_读取记事本信息`; se mantiene la compatibilidad con el antiguo `进程管理序号`.
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "进程管理",
+  "config": {
+    "Action": "列出进程",
+    "ResultArray": "Processes"
+  }
+}
+```
+
+El array devuelto por la lista de procesos usa ResultArray; solo se puede terminar el proceso si hay un objetivo claro.
+
+---

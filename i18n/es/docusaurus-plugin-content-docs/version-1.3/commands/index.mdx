@@ -1,0 +1,21 @@
+---
+title: "🚀 Referencia de comandos"
+sidebar_position: 1
+---
+Esta página corresponde item a item a los 39 puntos de entrada de comandos, siguiendo los nueve categorías y el orden de visualización del editor de macros actual. La información de los controles y las operaciones de los controles se explican por separado; las funciones antiguas integradas se conservan únicamente en las descripciones de compatibilidad de los comandos correspondientes.
+
+Los títulos de cada sección coinciden con la interfaz y describen el propósito, tipo, parámetros y precauciones de ejecución de los comandos. Los comandos con número de serie guardan los parámetros en la configuración; las notas solo sirven para la identificación. Algunos formatos de comandos en línea antiguos siguen siendo compatibles; para los comandos nuevos se recomienda configurar el editor.
+
+**Notas automáticas**: Para los comandos de salida, mensajes, extracción de variables, procesamiento de texto, ratón en segundo plano, teclas (ventana objetivo), información de ventana, operaciones de ventana, detección de teclas, detección de controladores, operaciones de controles y procesos, si la nota está vacía se genera un resumen según la configuración actual. Se siguen las configuraciones de «No generar / Generar automáticamente / Reemplazar generación»: la generación automática conserva las notas manuscritas y actualiza las notas automáticas originales; la generación por reemplazo sustituye las notas manuscritas. Las notas solo describen la configuración y no ejecutan operaciones ni analizan valores de variables. La detección de teclas y la detección de controladores proporcionan campos de entrada de notas independientes que se restauran por separado de los parámetros de teclas al volver a abrirlos.
+
+### Operaciones MCP y con IA
+
+Para operar el ordenador con IA, primero consulte las capacidades existentes con `list_instructions` y luego ejecute y lea los resultados con `execute_instruction`. Las operaciones únicas no necesitan guardar macros; solo se genera una configuración de macro cuando el usuario solicita conservar un flujo de automatización.
+
+Para generar una configuración individual, primero llame a `rmt_instruction_schema(kind)`, luego a `generate_rmt_instruction(kind, config, options)`. Los ejemplos MCP de cada sección son los parámetros de esta herramienta: coloque los campos nativos en `config` y los campos estructurados como ramas y objetivos de búsqueda en `options`; omita los valores por defecto no modificados. MCP asigna automáticamente los códigos de secuencia y valida las instrucciones anidadas; si la validación falla, devuelve la causa y un ejemplo de corrección, sin entregar configuraciones inválidas.
+
+`validation.valid` indica que la configuración es estáticamente válida, no que la operación se haya ejecutado. Después de la ejecución, siga verificando ventanas, variables, archivos o códigos de retorno; no se considera completado si no se encuentra el objetivo, hay un tiempo de espera o un código de estado no exitoso. Los modelos globales, los plugins y el motor deben estar listos antes de la ejecución.
+
+Cuando se confirme que ninguna instrucción existente tiene la capacidad correspondiente, por ejemplo, la síntesis de audio nuevo, el modo de acceso completo puede invocar `implement_missing_capability` para completar la implementación. Primero indique las instrucciones verificadas y las brechas de capacidad, luego ejecute el script y verifique los archivos de salida; las instrucciones existentes con parámetros incorrectos o dependencias faltantes deben corregirse primero. Este acceso soporta tiempos de espera y cancelación, siguiendo los permisos de escritura actuales. Los scripts leen las rutas de salida ya verificadas a través de variables de entorno como `RMT_OUTPUT_1`, `RMT_OUTPUT_2`, etc. (Python usa `os.environ`, PowerShell usa `$env:RMT_OUTPUT_1`), evitando errores de escape al escribir rutas de Windows manualmente; mantiene las carpetas y nombres de archivo especificados por el usuario.
+
+---

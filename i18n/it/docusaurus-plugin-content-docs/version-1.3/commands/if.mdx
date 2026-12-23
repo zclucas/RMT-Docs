@@ -1,0 +1,92 @@
+---
+title: "20 Segnala"
+sidebar_position: 21
+---
+Categoria: Flusso
+
+![Interfaccia di configurazione Se](/img/1.3/MacroCMD/If.png)
+
+### 📌 Funzionalità
+1. **Rami di condizione**: Esegui la sezione di comandi «Verificato» o «Non verificato» in base al risultato della valutazione. Entrambe le sezioni possono essere lasciate vuote per eseguire solo la valutazione senza ramificazione.
+2. **Salto di condizione**: Aggiungi un «Operazione macro» nel ramo corrispondente, seleziona l'azione di salto e applicala direttamente alla macro corrente.
+
+### 🧩 Descrizione dei tipi
+
+| Modalità di confronto | Contenuto da valutare |
+| --- | --- |
+| **Maggiore / Maggiore o uguale / Uguale / Non uguale / Minore o uguale / Minore** | Confronta i valori dei due lati. |
+| **Contenimento carattere** | Verifica se il testo del lato sinistro contiene quello del lato destro. |
+| **Variabile presente** | Verifica se il nome della variabile del lato sinistro esiste attualmente. |
+| **Corrispondenza regolare** | Verifica se il valore sinistro corrisponde all'espressione regolare del lato destro, ad esempio `^OK` corrisponde a testi che iniziano con `OK`. |
+
+### ⚙️ Parametri di configurazione
+1. **Condizione**: Di default una sola; aggiungere o rimuovere con i pulsanti più e meno. Entrambi i lati usano `{变量名}` per riferirsi a una variabile; senza parentesi indica testo o numero.
+2. **Relazione logica**: «E» indica che tutte le condizioni devono essere vere; «O» indica che basta che una condizione sia vera.
+3. **Comando di ramo**: Le sezioni «Dopo verifica» e «Dopo non verifica» possono essere lasciate vuote.
+4. **Salvataggio risultato**: Se selezionato, salva il valore «vero» o «falso» configurato in una variabile specifica in base al risultato della condizione. I due valori sono personalizzabili, ad esempio `通过` e `拒绝`.
+5. **Nota**: Scritta dopo il numero di sequenza della stringa di comando, serve solo per l'identificazione.
+
+### 💡 Note importanti
+
+> 💡 **Recupero valore variabile**
+> In genere, se non si trova la variabile richiesta, la condizione si interrompe senza salvare il risultato né eseguire il ramo. Usare «Variabile presente» permette di trattare la mancanza di una variabile come un risultato ramificabile.
+>
+> `{A} 等于 {B}` confronta i valori delle variabili; `{A} 等于 B` confronta la variabile A con il testo "B"; `{A} 大于 10` confronta un valore numerico. Le variabili di sistema si scrivono come `{❖运行时坐标X}`. La lista dei candidati mostra solo i nomi; dopo la selezione viene inserito un riferimento con parentesi. Le condizioni di ciclo e l'opzione "Se Pro" usano la stessa regola.
+>
+> Durante l'aggiornamento da 1.2.2, vengono prima scansionate le variabili definite in questa configurazione: i nomi esistenti vengono completati con parentesi, i nomi non definiti rimangono come testo e i valori numerici restano invariati.
+
+1. **Ordine di esecuzione**: Scrivere prima la variabile di risultato, poi eseguire le istruzioni corrispondenti nel ramo. I rami possono utilizzare i risultati appena salvati; le salti prendono effetto quando viene raggiunto il punto di destinazione.
+2. **Azione dell'istruzione di salto**:
+   - **Ciclo - Esci da questa iterazione**: Termina immediatamente il resto delle istruzioni nel corpo di questa iterazione e passa alla successiva.
+   - **Ciclo - Esci**: Abbandona il livello corrente di istruzione «Ciclo». Se non si è attualmente all'interno di un'istruzione di ciclo, termina il ciclo esterno dell'intera macro.
+   - **Salto di ramo**: Salta le istruzioni rimanenti del ramo corrente e torna al livello superiore per continuare. Quando usato al livello più alto, termina le istruzioni rimanenti della corrente iterazione.
+3. **E se Pro**: Questa istruzione rappresenta due percorsi, uno per condizione vera e uno per falsa. Quando è necessario seguire più rami diversi in ordine di priorità, utilizzare «E se Pro».
+
+### 🧾 Formato comando
+- I parametri di questo comando vengono salvati nella configurazione; nella macro scrivere solo il numero di serie.
+- Formato: `如果序号`, con nota: `如果序号_备注`
+- Esempio: `如果1`, `如果1_血量不足`
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "如果",
+  "config": {
+    "ToggleArr": [
+      1
+    ],
+    "NameArr": [
+      "{Value}"
+    ],
+    "CompareTypeArr": [
+      "大于"
+    ],
+    "VariableArr": [
+      "5"
+    ],
+    "ConditionOperandsVersion": 1,
+    "TrueMacro": [
+      {
+        "type": "输出",
+        "config": {
+          "OutputType": "宏监视器",
+          "Text": "满足"
+        }
+      }
+    ],
+    "FalseMacro": [
+      {
+        "type": "输出",
+        "config": {
+          "OutputType": "宏监视器",
+          "Text": "不满足"
+        }
+      }
+    ]
+  }
+}
+```
+
+Confronta la lunghezza di array e simili; le variabili in NameArr usano \{名称}, VariableArr è un valore a destra. TrueMacro/FalseMacro possono essere array di oggetti di istruzione; MCP genererà i registri e riimpianterà i codici di sequenza; non inventare campi o trattare le azioni di controllo dei rami come finestre modali.
+
+---

@@ -1,0 +1,19 @@
+---
+title: "Captura de imagen / búsqueda de imagen fallida (OpenCV)"
+sidebar_position: 8
+---
+La instrucción de captura de pantalla o la búsqueda de imágenes reporta que OpenCV no está disponible, el cargador de DLL ha fallado, o no hay imágenes en `Images\TempShot` después de la captura.
+
+**Causa:**
+- No se ha descomprimido completamente o el antivirus ha eliminado `Plugins/OpenCV`.
+- La versión beta (número de versión con F) no coincide con los recursos oficiales.
+- Se ha confundido el fallo de «Captura de pantalla» con la necesidad de cambiar la «Método de captura» en la configuración (la captura no utiliza esta opción).
+
+**Solución**
+- Configuración → Verificación de archivos, completar el plugin de OpenCV.
+- Descargue y ejecute nuevamente el paquete completo desde la versión de GitHub / GitCode.
+- Para la captura, revise `Setting\<当前方案>\Images\TempShot`; si el directorio de instalación no tiene permisos, revise el directorio temporal del usuario `RMT_TempShot`.
+- Solo si la captura de pantalla mediante atajo de herramienta o la instrucción «Captura» de RMT falla, cambie a Microsoft / RMT / SC en la configuración.
+
+---
+- Si hay otros problemas, diríjase al grupo de usuarios o envíe un issue en GitHub para obtener ayuda adicional.

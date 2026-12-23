@@ -1,0 +1,22 @@
+---
+title: "🔍 Get array"
+sidebar_position: 16
+---
+Reads RMT's array; the result is always a string.
+
+```bat
+rmt -getarr 名单
+```
+
+When the array content is `1,2,3,4`, the standard output is:
+
+```text
+[1,2,3,4]
+```
+
+| Project | Description |
+|------|------|
+| 📤 **Output** | Text enclosed in square brackets. An empty array returns `[]`. |
+| ❌ **Not found** | Exit code `1`, with a message indicating the array does not exist. |
+
+---

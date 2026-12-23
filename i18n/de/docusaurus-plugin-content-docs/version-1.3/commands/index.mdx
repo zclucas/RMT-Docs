@@ -1,0 +1,21 @@
+---
+title: "🚀 Befehlsreferenz"
+sidebar_position: 1
+---
+Diese Seite ordnet den 39 Befehleingängen der aktuellen Makro-Editor-Kategorien und Anzeigereihenfolge nacheinander zu. Die Informationen zu Steuerelementen und deren Bedienung werden separat erläutert; alte Funktionen, die integriert wurden, werden nur in den Kompatibilitätsbeschreibungen der entsprechenden Befehle aufgeführt.
+
+Die Abschnitte entsprechen den Benutzeroberflächen. Sie erläutern die Verwendungszwecke, Typen, Parameter und wichtige Hinweise zur Ausführung. Befehle mit Seriennummern speichern ihre Parameter in der Konfiguration; Anmerkungen dienen ausschließlich der Identifizierung. Einige alte Inline-Befehlsformate sind weiterhin kompatibel; für neue Befehle wird empfohlen, die Konfiguration über den Editor vorzunehmen.
+
+**Automatische Anmerkungen**: Für Befehle wie Ausgabe, Hinweise, Variablenextraktion, Textverarbeitung, Hintergrundmaus, Tasten (Ziel-Fenster), Fensterinformationen, Fensteraktionen, Tastendetektion, Gamepad-Detektion, Steuerelementaktionen und Prozesse wird bei leerem Anmerkungsfeld eine Zusammenfassung basierend auf der aktuellen Konfiguration generiert. Dies folgt den Einstellungen „Keine Generierung / Automatische Generierung / Überlagernde Generierung": Bei automatischer Generierung werden handschriftliche Anmerkungen beibehalten und die ursprünglichen automatischen Anmerkungen aktualisiert; bei überlagernder Generierung werden handschriftliche Anmerkungen ersetzt. Anmerkungen beschreiben nur die Konfiguration und führen keine Aktionen aus oder analysieren keine Variablenwerte. Tastendetektion und Gamepad-Detektion bieten separate Eingabefelder für Anmerkungen; bei erneutem Öffnen werden diese mit den Tastenparametern separat wiederhergestellt.
+
+### MCP und KI-Bedienung
+
+Bei der Bedienung des Computers durch KI werden zunächst mit `list_instructions` die vorhandenen Fähigkeiten abgefragt, gefolgt von der Ausführung und dem Abrufen der Ergebnisse mit `execute_instruction`. Bei einzelnen Aktionen ist das Speichern einer Makro nicht erforderlich; ein Makro-Konfigurationsobjekt wird nur generiert, wenn der Benutzer die Beibehaltung eines automatisierten Ablaufs verlangt.
+
+Erstelle zunächst eine einzelne Konfiguration durch Aufruf von `rmt_instruction_schema(kind)`, gefolgt von `generate_rmt_instruction(kind, config, options)`. Die MCP-Beispiele für jede Sektion stellen die Parameter dieses Tools dar: `config` enthält die nativen Felder, `options` enthält strukturierte Felder wie Verzweigungen und Suchziele; Standardwerte, die nicht geändert wurden, werden weggelassen. MCP weist automatisch Sequenznummern zu und validiert verschachtelte Befehle; bei Validierungsfehler werden der Grund und ein korrigiertes Beispiel zurückgegeben, ohne eine ungültige Konfiguration auszuliefern.
+
+`validation.valid` bedeutet, dass die Konfiguration statisch gültig ist, nicht dass die Operation bereits ausgeführt wurde. Nach der Ausführung müssen noch Fenster, Variablen, Dateien oder Rückgabewerte überprüft werden; fehlende Ziele, Zeitüberschreitungen oder nicht erfolgreiche Statuscodes gelten nicht als abgeschlossen. Globale Modelle, Plugins und Engines müssen vor der Ausführung bereit sein.
+
+Bestätigen Sie, dass keine bestehenden Befehle die erforderliche Fähigkeit besitzen, z. B. das Erstellen neuer Audio-Dateien. Im Vollzugzugmodus können Sie `implement_missing_capability` aufrufen, um die Implementierung nachzubessern. Beschreiben Sie zunächst die überprüften Befehle und die Lücken in den Fähigkeiten, führen Sie dann das Skript aus und überprüfen Sie die Ausgabe-Datei; korrigieren Sie zunächst fehlerhafte Parameter oder fehlende Abhängigkeiten in den bestehenden Befehlen. Dieser Einstiegspunkt unterstützt Timeout und Abbruch und folgt den aktuellen Schreibrechten. Das Skript liest die überprüften Ausgabepfade über Umgebungsvariablen wie `RMT_OUTPUT_1`, `RMT_OUTPUT_2` usw. aus (Python verwendet `os.environ`, PowerShell verwendet `$env:RMT_OUTPUT_1`), um Verwechslungen bei der manuellen Eingabe von Windows-Pfaden zu vermeiden; die vom Benutzer angegebenen Verzeichnis- und Dateinamen bleiben erhalten.
+
+---

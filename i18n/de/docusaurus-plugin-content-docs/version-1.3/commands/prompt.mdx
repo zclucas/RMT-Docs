@@ -1,0 +1,44 @@
+---
+title: "11 Hinweis"
+sidebar_position: 12
+---
+Kategorie: Eingabe/Ausgabe
+
+![Konfigurationsinterface für Hinweise (Bereichshervorhebung)](/img/1.3/MacroCMD/Prompt.png)
+
+Wählen Sie im Makro-Editor unter der Kategorie «Eingabe/ Ausgabe» den Typ «Hinweis» und dann die Hinweisart. Der Hinweisinhalt unterstützt `{变量名}` und `{ε数组名}`. Auch numerische Felder wie Koordinaten und Dauer können Variablen referenzieren.
+
+| Typ | Aktion und Parameter |
+| --- | --- |
+| **Software-Dialogfenster** | Zeigt den Hinweisinhalt an und führt das Makro fort. Bei Bedarf zur manuellen Bestätigung verwenden Sie «Warten → Bestätigen». |
+| **Audio** | Wählen Sie Systemton, Systemstimme oder benutzerdefiniertes Audio. Der Systemton filtert nach dem aktuellen Windows-Audiokonzept leere Einträge und Duplikate. Die Systemstimme liest den „Sprachtext" vor. Benutzerdefiniertes Audio wird standardmäßig im Hintergrund abgespielt; Sie können festlegen, ob auf das Ende gewartet werden soll, oder es dem Standard-Player des Systems überlassen. |
+| **Vorläufige Hinweise** | Zeigen Sie Text oder Bilder neben der Maus an. Wählen Sie den Zwischenablage als Quelle aus und geben Sie die Anzeizedauer an. |
+| **Software-Bubble** | Zeigen Sie Text in der rechten unteren Ecke des ausgewählten Bildschirms an. Wählen Sie Hauptbildschirm, Nebenscreen oder eine benutzerdefinierte Bildschirmnummer aus und setzen Sie die Anzeizedauer sowie den Systemton. |
+| **Freier Kleber** | Fügen Sie Text oder Bilder auf den Desktop ein. Sie können ziehen, mit der Radtaste zoomen oder mit Doppelklick schließen. Bei Eingabe eines Namens wird ein gleichnamiger Kleber ersetzt; bei leerem „Schließen" wird der letzte Kleber geschlossen, bei „Alle schließen" werden alle Kleber geschlossen. |
+| **Bereichshervorhebung** | Unter „Anzeigen" können Start- und Endkoordinaten, Dauer und Beschreibung festgelegt werden, wobei ein orangefarbener durchdringender Rahmen angezeigt wird. Gleiche Rahmen ersetzen den alten Rahmen und starten die Zeit erneut. Unter „Schließen" wird nach Name geschlossen; bei leerem Feld wird der zuletzt gezeigte Rahmen geschlossen. |
+| **Bildschirmrand-Flackern** | Wählen Sie Hauptbildschirm, Nebenscreen, alle Bildschirme oder eine benutzerdefinierte Bildschirmnummer aus. Mehrere Nummern werden durch Komma getrennt. Das Flackern färbt sich von den Rändern nach innen ab und wird an 10 % der Bildschirmbreite oder -höhe vollständig transparent. Sie können Farbe, Einzeldauer und Anzahl festlegen; der Titelbalken-Farbwähler kann die Farbe zurücksetzen. |
+| **Zeitablauf** | Bei den Dropdown-Menüs für «Dauer» und «Zeitpunkt» können Sie einzeln Stunden, Minuten und Sekunden einstellen. Bei «Zeitstempel» können Sie eine Variable aus dem Dropdown-Menü auswählen oder einen Wert direkt eingeben. Beim Anzeigen können Sie einen Namen eingeben; bei gleichnamigen oder an derselben Position befindlichen Countdowns wird dieser ersetzt. Bei «Schließen» wird nach Namen gesucht; bei leerem Feld wird nach X/Y gesucht. «Alle schließen» schließt alle Countdowns. |
+
+- «Bereich hervorheben» kann mit F1 aufgerufen und dann zum Auswählen per Drag-and-Drop verwendet werden. Mit dem Klick auf die Beschriftung neben Start- oder Endkoordinaten kann der Bereich vorgeprüft werden, und der Rand oder die Ecke des Vorschau-rahmens kann verschoben werden. Bei Nebenbildschirmen, die links oder oben am Hauptbildschirm angeordnet sind, können negative Werte eingegeben werden.
+- Die Dateiquelle kann ein absoluter Pfad oder ein relativ zum Arbeitsverzeichnis von RMT-Pfad sein. Der Computer, auf dem diese Makro ausgeführt wird, muss Zugriff auf die entsprechenden Dateien haben.
+- Bei der Aktualisierung der Konfiguration werden Software-Dialogfenster, temporäre Hinweise und Systemstimmen aus der alten Ausgabe sowie alte Freisticker und Countdown-Schritte automatisch in «Hinweise» migriert.
+- Die «Mausposition» bei Freistickern ist der Mittelpunkt des Stickers zum Zeitpunkt der Ausführung. Bei «Festposition» oder Countdowns kann mit F1 die aktuelle Mauskoordinate direkt aufgezeichnet werden; nach dem Klick auf die Auswahl-Button in der Titelleiste kann auch auf dem Bildschirm per Klick ein Punkt markiert werden. Um Bilder aus der Zwischenablage zu fügen, wählen Sie die Operation als «Bild» und die Quelle des Inhalts als «Zwischenablage» aus.
+- Das Befehlsformat lautet `提示序号`, z. B. `提示1_标出匹配区域`.
+
+![Hinweis-Konfigurationsinterface (Countdown)](/img/1.3/MacroCMD/CountDown.png)
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "提示",
+  "config": {
+    "Type": "临时提示",
+    "Text": "完成",
+    "Duration": 800
+  }
+}
+```
+
+Dauer wird in Millisekunden angegeben. Ein temporärer Hinweis ist nicht dasselbe wie das Software-Fenster, das ausgegeben wird.
+
+---

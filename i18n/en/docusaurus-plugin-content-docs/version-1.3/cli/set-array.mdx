@@ -1,0 +1,19 @@
+---
+title: "📚 Set Arrays"
+sidebar_position: 15
+---
+Write a string of values to RMT's array variable. If the array does not exist, it is created directly.
+
+```bat
+rmt -setarr 名单 [1,2,3,4]
+```
+
+| Project | Description |
+|------|------|
+| 🏷️ **key** | Array name. |
+| 🧩 **value** | Enclose in square brackets, with elements separated by English commas, for example `[1,2,3,4]`. |
+| 🔤 **Elements** | Elements are saved as strings. Spaces in `[1, 2, 3]` are removed. |
+
+> Nested array example: `rmt -setarr 分组 "[1,[2,3],4]"`. The left parenthesis of a sub-array must follow the separating comma directly; writing `[1, [2,3],4]` treats the inner parentheses as literal element text. To write a literal comma inside an element, write `\,`; to write literal square brackets, write `\[` and `\]`.
+
+---

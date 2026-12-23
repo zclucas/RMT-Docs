@@ -1,0 +1,227 @@
+---
+title: "Exemples"
+sidebar_position: 3
+---
+### 1️⃣. Déclencheur de répétition de touche
+
+**Description des fonctionnalités** : Lorsque vous appuyez sur la touche de déclenchement, le logiciel RMT vous aide à cliquer rapidement et en continu sur la touche.
+
+**Procédure d'exécution** :
+
+1. Dans l'onglet « Macro », cliquez sur « Nouvelle macro » dans le module « Macro de déclenchement », et sélectionnez « Clavier/Souris » comme source de déclenchement.
+2. Définissez la touche de déclenchement : cliquez sur le bouton `Modifier` de l'éditeur de touche de déclenchement, sélectionnez une touche de déclenchement dans la nouvelle fenêtre (par exemple `F6`), puis cliquez sur `OK`.
+3. Ouvrez l'éditeur de macro, sélectionnez « Touche », cochez A. Sélectionnez « Clic » pour l'action de la touche, remplacez la durée de clic par 100 ms, le nombre de clics par 10, et l'intervalle entre chaque clic par 200 ms. Confirmez successivement la fenêtre de touche et celle de l'éditeur de macro.
+![Illustration de la configuration de la macro de déclenchement](/img/1.3/Quickly/KeyMacro.png)
+ ***Illustration : Interface d'édition de macro de déclenchement***
+
+![Interface de configuration finale des touches](/img/1.3/Quickly/MultiplyClickSet.png)
+***Illustration : Mise en page des touches de l'ancienne version, le champ actuel est « Nombre de clics ».***
+4. Cliquez sur le bouton `Enregistrer` en bas à gauche de l'interface principale.
+
+**Effet de configuration** : Lorsque la touche de déclenchement `F6` est pressée, le logiciel simule la pression de `10` sur `A` fois, chaque pression dure `100ms`, chaque intervalle est de `200ms`, et la durée totale des commandes est de `2800ms`.
+
+---
+
+### 2️⃣. Déclenchement de macro par raccourci clavier
+
+**Description de la fonction** : La macro ne se déclenche que lorsque plusieurs touches spécifiques sont enfoncées simultanément.
+
+**Procédure d'exécution** :
+
+1. Dans l'onglet « Macro », cliquez sur « Nouvelle macro » dans le module « Macro de déclenchement », et sélectionnez « Clavier/Souris » comme source de déclenchement.
+2. Définir les touches de déclenchement : Cochez dans l'interface d'édition des `Clé de déclenchement` les combinaisons souhaitées, par exemple `Ctrl + Alt + A`.
+![Interface de configuration des touches de déclenchement](/img/1.3/Quickly/ComTriggerSet.png)
+***Illustration : Interface de configuration des touches de déclenchement***
+
+3. Définir les commandes de macro : Dans l'interface d'édition des `宏指令` → cliquez sur `Dehors` dans les options de commande → entrez `Contenu de sortie` dans `RMT` → cliquez sur le bouton `OK` dans l'interface d'édition de sortie → cliquez sur le bouton `OK` dans l'interface d'édition de la macro.
+![Interface de configuration des touches finales](/img/1.3/Quickly/OutputSet.png)
+***Illustration : Interface de configuration des commandes de sortie***
+
+4. Cliquez sur le bouton `Enregistrer` en bas à gauche de l'interface principale.
+
+**Effet de la configuration** : Lorsqu'on appuie sur la touche de déclenchement `Ctrl + Alt + A`, le logiciel aide à afficher le texte `RMT`.
+
+---
+
+### 3️⃣. Combinaison de touches pour déclencher une commande
+
+**Description de la fonction** : Appuyez sur une touche pour qu'elle exécute automatiquement une série de combinaisons de touches, par exemple appuyer sur `F9` pour envoyer automatiquement `Ctrl + V`.
+
+**Procédure d'exécution** :
+
+1. Dans l'onglet « Macro », cliquez sur « Nouvelle macro » dans le module « Macro de déclenchement », et sélectionnez « Clavier/Souris » comme source de déclenchement.
+2. Définir la touche de déclenchement : Cliquez sur le bouton `Clé de déclenchement`, sélectionnez une touche de déclenchement dans la nouvelle fenêtre, par exemple `F9`.
+3. Configurer une macro : dans l'interface d'édition `宏指令` → dans les options de commande, cliquer sur `Clé` → cliquer sur `Ctrl` → cliquer sur `V` → Confirmer → cliquer sur le bouton `OK` de l'interface d'édition de macro.
+![Interface de configuration finale](/img/1.3/Quickly/ComMacro.png)
+***Illustration : Interface de configuration des combinaisons de touches***
+
+4. Cliquez sur le bouton `Enregistrer` en bas à gauche de l'interface principale.
+
+**Effet de la configuration** : Lorsqu'on appuie sur la touche de déclenchement `F9`, le logiciel aide à appuyer sur `Ctrl + V`.
+
+---
+
+### 4️⃣. Enregistrement des commandes (Enregistreur de macro)
+
+**Description de la fonction** : Enregistrez automatiquement vos opérations sur le clavier et la souris, générant ainsi des commandes macro.
+
+**Procédure d'exécution** :
+
+1. Ouvrir l'éditeur de macro : Interface principale → Bouton d'édition de macro
+2. Activer l'enregistrement : Interface d'édition des macros → cocher `Enregistrement`
+3. Exécuter n'importe où les actions que vous souhaitez enregistrer (appuyer sur des touches, cliquer, etc.).
+4. Arrêter l'enregistrement : Interface d'édition → décocher `Enregistrement` (les commandes enregistrées sont automatiquement ajoutées à la zone de commande et copiées dans le presse-papier).
+![Image d'enregistrement des commandes](/img/1.3/Quickly/RecordSet.png)
+***Illustration : Interface d'enregistrement des commandes***
+
+5. Cliquer sur le bouton `OK` de l'interface d'édition des commandes de macro.
+6. Définir la touche de déclenchement : cliquer sur le bouton `Clé de déclenchement`, sélectionner une touche dans la nouvelle fenêtre, par exemple `F9`.
+7. Cliquer sur le bouton `Enregistrer` en bas à gauche de l'interface principale.
+
+**Résultat de la configuration** : lorsque la touche de déclenchement `F9` est pressée, le contenu enregistré s'exécute automatiquement.
+📌 L'enregistreur convient pour la mise en place rapide de séquences d'actions, qui peuvent ensuite être affinées manuellement.
+
+---
+
+### 5️⃣. Macros de chaînes de caractères
+
+**Description des fonctionnalités** :
+- Déclencher une macro lorsque plusieurs chaînes de caractères prédéfinies sont saisies.
+- Par exemple, saisir la chaîne `wasd、word、aa、aaaa`, etc.
+- La différence entre les macros de chaînes de caractères et les macros de touches réside dans le fait que les macros de chaînes de caractères sont déclenchées par la saisie de chaînes, tandis que les macros de touches sont déclenchées par l'état des touches.
+
+**Procédure d'exécution** :
+1. Dans l'onglet « Macro », trouver le module « Déclencher une macro ».
+2. Cliquer sur « Ajouter une macro », définir la source de déclenchement sur « Chaîne ».
+3. Définir la touche de déclenchement : cliquer sur le bouton `Clé de déclenchement`, puis cliquer deux fois sur le bouton `按钮A` dans la nouvelle fenêtre.
+![Interface de configuration des touches finales](/img/1.3/Quickly/StrTriggerSet.png)
+***Illustration : Interface de configuration des touches de déclenchement pour les macros de texte***
+
+3. Configurer la macro : cliquer sur le bouton `宏指令` → dans les options de commande, cliquer sur `Courez` → dans la cible, saisir `notepad.exe` → cliquer sur le bouton `OK` de l'interface d'édition → cliquer sur le bouton `OK` de l'interface d'édition de macro.
+![Interface de configuration des touches finales](/img/1.3/Quickly/RunSet.png)
+***Illustration : Interface de configuration de la commande d'exécution***
+
+4. Cliquez sur le bouton `Enregistrer` en bas à gauche de l'interface principale.
+
+**Résultat de la configuration** : Lorsque vous double-cliquez sur la touche `按键A`, le logiciel ouvre automatiquement notepad.exe.
+
+---
+
+### 6️⃣. Macro temporisée (déclenchement à une heure précise)
+
+**Description fonctionnelle** : Déclenche la macro lorsque l'heure spécifiée est atteinte.
+
+**Procédure d'exécution** :
+
+1. Dans le module « Déclencher une macro » de l'onglet « Macro », cliquer sur « Ajouter une macro », sélectionner « Chronométrique » comme source de déclenchement.
+2. Cliquer sur le bouton « Chronométrique », sélectionner « Une seule fois », définir l'heure de début à deux minutes. Pour une exécution répétée, sélectionner « Déclenchement périodique » et définir l'intervalle, ou choisir « Au démarrage du logiciel ».
+3. Configurez l'heure de fin et la durée de la tâche selon vos besoins. La durée fixe est calculée à partir de chaque déclenchement ; la session s'arrête uniquement à l'expiration. Vous pouvez consulter l'heure du prochain déclenchement dans l'éditeur avant de sauvegarder.
+![Interface de configuration finale des touches](/img/1.3/Quickly/TimingSet.png)
+***Illustration : Interface de configuration du temps des macros temporisées***
+
+4. Cliquez sur « **Macro** », ajoutez une « **Avertissement** », sélectionnez « **Fenêtre du logiciel** », remplissez le texte à afficher et sauvegardez la macro.
+![Interface de configuration finale des touches](/img/1.3/Quickly/TimingOutputSet.png)
+***Illustration : Interface de configuration des commandes de sortie***
+
+5. Cliquez sur « **Appliquer et sauvegarder** » en bas à gauche de l'interface principale.
+
+**Résultat de la configuration** : Lorsque l'heure définie est atteinte, une fenêtre du logiciel affiche le texte spécifié.
+
+---
+
+### 7️⃣. Recherche d'image (Reconnaissance d'image)
+
+**Description de la fonction** : Chercher une image spécifique sur l'écran et exécuter une action de clic une fois trouvée. (Implémentation du like sur Bilibili via une touche)
+
+**Procédure d'exécution** :
+1. Dans l'onglet « Macro », cliquez sur « Nouvelle macro » dans le module « Macro de déclenchement », et sélectionnez « Clavier/Souris » comme source de déclenchement.
+2. Définir la touche déclencheuse : Cliquez sur le bouton `Clé de déclenchement`, sélectionnez une touche dans la nouvelle fenêtre, par exemple `F7`.
+3. Définir la macro : Dans l'interface d'édition `宏指令`, cliquez sur `Recherche` dans les options d'instruction.
+4. Ouvrez la vidéo de Bilibili de l'UP : https://www.bilibili.com/video/BV1oWVRzaEzk
+5. Définir l'image : Cliquez sur le bouton `Capture d’écran`, capturez l'image que vous souhaitez reconnaître ; assurez-vous que la capture contient les caractéristiques identifiables.
+![Capture d'écran](/img/1.3/Quickly/Star.png)
+***Illustration : Capture d'écran (à faire soi-même, car les nuances de couleur et le zoom diffèrent selon les ordinateurs)***
+
+6. Définir la zone de recherche (optionnel) : après avoir appuyé sur `F1`, cliquer avec le `鼠标左键` et faire glisser un rectangle
+7. Définir le clic : cocher la case pour déplacer la souris vers la cible trouvée et cliquer
+![Interface de configuration de recherche finale](/img/1.3/Quickly/SearchSetting.png)
+ ***Illustration : Interface de configuration de l'instruction de recherche***
+
+8. Confirmer la configuration : cliquer sur le bouton `OK` dans l'interface d'édition de recherche → cliquer sur le bouton `OK` dans l'interface d'édition d'instruction de macro.
+9. Cliquer sur le bouton `Enregistrer` en bas à gauche de l'interface principale.
+
+**Effet de la configuration** : lorsque la touche de déclenchement `F7` est appuyée, le logiciel aide à trouver l'icône de like, se déplace automatiquement et clique dessus.
+
+📌 Attention : l'image ne doit pas être zoomée ; la taille 48*48 donne le meilleur résultat de reconnaissance. Réduire la zone de recherche réduit la consommation de ressources et augmente la vitesse de recherche.
+
+---
+
+### 8️⃣. Recherche de couleur
+
+**Description de la fonction** : Rechercher une couleur spécifique dans une zone d'écran définie (utilisable pour détecter l'état de l'interface).
+
+**Procédure d'exécution** :
+
+1. Dans l'onglet « Macro », cliquez sur « Nouvelle macro » dans le module « Macro de déclenchement », et sélectionnez « Clavier/Souris » comme source de déclenchement.
+2. Définir la touche de déclenchement : cliquer sur le bouton `Clé de déclenchement`, choisir une touche dans la nouvelle fenêtre, par exemple `F6`.
+3. Définir la macro : Dans l'interface d'édition `宏指令`, cliquez sur `Recherche` dans les options d'instruction.
+4. Définir le type de recherche : sélectionner Couleur pour le type de recherche.
+5. Sélectionner la couleur : déplacer la souris sur la position de sélection et appuyer sur `F3` pour sélectionner la couleur ; la valeur de couleur sera automatiquement remplie dans le champ de texte.
+6. Définir l'instruction après la recherche : configurez n'importe quelle instruction.
+7. Configuration de l'instruction après recherche non trouvée : configurez n'importe quelle commande
+![Interface de configuration de recherche finale](/img/1.3/Quickly/SearchColorSet.png)
+***Illustration : Interface de configuration de l'instruction de recherche***
+
+8. Confirmer la configuration : cliquez sur le bouton `OK` de l'interface d'édition de sortie → cliquez sur le bouton `OK` de l'interface d'édition de la macro.
+9. Cliquez sur le bouton `Enregistrer` dans la partie gauche de l'interface principale.
+
+**Effet de la configuration** : lorsque la touche de déclenchement `F6` est pressée, le logiciel exécute l'instruction après recherche trouvée s'il détecte la couleur, sinon il exécute l'instruction après recherche non trouvée.
+
+📌 Note : Réduire la plage de recherche réduit la consommation de ressources et augmente la vitesse de recherche. Sans limitation de plage de recherche, toute présence de cette couleur sur l'écran déclenchera l'action, ce qui peut ne pas être souhaité.
+
+---
+
+### 9️⃣. Recherche de texte (Reconnaissance OCR)
+
+**Description fonctionnelle** : Reconnaît le contenu textuel de l'écran et exécute une action conditionnelle en conséquence.
+
+**Procédure d'exécution** :
+
+1. Dans l'onglet « Macro », cliquez sur « Nouvelle macro » dans le module « Macro de déclenchement », et sélectionnez « Clavier/Souris » comme source de déclenchement.
+2. Configuration de la touche de déclenchement : cliquez sur le bouton `Clé de déclenchement`, sélectionnez une touche dans la nouvelle fenêtre, par exemple `F3`.
+3. Définir la macro : Dans l'interface d'édition `宏指令`, cliquez sur `Recherche` dans les options d'instruction.
+4. Configuration du type de recherche : sélectionnez Texte pour le type de recherche.
+5. Configuration du texte : saisissez le texte à rechercher dans la zone d'édition de texte (par exemple : texte de test).
+6. Définir la zone de recherche (optionnel) : après avoir appuyé sur `F1`, cliquer avec le `鼠标左键` et faire glisser un rectangle
+7. Configuration de l'instruction après recherche trouvée : configurez n'importe quelle commande.
+8. Configuration de l'instruction après recherche non trouvée : configurez n'importe quelle commande.
+![Interface de configuration de recherche finale](/img/1.3/Quickly/SearchTextSet.png)
+***Illustration : Interface de configuration de l'instruction de recherche***
+
+9. Valider les paramètres : cliquez sur le bouton `OK` de l'interface Recherche/Édition → cliquez sur le bouton `OK` de l'interface Édition de commande macro.
+10. Cliquez simplement sur le bouton `Enregistrer` dans la partie gauche de l'interface principale.
+
+**Effet de la configuration** : Lorsque la touche de déclenchement `F3` est pressée, le logiciel identifie le texte et exécute la commande "Trouvé" ; sinon, il exécute la commande "Non trouvé".
+
+---
+
+### 🔟. Déplacement
+
+**Description de la fonction** : Déplace la souris vers des coordonnées spécifiées. Pour le déplacement absolu, entrez les coordonnées d'écran ; pour le déplacement relatif, entrez le décalage par rapport au pointeur actuel. Utilisez « Souris » si vous avez besoin de variables de coordonnées, d'un clic après le déplacement, d'une référence de coordonnées de fenêtre ou d'une trajectoire réaliste ; utilisez « Déplacement incrémental » pour tourner la caméra dans le jeu. Voir le manuel des commandes pour plus de détails.
+
+**Procédure d'exécution** :
+
+1. Dans l'onglet « Macro », cliquez sur « Nouvelle macro » dans le module « Macro de déclenchement », et sélectionnez « Clavier/Souris » comme source de déclenchement.
+2. Définir la touche de déclenchement : cliquez sur le bouton `Clé de déclenchement`, choisissez une touche dans la nouvelle fenêtre, par exemple `F4`.
+3. Définir la macro : cliquez sur le bouton `宏指令` → cliquez sur `Bouge` dans les options de commande.
+4. Définir les coordonnées de déplacement : modifiez `坐标位置x` et `坐标位置y`.
+5. Définir la vitesse de déplacement : modifiez la vitesse de déplacement (100 signifie téléportation instantanée).
+![Interface de configuration de déplacement finale](/img/1.3/Quickly/MoveSet.png)
+***Illustration : Interface de configuration de la commande de déplacement***
+
+6. Cliquez sur le bouton `OK` de l'interface Édition de déplacement → cliquez sur le bouton `OK` de l'interface Édition de commande macro.
+7. Cliquez simplement sur le bouton `Enregistrer` dans la partie gauche de l'interface principale.
+
+**Configuration de l'effet** : lorsque la touche de déclenchement `F4` est enfoncée, le logiciel aide le curseur à se déplacer vers les coordonnées de bureau (100, 100)
+
+---

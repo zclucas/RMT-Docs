@@ -64,6 +64,13 @@ sidebar_position: 3
 
 ## 从发布包的 `Web/` 目录导入
 
+同步同级 RMT-Dev 项目的 1.3 手册、图片、侧边栏和共享更新日志时，运行以下命令。它保留 1.3 首页和其他版本。
+
+```bash
+node scripts/convert-web.mjs ../RMT-Dev/Docs/Web
+npm run i18n:check
+```
+
 新版本发布后，把发布包里的 `Web/`（含 `软件介绍.md`、`指令手册.md` 等与 `Images/`）拷到 `versioned_docs/version-<版本号>/Web/`，在 `scripts/convert-web.mjs` 的 `TARGETS` 里加一条，然后：
 
 ```bash
@@ -100,21 +107,29 @@ npm run build:offline:next         # docs/，未发布的开发版
 
 实现要点：
 
-- 能用 `file://` 双击打开，靠官方 hash 路由（`future.experimental_router: 'hash'`）：关掉 SSG、只产出一个 `index.html`、路由走 `/#/xxx`。配置见 `docusaurus.offline.config.ts`。
+- 能用 `file://` 双击打开，靠官方 hash 路由（`future.experimental_router: 'hash'`）：每种语言生成独立的 `index.html`，页面路径写在 `#` 后面。配置见 `docusaurus.offline.config.ts`。
 - 自带一套本地搜索（`plugins/offline-search/`）：索引在构建时写成普通 `<script src>` 加载的全局变量，不 fetch、不起 Web Worker，`file://` 下可用。在线那套插件在离线配置里被换掉。
 - **不含更新日志**，`/changelog` 只在在线站点提供。
 
 ## 多语言
 
-框架已经搭好，默认只启用中文。**加一门语言不需要改代码**，只动 `locales.json`：
+简体中文为源语言，网站首页默认打开 1.2.2。切换语言时保留当前文档。切换到没有当前语言译文的旧版本时，打开该版本的简体中文首页。
+
+| 版本 | 语言 |
+| --- | --- |
+| 1.3 测试版 | 简体中文、繁體中文、English、Español、Français、Deutsch、Italiano、Türkçe |
+| 1.2.2 | 简体中文、English |
+| 1.1.2 | 简体中文 |
+
+译文存放在 `i18n/<语言>/docusaurus-plugin-content-docs/version-<版本>/`。以检查和同步英文为例：
 
 ```bash
-npm run i18n:add -- en "English"          # 写进 locales.json + 生成文案骨架
+npm run i18n:check -- --locale en --strict
 npm run i18n:sync -- --locale en          # 调模型翻译
-npm run build                             # 产出 /（中文）和 /en/（英文）
+npm run build                             # 构建全部语言
 ```
 
-`locales.json` 里每一项就是一门语言，第一项由 `defaultLocale` 指定为内容源语言。配置、翻译脚本、离线构建、CI 读的都是这一份文件，没有任何地方写死语言代码。
+`locales.json` 的 `defaultLocale` 指定内容源语言。添加语言后，在该语言的 `versions` 数组中填写需要发布的版本号，如 `["1.3"]`。在线菜单、离线打包、翻译和缺译检查共用这份清单。
 
 ### 接哪个模型
 
@@ -136,7 +151,7 @@ Anthropic 原生：`AI_PROVIDER=anthropic`（`AI_MODEL` 缺省 `claude-sonnet-4-
 - **结构保护**：代码块、行内代码、链接地址、图片路径、JSX 标签先换成占位符，翻完再换回来。技术文档里这些被改写，站点会直接坏。
 - **只翻该翻的**：front matter 只动 `title` / `sidebar_label` / `description`，`slug`、`sidebar_position` 这类构建输入一律不碰。
 - **增量**：`.i18n-cache.json` 记录每篇源文档哈希，源没变就不重复调模型。**这个文件要提交进仓库**，CI 才能接着上一轮跑。
-- **版本策略**：默认只翻 `current` 和最新一个已发布版本，历史快照不动（`--all-versions` 可全量）。
+- **版本策略**：默认按语言的 `versions` 清单同步。未指定清单时，处理开发版、最新发布版和共享更新日志。`--all-versions` 会忽略版本限制。
 - **术语表**：`tools/i18n/glossary.json` 的 `keep` 原样保留，`preferred` 固定译法，保证「界面宏」「按键宏」这类词全站一致。
 
 ### 离线包
@@ -145,7 +160,7 @@ Anthropic 原生：`AI_PROVIDER=anthropic`（`AI_MODEL` 缺省 `claude-sonnet-4-
 
 不想让某门语言进离线包（文档正文会打进 JS bundle，体积翻倍）就在 `locales.json` 里给它加 `"offline": false`。
 
-离线搜索按语言分了索引：`window.__RMT_SEARCH__.locales[<code>]`，UI 按当前 hash 前缀选桶，切语言后搜索结果跟着换。
+每种语言都有自己的离线入口和搜索索引。切换语言时加载对应目录的 `index.html` 并保留页面路径，例如 `en/index.html#/en/faq/in-game-invalid`。
 
 ### CI
 
@@ -158,16 +173,15 @@ Anthropic 原生：`AI_PROVIDER=anthropic`（`AI_MODEL` 缺省 `claude-sonnet-4-
 
 ### 需要留意的地方
 
-- 首页就是 `docs/intro.mdx`（`routeBasePath: '/'`），英文站 `/en/` 的首页同样取这篇的译文，它没翻的话打开是中文。
-- 离线包走 hash 路由，语言切换链接形如 `#/en/...`。这块是主题自带组件的行为，**首次开启多语言后建议用 `file://` 实际点一遍切换器**。
-- 在线搜索多语言下每门语言一份索引，`docsRouteBasePath` 在非默认语言下是否要带前缀，开启语言后跑一次 `build` 确认。
+- 中文首页 `/`、英文首页 `/en/` 对应 1.2.2 的 `intro.mdx`。其他语言首页跳转到该语言的 1.3 测试版，例如 `/de/1.3/`。
+- 共享更新日志保持简体中文。代码示例里的指令名、参数值及文件路径需要与 RMT 一致。
 - 站点文案（导航、页脚、侧边栏分类）在 `i18n/<locale>/docusaurus-theme-classic/*.json` 和 `.../docusaurus-plugin-content-docs/*.json`，由 `write-translations` 生成，`i18n:sync` 负责翻译其中的中文条目。
 
 ## 搜索
 
 用 `@easyops-cn/docusaurus-search-local`，纯本地索引、不依赖 Algolia，中文走 jieba 分词，配置在 `docusaurus.config.ts` 的 `themes` 段。
 
-**索引只在 `npm run build` 时生成**，`npm run start` 下搜索框点开没有结果，要看效果必须 `npm run build && npm run serve`。索引产物：`build/search-index.json`（当前版本）、`build/<版本>/search-index.json`（历史版本），即浏览哪个版本就搜哪个版本。
+**索引只在 `npm run build` 时生成**，`npm run start` 下搜索框点开没有结果，要看效果必须 `npm run build && npm run serve`。索引产物：`build/search-index.json`（简体中文）、`build/<语言>/search-index.json`（其他语言）。
 
 ## 其他
 

@@ -1,0 +1,18 @@
+---
+title: "22 Durchflussregelung"
+sidebar_position: 23
+---
+Kategorie: Workflow
+
+Wird in Schleifen, Bedingungsästen oder Blöcken verwendet, um zu steuern, wo die Ausführung der folgenden Befehle fortgesetzt wird.
+
+| Operation | Effekt |
+|------|------|
+| Schleife - Diese Runde überspringen | Überspringt die verbleibenden Befehle dieser Runde und geht zur nächsten Schleifenrunde über. |
+| Schleife - Beenden | Beendet eine bestimmte Anzahl von Schleifenebenen. |
+| Ast - Beenden | Beendet eine bestimmte Anzahl von Bedingungsästen. |
+| Block - Beenden | Beendet eine bestimmte Anzahl von Blöcken. |
+
+Die Ebenenzahl kann eine positive ganze Zahl oder eine Variable angegeben werden. Wenn der Laufzeitwert ungültig ist, wird 1 Ebene verwendet. Beispielsweise führt die Auswahl von «Schleife - Beenden» in einer doppelt verschachtelten Schleife mit der Eingabe von 2 zum Beenden beider inneren und äußeren Schleifen.
+
+---

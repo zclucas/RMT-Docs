@@ -1,0 +1,52 @@
+---
+title: "3 Bewegung"
+sidebar_position: 4
+---
+Kategorie: Tastatur/Maus/Gamepad
+
+![Bewegungskonfigurationsinterface](/img/1.3/MacroCMD/Move.png)
+
+### 📌 Funktionen
+Bewegt den Mauszeiger an festgelegten Koordinaten. Absolute oder relative Bewegung kann ausgewählt werden; für variable Koordinaten, Klicken nach der Bewegung, Fensterkoordinaten oder realistische Trajektorien wird «Maus» verwendet. Verschiebungen der Spielperspektive verwenden «inkrementelles Bewegen».
+
+### 🧩 Typen-Erklärung
+1. **Absolute Bewegung**: Füllen Sie die Bildschirmkoordinaten des Zielpunkts aus.
+2. **Relative Bewegung**: Füllen Sie die Verschiebung relativ zum aktuellen Zeiger aus. Beispiel: Befindet sich der Cursor bei `(100,100)`, geben Sie `10,0` ein; das Ziel ist `(110,100)`.
+
+### ⚙️ Konfigurationsparameter
+
+| Parameter | Werte |
+| --- | --- |
+| **Koordinate X / Y** | Geben Sie ein ganzzahliges, vorzeichenbehaftetes Wert aus. Bei absoluter Bewegung werden negative Koordinaten für den linken oder oberen Bildschirmrand unterstützt; bei relativer Bewegung zeigen negative Werte links oder nach oben. |
+| **Bewegungsgeschwindigkeit** | Wird während der Ausführung auf 0～100 begrenzt; je höher der Wert, desto schneller. 100 ist die maximale Geschwindigkeit, der Standardwert ist 90. |
+| **Bewegungsart** | Absolute oder relative Bewegung. |
+
+### 💡 Wichtige Hinweise
+- Die Bewegungsart folgt der Tastenart in den Makro-Einstellungen und unterstützt Sendemethoden wie Standard, AHI oder VIIPER.
+- Dieser Befehl bewegt nur, klickt nicht; die Koordinaten unterliegen dem Koordinaten-Drift in den Einstellungen.
+- Kompatibler Name «Maus bewegen», aktueller Benutzernamen ist «Bewegen».
+
+### ⌨️ Tastenkürzel
+- **F1**: Im absoluten Modus werden die aktuellen Maus-Bildschirmkoordinaten eingegeben; im relativen Modus werden die aktuellen Bildschirmkoordinaten mit dem ursprünglichen Wert im Rahmen subtrahiert. Bei manueller Eingabe kann direkt eine Verschiebung spezifiziert werden.
+- **Vorschau-Button in der Titelleiste**: Wechselt den Befehls-Vorschau an, zeigt auf dem Bildschirm fortlaufend einen Pfeil mit dem thematischen Farbschema an; wird durch erneutes Klicken oder Schließen des Editors deaktiviert. Bei relativer Bewegung wird die aktuelle Position plus Verschiebung angezeigt. Die Vorschau führt keine Mausaktionen aus.
+
+### 🧾 Befehlsformat
+- Parameter werden in der Befehlskette geschrieben: `移动_坐标X_坐标Y_移动速度_移动方式`. Bei absoluter Bewegung kann der Modus-Abschnitt weggelassen werden.
+- Beispiel: `移动_800_600_90`, `移动_10_0_90_相对移动`.
+- Die Bewegungsart `0` oder das Weglassen bedeutet absolut, `1` oder `相对移动` bedeutet relativ. Das alte Nummerierungsformat `移动1` kann weiterhin ausgeführt werden.
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "移动",
+  "config": {
+    "PosX": 200,
+    "PosY": 300,
+    "MoveMode": "绝对移动"
+  }
+}
+```
+
+Koordinatenfelder PosX/PosY; MoveMode ist auf Chinesisch.
+
+---

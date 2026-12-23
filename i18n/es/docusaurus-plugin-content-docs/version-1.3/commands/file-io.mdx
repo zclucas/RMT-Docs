@@ -1,0 +1,100 @@
+---
+title: "34 Gest. arch."
+sidebar_position: 35
+---
+Categoría: Extension
+
+![Lectura y escritura de texto en Gestión de archivos](/img/1.3/MacroCMD/FileIO.png)
+
+### 📌 Funcionalidad
+Seleccione la categoría y la operación, luego escriba la ruta. La ruta admite `{变量名}`. Los hojas de cálculo de Excel utilizan la instrucción «Excel» por separado.
+
+| Categoría | Operaciones disponibles |
+| --- | --- |
+| Lectura y escritura de archivos | Leer o escribir texto, con soporte para procesamiento por filas. |
+| Operaciones de archivo | Crear archivos por sufijo, copiar, mover, renombrar y enviar a la papelera de reciclaje. |
+| Operaciones de carpeta | Crear, copiar, mover, renombrar, enviar a la papelera de reciclaje y obtener una lista. |
+| Información de archivo | Obtener si existe, nombre de archivo, nombre principal, extensión, directorio de ubicación, tamaño, fecha de creación, fecha de modificación y fecha de acceso. |
+| Compresión de archivos | Comprimir un archivo individual o una carpeta completa en ZIP, o descomprimir un ZIP en un nuevo directorio. |
+
+### Obtener lista
+
+Seleccione una de las siguientes operaciones en «Operaciones de carpeta», escriba el directorio y el nombre del array de resultados. El «Rango de búsqueda» predeterminado es «Directorio actual». Seleccione «Directorio actual y subdirectorios» para recorrer recursivamente todos los niveles, saltando el contenido interno de los directorios vinculados. Los elementos del array son rutas completas; los directorios vacíos devuelven un array vacío.
+
+| Operación | Contenido devuelto |
+| --- | --- |
+| Obtener lista de archivos | Solo archivos |
+| Obtener lista de carpetas | Solo carpetas |
+| Obtener lista de todos los archivos | Archivos y carpetas, excluyendo el directorio de inicio en sí |
+
+Por ejemplo, si hay un archivo `a.txt` y una carpeta `图片` en el directorio, que contiene `b.png`, al seleccionar «Obtener lista de todos los archivos» se devuelven dos elementos; al seleccionar «Directorio actual y subdirectorios» se devuelven tres.
+
+### Rutas y resultados
+
+- Las operaciones de archivo, carpetas, información de archivo y compresión de archivos utilizan rutas absolutas. Al copiar o mover, escriba la ruta de destino en el nombre final del archivo o carpeta. Al renombrar, solo escriba el nuevo nombre; si el archivo debe conservar su extensión, inclúyala también.
+- Al crear un archivo, el «sufijo de archivo» sigue por defecto la ruta. Al seleccionar un sufijo específico, se completará o reemplazará el sufijo del nombre de archivo después de la expansión de variables. Por ejemplo, si se selecciona xlsx, el «reporte.txt» al final de la ruta se convertirá en «reporte.xlsx».
+- Se crean archivos vacíos con txt, csv, md, log e ini; se crea una estructura básica con json, xml y html. Los archivos xlsx, xls, docx, doc, pptx y ppt se crean mediante la aplicación de Microsoft Office correspondiente en el sistema. Cuando se sigue la ruta, si el sufijo no está listado, se crea un archivo vacío.
+- Soporta crear, copiar, mover, renombrar, comprimir y descomprimir con «manejo de nombres duplicados». Por defecto, Windows pregunta si sobrescribir o saltar. Al seleccionar «Ventana emergente», RMT muestra la operación, ruta, tamaño del archivo y hora de modificación, ofreciendo tres botones: sobrescribir, saltar y renombrar automáticamente. El tamaño del archivo se muestra en potencias de 1024, indicando automáticamente B, KB, MB o GB. Cerrar la ventana se considera un salto.
+- «Sobrescribir» reemplaza directamente el archivo de destino; en directorios, fusiona carpetas con el mismo nombre, reemplaza archivos con el mismo nombre y conserva el resto. «Saltar» no modifica el destino. «Renombrar automáticamente» conserva el destino original e intenta secuencialmente nombres como «Reporte (1).txt», «Reporte (2).txt», etc.
+- Al comprimir, escriba la ruta del nuevo archivo ZIP como destino; al descomprimir, escriba la ruta del nuevo directorio. La compresión y descompresión utilizan PowerShell de Windows.
+- La información del archivo se devuelve en una sola variable. La existencia se indica con 1 o 0, el tamaño en bytes y el formato de tiempo es `yyyyMMddHHmmss`. Por ejemplo, el nombre base de `a.txt` es `a` y la extensión es `txt`.
+
+### 🧩 Modos de lectura y escritura de archivos
+
+| Modos de lectura y escritura | Comportamiento de archivos |
+| --- | --- |
+| **Leer todo el contenido** | Lee todo el archivo en una variable. |
+| **Leer línea por línea** | Lee desde una línea especificada las siguientes líneas en un array. |
+| **Leer línea específica** | Lee el contenido de una línea específica en una variable. |
+| **Escribir sobrescribiendo** | Escribir después de limpiar el contenido original. |
+| **Escribir anexo** | Se anexa al final del archivo sin salto de línea automático. |
+| **Escribir anexo - línea** | Hacer un salto de línea primero, luego anexar el contenido. |
+| **Escribir en una línea específica** | Reescribir una línea; si falta espacio, rellenar con líneas vacías. |
+| **Incremento automático de número de línea** | Buscar líneas vacías hacia abajo desde la línea especificada para escribir; si es necesario, añadir una nueva línea al final. |
+
+### ⚙️ Parámetros de lectura y escritura de archivos
+1. **Ruta**: Puede introducir directamente la ruta o construir la ruta usando `{变量名}`. La lectura requiere un archivo existente; la escritura puede crear archivos.
+2. **Codificación**: Codificación de texto del archivo, predeterminada UTF-8; debe coincidir con la codificación del archivo real.
+3. **Modo de lectura/escritura**: La lectura línea por línea y el incremento automático de líneas comienzan desde el «Número de línea de inicio»; las líneas específicas solo leen/escriben la línea correspondiente al «Número de línea especificado». Los números de línea comienzan en 1.
+4. **Contenido de escritura**: Se pueden insertar `{变量名}` o `{ε数组名}`; se reemplazan durante la ejecución.
+5. **Variable de resultado / Array de resultados**: La lectura línea por línea guarda por defecto en el array `ResArr`; la lectura de todo el contenido o de líneas específicas guarda por defecto en la variable `Content`.
+6. **Notas**: Para facilitar la identificación de la instrucción.
+
+### 💡 Notas especiales
+- La escritura con sobrescritura vacía el contenido original y verifica la ruta de destino antes de ejecutar.
+- Al escribir línea por línea, si la línea de destino excede el final del archivo, se añaden líneas vacías. El incremento automático de líneas busca desde la línea especificada la primera línea vacía.
+- Los parámetros de los archivos de texto son diferentes a los de Excel; las operaciones de Excel en configuraciones antiguas deben editarse mediante la entrada «Excel».
+
+### 🧾 Formato de la instrucción
+- Mantenga las teclas de la configuración original y escriba `文件读写序号` o `文件读写序号_备注` en la macro.
+- Ejemplo: `文件读写1`, `文件读写1_读配置`
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "文件读写",
+  "config": {
+    "FilePath": "C:\\Example\\input.txt",
+    "OperType": "读取文件",
+    "OperMode": "读取全部内容",
+    "SaveName": "Text"
+  }
+}
+```
+
+`OperType` puede seleccionar leer archivo, escribir archivo, operación de archivo, operación de carpeta, información de archivo o compresión de archivo. `OperMode` se selecciona de la operación correspondiente del tipo. Por ejemplo, para recopilar recursivamente las rutas completas de archivos y carpetas en un directorio, utilice la siguiente configuración.
+
+```json
+{
+  "kind": "文件管理",
+  "config": {
+    "OperType": "文件夹操作",
+    "OperMode": "获取所有文件列表",
+    "FilePath": "C:\\Example",
+    "IncludeSubdirs": 1,
+    "SaveName": "ResArr"
+  }
+}
+```
+
+---

@@ -1,0 +1,21 @@
+---
+title: "🚀 Référence des commandes"
+sidebar_position: 1
+---
+Cette page correspond point par point aux 39 entrées d'instructions, classées et présentées selon les neuf catégories de l'éditeur de macro actuel. Les informations sur les contrôles et les opérations sur les contrôles sont expliquées séparément. Les anciennes fonctionnalités intégrées sont conservées uniquement dans les notes de compatibilité des instructions correspondantes.
+
+Les titres de chaque section correspondent à l'interface et présentent l'utilité, le type, les paramètres et les précautions d'exécution de l'instruction. Les instructions avec numéro de série sauvegardent les paramètres dans la configuration ; les notes servent uniquement à l'identification. Certains formats d'instructions en ligne de commande de versions antérieures restent compatibles ; pour les nouvelles instructions, il est recommandé de les configurer via l'éditeur.
+
+**Notes automatiques** : Pour les instructions de sortie, d'alerte, d'extraction de variables, de traitement de texte, de souris en arrière-plan, de touche (fenêtre cible), d'information de fenêtre, d'opération sur fenêtre, de détection de touche, de détection de manette, d'opération sur contrôle et de processus, une résumée est généré selon la configuration actuelle si la note est vide. Suivez les paramètres « Ne pas générer / Générer automatiquement / Remplacer la génération » : la génération automatique conserve les notes manuscrites et met à jour les notes automatiques originales ; la génération par remplacement remplace les notes manuscrites. Les notes décrivent uniquement la configuration et ne déclenchent aucune opération ni ne parsent les valeurs de variables. La détection de touche et la détection de manette disposent de champs de saisie de note indépendants, qui sont restaurés séparément des paramètres de touche lors de la réouverture.
+
+### Opérations MCP et IA
+
+Pour faire fonctionner l'ordinateur avec une IA, utilisez d'abord `list_instructions` pour interroger les capacités existantes, puis `execute_instruction` pour exécuter et lire les résultats. Les opérations uniques n'ont pas besoin d'être sauvegardées en macro ; une configuration de macro est générée uniquement lorsque l'utilisateur demande de conserver un processus d'automatisation.
+
+Pour générer une configuration unique, appelez d'abord `rmt_instruction_schema(kind)`, puis `generate_rmt_instruction(kind, config, options)`. Les exemples MCP pour chaque section correspondent aux paramètres de cet outil : placez les champs natifs dans `config` et les champs structurés comme les branches ou les cibles de recherche dans `options` ; omettez les valeurs par défaut non modifiées. MCP attribue automatiquement les codes de séquence et vérifie les instructions imbriquées ; en cas d'échec de vérification, il retourne la cause et un exemple de correction, sans livrer de configuration invalide.
+
+`validation.valid` indique que la configuration est statiquement valide, mais ne signifie pas que l'opération a été exécutée. Après l'exécution, vous devez toujours vérifier les fenêtres, les variables, les fichiers ou les retours d'information ; l'absence de cible, le dépassement de temps ou un code de statut non réussi ne constituent pas une exécution terminée. Les modèles globaux, les plugins et le moteur doivent être prêts avant l'exécution.
+
+Lorsque vous confirmez qu'aucune commande n'a la capacité correspondante, par exemple la synthèse d'un nouvel audio, le mode d'accès complet peut appeler `implement_missing_capability` pour compléter la mise en œuvre. Indiquez d'abord les commandes vérifiées et les lacunes de capacité, puis exécutez le script et vérifiez le fichier de sortie ; corrigez d'abord les paramètres erronés ou les dépendances manquantes des commandes existantes. Cette entrée prend en charge les temps d'expiration et l'annulation, en respectant les droits d'écriture actuels. Le script lit les chemins de sortie vérifiés via les variables d'environnement `RMT_OUTPUT_1`, `RMT_OUTPUT_2`, etc. (Python utilise `os.environ`, PowerShell utilise `$env:RMT_OUTPUT_1`), évitant ainsi les erreurs d'échappement lors de la saisie manuelle de chemins Windows ; il conserve le répertoire et le nom de fichier spécifiés par l'utilisateur.
+
+---

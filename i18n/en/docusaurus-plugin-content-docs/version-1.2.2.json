@@ -1,0 +1,30 @@
+{
+  "version.label": {
+    "message": "1.2.2",
+    "description": "The label for version 1.2.2"
+  },
+  "sidebar.rmtSidebar.category.软件介绍": {
+    "message": "Overview",
+    "description": "The label for category '软件介绍' in sidebar 'rmtSidebar'"
+  },
+  "sidebar.rmtSidebar.category.快速上手": {
+    "message": "Quick Start",
+    "description": "The label for category '快速上手' in sidebar 'rmtSidebar'"
+  },
+  "sidebar.rmtSidebar.category.指令手册": {
+    "message": "Command Reference",
+    "description": "The label for category '指令手册' in sidebar 'rmtSidebar'"
+  },
+  "sidebar.rmtSidebar.category.常见问题": {
+    "message": "FAQ",
+    "description": "The label for category '常见问题' in sidebar 'rmtSidebar'"
+  },
+  "sidebar.rmtSidebar.category.常见报错": {
+    "message": "Common Errors",
+    "description": "The label for category '常见报错' in sidebar 'rmtSidebar'"
+  },
+  "sidebar.rmtSidebar.doc.开发指南": {
+    "message": "Developer Guide",
+    "description": "The label for the doc item '开发指南' in sidebar 'rmtSidebar', linking to the doc dev/index"
+  }
+}

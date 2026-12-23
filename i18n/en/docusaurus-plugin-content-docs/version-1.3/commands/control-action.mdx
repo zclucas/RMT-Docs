@@ -1,0 +1,51 @@
+---
+title: "27 Control Actions"
+sidebar_position: 28
+---
+Category: Process/Window
+
+Interacts with, writes to, or waits for desktop controls via Windows UI Automation, and supports Excel cells. See "Control Information" for picking and referencing target controls.
+
+### 🧩 Operations and Parameters
+
+| Operation | Current Interface Parameters |
+| --- | --- |
+| **Control Interaction** | Operation type options include left-click, double-click, long-press, right-click, double-click, long-press, hover, focus, and scroll to target. Only long-press displays the long-press duration; default is `500` milliseconds, range `1～3600000`, supports `{变量}`. |
+| **Modify Control Value** | Enter text, status, or value based on the picked target; if unrecognized, select the value type. Supports text construction and `{变量}`. |
+| **Wait Condition** | Select wait for appearance, wait for disappearance, available, disabled, value change, value meets condition, or value does not meet condition; value conditions support adding/removing multiple rows and "AND/OR" combinations. |
+
+New commands do not provide result or error variables; use "Control Info" to read values. Except for wait conditions, all other operations attempt only once without displaying timeout modules.
+
+### ⚙️ Modify Control Value
+
+- **Text**: Enter multi-line text; leave blank to clear writable text. Read-only text on standard buttons or labels cannot be forcibly modified.
+- **State**: Enter `0/1` to represent uncheck/checked, collapsed/expanded; the expanded state defaults to `1`, but mandatory restrictions on the target itself still apply.
+- **Dropdown Option**: Enter a number starting from `1`; an error is reported if the value exceeds the available option range.
+- **Range Value**: Enter a `0～1` ratio, which is automatically converted to the control's original range. Read-only controls that do not support writing will prompt an error.
+
+After selection, control information and automatic write type recognition are displayed; text input supports text construction. If the target cannot be recognized, you must manually select the value type; validation will still be rechecked during execution.
+
+### ⚙️ Wait and Timeout
+
+"Value Change" uses the value at the start of this command as the baseline. Value conditions can compare text, numbers, or states; the current value at runtime uses `{运行时控件值}`. Text supports judgments such as contains, starts with, ends with, and is empty; numbers support size comparisons.
+
+Wait for display of generic timeout module: default `5000` ms, default retry 1 time; supports stop, ignore, retry 2 times, or infinite retries. Default state variable is `OverState`, final timeout is `1`, success is `0`. When waiting for loading to complete, execute the wait first, then interact or modify values.
+
+### 🧾 Command Format
+
+`控件操作序号[_备注]`, e.g., `控件操作1_点击保存`. Press the execution button in the title bar or `Alt+L` to run a trial. Old "Focus Control" edits are now included in control interactions; removed old operations remain compatible, but new steps should select one of the current three operation types.
+### MCP Generation Example
+
+```json
+{
+  "kind": "控件操作",
+  "config": {
+    "ActionType": "点击控件",
+    "Selector": "{\"version\":1,\"exe\":\"notepad.exe\",\"windowClass\":\"Notepad\",\"titleContains\":\"记事本\",\"path\":[{\"type\":50004,\"index\":1,\"id\":\"\",\"name\":\"文本编辑器\",\"class\":\"Edit\"}]}"
+  }
+}
+```
+
+Selector must come from actual control picking results and cannot be fabricated; for batch operations, query the control list first.
+
+---

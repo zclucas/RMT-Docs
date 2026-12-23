@@ -1,0 +1,51 @@
+---
+title: "27 Azioni controllo"
+sidebar_position: 28
+---
+Categoria: processo/fine finestra
+
+Interagisce, scrive o attende i controlli desktop tramite Windows UI Automation, supportando anche le celle Excel. Per il prelievo e il riferimento del controllo target, vedi «Informazioni sul controllo».
+
+### 🧩 Azioni e parametri
+
+| Azione | Parametri dell'interfaccia corrente |
+| --- | --- |
+| **Interazione con il controllo** | Il tipo di operazione può essere clic sinistro, doppio clic, click a lungo, clic destro, doppio clic, click a lungo, hover, focus o scroll verso l'elemento target. Solo il click a lungo mostra il tempo di attesa; valore predefinito `500` ms, intervallo `1～3600000`, supporta `{变量}`. |
+| **Modifica valore del controllo** | Inserisci testo, stato o valore in base al controllo target selezionato; in caso di mancato riconoscimento, seleziona il tipo di valore. Supporta la costruzione del testo e `{变量}`. |
+| **Condizione di attesa** | Seleziona attesa di apparizione, attesa di scomparsa, disponibilità, disabilitazione, cambiamento di valore, soddisfacimento di una condizione di valore o mancato soddisfacimento di una condizione di valore; le condizioni di valore supportano l'aggiunta, la rimozione di più righe e combinazioni «e/o». |
+
+Le nuove istruzioni non forniscono variabili di risultato né di errore; per leggere i valori utilizzare «Informazioni sul controllo». Tranne che per le condizioni di attesa, tutte le altre operazioni vengono tentate una sola volta senza mostrare il modulo di timeout.
+
+### ⚙️ Modifica valore controllo
+
+- **Testo**: Inserire testo a più righe; lasciare vuoto per cancellare il testo modificabile. Il testo di sola lettura di pulsanti o label comuni non può essere modificato forzatamente.
+- **Stato**: Inserire `0/1`, che indica disattivato/attivato, ripiegato/espanso; lo stato di espansione è preimpostato su `1`, ma le limitazioni obbligatorie sul controllo target rimangono valide.
+- **Opzioni a discesa**: Inserire il numero di sequenza partendo da `1`; viene generato un errore se il valore supera l'intervallo delle opzioni disponibili.
+- **Valore di intervallo**: Inserire il rapporto `0～1`, che viene automaticamente convertito nell'intervallo originale del controllo; i controlli di sola lettura non ammettendo scritture mostreranno un errore.
+
+Dopo la selezione verrà visualizzata la descrizione del controllo e il tipo di scrittura automatica verrà riconosciuto; l'inserimento di testo supporta la costruzione di testo. Se il target non viene riconosciuto, è necessario selezionare manualmente il tipo di valore; durante l'esecuzione verrà comunque effettuata una nuova verifica.
+
+### ⚙️ Attesa e timeout
+
+«Cambio valore» si basa sul valore presente all'avvio di questa istruzione. Le condizioni di valore possono confrontare testo, numeri o stati; durante l'esecuzione il valore corrente utilizza `{运行时控件值}`; per il testo sono supportati i giudizi di contenimento, inizio con, fine con, vuoto ecc., per i numeri il confronto di grandezza.
+
+Attendere solo il display del modulo di timeout generico: valore predefinito `5000` millisecondi, tentativo di recupero predefinito 1, supporta fermare, ignorare, tentare 2 volte o tentare all'infinito. La variabile di stato predefinita è `OverState`, il timeout finale è `1`, il successo è `0`. Quando è necessario attendere il caricamento, eseguire prima l'attesa, quindi interagire o modificare il valore.
+
+### 🧾 Formato comando
+
+`控件操作序号[_备注]`, ad esempio `控件操作1_点击保存`. L'esecuzione dei pulsanti nella barra dei titoli o `Alt+L` permette una prova. Le vecchie «interazioni con controllo focalizzato» vengono incorporate nelle interazioni con controllo dopo l'editing; le vecchie operazioni rimosse vengono mantenute per compatibilità, ma le nuove fasi devono selezionare una delle tre categorie di operazioni attuali.
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "控件操作",
+  "config": {
+    "ActionType": "点击控件",
+    "Selector": "{\"version\":1,\"exe\":\"notepad.exe\",\"windowClass\":\"Notepad\",\"titleContains\":\"记事本\",\"path\":[{\"type\":50004,\"index\":1,\"id\":\"\",\"name\":\"文本编辑器\",\"class\":\"Edit\"}]}"
+  }
+}
+```
+
+Il selettore deve provenire dai risultati effettivi di selezione dei controlli e non può essere inventato; per le operazioni uniche, consultare prima l'elenco dei controlli.
+
+---

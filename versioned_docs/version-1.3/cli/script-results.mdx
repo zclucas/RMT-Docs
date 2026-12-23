@@ -1,0 +1,17 @@
+---
+title: "在脚本中读取结果"
+sidebar_position: 18
+---
+在 PowerShell 中可以分别读取标准输出和退出码。下面的例子在宏暂停时显示提示，查询失败时显示若梦兔返回的原因。
+
+```powershell
+$status = rmt -status 1-2
+$code = $LASTEXITCODE
+if ($code -ne 0) {
+    Write-Error "查询失败（退出码 $code）：$status"
+} elseif ($status -eq '2') {
+    Write-Output '宏已暂停'
+}
+```
+
+在 CMD 的批处理文件中使用 `call rmt.cmd -status 1-2`，下一行用 `%ERRORLEVEL%` 取得退出码。读取变量时，空标准输出且退出码为 0 表示变量存在、值为空。

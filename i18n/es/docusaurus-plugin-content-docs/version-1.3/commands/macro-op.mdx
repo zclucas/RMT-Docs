@@ -1,0 +1,62 @@
+---
+title: "28 Ctrl"
+sidebar_position: 29
+---
+Categoría: Control
+
+![Interfaz de configuración de operaciones de macro](/img/1.3/MacroCMD/MacroAction.png)
+
+### 📌 Funcionalidad
+1. **Reutilizar macro**: Conecte los comandos de otra macro al flujo actual para ejecutarlos secuencialmente, o inicie una macro separada para ejecutarla simultáneamente.
+2. **Controlar macro**: Pausa, reanuda o termina una macro previamente especificada.
+
+### 🧩 Explicación de tipos
+
+| Operación | Método de ejecución |
+| --- | --- |
+| **Bucle - Salir de esta ronda** | Salta los comandos restantes de la ronda actual del bucle más reciente. Solo disponible en «Macro actual». |
+| **Bucle - Salir** | Termina el bucle más reciente y continúa ejecutando las instrucciones después del bucle. Solo disponible en «Macro actual». |
+| **Salida de rama** | Sal de la rama actual y continúa con el flujo del nivel superior. Al usarlo en el nivel superior, termina las instrucciones restantes de la ronda actual. Solo disponible en «Macro actual». |
+| **Llamada** | Ejecuta las instrucciones de la macro objetivo; tras completarse, continúa con el flujo actual. Se puede configurar el «Número de llamadas». |
+| **Disparar** | Inicia la macro objetivo de forma independiente, ejecutándose simultáneamente con la macro actual (lo que ocupará un hilo de ejecución adicional). |
+| **Pausa** | Pausa la macro especificada que está ejecutándose. Si el objetivo no está ejecutándose actualmente, esta instrucción no tendrá efecto. |
+| **Despausa** | Restaura la macro especificada que estaba pausada. Si el objetivo no está en estado de pausa, esta instrucción no tendrá efecto. |
+| **Terminar** | Termina la macro especificada que está ejecutándose o está pausada. Si el objetivo no está en ninguno de los dos estados, esta instrucción no tendrá efecto. |
+
+### ⚙️ Parámetros de configuración
+1. **Método de operación**: Al crear uno, se selecciona por defecto «Llamada» con un número de llamadas de 1. El tipo de módulo solo muestra los objetivos compatibles con esta operación. Al seleccionar «Llamada» o «Disparar», se muestra el mensaje correspondiente.
+2. **Grupo**: Por defecto «Todos». Al seleccionar un grupo, solo se muestran las macros con número de secuencia que pertenecen a ese grupo y son compatibles con el tipo de módulo. Al editar nuevamente, se rellena automáticamente el grupo al que pertenece la macro objetivo.
+3. **Tipo de módulo**: Las operaciones de llamada, pausa y terminación admiten Macro actual, Macro disparada, Macro de ruleta y Macro de ventana flotante. Al crear operaciones de disparar y despausar, no se puede seleccionar Macro actual; las combinaciones guardadas en la versión 1.2.2 siguen siendo utilizables. La sustitución de teclas no puede ser un objetivo.
+4. **Número de macro**: Al crear una nueva, la primera macro disponible está seleccionada por defecto; al editar, se mantiene el objetivo original. Al expandirse, se puede buscar por número, nombre de macro, módulo o tecla de disparo; los múltiples términos se separan con espacios. Haga clic en el título del módulo para acortar o expandir. Seleccione con ↑ ↓, confirme con Enter y cancele con Esc. Después de guardar, localice por ID de entrada; si el objetivo cambia de posición, aún se puede encontrar.
+5. **Número de invocaciones**: Solo se muestra en «Invocar». Escriba un entero no negativo o una variable; 0 indica saltar. Evite invocar directamente a sí mismo en el texto del objetivo.
+6. **Notas**: Se escriben después del número de serie de la cadena de comandos y solo sirven para identificar.
+
+### 💡 Notas especiales
+
+> 💡 **Invocar y disparar**
+> La invocación se ejecuta en orden dentro del flujo actual. El disparo inicia una macro paralela.
+
+1. **Macro actual**: Cuando el tipo de módulo se selecciona como «Macro actual», los grupos y el número de macro se desvanece en gris. Las tres opciones de salto solo conservan las notas y el método de operación. Al volver a «Terminar», se restaurará el tipo de módulo externo y podrá seleccionar de nuevo el objetivo.
+2. **Macro subordinada**: En el módulo «Disparar macro», establezca el origen de disparo de la entrada como «Macro». Esta entrada no tiene una tecla de acceso directo independiente; puede ser invocada o disparada por otras macros.
+3. **Importar y fusionar**: Seleccione tanto la macro que invoca como la macro objetivo; después de importar, se reasociarán al objetivo de importación. Al pegar individualmente una macro de otra configuración o sesión, debe seleccionar de nuevo el objetivo.
+4. **Saltos antiguos**: Al actualizar la configuración, «Saltar» se convertirá en la operación correspondiente de «Macro actual» dentro de «Operación de macro».
+
+### 🧾 Formato de la instrucción
+- Los parámetros de este comando se guardan en la configuración; en la macro solo escriba el número de serie.
+- Formato: `宏操作序号`, con nota: `宏操作序号_备注`
+- Ejemplo: `宏操作1`, `宏操作1_插入登录`
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "宏操作",
+  "config": {
+    "CallType": "暂停",
+    "MacroType": "当前宏"
+  }
+}
+```
+
+Al ejecutar la macro actual, establezca MacroType en "Macro actual" y no se requiere MacroSerial. Para ejecutar otras macros, utilice el módulo correspondiente y el ID de macro de la configuración real. Evite la inserción recursiva.
+
+---

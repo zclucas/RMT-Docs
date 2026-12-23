@@ -1,0 +1,14 @@
+---
+title: "1. Controls and Value Types"
+sidebar_position: 2
+---
+| Value Types / Targets | Available Controls | Validation and Behavior |
+|---|---|---|
+| Integer (`int`) | Input Box | Accepts only integers and validates against the range specified in the field |
+| Text (`text`) | Input Box | Maximum 500 characters; by default rejects macro delimiters and `_`, except for fields that explicitly allow delimiters |
+| Enum (`enum`) | Dropdown | Allows selection of only preset values; the current field's whitelist includes RMT commands |
+| Boolean (`bool`) | Checkbox | Used for the "Execute" switch of the current step |
+| Any Field | Read-Only Text | Displays values only; does not write back to the field |
+| Trigger Macro (Action Item) | Button | Binds the selected macro itself, not parameters of a specific step |
+
+Read-Only Text can be used to display supported fields. Field value types cannot be swapped with their corresponding editable controls.

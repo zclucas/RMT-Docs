@@ -1,0 +1,42 @@
+---
+title: "35 Decisión con IA"
+sidebar_position: 36
+---
+Categoría: Extension
+
+![Interfaz de configuración de AI Decision (texto de pantalla y opciones candidatas)](/img/1.3/MacroCMD/AiDecision.png)
+
+«Extension → AI Decision» selecciona una opción de las candidatas según la pregunta y escribe el valor de esa opción en la «Variable de resultado». Después de rellenar la URL de API, la clave de API y el modelo en la configuración de AI, la orden puede iniciar la solicitud. La versión publicada mostrará un aviso para completar las configuraciones faltantes antes de abrir el editor.
+
+Durante la ejecución se proporcionará la fecha del equipo local. «Solo pregunta» se usa para juzgar directamente; «Ventana activa» proporciona adicionalmente el título de la ventana actual y otras información del proceso.
+
+- «Texto de pantalla» y «Texto de ventana» realizan primero OCR en el equipo local y luego envían el texto detectado a la IA.
+- «Contenido de pantalla» y «Contenido de ventana» envían directamente la captura de pantalla de la zona seleccionada a la IA, requiriendo un modelo que soporte entrada de imágenes.
+- Debajo de la pregunta de juicio se puede rellenar las coordenadas de inicio y fin. Haga clic en las etiquetas de coordenadas del lado izquierdo para previsualizar y arrastrar el marco; haga clic en el botón de selección de recuadro en la parte derecha de la barra de título para seleccionar una nueva zona. El modo de ventana requiere configurar «Vinculación de ventana»; las coordenadas se cuentan desde la esquina superior izquierda de la zona del cliente de la ventana objetivo.
+
+Añada opciones debajo de la zona candidatas usando el signo más; la lista es desplazable. En cada fila rellene «Nombre de opción» y «Valor de guardado». Si el valor de guardado está vacío, la variable de resultado usará el nombre de la opción. Se puede configurar «Otro» como opción de respaldo. Si el modelo devuelve un número inválido, se considera fallo de ejecución.
+
+Por ejemplo, en la pregunta «¿Qué día de la semana es hoy?», establezca los valores de guardado para «Lunes», «Martes» y «Otros» como `1`, `2` y `3` respectivamente; la variable de resultado puede usar el valor predeterminado `AiRes`.
+
+El tiempo de espera en la imagen es un valor de ejemplo. El tiempo de espera predeterminado para cada solicitud de IA es de 60000 ms; se permite configurar un rango de 1 a 3600000 ms. Se puede configurar el manejo de tiempo de espera y la variable de estado de tiempo de espera; por defecto, se reintentará una vez y se escribirá el estado final de tiempo de espera en `OverState` (tiempo de espera igual a `1`, sin tiempo de espera igual a `0`). Cuando el manejo de tiempo de espera se selecciona como «Ignorar», se vacía la variable de resultado y se continúa ejecutando el macro.
+
+### 🧾 Formato de la instrucción
+
+- Escriba `AI判断序号` o `AI判断序号_备注` en el macro, por ejemplo `AI判断1_识别当前界面`.
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "AI判断",
+  "config": {
+    "Source": "仅问题",
+    "Question": "3大于2吗？",
+    "Options": "是|yes\n否|no",
+    "ResultVar": "Decision"
+  }
+}
+```
+
+Cada etiqueta de opción en una línea.|Devolución de valores, al menos dos líneas. El origen visual requiere un modelo visual; el fallo no significa negación. Basado únicamente en el texto fijo o la pregunta proporcionado por el usuario, Source=«Solo pregunta»; si no hay texto fijo, no seleccione el texto de la pantalla.
+
+---

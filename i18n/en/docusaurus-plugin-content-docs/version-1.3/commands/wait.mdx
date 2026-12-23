@@ -1,0 +1,98 @@
+---
+title: "18 Wait"
+sidebar_position: 19
+---
+Category: Flow
+
+![Wait Configuration Interface (Variable Condition)](/img/1.3/MacroCMD/Wait.png)
+
+### 📌 Function
+Repeatedly checks a specified condition; execution continues to the next command once the condition is met. Suitable for waiting for window, file, or interface state changes, avoiding reliance on fixed intervals to guess completion time.
+
+### 🧩 Type Descriptions
+
+| Wait Object | Completion Condition |
+| --- | --- |
+| **Variable** | Supports comparing variable values, checking if a variable exists, and combining multiple conditions using "AND" or "OR". |
+| **Key** | Waits for keyboard, mouse, or gamepad key press or release; multiple key detections can be configured. |
+| **Screen Change** | Waits for screen changes. |
+| **Mouse** | Waits for mouse movement or mouse stop movement. |
+| **File** | Wait for a file to exist, be deleted, or change. |
+| **Clipboard** | Wait for the system clipboard to update; repeating the same content may also trigger this. |
+| **Process** | Wait for a process to exist or close based on its name or PID; both methods support variable references. |
+| **Window** | Wait for a window to exist, become active, change screen content, change size, move, close, or minimize. |
+| **Time** | Supports fixed or random millisecond counts, durations, moments, and timestamps. Random milliseconds can specify minimum and maximum values or reference variables. Timestamps are uniformly in milliseconds, compatible with legacy second values. Timestamp waiting defaults to one minute in advance; interval timestamps default to 06:00 to 18:00 today. |
+| **OK** | Display a prompt, waiting for the user to continue, terminate, or pause the macro. |
+
+### ⚙️ Configuration Parameters
+
+> 💡 **Timeout and Status Variables**
+> Under "Time", "Wait" has no timeout and does not write a timeout status. "Interval Judgment" and other wait conditions can set timeouts, defaulting to 5000 milliseconds per attempt, with approximately 500 milliseconds waiting before retry. Selecting "Unlimited" or entering 0 hides timeout handling. Timeout handling defaults to 1 retry, but you can choose to stop, ignore, retry twice, or retry infinitely. After finite retries are exhausted, the current macro stops. Status variables default to `OverState`, writing `1` on final timeout and `0` if no timeout occurs.
+
+1. **Wait Object**: First select the object, then select the corresponding condition.
+2. **Condition Parameters**: Enter variable names and expected values, keys, process names, window information, file paths, or dates based on type.
+3. **Detection Scope**: Use start and end coordinates for screen changes. Toggle preview by clicking the coordinate label, adjust coordinates by dragging edges or corners, or re-select the area using the icon in the top-right corner.
+4. **Remarks**: Enter in the first line to facilitate identification of the wait purpose.
+5. **Variable Condition**: In "Condition Relationship", select "All True" or "Any True". The list can simultaneously display five conditions; click the plus button below to add more. When checking if a variable exists, enter the complete \{变量名}.
+6. **Detection Interval**: Default is `500` milliseconds for ordinary condition rechecks. The single sleep duration for key waiting is approximately 16 milliseconds.
+7. **Key Selection**: Choose between keyboard or gamepad in the key box on the right. When pushing a joystick diagonally, use "Compare Direction" to judge positive and negative thresholds separately.
+
+![Wait Configuration Interface (Key Conditions)](/img/1.3/MacroCMD/WaitKey.png)
+
+### 💡 Special Note
+- Change-based conditions use the state at execution as the baseline, waiting for the change to occur afterwards.
+- "Wait for Key Release" requires the key to be detected as pressed first. Keys already held down during execution can wait for their release directly.
+- The mouse remains stationary by default for 500 milliseconds before continuing.
+- Interval judgment defaults to waiting until inside the interval; checking "Continue outside interval" changes it to wait until outside the interval.
+- Time intervals can span midnight, for example `22:00:00` to `06:00:00`.
+
+### 🧾 Command Format
+- Parameters are saved in the configuration; write `等待序号` or `等待序号_备注` in the macro.
+- Examples: `等待1`, `等待1_等待下载完成`
+
+### Wait Confirm
+
+![Wait Confirm Configuration Interface](/img/1.3/MacroCMD/WaitConfirm.png)
+
+In the "Wait" editor, select the type "Confirm".
+
+#### 📌 Function Description
+Displays a prompt, waiting for the user to decide to continue, terminate, or pause the macro. Suitable for manual checks before critical steps; actions after timeout can also be configured.
+
+#### 🧩 Type Description
+1. **Continue**: Displays a confirmation interface for continuing execution.
+2. **Continue & Terminate & Pause**: Provides continue, terminate, and pause operations.
+
+#### ⚙️ Parameter Parsing
+1. **Prompt**: Display text explanation for the user; variables can be referenced.
+2. **Interaction Time**: Only pauses the current macro, or pauses all macros during interaction.
+3. **Timeout**: Uses the wait command's timeout, timeout handling, and timeout status settings.
+4. **Terminate / Pause Scope**: Specifies separately whether button operations target the current macro or all macros.
+5. **Note**: Facilitates recognition of this manual confirmation step.
+
+#### 💡 Special Note
+- After clicking Continue, execution resumes; when Terminate or Pause is selected, processing follows the configured scope.
+- When pausing all macros during interaction, execution resumes upon continuing; Terminate or Pause operations follow the selected scope.
+- Use "Input" when the user needs to enter text or options; this command handles confirmation and execution control.
+
+#### 🧾 Command Format
+- Newly saved macros use `等待序号`, for example `等待1_确认提交`.
+- `等待确定序号` in old macros can still run; after re-editing and saving, it converts to a wait command.
+### MCP Generation Example
+
+```json
+{
+  "kind": "等待",
+  "config": {
+    "WaitType": "等待时间",
+    "TimeConfig": {
+      "Param1": "250",
+      "Param2": "毫秒"
+    }
+  }
+}
+```
+
+TimeConfig is a nested object; write wait time as Param1 milliseconds and Param2=milliseconds.
+
+---

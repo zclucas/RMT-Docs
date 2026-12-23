@@ -1,0 +1,19 @@
+---
+title: "📚 Définir un tableau"
+sidebar_position: 15
+---
+Écrire une série de valeurs dans la variable tableau de RMT. Si le tableau n'existe pas, il est créé directement.
+
+```bat
+rmt -setarr 名单 [1,2,3,4]
+```
+
+| Projet | Description |
+|------|------|
+| 🏷️ **key** | Nom du tableau. |
+| 🧩 **value** | Encadré entre des crochets, les éléments séparés par des virgules anglaises, par exemple `[1,2,3,4]`. |
+| 🔤 **Élément** | Les éléments sont sauvegardés sous forme de chaîne. Les espaces dans `[1, 2, 3]` sont supprimés. |
+
+> Exemple de tableau imbriqué : `rmt -setarr 分组 "[1,[2,3],4]"`. La parenthèse gauche du sous-tableau doit être collée immédiatement après la virgule séparatrice ; écrire `[1, [2,3],4]` considérera les parenthèses internes comme du texte d'élément. Pour une virgule littérale dans un élément, écrivez `\,` ; pour des crochets littéraux, écrivez `\[` et `\]`.
+
+---

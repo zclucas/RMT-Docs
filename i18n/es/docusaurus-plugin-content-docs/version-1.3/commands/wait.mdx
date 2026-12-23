@@ -1,0 +1,98 @@
+---
+title: "18 Espera."
+sidebar_position: 19
+---
+Categoría: Flujo
+
+![Interfaz de configuración de espera (condición de variable)](/img/1.3/MacroCMD/Wait.png)
+
+### 📌 Funcionalidad
+Revisa repetidamente una condición especificada y continúa ejecutando la siguiente instrucción cuando se cumple. Es adecuado para esperar cambios en ventanas, archivos o estados de interfaz, evitando adivinar el tiempo de finalización solo con intervalos fijos.
+
+### 🧩 Explicación de tipos
+
+| Objeto de espera | Condición de finalización |
+| --- | --- |
+| **Variable** | Soporta comparar valores de variables, verificar la existencia de variables y combinar múltiples condiciones con «Y» o «O». |
+| **Tecla** | Espera la presion o liberación de teclas de teclado, ratón o controlador, con posibilidad de configurar la detección de múltiples teclas. |
+| **Cambio de pantalla** | Espera un cambio de pantalla. |
+| **Ratón** | Espera el movimiento del ratón o la detención del movimiento del ratón. |
+| **Archivo** | Esperar a que exista, se elimine o cambie un archivo. |
+| **Portapapeles** | Esperar a que se actualice el portapapeles del sistema; la repetición de copias con contenido idéntico también puede activarlo. |
+| **Proceso** | Esperar a que exista o se cierre un proceso según su nombre o PID; ambas formas permiten referenciar variables. |
+| **Ventana** | Esperar a que exista, se active, cambie la pantalla, cambie el tamaño, se mueva, se cierre o se minimice una ventana. |
+| **Hora** | Soporta valores fijos o aleatorios en milisegundos, duración, momento y marca de tiempo. Los valores aleatorios en milisegundos pueden especificar un rango mínimo y máximo o referenciar variables. Las marcas de tiempo se normalizan a milisegundos y son compatibles con los valores antiguos en segundos. Por defecto, la espera de marca de tiempo se prellena con un minuto, y el intervalo de marcas de tiempo se prellena con 06:00 a 18:00 del día actual. |
+| **Confirmar** | Mostrar un mensaje de aviso y esperar a que el usuario continúe, termine o pausa la macro. |
+
+### ⚙️ Parámetros de configuración
+
+> 💡 **Tiempo de espera y variables de estado**
+> En la sección «Tiempo», la opción «Esperar» no tiene tiempo de espera ni registra el estado de tiempo de espera. Las opciones «Juzgar intervalo» y otras condiciones de espera pueden configurarse con tiempo de espera; por defecto, cada intento dura 5000 milisegundos y se espera aproximadamente 500 milisegundos antes de reintentar. Al seleccionar «Sin límite» o ingresar 0, se oculta el procesamiento de tiempo de espera. El procesamiento de tiempo de espera reintentará por defecto 1 vez, o se puede elegir detener, ignorar, reintentar 2 veces o reintentar infinitamente. Después de agotar los intentos de reintentación limitados, la macro actual se detiene. La variable de estado por defecto es `OverState`; al finalizar, escribe `1` si hay tiempo de espera y `0` si no hay.
+
+1. **Objeto de espera**: Primero seleccione el objeto y luego la condición correspondiente.
+2. **Parámetros de condición**: Escriba el nombre de la variable y el valor esperado, tecla, nombre de proceso, información de ventana, ruta de archivo o fecha según el tipo.
+3. **Rango de detección**: Para cambios en pantalla, use coordenadas de inicio y fin. Haga clic en la etiqueta de coordenadas para activar o desactivar la vista previa; arrastre los bordes o esquinas para ajustar las coordenadas, o haga clic en el icono de la esquina superior derecha para seleccionar un nuevo recuadro.
+4. **Notas**: Escriba en la primera línea para facilitar la identificación del propósito de espera.
+5. **Condición de variable**: En «Relación de condición», seleccione que todas se cumplan o que cualquiera se cumpla. La lista puede mostrar simultáneamente cinco condiciones; haga clic en el signo de más inferior para continuar añadiendo. Al verificar si existe una variable, escriba el nombre completo \{变量名}.
+6. **Intervalo de detección**: Por defecto `500` milisegundos, utilizado para la revisión de condiciones comunes. El tiempo de suspensión único para la espera de teclas es de aproximadamente 16 milisegundos.
+7. **Selección de tecla**: En el lado derecho del cuadro de teclas, seleccione teclado o controlador. Al empujar el joystick en diagonal, use «Comparar dirección» para determinar por separado los umbrales positivos y negativos.
+
+![Interfaz de configuración de espera (condición de tecla)](/img/1.3/MacroCMD/WaitKey.png)
+
+### 💡 Notas especiales
+- Las condiciones de tipo cambio se basan en el estado al momento de la ejecución de esta línea, esperando que ocurra un cambio posterior.
+- «Esperar soltura de tecla» requiere primero detectar la pulsación. Para las teclas ya presionadas durante la ejecución, se puede esperar directamente su soltura.
+- El ratón permanece inactivo por defecto durante 500 milisegundos antes de continuar.
+- El intervalo por defecto espera dentro del rango; al marcar «Continuar fuera del rango», cambia a esperar fuera del rango.
+- Los intervalos de tiempo pueden cruzar la medianoche, por ejemplo `22:00:00` a `06:00:00`.
+
+### 🧾 Formato de la instrucción
+- Los parámetros se guardan en la configuración; en la macro escriba `等待序号` o `等待序号_备注`.
+- Ejemplo: `等待1`, `等待1_等待下载完成`
+
+### Confirmación de espera
+
+![Configuración de confirmación de espera](/img/1.3/MacroCMD/WaitConfirm.png)
+
+En el editor «Esperar», seleccione el tipo «Confirmación».
+
+#### 📌 Descripción de la función
+Muestra un mensaje de aviso y espera a que el usuario decida continuar, terminar o pausar la macro. Es adecuado para verificar manualmente antes de pasos críticos, y también se puede configurar una acción tras el tiempo de espera.
+
+#### 🧩 Descripción de los tipos
+1. **Continuar**: Muestra una interfaz de confirmación para continuar la ejecución.
+2. **Continuar & Terminar & Pausar**: Proporciona las operaciones de continuar, terminar y pausar.
+
+#### ⚙️ Análisis de parámetros
+1. **Aviso**: Texto de instrucción mostrado al usuario, que puede hacer referencia a variables.
+2. **Interacción**: Solo pausa la macro actual o pausa todas las macros durante la interacción.
+3. **Tiempo de espera**: Usa el tiempo de espera, el manejo de tiempo de espera y la configuración de estado de tiempo de espera de la instrucción de espera.
+4. **Rango de terminación / pausa**: Especifica por separado si la operación de botón se dirige a la macro actual o a todas las macros.
+5. **Nota**: Facilita la identificación de este paso de verificación manual.
+
+#### 💡 Nota especial
+- Al hacer clic en Continuar, se restaura la ejecución; al seleccionar Terminar o Pausar, se procesa según el rango configurado.
+- Si se pausa todas las macros durante la interacción, al continuar se restaurarán las macros relevantes; si se selecciona Terminar o Pausar, se procesará según el rango elegido.
+- Utilice «Entrada» cuando se requiera que el usuario ingrese texto u opciones; esta instrucción se encarga de la confirmación y el control de ejecución.
+
+#### 🧾 Formato de instrucción
+- Las macros nuevas guardadas utilizan `等待序号`, por ejemplo `等待1_确认提交`.
+- Las macros antiguas con `等待确定序号` siguen funcionando; tras editarlas y guardarlas nuevamente, se convierten en instrucciones de espera.
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "等待",
+  "config": {
+    "WaitType": "等待时间",
+    "TimeConfig": {
+      "Param1": "250",
+      "Param2": "毫秒"
+    }
+  }
+}
+```
+
+TimeConfig es un objeto anidado; el tiempo de espera se escribe como número de milisegundos en Param1 y Param2=milisegundos.
+
+---

@@ -1,0 +1,18 @@
+---
+title: "🌙 Run in background"
+sidebar_position: 5
+---
+Silently launch RMT without showing the main interface; the software remains in the system tray to continue working.
+
+```bat
+rmt -min
+```
+
+| Project | Description |
+|------|------|
+| 🪟 **Interface** | Do not open the main window. |
+| 🔗 **Combine** | Can be combined with other commands, for example `rmt -min -run 1-2`: runs in the background and starts the 2nd macro on page 1. |
+
+> When an existing instance is present, running `rmt -min` alone requests closing the main interface. When combined with an operation command, the existing instance only executes that operation. The launcher exits immediately after calling `-min`, returning exit code 0, which cannot be used to determine if the instance is ready.
+
+---

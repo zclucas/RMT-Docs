@@ -1,0 +1,51 @@
+---
+title: "27 Denetim İşlemleri"
+sidebar_position: 28
+---
+Kategori: Süreç/Pencere
+
+Windows UI Automation ile masaüstü kontrollerle etkileşime girin, yazın veya bekleyin; Excel hücreleri de desteklenir. Hedef kontrolün seçimi ve referans alma yöntemleri «Kontrol Bilgisi» bölümünde açıklanmıştır.
+
+### 🧩 İşlem ve Parametreler
+
+| İşlem | Mevcut Arayüz Parametreleri |
+| --- | --- |
+| **Kontrol Etkileşimi** | İşlem türü sol tık, çift tık, uzun basım, sağ tık, çift tık, uzun basım, üzerine gelme, odaklanma veya hedefe kaydırma olarak seçilebilir. Sadece uzun basım için uzun basım süresi gösterilir; varsayılan `500` milisaniye, aralık `1～3600000`, `{变量}` desteklenir. |
+| **Kontrol Değerini Değiştirme** | Seçilen hedefin metin, durum veya değerini gösterin; tanımlanamazsa değer türünü seçin. Metin yapısı ve `{变量}` desteklenir. |
+| **Bekleme Koşulu** | Belirtilen ekranda görünme, yok olma, kullanılabilirlik, devre dışı bırakma, değer değişikliği, değer koşulu sağlanma veya değer koşulu sağlanmama seçeneğini seçin; değer koşulu satır ekleme, satır silme ve «ve/veya» kombinasyonlarını destekler. |
+
+Yeni komut sonuç değişkeni ve hata değişkeni sağlamaz; değer okumak için "Kontrol Bilgisi" kullanılmalıdır. Bekleme koşulu hariç, diğer işlemler sadece bir deneme yapar ve zaman aşımı modülü göstermez.
+
+### ⚙️ Kontrol Değerini Değiştirme
+
+- **Metin**: Çoklu satırlı metin girin; boş bırakmak yazılabilir metni temizler. Sade okuma butonları veya label'ların okunmaz metni zorla değiştirilemez.
+- **Durum**: `0/1` girin; iptal/seçili, katlama/açma durumunu belirtir. Açık durum varsayılan olarak `1`'dir, kendi hedefinin zorunlu kısıtlamaları hala geçerlidir.
+- **Açılır Liste Seçenekleri**: `1`'den başlayan sıra numarasını girin; kullanılabilir seçenek aralığını aştığınızda hata mesajı alınır.
+- **Aralık Değeri**: `0～1` aralığında oran girin; otomatik olarak kontrolün orijinal aralığına dönüştürülür. Yazılamayan okunmaz kontrollerde hata uyarısı alınır.
+
+Seçim yapıldığında kontrol açıklaması ve otomatik yazma türü tanımı gösterilir. Metin girişi metin yapısı destekler. Hedef tanınamazsa değer türü manuel olarak seçilmelidir; çalıştırma sırasında yine doğrulama tekrarlanır.
+
+### ⚙️ Bekleme ve Zaman Aşımı
+
+"Değer Değişimi", bu satırın çalıştırılma anındaki değere göre hesaplanır. Değer koşulu metin, sayı veya durumu karşılaştırabilir; çalıştırma sırasında geçerli değer `{运行时控件值}` kullanılır. Metinlerde içermek, başla, bitir ve boşluk kontrolü desteklenir; sayılarda büyüklük karşılaştırması yapılır.
+
+Sadece beklemek için genel zaman aşımı modülü: Varsayılan `5000` milisaniye, varsayılan yeniden deneme 1 kez, durdurma, görmezden gelme, 2 kez yeniden deneme veya sonsuz yeniden deneme desteği. Durum değişkeni varsayılan olarak `OverState`, nihai zaman aşımı `1`, başarı `0` olarak ayarlanmıştır. Yüklenmenin tamamlanmasını beklemek gerekiyorsa, önce beklemeyi çalıştırın, ardından etkileşime geçin veya değeri değiştirin.
+
+### 🧾 Komut formatı
+
+`控件操作序号[_备注]`, örneğin `控件操作1_点击保存`. Başlık çubuğu çalıştırma butonu veya `Alt+L` ile ön test yapılabilir. Eski "Kontrol Odaklanma" düzenlemeleri kontrol etkileşimine dahil edilir; kaldırılmış eski işlemler uyumluluk için çalışmaya devam eder; yeni adımlar mevcut üç işlem türünden birini seçmelidir.
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "控件操作",
+  "config": {
+    "ActionType": "点击控件",
+    "Selector": "{\"version\":1,\"exe\":\"notepad.exe\",\"windowClass\":\"Notepad\",\"titleContains\":\"记事本\",\"path\":[{\"type\":50004,\"index\":1,\"id\":\"\",\"name\":\"文本编辑器\",\"class\":\"Edit\"}]}"
+  }
+}
+```
+
+Seçici gerçek kontrol elemanı seçimi sonuçlarından gelmelidir, uydurulamaz; tek seferlik işlemler önce kontrol listesini sorgular.
+
+---

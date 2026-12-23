@@ -1,0 +1,52 @@
+---
+title: "2 Joystick"
+sidebar_position: 3
+---
+Categoría: Teclado/Ratón/Controlador
+
+![Interfaz de configuración de controlador](/img/1.3/MacroCMD/Joy.png)
+
+### 📌 Funcionalidad
+1. **Botones / Flechas**: Haga clic en los botones en el diagrama del mando para ejecutar pulsar, soltar o hacer clic. Se pueden combinar múltiples botones.
+2. **Joysticks / Ejes de gatillo**: Haga clic en la base del joystick o en la barra del eje de gatillo para establecer un valor de eje y mantenerlo hasta que una siguiente instrucción de eje coincidente lo cubra (un valor de eje 0 significa volver al centro).
+
+### 🧩 Explicación de tipos
+
+| Tipos de entrada | Valores y acciones |
+| --- | --- |
+| **Pulsar / Soltar / Clic** | Es lo mismo que la instrucción **Botón**, pero solo afecta a los botones y flechas del mando. |
+| **Valor de eje** | Los ejes LX/LY, RX/RY de los joysticks tienen un rango de `-100 ~ 100` (0 es el centro). Los mandos reales tienen saturación independiente por eje, pero el vector compuesto se limita en forma circular (radio aprox. 125), por lo que puede aparecer `LX:100_LY:67`, pero no `LX:100_LY:100`. El rango de los gatillos LT/RT es `0 ~ 100`. |
+
+### 💡 Notas especiales
+1. Antes de usar, debe instalar **ViGEmBus.exe** en `Plugins/ViGEm/installer/`, de lo contrario los botones del mando no se enviarán.
+2. El **Tipo de mando de macro** en Configuración (opción de interfaz Xbox / PS5, compatible con configuraciones antiguas de DS4) determina qué mando virtual recibe realmente el juego; el **Mapeo de mando** solo cambia cómo se muestran los nombres de los botones en la interfaz (por ejemplo, A o ×), sin alterar la salida real.
+3. La salida del mando pasa por el controlador virtual ViGEm y no por el canal de teclado AHK/AHI.
+4. Los botones del mando escritos en instrucciones de «Tecla» en macros antiguas siguen siendo ejecutables; al editarlos nuevamente se guardarán como instrucciones de «Mando».
+5. Tras abrir el editor, pulsar un botón del mando real o mover un joystick seleccionará automáticamente y escribirá el valor correspondiente.
+6. Una instrucción puede establecer simultáneamente valores de ejes y operar botones. Al ejecutarla, primero se establecen los ejes y luego se procesan los botones según el método seleccionado. La duración de la pulsación y el intervalo de los botones se expresan en milisegundos.
+7. Para guardar valores intermedios como `LT:50`, desactive en la configuración «Convertir botones LT/RT» o «Convertir botones L2/R2». Al guardar nuevamente en modo botón, los valores de eje positivos se convertirán en botones de gatillo, que saldrán a escala completa al pulsarse.
+
+### 🧾 Formato de la instrucción
+- Botón: `手柄_A_点击_点击时间_点击次数_每次间隔` (Duración y intervalo en milisegundos; si se omite el último intervalo en una secuencia de pulsaciones, este será 0).
+- Combinado: `手柄_A+B_按下`
+- Dirección: `手柄_上_按下`
+- Joystick: `手柄_LX:80`, `手柄_LX:80_LY:20`
+- Gatillo: `手柄_LT:50`
+- Ejemplo: `手柄_A_点击_100`, `手柄_LB_按下`, `手柄_RT:100`
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "手柄",
+  "config": {
+    "KeyName": "JoyA",
+    "KeyType": "点击",
+    "Count": 1,
+    "HoldTime": 100
+  }
+}
+```
+
+Reutilizar campos nativos de configuración de botones del mando; KeyName=JoyA/JoyB, etc.; generate_rmt_instruction con kind=mando, config igual que en este ejemplo; simular eje IsAxis=1 y KeyName=JoyAxisLX, etc., AxisValue con valor numérico.
+
+---

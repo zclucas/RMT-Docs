@@ -1,0 +1,170 @@
+---
+title: "36 YOLO"
+sidebar_position: 37
+---
+Categoria: Estensioni
+
+### 📌 Funzionalità
+1. **Identify target**: Screenshot the screen or window area, or read an image file, and send it to the YOLO model for inference to obtain the target's position, category, and score.
+2. **Task follows the model**: Whatever task the model performs, the parameters and output of the command change accordingly—bounding boxes for detection, mask occupancy for instance segmentation, keypoints for pose estimation, angles for rotated boxes, probability rankings for classification, coverage and centroid for semantic segmentation, and distance for depth estimation. No need to select a task within the command.
+3. **Execution and results**: When matching a single target, you can move or click; when matching all targets, you can save a coordinate array. Both modes allow setting branches for found and not-found cases.
+
+### ⚙️ Parameters and outputs for each task
+
+| Task | Parameters unique to this task | Output variables |
+|---|---|---|
+| Object detection | Similarity | Search results and target coordinates, or quantity and coordinate array |
+| Instance segmentation | Same as above + **mask lower bound** | Same as object detection |
+| Pose estimation | Object detection parameters + **keypoint threshold**, **click anchor** | Same as object detection |
+| Rotated box | Same as object detection | Same as object detection |
+| Image classification | Similarity, **Top-K** | Category, similarity, result |
+| Semantic segmentation | **coverage lower bound** | Same as object detection, select targets based on coverage |
+| Stima della profondità | **Punti di campionamento** | Distanza, Risultato |
+
+Ogni comando YOLO e ogni monitor YOLO possono selezionare indipendentemente il modello; i dispositivi sono gestiti centralmente dalle impostazioni. La tabella elenca le uscite dello schermo e delle finestre; per la rilevazione delle immagini basta inserire la variabile di quantità. I modelli di classificazione e profondità non generano riquadri di obiettivo, mantenendo le rispettive uscite.
+
+### ⚙️ Spiegazione dei parametri
+
+- **Tipo di ricerca**: Seleziona «Immagine», «Obiettivo dello schermo» o «Obiettivo della finestra». Il percorso dell'immagine può riferirsi a variabili, leggendo direttamente il file e contando/filtrando gli obiettivi senza cliccare. La finestra cerca tra le finestre impostate come obiettivi, utilizzando la prima finestra non minimizzata corrispondente.
+- **Corrispondi uno**: Dopo aver trovato l'obiettivo, scrivi 1; salva contemporaneamente le coordinate X e Y. Se nessun tentativo di corrispondenza ha successo, scrivi 0 e mantieni le coordinate originali.
+- **Corrispondi tutti**: Salva un array di coordinate in ordine di ricerca; ogni elemento è `[X, Y]`. È possibile anche salvare il numero di corrispondenze. Se non viene trovato nulla, l'array è vuoto e il numero è 0. In questo modo non vengono eseguite azioni del mouse.
+- **Numero di ricerche**: Predefinito su 1. Per ricerche multiple o infinite, è possibile impostare un intervallo di tentativo, in millisecondi. Il processo di tentativo termina immediatamente dopo una corrispondenza; la branca trovata viene eseguita una sola volta. La branca non trovata viene eseguita solo dopo aver esaurito il numero limitato di tentativi. Le ricerche infinite possono essere terminate interrompendo la macro.
+- **Compatibilità con comandi precedenti**: Le configurazioni precedenti non modificate mantengono le azioni e le uscite originali. Quando si salva di nuovo un comando di rilevamento del mouse, verificare le azioni del mouse, i risultati e le variabili di coordinate; gli spostamenti di click precedenti, i risultati JSON e le variabili di errore non sono più utilizzati per la nuova disposizione.
+
+1. **Modello**: Selezionare il modello nella casella a discesa dei comandi. «Impostazioni → Estensioni → YOLO» fornisce l'addestramento, l'esportazione e l'importazione dei modelli. I comandi precedenti senza modello specificato utilizzano le impostazioni originali. Dopo aver cambiato il tipo di compito, verificare i parametri del comando e le variabili di output.
+2. **Rilevamento obiettivo**: Impostato su «Tutti» di default. YOLO26n divide gli 80 obiettivi in 12 categorie; passare il mouse sopra per visualizzare gli obiettivi all'interno di una categoria. I modelli personalizzati mostrano i nomi degli obiettivi nel modello uno per uno, con selezione multipla possibile. Spuntare «Tutti» o deselezionare l'ultimo spuntatore ripristina tutte le categorie. La stima della profondità non mostra questa voce.
+3. **Dispositivo**: Selezionare il dispositivo di inferenza in «Impostazioni → Estensioni → YOLO». Di default «Automatico» utilizza preferibilmente la GPU DirectML con la memoria video dedicata più grande; in caso di caricamento o inferenza fallita, si ritorna a CPU. È possibile anche specificare una GPU disponibile o la CPU. Questa voce non influisce sull'addestramento del modello.
+4. **Somiglianza (%)**: Trascina lo slider per selezionare un valore da 1 a 100; il valore predefinito è 40. Selezionare 80 significa mantenere solo i candidati con un punteggio del modello pari o superiore a 0.8. Il 0.25 nelle vecchie istruzioni verrà visualizzato come 25; i punteggi del modello e le uscite di classificazione vengono comunque registrati su una scala da 0 a 1.
+5. **Ovapposizione degli obiettivi**: Impostazioni separate per ogni istruzione e per ogni monitor; la gamma è 0%–100%, il valore predefinito è 80%. Se il grado di sovrapposizione (IoU) tra le scritte di obiettivi dello stesso tipo supera la soglia, vengono mantenuti solo gli scritte con punteggio più alto. Riduci il valore se ci sono molte scritte duplicate, aumentalo se si verificano falsi negati su obiettivi densi. Muovi il mouse sulla domanda di sfarà a destra dello slider per visualizzare la spiegazione.
+6. **Numero massimo di obiettivi**: In «Impostazioni → Estensioni → YOLO» imposta il numero massimo di obiettivi da mantenere per ogni rilevamento; la gamma è 1–100, il valore predefinito è 10. Solo i monitor mostrano i risultati di riconoscimento con un rettangolo rosso; durante l'esecuzione delle istruzioni non vengono disegnati rettangoli.
+7. **Corrispondenza delle categorie**: Durante il rilevamento, prima vengono filtrate le categorie selezionate, poi vengono scelti gli obiettivi. Il modello di classificazione filtra solo tra i risultati Top-K restituiti. Dopo aver cambiato modello, riapri le istruzioni e verifica le categorie.
+8. **Soglia minima della maschera**: Utilizzato per la segmentazione istanziata. Soglia minima della percentuale dell'area della maschera rispetto all'immagine. `0~1`. Le frammentazioni delle maschere degli obiettivi piccoli e lontani vengono spesso erroneamente rilevate; inserendo `0.01` vengono mantenuti solo gli obiettivi che occupano più del 1% dell'immagine.
+9. **Soglia dei punti chiave**: Utilizzato per la postura. Se la credibilità di un punto chiave è inferiore a questo valore, viene considerato come non rilevato, `0~1`.
+10. **Clicca sull'ancore**: Posizione dell'attitudine. Usa quale punto chiave come posizione di click, `-1` indica il centro della scatola. Modello COCO 17 punti: `0` naso, `1` occhio sinistro, `2` occhio destro, `5` spalla sinistra, `6` spalla destra, `9` polso sinistro, `10` polso destro. Per colpire la testa inserisci `0`, i punti chiave non affidabili torneranno automaticamente al centro della scatola.
+11. **Top-K**: Classificazione. Quanti candidati da conservare, `1~20`.
+12. **Soglia di copertura**: Segmentazione semantica. Se la percentuale di pixel di una certa categoria è inferiore a questo valore, non viene generato output, `0~1`. Default `0.005`.
+13. **Punti di campionamento**: Profondità. Inserisci le coordinate dello schermo `X`, `Y` (due scatole da inserire separatamente), l'output fornirà la distanza di questo punto, adatto per la misurazione della mira. Lasciare vuoto indica la distanza media per l'intera area.
+14. **Area di ricerca**: Il nuovo comando inizia di default da (0, 0) fino alla larghezza e altezza dello schermo principale. Le coordinate di inizio e fine possono essere inserite come numeri interi, selezionare una variabile o selezionare con i pulsanti della barra del titolo. Le variabili prendono valore durante l'esecuzione. Quando le coordinate sono valori numerici, cliccando sull'etichetta della coordinate è possibile visualizzare l'intervallo e trascinare i bordi per regolare. Lasciare vuoto rileva l'intero desktop o l'area del cliente della finestra. In modalità finestra, l'angolo in alto a sinistra dell'area del cliente è l'origine, la selezione viene convertita automaticamente. I punti di campionamento devono cadere all'interno dell'area.
+15. **Corrispondenza a un elemento**: La nuova istruzione predefinita seleziona l'obiettivo con la maggiore similarità. Per la segmentazione semantica l'ordinamento avviene in base alla copertura; per le istruzioni vecile si mantengono le regole di selezione originali.
+16. **Azioni del mouse**: Opzioni disponibili: nessun'azione, solo movimento, movimento con clic sinistro, movimento con clic destro. Per gli obiettivi a schermo è possibile impostare la velocità di movimento; durante il clic è possibile specificare il numero di ripetizioni. Per gli obiettivi a finestra vengono inviati messaggi del mouse in background utilizzando le coordinate della zona cliente.
+
+### 💡 Note importanti
+
+> 💡 **Esempio di risultato JSON per istruzioni vecile e chiamate dirette**
+> Rilevamento obiettivi / Segmentazione istanziata / Posizione (la posizione include più keypoints, la segmentazione include più maskRatio)
+> ```json
+> {"task":"detect","count":1,"items":[
+>   {"cls":0,"name":"person","conf":0.91,"box":[120,80,240,400],
+>    "cx":180,"cy":240,"w":120,"h":320,"anchor":[180,240]}
+> ]}
+> ```
+>
+> 2> > Angolo di rotazione: aggiungi un parametro angle (in radianti).
+> ```json
+> {"task":"obb","count":1,"items":[{"cls":0,"name":"ship","conf":0.88,"cx":300,"cy":200,
+>   "w":120,"h":40,"angle":0.35,"box":[250,180,350,220],"anchor":[300,200]}]}
+> ```
+>
+> 3> > Classificazione delle immagini: il campo count non ha significato, è presente solo l'ordinamento per probabilità.
+> ```json
+> {"task":"classify","top1":{"cls":3,"name":"cat","conf":0.97},
+>  "probs":[{"cls":3,"name":"cat","conf":0.97},{"cls":5,"name":"dog","conf":0.02}]}
+> ```
+>
+> Segmentazione semantica: copertura per classe, numero di pixel, rettangolo circoscritto e centroide
+> ```json
+> {"task":"semantic","count":1,"items":[
+>   {"cls":0,"name":"road","ratio":0.25,"area":76800,"box":[0,360,640,480],
+>    "cx":320,"cy":420,"anchor":[320,420]}
+> ]}
+> ```
+>
+> Profondità: l'unità è il metro; il campo è popolato solo se sono stati impostati i punti di campionamento.
+> ```json
+> {"task":"depth","depth":{"min":0.4,"max":3.2,"mean":1.8,
+>   "point":1.6,"pointX":320,"pointY":240}}
+> ```
+> Gli obiettivi a schermo restituiscono coordinate assolute dello schermo; gli obiettivi a finestra restituiscono coordinate della zona cliente. I clic su finestre vengono inviati tramite messaggi in background; alcuni programmi potrebbero non rispondere.
+
+**Barra inferiore dell'interfaccia principale → Monitor YOLO (a sinistra del monitor delle variabili)**: Di default, la schermata principale rileva tutti i target con una soglia di similarità impostata su 40%. Trascinando lo slider è possibile regolare la similarità e il sovrapposizione dei target. In foto di gruppo con soggetti piccoli, è possibile utilizzare F1 per selezionare singolarmente la foto per migliorare il tasso di riconoscimento. È possibile passare alla finestra, selezionare il modello e il target da riconoscere. Le coordinate di inizio e fine accettano solo numeri interi; è possibile anche selezionare l'area con F1. Dopo aver impostato l'intervallo di aggiornamento, fare clic su "Esegui". L'intervallo può essere impostato da 1 a 60000 millisecondi, con un default di 100 millisecondi; la velocità di aggiornamento effettiva dipende dal tempo di inferenza. Il target è evidenziato con un riquadro rosso; il numero dei target è visualizzato nell'angolo in alto a destra del coniglio, mentre l'icona dell'occhio nell'angolo in basso a destra indica il monitor YOLO. Trascinando il coniglio è possibile spostare la finestra fluttuante e salvare la posizione. Cliccando con il tasto sinistro sul coniglio è possibile modificare le impostazioni, mentre con il tasto destro è possibile arrestare il monitoraggio. Gli strumenti non cliccano i target. Il registro di monitoraggio è disabilitato di default. Selezionando "Scrivi nel registro di sistema", la prima rilevazione viene utilizzata come riferimento e vengono registrati tempo e nuovo conteggio quando cambia il numero dei target. Quando il registro di sistema è disabilitato, non vengono registrati.
+
+**Esportazione e importazione dei modelli** In «Impostazioni → Estensioni → YOLO» fare clic su «Esporta», selezionare uno o più modelli, salvarli come file .rmtyolo. Il modello YOLO26n integrato non viene incluso nell'esportazione. Di default vengono esportati solo i pesi ONNX. Selezionando «Includi dati di addestramento (immagini originali e annotazioni)», le immagini originali e le annotazioni di addestramento del modello selezionato vengono esportate insieme; è possibile anche scegliere di esportare solo il progetto relativo ai dati di addestramento. Cliccando su «Importa» è possibile aprire un pacchetto di modelli o un singolo file ONNX. In caso di modelli con lo stesso nome, è possibile selezionare singolarmente «Sostituisci» o «Salta».
+
+**Annotazione manuale e addestramento**
+
+Aprire la finestra di addestramento in «Impostazioni → Estensioni → YOLO → Addestramento modello». L'annotazione manuale non richiede l'esecuzione di RMT o di un modello visivo locale. L'addestramento viene eseguito sul computer locale ed è necessario un sistema Windows a 64 bit.
+
+1. **Creazione modello e definizione degli obiettivi** Fare clic su «Crea modello» o selezionare un modello esistente. Ad esempio, creare un modello «Tesoro» e, successivamente, cliccare sul segno più accanto alla lista degli obiettivi per aggiungere l'obiettivo «Cassaforte». I vecchi campioni vengono inclusi nel modello predefinito.
+2. **Aggiunta immagini** Selezionando «Cassaforte», trascinare diverse immagini o cliccare sul segno più nella galleria. Il numero totale delle immagini viene visualizzato in piccolo a destra dell'obiettivo, incluso il numero di immagini non ancora annotate. Cliccando con il tasto destro sull'obiettivo è possibile rinominarlo o eliminarlo; cliccando con il tasto destro sull'immagine è possibile eliminarne il campione. La rinominazione aggiorna in modo sincronizzato il comando YOLO e la selezione dell'obiettivo nel monitor per lo stesso modello.
+3. **Seleziona e salva** Clicca sull'immagine, trascinando il mouse seleziona il teschio. Puoi spostare la selezione trascinando il riquadro e ridimensionarla trascinando gli angoli. Tieni premuto Shift mentre trascini per creare una nuova selezione all'interno di una selezione esistente. Clicca su «Salva», poi elabora l'immagine successiva.
+4. **Inizia l'addestramento** Clicca su «Inizia l'addestramento». Solo le immagini annotate e salvate parteciperanno all'addestramento. Le annotazioni della stessa immagine originale su più obiettivi verranno fuse. In caso di modelli con lo stesso nome, il software chiederà prima di sovrascrivere. Per la prima volta, se manca l'ambiente, clicca su «Installa automaticamente»; una volta completata l'installazione, l'addestramento inizierà automaticamente. La finestra mostrerà le iterazioni e il progresso; durante l'addestramento è possibile annullare l'operazione.
+5. **Utilizza il modello** Dopo 30 iterazioni di addestramento, il software esporterà ONNX e effettuerà la verifica. Una volta superata la verifica, seleziona nel comando YOLO il modello «Teschio», poi seleziona con spunta l'obiettivo da riconoscere «Teschio».
+
+Le copie delle immagini vengono salvate nella cartella `YoloTraining` del directory del software; le annotazioni vengono salvate come file JSON con lo stesso nome accanto alla copia dell'immagine. La cancellazione di un campione sposterà la copia nella Cestino. L'installazione automatica privilegerà il riutilizzo di Python 64-bit compatibile; scaricherà Python, le dipendenze di addestramento e i pesi preaddestrati YOLO26n solo se necessari. I file scaricati vengono salvati in `Cache/YoloTrainer` senza modificare le variabili d'ambiente del sistema.
+
+**Visualizza i risultati dell'addestramento**
+
+Il testo piccolo a destra dell'elenco degli obiettivi indica il numero totale di campioni; la casella colorata mostra l'AP50 per quell'obiettivo. Misura le prestazioni di rilevamento quando l'intersezione unione delle aree (IoU) tra la scatola di previsione e quella di annotazione è almeno del 50%. L'mAP50 accanto al modello è la media delle AP50 di tutti gli obiettivi. Un punteggio più alto è migliore, ma non può essere usato direttamente come tasso di riconoscimento corretto per un'unica immagine.
+
+Posizionando il cursore sopra il punteggio dell'obiettivo si possono visualizzare precisione, ricchezza e il numero di immagini di addestramento e validazione. Se la precisione è bassa, verificare i falsi positivi; se la ricchezza è bassa, verificare i falsi negativi. Prima dell'addestramento, le immagini originali identiche vengono fuse e circa il 20% delle immagini annotate viene riservato per la validazione. Se il numero di immagini di validazione è basso, la fluttuazione dei punteggi può essere significativa.
+
+- Non viene visualizzato il blocco di colore di valutazione se non è stato effettuato l'addestramento o non esiste un record di valutazione.
+- **…** indica un numero insufficiente di immagini di validazione indipendenti. Ogni obiettivo deve avere almeno 2 immagini di validazione indipendenti per mostrare l'AP50; l'mAP50 viene mostrato solo se tutti gli obiettivi hanno un punteggio.
+- **↻** indica che i campioni o le annotazioni sono cambiati e serve un nuovo addestramento. Posizionando il cursore si possono visualizzare i dati dell'ultimo addestramento.
+
+**Verifica le annotazioni valutando i campioni**
+
+Dopo l'addestramento, il software valuta una per una le immagini annotate con il modello corrente. Ogni immagine può contenere più oggetti; ogni oggetto viene valutato separatamente. Sotto l'icona di annotazione nell'angolo in alto a sinistra della miniature viene visualizzato un punteggio da 0 a 100; le immagini non annotate o non ancora valutate non mostrano il punteggio. Effettuando il passaggio del mouse sopra il punteggio è possibile visualizzare il dataset di appartenenza, il numero di annotazioni, il numero di corretti, il numero di falsi negativi, il numero di falsi positivi, la precisione, il recall, l'F1 e l'IoU medio.
+
+1. Cambia «Ordinamento predefinito» in «Punteggio da più basso a più alto», oppure filtra per «Materiali a basso punteggio (inferiori a 70 punti)», «Presenza di falsi negativi» o «Presenza di falsi positivi». È possibile anche visualizzare separatamente le immagini non annotate o le immagini annotate ma non ancora valutate.
+2. Clicca su un'immagine e seleziona «Visualizza riquadri di previsione». La linea verde continua è un'annotazione manuale modificabile; la linea rossa tratteggiata è una previsione del modello in sola lettura; la percentuale rappresenta la confidenza. Verifica la presenza di annotazioni mancanti, riquadri spostati o categorie errate. L'occlusione e lo sfondo complesso possono causare anche un punteggio basso; è consigliabile mantenere gli esempi difficili con annotazioni corrette.
+3. Dopo aver modificato le annotazioni e salvato, il punteggio precedente e i riquadri di previsione di quell'immagine diventano invalidi. Verranno aggiornati automaticamente al completamento del prossimo addestramento. L'esportazione dei pesi del modello non include le registrazioni di valutazione per singola immagine; per conservarle, seleziona «Includi dati di addestramento (immagine originale e annotazioni)».
+
+Per la valutazione singola immagine viene utilizzato un soglia di confidenza del 40%. Le bounding box predette vengono abbinate una a una alle annotazioni della stessa categoria in ordine decrescente di confidenza; un abbinamento è considerato corretto solo se l'IoU è almeno del 50%. Il punteggio viene calcolato come media ponderata del F1 (60%) e dell'IoU media delle bounding box correttamente abbinati (40%). Poiché le immagini del set di addestramento sono già state viste dal modello, per valutare le prestazioni globali si raccomanda di riferirsi all'AP50 e mAP50 calcolati su un set di validazione indipendente.
+
+**Opzionale: utilizzare RMT per l'annotazione assistita**
+
+Se il computer può eseguire un modello locale supportante la visualizzazione delle immagini, RMT può prima generare le bounding box preliminari, che verranno poi controllate manualmente. Se il computer non può eseguire un modello visivo locale, procedere direttamente con l'addestramento secondo i passaggi sopra indicati.
+
+1. In RMT selezionare il modello locale, aggiungere o incollare fino a 12 immagini PNG, JPEG o BMP. Per la prima visualizzazione scaricare i componenti visivi in base alle necessità.
+2. In modalità accesso completo specificare il nome del modello e quello dell'obiettivo, ad esempio «Segnare le casse in queste screenshot e aggiungerle al modello «Trovare tesori», obiettivo «Cassa»». RMT copierà le immagini nella directory locale di addestramento; le copie con lo stesso nome verranno automaticamente rinominate.
+3. Nell'interfaccia di addestramento aperta, verificare una per una le bounding box candidate, correggere quelle errate, aggiungere quelle mancanti e salvare. Confermata la correzione, procedere con l'addestramento e l'utilizzo del modello secondo i passaggi 4 e 5 sopra indicati.
+
+**Note per l'utilizzo**
+
+1. **Modelli preinstallati**: Il software include YOLO26n e i componenti di inferenza; è possibile eseguire il rilevamento offline al primo utilizzo senza dover scaricare nulla in aggiunta. I modelli personalizzati possono essere importati o addestrati tramite «Impostazioni → Estensioni → YOLO».
+2. **Riparazione file**: In caso di modelli o componenti mancanti, eseguire «Verifica file» dalla pagina Strumenti per riparare.
+3. **L'inferenza iniziale è lenta**: Il caricamento e il riscaldamento del modello avvengono al primo utilizzo; successivamente lo stesso modello viene recuperato dalla cache. Cambiare modello, modificare l'intersezione degli oggetti o cambiare dispositivo richiederà un nuovo caricamento.
+4. **Monitor YOLO**: Spuntare uno o più oggetti nella lista a discesa «Rileva oggetti»; selezionare «Tutti» per disabilitare il filtro.
+5. **Il rapporto di mascheramento è relativo**: Il `maskRatio` per la segmentazione istanziata viene calcolato in scala di input del modello, includendo i bordi neri di letterbox; serve come criterio per scartare gli oggetti troppo piccoli, non rappresenta un'area esatta in pixel.
+6. **Licenza**: Il kernel di inferenza si basa sulla libreria Rust di Ultralytics (AGPL-3.0). Prima di distribuire esternamente, verificare che il modo di licenza di RMT sia compatibile.
+
+### 🧾 Formato comando
+- `ConfLevel` e `Iou` sono proporzionali; nell'interfaccia 40% e 80% devono essere scritti rispettivamente come `"0.4"` e `0.8`. La similarità deve essere maggiore di 0, l'intersezione dei target può essere 0. È compatibile con i vecchi percentuali di similarità, ma l'intersezione dei target non accetta percentuali come 80.
+- `SearchCount` è un intero positivo o `-1` (infinito), `SearchInterval` è da 0 a 999999 millisecondi, valore predefinito 1000. L'area `Region` è specificata da `x1,y1,x2,y2` con virgole inglesi, supportando `{变量}`.
+- Quando viene corrisposto uno schermo o una finestra, `CoordXName` e `CoordYName` devono essere compilati a coppie o lasciati vuoti insieme. La velocità di movimento dello schermo `Speed` è da 0 a 100, il numero di click `ClickCount` è da 1 a 9999. Per corrispondere a tutti, salva l'array di coordinate con `AllSaveName`. Per i file immagine, non compilare le coordinate sopra e non eseguire azioni del mouse.
+- I parametri di questo comando vengono salvati nella configurazione; nella macro scrivere solo il numero di serie.
+- Formato: `YOLO序号`, con nota come `YOLO序号_备注`
+- Esempio: `YOLO1`, `YOLO1_找敌人`
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "YOLO",
+  "config": {
+    "ModelName": "YOLO26n",
+    "Source": "屏幕",
+    "MatchMode": "匹配一个",
+    "ConfLevel": "0.4",
+    "Iou": 0.8,
+    "SearchCount": 3,
+    "SearchInterval": 500,
+    "MouseActionType": "无动作",
+    "CountVar": "found"
+  }
+}
+```
+
+Prima di eseguire, conferma che il modello nell'istruzione sia installato e corrisponda al compito corrente.
+
+---

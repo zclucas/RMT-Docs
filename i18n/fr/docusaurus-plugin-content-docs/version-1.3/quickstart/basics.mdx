@@ -1,0 +1,49 @@
+---
+title: "Guide de base"
+sidebar_position: 2
+---
+Ce document présente la méthode d'utilisation la plus élémentaire de l'éditeur.
+
+### Barre d'état de l'interface principale
+
+- CPU et GPU affichent les valeurs « Système entier / RMT » ; le GPU prend la valeur du moteur le plus sollicité. En cas d'impossibilité de collecte, l'affichage est « Indisponible ».
+- La mémoire affiche l'utilisation totale du système, la capacité totale et l'ensemble de travail de RMT ; la mémoire partagée peut être comptée à plusieurs reprises.
+- RMT comprend le processus principal, les Workers, l'hôte XAML, ses processus WebView2 et les assistants internes enregistrés, mais exclut les programmes cibles sur lesquels les macros s'exécutent. Certains assistants installés ou compilés en mode de démarrage synchronisé ou en cours de compilation ne sont pas encore pris en compte ; pendant l'attente du processus principal, l'affichage de la capacité totale de RMT est « Indisponible ».
+- En survolant la souris sur les éléments CPU, GPU ou mémoire, vous pouvez consulter les 8 premiers processus consommant le plus de ressources au sein du système et de RMT. Les détails sont échantillonnés de manière asynchrone et peuvent présenter de légères différences par rapport au total affiché dans la barre d'état.
+- Le débit réseau correspond à la somme des transfits entrants et sortants de toutes les cartes réseau du système, y compris les cartes virtuelles ; le trafic de routage peut être compté à plusieurs reprises.
+- Cliquez sur le téléchargement pour ouvrir la gestion des téléchargements ; cliquez sur la notification pour consulter les 200 dernières alertes et avertissements de la session en cours ; après ouverture, ils sont marqués comme lus et peuvent être effacés. Les messages de progression ne sont pas comptés dans les notifications.
+
+### 🌳 Éditeur arborescent
+
+**Description des fonctionnalités** : L'éditeur arborescent est l'interface pour éditer les commandes de RMT ; à travers cette interface, vous pouvez créer et modifier des macros.
+
+> La fonction de l'axe temporel n'est pas encore complète et est désactivée par défaut. Dans le mode arborescence de l'éditeur de macro indépendant, cliquez sur le bouton « Axe temporel » à droite de « Aperçu du code » pour l'activer ; un second clic le désactive. L'éditeur mémorise le dernier choix.
+
+- Le bouton de gauche, utilisé pour ajouter une commande de macro.
+  - Un clic gauche ajoute une commande à la fin.
+  - Un glisser-déplacement gauche permet d'insérer une commande à une position spécifique. (Recommandé)
+- L'interface d'édition à droite, utilisée pour modifier et ajuster les commandes de macro.
+  - Un clic droit ouvre un menu pour effectuer des actions.
+  - Un clic gauche permet de rééditer les paramètres de cette commande.
+  - Un glisser-déplacement gauche permet de modifier l'ordre des commandes.
+  - Maintenez `Shift` pour sélectionner plusieurs commandes en continu.
+  - Maintenez `Ctrl` pour désélectionner ou sélectionner une commande.
+  - `Ctrl C`, copier une commande.
+  - `Ctrl V`, coller une commande.
+  - `Delete`, supprimer une commande.
+- Cliquez sur « Débugger » pour ouvrir une barre d'outils indépendante et exécuter Continue, Pass, Step Into, Step Out, Run to Cursor ou Terminer. Vous pouvez glisser l'extrémité gauche de la barre d'outils pour la déplacer hors de l'éditeur.
+- Dans les paramètres avancés d'une macro unique, cliquez sur « Avant l'exécution » ou « Après l'exécution » pour éditer respectivement les chaînes de macros d'initialisation et de nettoyage. Lors de plusieurs itérations de la boucle de macro, les chaînes de macros avant et après s'exécutent chacune une fois.
+
+**Remarque** : Si vous souhaitez utiliser la fonction `Copie partagée` ou éditer le menu du clic droit, vous pouvez effectuer la configuration dans 【Paramètres】> 【Paramètres du menu du clic droit】.
+
+### 🕸️ Éditeur de nœuds graphiques
+
+**Description des fonctionnalités** : L'éditeur de nœuds graphiques est l'interface pour éditer les commandes RMT. À travers cette interface, vous pouvez créer et modifier des macros.
+
+- Clic droit pour ajouter un nœud, glisser-déposer le canevas, ouvrir le menu.
+- Clic gauche pour glisser-déposer les nœuds afin de les positionner.
+- Tirer une ligne depuis un nœud pour le connecter à un autre nœud ou créer un nouveau nœud.
+- Maintenez `Ctrl` pour désélectionner/sélectionner un nœud.
+- `Ctrl C`, copier un nœud.
+- `Ctrl V`, coller un nœud.
+- `Delete`, supprimer un nœud.

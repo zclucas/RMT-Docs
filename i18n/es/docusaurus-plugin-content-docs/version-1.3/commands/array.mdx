@@ -1,0 +1,67 @@
+---
+title: "15 Array"
+sidebar_position: 16
+---
+Categoría: Variable/Datos
+
+![Interfaz de configuración de creación de array](/img/1.3/MacroCMD/Array1.png)
+![Interfaz de configuración de obtención de valor de array](/img/1.3/MacroCMD/Array2.png)
+
+### 📌 Funcionalidad
+1. **Datos de lista**: Crear, modificar o consultar un conjunto de valores ordenados secuencialmente.
+2. **Matriz anidada**: Marcar «Submatriz» e indicar su índice en la matriz original, luego especificar el elemento deseado mediante «Índice».
+
+### 🧩 Explicación de tipos
+
+| Operación | Función |
+| --- | --- |
+| **Crear** | Generar una nueva matriz con los datos iniciales ingresados. |
+| **Clonar** | Copiar una matriz existente para obtener otra con el mismo contenido. |
+| **Eliminar** | Borrar toda la matriz. |
+| **Contener** | Determinar si la matriz contiene un valor específico o otra matriz, y guardar el resultado (Sí / No) en una variable. |
+| **Leer / Escribir** | Leer un elemento mediante su índice o modificar un elemento específico. |
+| **Insertar / Añadir** | Insertar en una posición intermedia especificada o añadir al final. |
+| **Eliminar / Eliminar último** | Borrar un elemento según su índice o eliminar el último. |
+| **Invertir** | Intercambiar el principio y el final; el primer elemento original se convierte en el último. |
+| **Longitud** | Escribir el número de elementos en una variable. |
+
+### ⚙️ Parámetros de configuración
+1. **Nombre del array**: El array a operar.
+2. **Subarray**: Desmarcado por defecto para operar directamente en el array original. Si está marcado, se puede ingresar un índice (por defecto 1) o seleccionar una variable.
+3. **Parámetros**: Varían según el tipo; pueden ser el valor a escribir, el valor a buscar o el índice.
+4. **Tipo de guardado / Nombre**: «Contenido» o «Longitud» para escribir en una variable. Al extraer un valor normal, seleccione «Variable»; al extraer un array anidado, seleccione «Array».
+5. **Ignorar si existe**: Si el nombre del array ya existe al crearlo, se puede omitir para evitar borrar el array antiguo.
+6. **Notas**: Se escriben después del número de serie de la cadena de comandos y solo sirven para identificar.
+
+### 💡 Notas especiales
+
+> 💡 **Posición de inserción**
+> Por ejemplo, si el array ya tiene 3 elementos, el índice `1` se inserta al principio y el índice `4` al final. Se omite la operación si el índice de elemento es `0` o está fuera de límites.
+
+1. **Índices desde 1**: El índice del primer elemento es 1, no 0. Por ejemplo, si se marca «Subarray» y se introduce 2, y «Índice» se introduce 1, se accederá al primer elemento del segundo elemento del array original.
+2. **Desarrollo de salida**: En las instrucciones de salida, `{ε数组名}` puede expander el contenido del array en texto.
+3. **Global**: Los arrays y las variables son globales; todas las macros comparten el mismo nombre.
+
+### 🧾 Formato de la instrucción
+- Los parámetros de este comando se guardan en la configuración; en la macro solo escriba el número de serie.
+- Formato: `数组序号`, con nota: `数组序号_备注`
+- Ejemplo: `数组1`, `数组1_建技能表`
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "数组",
+  "config": {
+    "Type": "创建",
+    "Name": "Items",
+    "InitArr": [
+      "x",
+      "y"
+    ]
+  }
+}
+```
+
+InitArr es un elemento de array; Name es el nombre del array.
+
+---

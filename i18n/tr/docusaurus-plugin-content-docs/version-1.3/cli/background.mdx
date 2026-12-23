@@ -1,0 +1,18 @@
+---
+title: "🌙 Arka planda çalıştır"
+sidebar_position: 5
+---
+RMT'yi sessizce açın; ana arayüzü göstermeyin, yazılımın görev çubuğunda (tray) çalışmaya devam etmesini sağlayın.
+
+```bat
+rmt -min
+```
+
+| Proje | Açıklama |
+|------|------|
+| 🪟 **Arayüz** | Ana pencereyi açmayın. |
+| 🔗 **Birlikte Kullanım** | Diğer komutlarla birlikte kullanılabilir; örneğin `rmt -min -run 1-2` ile: Arka planda açılır ve 1. sayfadaki 2. makro başlatılır. |
+
+> Mevcut bir örnek varsa, `rmt -min` tek başına ana arayüzü kapatma isteği gönderir. İşlem komutuyla birlikte kullanıldığında, mevcut örnek sadece bu işlemi uygular. Başlatıcı `-min` parametresini tek başına çağırıp hemen döner; örnek hazırlanmış mı diye çıkış kodunu (exit code) kullanamazsınız.
+
+---

@@ -1,0 +1,59 @@
+---
+title: "9 Input"
+sidebar_position: 10
+---
+Category: Input/Output
+
+![Input Popup Configuration Interface](/img/1.3/MacroCMD/Input.png)
+
+![Runtime Input Popup and Voice Input Button](/img/1.3/MacroCMD/InputVoice.png)
+
+![File Selection Configuration Interface](/img/1.3/MacroCMD/InputFile.png)
+
+### 📌 Function
+When the macro reaches this point, wait for user input and save text, selection results, or file paths to variables.
+
+### 🧩 Type Descriptions
+
+| Interaction Method | Content written to the variable |
+| --- | --- |
+| **Popup** | Displays an input box to write user-entered content into a variable. Suitable for scenarios requiring typing, such as entering quantities or names. |
+| **Boolean** | Displays True/False buttons. Selecting True writes `1`; selecting False writes `0`. Ideal for performing a yes/no check. |
+| **Single Choice** | Selects one item from a list and saves the selected text. Compatible with the legacy "Choice" configuration. |
+| **Select File** | Opens the system file selection window and saves the full path of the selected file. Cancelling retains the original value of the result variable. |
+| **Select Directory** | Opens the system directory selection window and saves the full path of the selected directory. Cancelling retains the original value of the result variable. |
+| **Multi-Select** | Selects multiple items from a list and saves the selected texts joined by commas. |
+
+### ⚙️ Configuration Parameters
+1. **Prompt**: The text displayed to the user. "Select File" and "Select Directory" use this as the window title.
+2. **Interaction**: When "Pause All Macros" is selected, other macros are resumed after the window is closed.
+3. **Save Variable**: Receives text, paths, or status values entered by the user.
+4. **Default Value**: The initial content for popups, single choices, and multi-selects.
+5. **Note**: Written after the instruction sequence number for easy identification.
+6. **Options**: Single and multi-select options can be separated by newlines, Chinese commas, or English commas. The result saves the option text.
+
+### 💡 Special Note
+- The "Popup" command supports voice input. Hold the voice input shortcut key to speak; upon release, the recognized result is appended to the input box. Voice input is not bound by default and can be configured under "Settings → Shortcuts → Tools". Press Enter to confirm, and Shift+Enter to create a new line.
+- "Continue" and "Continue & Cancel" commands in legacy macros remain functional. For new manual confirmation steps, use the "Wait" command with the "Confirm" type.
+- The "Input Command" has no timeout; it waits for the user to complete the operation. When canceling file or directory selection, the result variable retains its original value.
+
+### 🧾 Command Format
+- This command's parameters are saved in the configuration; macros only write the sequence number.
+- Format: `输入序号`; with a remark, use `输入序号_备注`.
+- Examples: `输入1`, `输入1_问数量`.
+### MCP Generation Example
+
+```json
+{
+  "kind": "输入",
+  "config": {
+    "Type": "弹窗",
+    "Prompt": "请输入内容",
+    "SaveName": "Answer"
+  }
+}
+```
+
+- Use "Prompt" for hint text; there is no "Title" field.
+
+---

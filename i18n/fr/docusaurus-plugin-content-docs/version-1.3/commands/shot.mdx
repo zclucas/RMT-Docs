@@ -1,0 +1,65 @@
+---
+title: "31 Capturer une image"
+sidebar_position: 32
+---
+Catégorie : Extension
+
+![Configuration de la capture d'écran](/img/1.3/MacroCMD/ScreenShot.png)
+
+### 📌 Fonctionnalités
+1. **Capture d'une zone** : Capture une zone rectangulaire sur l'écran ou dans une zone client spécifique d'une fenêtre.
+2. **Utilisation pour la recherche** : L'itinéraire complet du fichier image sauvegardé peut être écrit dans une variable pour être utilisé par « Rechercher / Rechercher Pro » en tant que matériau d'image.
+
+### 🧩 Explications de type
+
+| Type de capture | Coordinate Reference |
+| --- | --- |
+| **Capture d'écran de l'écran** | Capture selon les coordonnées de l'écran, indépendamment de la fenêtre au premier plan. |
+| **Capture d'écran de fenêtre** | Capture selon les coordonnées de la zone client de la fenêtre. La fenêtre peut être en arrière-plan. |
+| **Capture personnalisée** | Sélectionnez manuellement la zone lors de l'exécution ; annuler la sélection pour sauter cette capture. |
+
+### ⚙️ Paramètres de configuration
+1. **Type de capture** : Capture d'écran, capture de fenêtre ou capture personnalisée. La capture personnalisée ignore les coordonnées prédéfinies.
+2. **Informations sur la fenêtre** : Utilisé uniquement pour la capture de fenêtre, ne peut pas être vide. Cliquez sur « Modifier » pour sélectionner avec la souris.
+3. **Coordonnées de début / de fin** : Des variables peuvent être saisies. Les coordonnées de fin horizontales et verticales doivent être supérieures aux coordonnées de début ; la différence correspond à la largeur et la hauteur de l'image. La capture d'écran utilise les coordonnées de l'écran, la capture de fenêtre utilise les coordonnées de la zone client.
+4. **Méthode de nommage** : lorsque « Fixe » est sélectionné, `NameType` devient `固定名称`, par exemple l'image capturée 3 est enregistrée sous `Shot3.png`. Lorsque « Augmentation automatique du numéro » est sélectionné, `NameType` devient `默认`, avec un nom basé sur le prochain numéro disponible.
+5. **Variable de résultat** : `ResultSaveName` enregistre le chemin complet du fichier sauvegardé. La valeur par défaut est `ImgPath`. Si elle est laissée vide, seule l'image est sauvegardée.
+6. **Copier dans le presse-papier** correspond à `ToClipboard=1`, ce qui copie l'image en même temps que le fichier est sauvegardé.
+7. **Note** : écrite après le numéro de série, elle sert uniquement à l'identification.
+
+### 💡 Notes importantes
+
+> 💡 **Emplacement de sauvegarde**
+> Par défaut, les fichiers sont sauvegardés dans `Setting\<方案>\Images\TempShot`. Si l'installation n'a pas les droits d'écriture dans le répertoire d'installation, les fichiers sont sauvegardés dans le répertoire de cache `Cache/RMT_TempShot/<方案>`. Il est impossible de spécifier manuellement un chemin de sauvegarde dans l'interface.
+
+1. **Recherche de références** : en remplissant le chemin d'accès à l'image de l'instruction avec le même nom de variable, vous pouvez rechercher avec l'image récemment capturée.
+2. **Surécrire** : lorsque le mode de nommage est défini sur « Fixe », une nouvelle capture d'écran surécrira le fichier existant portant le même nom.
+3. **Dépendance OpenCV** : Cette commande capture une image avec OpenCV ; elle échouera et affichera un message si le plugin n'est pas disponible. Elle est indépendante de la « Méthode de capture » dans les paramètres (Microsoft / RMT / SC) ; ce dernier ne s'applique qu'à « RMT Commande · Capture ».
+4. **Capture de fenêtre** : Capture uniquement la première fenêtre correspondante ; aucune autre fenêtre n'est capturée.
+
+### ⌨️ Raccourcis clavier
+1. **F1** / **Sélection de zone avec la souris** : Après sélection, les coordonnées de début et de fin sont enregistrées.
+
+### 🧾 Format de l'instruction
+- Les paramètres de cette commande sont sauvegardés dans la configuration ; dans la macro, écrivez uniquement le numéro de série.
+- Format : `抓图序号`, avec note : `抓图序号_备注`
+- Exemple : `抓图1`, `抓图1_当前血条`
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "抓图",
+  "config": {
+    "ScreenShotType": "屏幕抓图",
+    "StartPosX": 0,
+    "StartPosY": 0,
+    "EndPosX": 200,
+    "EndPosY": 150,
+    "ResultSaveName": "ImagePath"
+  }
+}
+```
+
+Sauvegarde automatique dans le dossier Images du configuration actuel ; ResultSaveName est une variable de chemin, pas un nom de fichier ou un dossier. Pour définir un chemin de sortie personnalisé, utilisez directement la commande de capture.
+
+---

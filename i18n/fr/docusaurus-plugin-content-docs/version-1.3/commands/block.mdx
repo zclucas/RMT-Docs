@@ -1,0 +1,33 @@
+---
+title: "40 Bloc"
+sidebar_position: 41
+---
+Catégorie : Autres
+
+Les blocs exécutent les commandes internes dans l'ordre original. Vous pouvez définir une note, une description et une couleur, ou imbriquer des blocs. Le repliement n'affecte que l'affichage ; pour mettre en pause l'exécution d'un bloc entier, utilisez "Ignorer la commande".
+
+Les blocs contiennent directement les commandes. Faites un clic droit sur la première ligne du bloc pour ajouter ou coller des commandes. Glissez-la vers la partie supérieure de la première ligne pour la placer avant le bloc, ou vers la partie inférieure pour l'intégrer au bloc.
+
+Lors de la création ou du regroupement, la couleur est automatiquement sélectionnée en fonction des blocs environnants. Double-cliquez sur la première ligne du bloc pour modifier la note et la description, puis choisissez à nouveau parmi les 12 couleurs disponibles.
+
+Dans l'arborescence logique, sélectionnez des commandes de même niveau consécutives, puis faites un clic droit et choisissez "Regrouper en bloc". Faites un clic droit sur la première ligne d'un bloc individuel non sauté et non vide, puis choisissez "Supprimer le bloc" ; les commandes internes reviendront à leur ordre d'origine dans le niveau supérieur.
+
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "区块注释",
+  "config": {},
+  "options": {
+    "title": "说明区块",
+    "body_commands": [
+      {
+        "type": "interval",
+        "ms": 50
+      }
+    ]
+  }
+}
+```
+
+body_commands est un tableau de commandes exécutées dans l'ordre à l'intérieur du bloc. Pour la compatibilité avec les anciennes configurations, l'exemple MCP conserve le nom de type "Commentaire de bloc".

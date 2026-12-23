@@ -1,0 +1,14 @@
+---
+title: "1. Tipos de controles y de valor"
+sidebar_position: 2
+---
+| Tipo de valor / Objetivo | Controles disponibles | Validación y comportamiento |
+|---|---|---|
+| Entero (`int`) | Campo de entrada | Solo acepta enteros y valida el rango especificado en el campo |
+| Texto (`text`) | Campo de entrada | Máximo 500 caracteres; por defecto, rechaza los delimitadores de macro y `_`, salvo que el campo permita explícitamente delimitadores |
+| Enumeración (`enum`) | Menú desplegable | Solo permite seleccionar valores predefinidos; la lista blanca actual del campo incluye comandos RMT |
+| Booleano (`bool`) | Casilla de verificación | El interruptor «Ejecutar» utilizado en el paso actual |
+| Cualquier campo | Texto de solo lectura | Muestra solo el valor sin escribirlo de nuevo en el campo |
+| Disparar macro (elemento de operación) | Botón | Vincula la macro seleccionada en sí misma, no un parámetro de un paso específico |
+
+Los textos de solo lectura pueden usarse para mostrar los campos compatibles. El tipo de valor de un campo no es intercambiable con su control editable correspondiente.

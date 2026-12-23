@@ -1,0 +1,26 @@
+---
+title: "📌 Anleitung"
+sidebar_position: 2
+---
+Öffnen Sie RMT zuerst normal. Die Software schreibt den Programm-Pfad in die Umgebungsvariable `rmt` ein und fügt den `rmt`-Befehl zum PATH des aktuellen Benutzers hinzu. Danach **öffnen Sie den Terminal erneut**, können Sie dann in jedem Verzeichnis direkt Befehle eingeben.
+
+| Projekt | Beschreibung |
+|------|------|
+| 🔤 **Umgebungsvariable `rmt`** | Die Kompilationsversion zeigt auf die exe; die Quellcode-Version zeigt auf die `rmt.cmd` des aktuellen Benutzers, die AutoHotkey aufruft. |
+| 🖥️ **Befehl `rmt`** | Direkt im neu geöffneten Terminal verwenden; kein Betreten des Software-Verzeichnisses erforderlich. |
+| 🔢 **Position `m-n`** | `m` ist die Nummer der Registerkarte und `n` die Nummer des Makros auf dieser Registerkarte. Beide beginnen bei **1**. Modulüberschriften zählen nicht mit. Prüfen Sie die Nummern nach dem Umsortieren. Beispiel: `1-2` wählt das zweite Makro auf der ersten Registerkarte. |
+| ✅ **Exit-Code `0`** | Erfolgreiche Ausführung. Das Ergebnis von Abfragebefehlen wird im Standardausgabe geschrieben. |
+| ❌ **Exit-Code `1`** | Ungültige Parameter oder fehlende Registerkarte, Makro, Variable oder Array. Der Grund wird im Standardausgabe geschrieben. |
+| ⏱️ **Exit-Code `2`** | Timeout beim Starten der dauerhaften Instanz (max. 120 Sekunden), Startfehler oder Timeout beim Warten auf Befehlsresultat (15 Sekunden). Nach Ablauf des Zeitlimits kann der Befehl dennoch ausgeführt werden; prüfen Sie vor einer Wiederholung den Status. |
+
+> Wenn RMT bereits geöffnet ist, wird der Befehl der aktuellen Instanz übergeben, laufende Makros werden nicht beendet. Wenn RMT nicht geöffnet ist, wird das Softwarefenster zunächst gestartet, dann wird der Befehl ausgeführt.
+
+> Bei Ausführung mit Administratorrechten werden zudem identische Variablen in die Systemumgebungsvariablen geschrieben und der Systembefehlseingang aktualisiert.
+
+Jede Aufrufausführung führt einen Befehl aus. Bei Werten mit Leerzeichen müssen diese in doppelte Anführungszeichen gesetzt werden. Die Start-Schalter `-min`, `-admin` und `-elevated` werden separat analysiert, um diese vollständigen Zeichenfolgen nicht als unabhängige Parameter an `-set` oder `-get` weiterzugeben.
+
+```bat
+rmt -set 标题 "第一行 内容"
+```
+
+---

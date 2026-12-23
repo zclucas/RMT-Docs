@@ -1,0 +1,98 @@
+---
+title: "18 Aspetta."
+sidebar_position: 19
+---
+Categoria: Flusso
+
+![Interfaccia di configurazione di attesa (condizione variabile)](/img/1.3/MacroCMD/Wait.png)
+
+### 📌 Funzionalità
+Controlla ripetutamente una condizione specifica; dopo il soddisfarla, esegue il prossimo comando. Ideale per attendere cambiamenti di finestre, file o stato dell'interfaccia, evitando di indovinare il tempo di completamento con intervalli fissi.
+
+### 🧩 Descrizione dei tipi
+
+| Oggetto da attendere | Condizione di completamento |
+| --- | --- |
+| **Variabile** | Supporta il confronto dei valori delle variabili, la verifica della loro esistenza e la combinazione di più condizioni con «E» o «O». |
+| **Tasto** | Aspetta la pressione o il rilascio di un tasto di tastiera, mouse o gamepad; è possibile configurare la rilevazione di più tasti. |
+| **Cambiamento schermo** | Aspetta un cambiamento dello schermo. |
+| **Mouse** | Aspetta il movimento del mouse o la cessazione del movimento del mouse. |
+| **File** | Attendere alla creazione, cancellazione o modifica di un file. |
+| **Buffer di taglio** | Attendere l'aggiornamento del buffer di incollaggio del sistema; la ripetizione della copia dello stesso contenuto può scatenare l'evento. |
+| **Processo** | Attendere la presenza o la chiusura di un processo in base al nome o all'ID di processo (PID); entrambi i metodi supportano l'uso di variabili. |
+| **Finestra** | Attendere la presenza, l'attivazione, il cambio di schermo, le modifiche di dimensione, il movimento, la chiusura o la minimizzazione di una finestra. |
+| **Tempo** | Supporta valori in millisecondi fissi o casuali, durata, ora e timestamp. Per i millisecondi casuali è possibile specificare un intervallo minimo e massimo o utilizzare variabili. I timestamp sono uniformemente espressi in millisecondi, compatibili con i vecchi valori in secondi. Il tempo di attesa per i timestamp è preimpostato a un minuto dopo l'ora corrente; per gli intervalli temporali è preimpostato dalle 06:00 alle 18:00 del giorno corrente. |
+| **OK** | Mostra un messaggio di avviso, attendendo che l'utente confermi, termini o sospenda la macro. |
+
+### ⚙️ Parametri di configurazione
+
+> 💡 **Timeout e variabili di stato**
+> Sotto «Tempo», l'opzione «Attendere» non ha un timeout né scrive un valore di stato di timeout. Le condizioni di «Verifica intervallo» e altri tipi di attesa possono configurare un timeout; il valore predefinito è di 5000 millisecondi per ogni tentativo, con un attesa di circa 500 millisecondi prima di ri-provare. Selezionando «Senza limite» o inserendo 0, si nasconde la gestione del timeout. La gestione del timeout riprova per default una volta; è possibile invece scegliere di fermare, ignorare, riprovare due volte o riprovare all'infinito. Dopo l'esaurimento delle riprovazioni limitate, la macro corrente viene fermata. La variabile di stato è preimpostata su `OverState`; in caso di timeout finale viene scritto `1`, altrimenti `0`.
+
+1. **Oggetto da attendere**: selezionare prima l'oggetto, poi la condizione corrispondente.
+2. **Parametri di condizione**: Inserisci nome variabile e valore atteso, tasti, nome processo, informazioni finestra, percorso file o data in base al tipo.
+3. **Ambiente di rilevamento**: Per le variazioni dello schermo usa le coordinate di inizio e fine. Attiva o disattiva la visualizzazione anticipata cliccando sull'etichetta delle coordinate; trascina i bordi o gli angoli per regolare le coordinate, oppure clicca sull'icona in alto a destra per selezionare nuovamente l'area.
+4. **Note**: Inseriscile nella prima riga per facilitare l'identificazione dello scopo di attesa.
+5. **Condizione variabile**: Seleziona "tutte devono essere soddisfatte" o "almeno una deve essere soddisfatta" in "Relazione condizione". L'elenco può mostrare contemporaneamente cinque condizioni; clicca il pulsante "Aggiungi" in basso per continuare. Quando controlli l'esistenza di una variabile, inserisci il nome completo \{变量名}.
+6. **Intervallo di rilevamento**: Impostazione predefinita `500` ms, usata per il controllo periodico delle condizioni comuni. Il massimo tempo di sospensione singola per l'attesa di un tasto è circa 16 ms.
+7. **Selezione tasto**: A destra della casella dei tasti puoi scegliere tastiera o gamepad. Quando si spinge il joystick in diagonale, usa "Confronta direzione" per determinare separatamente le soglie positive e negative.
+
+![Interfaccia di configurazione di attesa (condizione tasto)](/img/1.3/MacroCMD/WaitKey.png)
+
+### 💡 Note importanti
+- Le condizioni di tipo "variazione" si basano sullo stato eseguito al momento dell'esecuzione di questa riga, aspettando che si verifichi una variazione successiva.
+- "Aspetta rilascio tasto" richiede prima il rilevamento della pressione. I tasti già premuti all'esecuzione possono essere fatti attendere direttamente per il rilascio.
+- Il mouse rimane invariato per default per 500 ms prima di continuare.
+- Il giudizio di intervallo di default attende l'ingresso nell'intervallo; dopo aver selezionato «Continua fuori dall'intervallo», viene modificato per attendere l'uscita dall'intervallo.
+- Gli intervalli temporali possono attraversare la mezzanotte, ad esempio da `22:00:00` a `06:00:00`.
+
+### 🧾 Formato comando
+- I parametri vengono salvati nella configurazione; nella macro scrivere `等待序号` o `等待序号_备注`.
+- Esempio: `等待1`, `等待1_等待下载完成`
+
+### Conferma attesa
+
+![Interfaccia di configurazione della conferma attesa](/img/1.3/MacroCMD/WaitConfirm.png)
+
+Nell'editor «Aspetta» selezionare il tipo «Conferma».
+
+#### 📌 Descrizione funzionalità
+Mostra un messaggio di avviso, attendendo che l'utente decida di continuare, terminare o sospendere la macro. È adatto per controlli manuali prima di passaggi critici; è possibile anche configurare le azioni dopo il superamento del tempo limite.
+
+#### 🧩 Descrizione tipi
+1. **Continua**: Mostra l'interfaccia di conferma per l'esecuzione.
+2. **Continua & Termina & Sospendi**: Fornisce le operazioni di continuazione, terminazione e sospensione.
+
+#### ⚙️ Analisi parametri
+1. **Messaggio**: Testo di istruzioni da mostrare all'utente, con possibilità di riferire variabili.
+2. **Durante interazione**: Sospende solo la macro corrente o sospende tutte le macro durante l'interazione.
+3. **Tempo limite**: Utilizza il tempo limite dell'istruzione di attesa, il trattamento del tempo limite e l'impostazione dello stato del tempo limite.
+4. **Ambito di terminazione / sospensione**: Specifica separatamente se l'operazione del pulsante si applica alla macro corrente o a tutte le macro.
+5. **Nota**: Facilita l'identificazione di questa procedura di conferma manuale.
+
+#### 💡 Nota importante
+- Dopo aver cliccato Continua, l'esecuzione viene ripristinata; quando si seleziona Termina o Pausa, vengono gestiti gli intervalli configurati.
+- Durante l'interazione, se vengono sospese tutte le macro, il ripristino riattiva le macro correlate; Termina o Pausa gestiscono l'operazione in base all'intervallo selezionato.
+- Quando è richiesto l'input di testo o opzioni da parte dell'utente, utilizzare «Input»; questa istruzione è responsabile della conferma e del controllo dell'esecuzione.
+
+#### 🧾 Formato dell'istruzione
+- Le macro salvate di nuovo utilizzano `等待序号`, ad esempio `等待1_确认提交`.
+- Le vecchie macro contenenti `等待确定序号` possono ancora essere eseguite; dopo averle rieditate e salvate, vengono convertite in istruzioni di attesa.
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "等待",
+  "config": {
+    "WaitType": "等待时间",
+    "TimeConfig": {
+      "Param1": "250",
+      "Param2": "毫秒"
+    }
+  }
+}
+```
+
+TimeConfig è un oggetto annidato; il tempo di attesa deve essere scritto come numero di millisecondi per Param1 e Param2=millisecondi.
+
+---

@@ -1,0 +1,51 @@
+---
+title: "17 Interval"
+sidebar_position: 18
+---
+Categoría: Flujo
+
+![Interfaz de configuración de intervalo](/img/1.3/MacroCMD/Delay.png)
+
+### 📌 Funcionalidad
+1. **Insertar intervalo**: Se inserta entre dos comandos. Al ejecutarse este comando, primero se espera y luego se continúa con los comandos posteriores.
+2. **Intervalo de bucle**: Coloque este comando al final del bloque de macro. Después de que cada ronda de comandos del nivel exterior se ejecute, primero se espera este tiempo antes de iniciar la siguiente ronda. No modifica la «cantidad de vueltas» en la configuración de la macro.
+
+### 🧩 Explicación de tipos
+
+| Modo | Regla de valores |
+| --- | --- |
+| **Fijo** | Espera siempre el mismo tiempo. |
+| **Aleatorio** | Selecciona un tiempo entre A y B. Cada ejecución realiza una nueva selección y luego aplica el «flotante del comando de intervalo». |
+
+### ⚙️ Parámetros de configuración
+1. **Integer**: Tiempo de espera, en milisegundos. Por ejemplo, `3000` representa 3 segundos, y `0` significa no esperar.
+2. **Variable**: Lee el valor actual de la variable y lo utiliza como tiempo de espera (también en milisegundos).
+
+### 💡 Notas especiales
+
+> 💡 **Flotación de instrucciones de intervalo**
+> La configuración de la página «Flotación de instrucciones de intervalo (%)» solo afecta a esta instrucción. Si no se especifica un signo de más o menos, fluye en ambas direcciones; por ejemplo, con un intervalo de `3000` y una flotación de `10`, el resultado real es aproximadamente `2700～3300` ms. Las esperas entre pulsaciones rápidas de teclas o entre búsquedas múltiples siguen la «Flotación de intervalo por cada vez», y no tienen relación con este ítem.
+
+1. **Intervalo de bucle**: El número de veces que la macro debe repetirse está determinado por la configuración de «Número de repeticiones» en esta macro; esta instrucción no puede modificar ese número. Colocarla al final hace que espere una vez que termina cada ronda antes de iniciar la siguiente; cada ronda extrae un intervalo aleatorio de nuevo.
+2. **Interrupción**: Permite pausar o terminar la macro durante la espera. Para esperar una condición específica o obtener un resultado de tiempo de espera, utilice la instrucción «Esperar».
+
+### 🧾 Formato de la instrucción
+- Fijo: `间隔_时间A_备注`
+- Aleatorio: `间隔_时间A~时间B_备注`
+- Ejemplo: `间隔_500`, `间隔_500_等待`, `间隔_500~1000`, `间隔_500~1000_随机等待`
+- La configuración antigua con `间隔序号` sigue siendo funcional; después de editar y guardar, utilice el formato anterior.
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "间隔",
+  "config": {
+    "Type": "固定",
+    "Time1": "250"
+  }
+}
+```
+
+Time1 es en milisegundos; al usar un valor aleatorio, escriba Time1 y Time2.
+
+---

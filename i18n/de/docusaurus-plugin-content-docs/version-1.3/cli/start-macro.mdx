@@ -1,0 +1,17 @@
+---
+title: "▶️ Starten eines spezifischen Makros"
+sidebar_position: 6
+---
+Starten Sie Makro `n` auf Registerkarte `m`.
+
+```bat
+rmt -run 1-2
+```
+
+| Projekt | Beschreibung |
+|------|------|
+| 📍 **Parameter** | `m-n`. `1-2` bedeutet das zweite Makro des ersten Tabs. |
+| ✅ **Erfolgreich** | Der Ausgabecode `0` bedeutet, dass die Auslöseanfrage bearbeitet wurde. Der Befehl wird sofort zurückgegeben und kann mit `-status` abgefragt werden, ob das Makro noch läuft. |
+| 🚫 **Deaktivieren** | Wenn dieses Makro oder der zugehörige Modul deaktiviert ist, wird es nicht gestartet und die Meldung «Dieses Makro ist deaktiviert» zurückgegeben. |
+
+---

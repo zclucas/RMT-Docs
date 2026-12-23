@@ -1,0 +1,18 @@
+---
+title: "Logitech keyboard or mouse input does not work"
+sidebar_position: 7
+---
+When selecting "Logitech" as the key type, both keyboard and mouse depend on **G HUB version 2022.2.1154 or earlier**.  
+
+## Solution
+
+1. **Install the older G HUB** (download from the user group chat files)
+2. Open **Device Manager** to confirm you can see Logitech's two GHUB virtual devices (see image below).  
+   If these two devices are not visible, Logitech functions cannot be used.
+
+![GHUB Virtual Device in Device Manager](/img/1.2.2/Question/Logitech.png)
+
+3. If the above devices are missing: Uninstall G HUB from the system's "Installed Applications," then reinstall the older version until both virtual devices appear in Device Manager.
+4. **Run the "Disable G HUB Update" script** (available in the group chat files) to avoid being automatically upgraded to a new version.
+
+> **Note**: Disabling updates within the G HUB software alone may sometimes fail. Once G HUB upgrades to a new version, RMT's Logitech key types will become invalid.

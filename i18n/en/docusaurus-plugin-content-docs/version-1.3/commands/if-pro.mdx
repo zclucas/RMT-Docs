@@ -1,0 +1,83 @@
+---
+title: "21 If Pro"
+sidebar_position: 22
+---
+Category: Flow
+
+![If Pro Configuration Interface](/img/1.3/MacroCMD/IfPro.png)
+
+### 📌 Function
+1. **Multi-branch**: Evaluate conditions sequentially from top to bottom; execute the first matching branch and ignore subsequent ones.
+2. **Default branch**: Execute the "None of the above" command if all previous branches fail.
+
+### 🧩 Type Descriptions
+
+| Branch | Trigger condition |
+| --- | --- |
+| **Branch condition** | Each branch can contain multiple nested conditions using the same comparison logic as "If"; combine multiple paths within a single branch using AND/OR. |
+| **None of the above** | Fallback action when no branch matches; leave empty to indicate no action. |
+
+### ⚙️ Configuration Parameters
+1. **Branch list**: Configure independent conditions and commands for each branch. To control loops or exit the branch, add a macro operation targeting "Current macro".
+2. **Default branch**: Commands executed when "None of the above" triggers; can also include macro operations to jump.
+3. **Note**: Write after the command sequence number for identification only.
+
+### 💡 Special Note
+
+> 💡 **Execute only one**
+> Once the first branch matches, subsequent branches will not execute even if their conditions are met. Place more specific conditions above broader ones.
+
+1. **Branch right-click**: Right-click a branch to edit, insert up/down, move up (increase priority), move down, or delete.
+2. **And If**: Use "If" for simple binary conditions (True/False); use this command when routing based on multiple states.
+3. **Fallback Prerequisite**: Only when all checked conditions evaluate successfully but none are met does execution proceed to "None of the above". If a condition lacks required variables, the instruction halts immediately. Use the "Variable Exists" judgment to detect missing variables.
+
+### 🧾 Command Format
+- This command's parameters are saved in the configuration; macros only write the sequence number.
+- Format: `如果Pro序号`, with remarks: `如果Pro序号_备注`
+- Example: `如果Pro1`, `如果Pro1_状态机`
+### MCP Generation Example
+
+```json
+{
+  "kind": "如果Pro",
+  "config": {},
+  "options": {
+    "branches": [
+      {
+        "conditions": [
+          {
+            "left": "Value",
+            "op": "大于",
+            "right": "5"
+          }
+        ],
+        "commands": [
+          {
+            "type": "interval",
+            "ms": 50
+          }
+        ]
+      },
+      {
+        "conditions": [
+          {
+            "left": "Value",
+            "op": "小于等于",
+            "right": "5"
+          }
+        ],
+        "commands": [
+          {
+            "type": "interval",
+            "ms": 80
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Multi-branch logic uses top-level branches, where each branch contains conditions and a commands array.
+
+---

@@ -1,0 +1,44 @@
+---
+title: "11 Prompt"
+sidebar_position: 12
+---
+Category: Input/Output
+
+![Prompt Configuration Interface (Area Highlight)](/img/1.3/MacroCMD/Prompt.png)
+
+In the Macro Editor, select "Input/Output" category and choose "Prompt", then select the prompt type. Prompt content supports `{变量名}` and `{ε数组名}`. Numeric fields such as coordinates and duration can also reference variables.
+
+| Type | Operation and Parameters |
+| --- | --- |
+| **Software Popup** | Displays the prompt content; the macro continues execution. Use "Wait → OK" if manual confirmation is required. |
+| **Audio** | Select a system beep, system voice, or custom audio. Beeps filter out empty and duplicate items based on the current Windows sound scheme. System voice reads the "Voice Text". Custom audio plays in the background by default; you can choose whether to wait for it to finish or let the system's default player handle it. |
+| **Temporary Message** | Display text or an image next to the mouse. You can optionally use the clipboard as the source and specify the display duration. |
+| **Software Bubble** | Display text in the bottom-right corner of the selected screen. You can choose the main screen, secondary screen, or a custom screen number, and set the display duration and beep. |
+| **Free Sticker** | Paste text or an image onto the desktop. You can drag, scroll to zoom, or double-click to close. Enter a name to replace a sticker with the same name; leave "Close" empty to close the most recent sticker, or enter "Close All" to close all stickers. |
+| **Area Highlight** | In "Display", set start and end coordinates, duration, and description, and show an orange transparent border. Selecting a box with the same name will replace the old box and restart the timer. "Close" closes the box by name; leave it empty to close the most recently displayed box. |
+| **Screen Edge Flash** | Select the main screen, secondary screen, all screens, or a custom screen number. Separate multiple numbers with commas. The flash color fades from the edge inward, becoming fully transparent at 10% of the screen width or height. You can set the color, single flash duration, and number of flashes; the title bar color picker can refill the color. |
+| **Countdown** | When setting "Duration" and "Time" via dropdown menus, configure hours, minutes, and seconds separately. For "Timestamp", you can select a variable from the dropdown or enter one directly. When displaying, you may enter a name; countdowns with the same name or at the same coordinates will be replaced. For "Close", search by name; leave the name blank to search by X/Y coordinates. "Close All" disables all countdowns. |
+
+- "Area Highlight" can be selected by pressing F1 and dragging a box. Clicking the label next to the start or end coordinates previews the range, allowing you to drag the preview box's edges or corners to adjust it. For secondary screens located to the left or above the primary screen, enter negative numbers.
+- File sources can be specified using absolute paths or paths relative to the RMT working directory. The computer running this macro must be able to access the corresponding files.
+- When upgrading configurations, software pop-ups, temporary prompts, system voice messages from the old version, as well as old-style free stickers and countdown steps, will automatically migrate to "Prompts".
+- For free stickers, the "Mouse Position" uses the cursor at execution time as the sticker center. In "Fixed Position" or countdowns, press F1 to directly record the current mouse coordinates, or click the selection button in the title bar to click and place points on the screen. To paste clipboard images, set the operation to "Image" and the content source to "Clipboard".
+- Command format is `提示序号`, for example `提示1_标出匹配区域`.
+
+![Prompt Configuration Interface (Countdown)](/img/1.3/MacroCMD/CountDown.png)
+### MCP Generation Example
+
+```json
+{
+  "kind": "提示",
+  "config": {
+    "Type": "临时提示",
+    "Text": "完成",
+    "Duration": 800
+  }
+}
+```
+
+Duration is in milliseconds; temporary prompts are distinct from software popups.
+
+---

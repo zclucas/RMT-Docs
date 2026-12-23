@@ -1,0 +1,43 @@
+---
+title: "25 Fensterbetrieb"
+sidebar_position: 26
+---
+Kategorie: Prozess/Fenster
+
+![Fenster-Benutzungs-Config-Oberfläche](/img/1.3/MacroCMD/WindowAdjust.png)
+
+Verwenden Sie die gleiche Fensterbindung wie bei «Fensterinformationen». Wählen Sie, ob alle, das erste oder das letzte übereinstimmende Fenster bedient werden soll. Bei der Suche nach Titeln, Klassennamen oder Prozessnamen werden nur sichtbare Fenster berücksichtigt.
+
+
+| Operationstyp | Verfügbare Aktionen |
+| --- | --- |
+| **Fenstersteuerung** | Fenster aktivieren oder schließen. |
+| **Fenster verschieben** | Stellen Sie absolute Bildschirmkoordinaten ein, verschieben Sie relativ zu einem Versatzbetrag oder zentrieren Sie das Fenster im Arbeitsbereich des Monitors, auf dem es sich befindet. Relativverschiebungen unterstützen negative Werte, z. B. `X=-20` für eine Verschiebung von 20 Pixeln nach links. |
+| **Größe anpassen** | Nur Breite und Höhe ändern oder gleichzeitig Position, Breite und Höhe. Breite und Höhe umfassen die Titelleiste und den Rahmen. |
+| **Anzeigestatus** | Vollbild, Minimieren oder wiederherstellen. |
+| **Im Vordergrund stellen und Mausdurchdringung** | Status aktivieren, deaktivieren oder umschalten. |
+| **Titel und Sichtbarkeit ändern** | Variablen sind unterstützt; der Sichtbarkeitsbereich liegt zwischen 0 und 100. |
+
+> ⚠️ **Prozess beenden**
+> Wenn dies aktiviert ist, wird der Prozess beendet, dem das übereinstimmende Fenster angehört. Alle anderen Fenster desselben Prozesses werden ebenfalls geschlossen.
+
+### 🧾 Befehlsformat
+
+- In Makros `窗口操作序号` verwenden, z. B. `窗口操作1_居中`. Die alten Makro-Befehle `调整窗口序号` und `窗口管理序号` werden bei der Konfigurationsaktualisierung automatisch konvertiert.
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "窗口操作",
+  "config": {
+    "SearchValue": "记事本⎖⎖",
+    "ActionType": "移动窗口",
+    "PosX": 50,
+    "PosY": 80
+  }
+}
+```
+
+Fensterbindungen entsprechen den Fensterinformationen; bei ActionType eine bereits vorhandene Aktion auswählen.
+
+---

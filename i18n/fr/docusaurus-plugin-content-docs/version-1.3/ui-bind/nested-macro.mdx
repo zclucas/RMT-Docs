@@ -1,0 +1,14 @@
+---
+title: "5. Conteneurs de macro imbriqués"
+sidebar_position: 6
+---
+Les conteneurs suivants peuvent être développés dans le sélecteur. Les étapes dans les conteneurs utilisent la même liste blanche de champs ; les liaisons sauvegardent le chemin d'imbrication complet.
+
+| Instruction | Contenu développable |
+|---|---|
+| Si | Branche VRAI, branche FAUX |
+| Si Pro | Branche 1 à N, branche par défaut |
+| Boucle | Corps de boucle |
+| Recherche / Recherche Pro / Recherche Combo / Recherche Combinée / Recherche Multi | Branche VRAI, branche FAUX |
+
+Le niveau d'encaînement est limité à 5 niveaux. Si une étape ou un conteneur est modifié ou supprimé, le chemin de liaison original peut devenir invalide ; un chemin invalide affichera un message d'avertissement et ne doit pas être écrit à l'ancienne position. Les références des macros aux sous-macros sont instables, de sorte que les sous-macros ne sont pas récursivement développés.

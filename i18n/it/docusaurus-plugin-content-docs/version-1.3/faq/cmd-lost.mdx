@@ -1,0 +1,18 @@
+---
+title: "Comando perso"
+sidebar_position: 9
+---
+Quando l'esecuzione delle macro è troppo compatta, alcuni comandi potrebbero non essere riconosciuti o eseguiti dal sistema.
+Causa: Il sistema richiede tempo per elaborare i comandi; se non c'è un intervallo ragionevole tra di essi, i comandi successivi potrebbero essere scartati.
+### Soluzione
+Aggiungere un **intervallo** appropriato tra i comandi può migliorare significativamente la stabilità dell'esecuzione della macro.
+### Consigli raccomandati
+| Scenari | Valori/azioni raccomandati |
+|------|-------------|
+| Durata del click della macro (da premere a rilasciare) | Raccomandato **100ms** |
+| Durata del click della macro (minimo non consigliato) | Inferiore a **30ms** comporta perdite frequenti |
+| Azione di click sul pulsante Cerca (senza compromettere la funzionalità) | Aggiungere un **500ms** o più di intervallo successivamente per evitare ritardi nella risposta del pulsante che potrebbero influenzare i comandi successivi. |
+| Fine della macro (senza compromettere la funzionalità) | Aggiungere un **200ms** di intervallo aiuta a evitare anomalie di stato. |
+| Abitudini generali | Quando non si cerca la velocità estrema, inserire più **100ms** di intervallo è una buona abitudine. |
+> Nota: Aumentare leggermente gli intervalli non influisce in modo significativo sull'esperienza d'uso, ma migliora notevolmente l'affidabilità della macro.
+---

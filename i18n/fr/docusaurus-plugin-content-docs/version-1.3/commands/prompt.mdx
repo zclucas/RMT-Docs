@@ -1,0 +1,44 @@
+---
+title: "11 Message"
+sidebar_position: 12
+---
+Catégorie : Entrée/Sortie
+
+![Interface de configuration des avertissements (surlignage de zone)](/img/1.3/MacroCMD/Prompt.png)
+
+Dans le macro éditeur, sélectionnez la catégorie « Entrée/Sortie » puis « Avertissement », puis choisissez le type d'avertissement. Le contenu de l'avertissement prend en charge `{变量名}` et `{ε数组名}`. Les champs numériques tels que les coordonnées et la durée peuvent également faire référence à des variables.
+
+| Type | Actions et paramètres |
+| --- | --- |
+| **Fenêtre de logiciel** | Affiche le contenu de l'avertissement ; le macro continue son exécution. Pour une confirmation manuelle, utilisez « Attendre → Confirmer ». |
+| **Audio** | Sélectionnez une alerte système, une voix système ou un audio personnalisé. Les alertes filtrent les éléments vides et les doublons selon le plan sonore Windows actuel. La voix système lit le « texte vocal ». L'audio personnalisé diffuse par défaut en arrière-plan ; vous pouvez choisir d'attendre la fin ou de le confier au lecteur par défaut du système. |
+| **Avertissement temporaire** | Affiche du texte ou d'une image à côté de la souris. Le presse-papier peut être sélectionné comme source ; indiquez la durée d'affichage. |
+| **Bulle de logiciel** | Affiche du texte dans le coin inférieur droit de l'écran sélectionné. Vous pouvez choisir l'écran principal, l'écran secondaire ou un numéro d'écran personnalisé, ainsi que la durée d'affichage et le son d'alerte. |
+| **Collage libre** | Colle du texte ou d'une image sur le bureau. Vous pouvez glisser-déposer, utiliser la molette pour zoomer ou double-cliquer pour fermer. Si vous remplissez un nom, le collage de même nom est remplacé ; si « Fermer » est laissé vide, le dernier collage est fermé, et « Fermer tout » ferme tous les collages. |
+| **Surlignage de zone** | « Afficher » permet de définir les coordonnées de début et de fin, la durée et la description, ainsi qu'une bordure orange transparente. Le sélection de zones de même nom remplace l'ancienne sélection et redémarre le chronomètre. « Fermer » ferme selon le nom ; si laissé vide, la dernière sélection affichée est fermée. |
+| **Clignotement des bords d'écran** | Vous pouvez sélectionner l'écran principal, l'écran secondaire, tous les écrans ou un numéro d'écran personnalisé. Les numéros multiples sont séparés par des virgules. L'effet de clignotement s'estompe progressivement depuis les bords vers l'intérieur, devenant complètement transparent à 10 % de la largeur ou de la hauteur de l'écran. Vous pouvez définir la couleur, la durée unique et le nombre de cycles ; le sélecteur de couleur dans le titre remplit la couleur. |
+| **Chronomètre inversé** | Les champs « Durée » et « Heure » permettent de sélectionner séparément les heures, minutes et secondes. Le champ « Timestamp » peut être rempli avec une variable sélectionnée dans le menu déroulant ou manuellement. Lors de l'affichage, vous pouvez indiquer un nom ; les compteurs à rebours portant ce nom ou situés à la même coordonnée seront remplacés. « Fermer » recherche par nom ; si le nom est laissé vide, la recherche s'effectue sur X/Y. « Fermer tout » désactive tous les compteurs à rebours. |
+
+- « Mise en surbrillance de la zone » peut être activée en appuyant sur F1 puis en traçant un rectangle. Cliquer sur l'étiquette située près des coordonnées de début ou de fin permet de prévisualiser la zone, puis de glisser-déposer les bords ou les coins de la zone de prévisualisation pour l'ajuster. Pour les écrans secondaires situés à gauche ou au-dessus de l'écran principal, des nombres négatifs peuvent être utilisés.
+- Les sources de fichiers peuvent être des chemins absolus ou des chemins relatifs au répertoire de travail de RMT. L'ordinateur exécutant cette macro doit pouvoir accéder aux fichiers concernés.
+- Lors de la mise à jour de la configuration, les fenêtres de logiciel, les messages temporaires et les voix de système présents dans les sorties de la version précédente, ainsi que les étapes des autocollants libres et des compteurs à rebours, sont automatiquement transférées vers « Avis ».
+- La position de la souris pour les autocollants libres est centrée sur le curseur au moment de l'exécution. En mode « Position fixe » ou dans un compte à rebours, appuyer sur F1 enregistre directement les coordonnées actuelles de la souris ; cliquer sur le bouton de sélection dans la barre de titre permet également de placer un point en cliquant sur l'écran. Pour coller une image depuis le presse-papier, sélectionnez « Image » pour l'opération et « Presse-papier » pour la source du contenu.
+- Le format de l'instruction est `提示序号`, par exemple `提示1_标出匹配区域`.
+
+![Interface de configuration des avis (compte à rebours)](/img/1.3/MacroCMD/CountDown.png)
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "提示",
+  "config": {
+    "Type": "临时提示",
+    "Text": "完成",
+    "Duration": 800
+  }
+}
+```
+
+La durée est en millisecondes. Le message temporaire n'est pas une fenêtre système.
+
+---

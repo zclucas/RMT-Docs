@@ -1,0 +1,67 @@
+---
+title: "15 Dizi"
+sidebar_position: 16
+---
+Sınıflandırma: Değişken/Veri
+
+![Dizisi oluşturma yapılandırma arayüzü](/img/1.3/MacroCMD/Array1.png)
+![Dizisinden değer alma yapılandırma arayüzü](/img/1.3/MacroCMD/Array2.png)
+
+### 📌 Özellikler
+1. **List Data**: Bir dizide sırayla dizilen değerlerin oluşturulması, değiştirilmesi veya sorgulanması.
+2. **Nested Array**: "Alt dizi" seçeneğini işaretleyin ve orijinal dizideki sırasını girin, ardından "Index" ile içindeki elemanı belirtin.
+
+### 🧩 Type Descriptions
+
+| İşlem | Etki |
+| --- | --- |
+| **Create** | Girilen başlangıç verileriyle yeni bir dizi oluşturulur. |
+| **Clone** | Mevcut bir dizi kopyalanır, aynı içeriğe sahip başka bir dizi elde edilir. |
+| **Delete** | Tam dizi silinir. |
+| **Contains** | Dizide belirtilen değer veya başka bir dizinin olup olmadığına karar verilir, sonuç (Evet/Hayır) bir değişkene yazılır. |
+| **Get / Set** | Belirli bir indeksle bir eleman okunur veya değiştirilir. |
+| **Insert / Append** | Ortadaki belirtilen konuma eklenir veya sona eklenir. |
+| **Remove / Remove Last** | Sırayla bir eleman silinir veya son eleman silinir. |
+| **Reverse** | Baş ve son yer değiştirir, ilk eleman son eleman olur. |
+| **Length** | Bir elemanın sayısını değişkene yazdırın. |
+
+### ⚙️ Parametre Ayarları
+1. **Dizim Adı**: İşlenecek dizim.
+2. **Alt Dizim**: Varsayılan olarak işaretlenmemelidir; orijinal dizim üzerinde doğrudan işlem yapılır. İşaretlenirse sıra numarası girilebilir (varsayılan 1) veya bir değişken seçilebilir.
+3. **Parametre**: Türüne bağlı olarak yazılacak değer, aranacak değer veya indeks olabilir.
+4. **Kayıt Türü / Adı**: Değişkene "İçerik" veya "Uzunluk" yazdırılır. Normal değerler çıkarılırken "Değişken", iç dizimler çıkarılırken "Dizim" seçilir.
+5. **Mevcut Olanları Yoksay**: Dizim adı oluşturulurken zaten varsa atlayın; eski dizimi temizlemeyi önler.
+6. **Not**: Komut zincirinin sıra numarasının arkasına yazılır; sadece tanımlama için kullanılır.
+
+### 💡 Önemli Notlar
+
+> 💡 **Ekleme Konumu**
+> Örneğin dizide 3 eleman varsa, indeks `1` başa, indeks `4` sona eklenir. Eleman indeks `0` veya sınır dışı olduğunda işlem atlanır.
+
+1. **İndeks 1'den Başla**: Birinci elemanın indeksi 1'dir, 0 değildir. Örneğin "Alt Dizim" işaretlenir ve 2 girilir, "İndeks" 1 girilir; orijinal dizimin ikinci elemanının birinci elemanı erişilir.
+2. **Genişletme Çıktısı**: Çıktı komutlarında `{ε数组名}` dizim içeriğini metin olarak genişletir.
+3. **Genel**: Dizimler ve değişkenler gibi genel (global)dir; tüm makrolar aynı isimle paylaşır.
+
+### 🧾 Komut formatı
+- Bu komut parametreleri ayarlarda saklanır; makroda sadece seri numarası yazılır.
+- Format: `数组序号`, not varsa `数组序号_备注`
+- Örnek: `数组1`, `数组1_建技能表`
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "数组",
+  "config": {
+    "Type": "创建",
+    "Name": "Items",
+    "InitArr": [
+      "x",
+      "y"
+    ]
+  }
+}
+```
+
+InitArr dizin elemanıdır; Name dizin adıdır.
+
+---

@@ -1,0 +1,43 @@
+---
+title: "25 Window Actions"
+sidebar_position: 26
+---
+Category: Process/Window
+
+![Window Operation Configuration Interface](/img/1.3/MacroCMD/WindowAdjust.png)
+
+Use the same window binding as "Window Information", selecting to operate all, the first, or the last matching window. When matching by title, class name, or process name, only visible windows are considered.
+
+
+| Operation Type | Executable Actions |
+| --- | --- |
+| **Window Operation** | Activate or close the window. |
+| **Move Window** | Set absolute screen coordinates, move relative to an offset, or center the window within its workspace on the monitor where it resides. Relative movement supports negative values, for example `X=-20` to move 20 pixels to the left. |
+| **Resize** | Adjust width and height only, or simultaneously adjust position and dimensions. Dimensions include the title bar and borders. |
+| **Display State** | Maximize, minimize, or restore. |
+| **Always on Top and Mouse Penetration** | Enable, disable, or toggle the state. |
+| **Modify Title and Visibility** | Supports variables; visibility ranges from 0 to 100. |
+
+> ⚠️ **Close Process**
+> When checked, the process belonging to the matched window will be terminated, and any other windows in that process will also close.
+
+### 🧾 Command Format
+
+- Write `窗口操作序号` in the macro, for example `窗口操作1_居中`. Old macros using `调整窗口序号` or `窗口管理序号` will be automatically converted during configuration upgrade.
+### MCP Generation Example
+
+```json
+{
+  "kind": "窗口操作",
+  "config": {
+    "SearchValue": "记事本⎖⎖",
+    "ActionType": "移动窗口",
+    "PosX": 50,
+    "PosY": 80
+  }
+}
+```
+
+Window binding is the same as Window Information; select an existing operation for ActionType.
+
+---

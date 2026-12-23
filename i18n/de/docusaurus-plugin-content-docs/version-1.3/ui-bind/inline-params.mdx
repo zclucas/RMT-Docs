@@ -1,0 +1,17 @@
+---
+title: "2. Inline-Parameter"
+sidebar_position: 3
+---
+Inline-Parameter werden direkt im Makro-Schritt-Text geschrieben. Es werden nur Parameter aufgeführt, die tatsächlich im Schritt vorhanden sind und bindbar sind; fehlende Parameter werden nicht automatisch ergänzt.
+
+| Befehl | Parameter | Typ / Bereich | Beschreibung |
+|---|---|---|---|
+| Intervall | Abschnitt 2: Dauer | Ganzzahl `0–3600000` | Bei reinem Ganzzahl-Wert wird die ganzzahlige Prüfung angewendet |
+| Intervall | Abschnitt 2: Dauer ~ Obergrenze | Text | `N~M` wird als Textabschnitt verarbeitet |
+| Taste | Abschnitt 2: Tastennamen | Text | Registrierte spezielle Tastennamen erlauben das Symbol `_` |
+| Taste | Abschnitt 4: Klickdauer | Ganzzahl `0–60000` | Bei nicht-reinem Ganzzahl-Wert wird die Textverarbeitung angewendet |
+| Taste | Abschnitt 5: Klickanzahl | Ganzzahl `1–9999` | Bei nicht-reinem Ganzzahl-Wert wird die Textverarbeitung angewendet |
+| Taste | Abschnitt 6: Intervall pro Durchlauf | Ganzzahl `0–60000` | Bei nicht-reinem Ganzzahl-Wert wird die Textverarbeitung angewendet |
+| Weitere Inline-Schritte | Tatsächliche Parameter ab Abschnitt 2 | Text | Labels werden als «Abschnitt N» angezeigt |
+
+Die 3. Abschnitt «Aktion» der Taste sowie der 3. Abschnitt als Notiz im Intervall/Trigger sind nicht bindbar. Inline-Texte dürfen standardmäßig keine `_`, Kommas, chinesischen Kommas, Zeilenumbrüche oder `⫶` enthalten, um die Struktur von Schritten und Parametern nicht zu beschädigen.

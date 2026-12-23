@@ -1,0 +1,47 @@
+---
+title: "24 Window Info"
+sidebar_position: 25
+---
+Category: Process/Window
+
+![Window Information Configuration Interface](/img/1.3/MacroCMD/WindowManage.png)
+
+Bind windows to find windows and write query results to variables or arrays. Bindings can match by title, class name, and process name, or reference variables. Click the Edit button next to a binding to select a window with the mouse.
+
+
+### 📋 Query Results
+
+| Query Type | Write Content |
+| --- | --- |
+| **Position and Dimensions** | Returns the screen X and Y coordinates of the top-left corner of the window, along with dimensions including the title bar and borders. Empty result fields are skipped. |
+| **Title, Class, and Window Handle** | Returns the window title, class name, and handle respectively. |
+| **Process Information** | Returns the process name, PID, and program path. |
+| **Window Status** | Returns existence, activation, minimized, maximized, on top, visibility, and mouse penetration status. Switch states are represented as `0` or `1`, and visibility as a value from 0 to 100. |
+| **Match Window List** | Returns an array of window handles; returns an empty array if no window is matched. |
+
+Query allows selecting the first or last matched window, and the list can also select all. Order is determined by window stacking order. Title, class name, and process name matching will skip hidden windows.
+
+> 💡 **Check if Window Exists**
+> Select "Window Status". If no window is matched, "Exists" returns `0`. If the result variable is left empty, skip this item.
+
+### 🧾 Command Format
+
+- Write `窗口信息序号` in the macro, for example `窗口信息1_查询窗口位置`.
+### MCP Generation Example
+
+```json
+{
+  "kind": "窗口信息",
+  "config": {
+    "SearchValue": "记事本⎖⎖",
+    "ActionType": "标题类名句柄",
+    "ResultVar1": "Title",
+    "ResultVar2": "Class",
+    "ResultVar3": "Hwnd"
+  }
+}
+```
+
+Title, class name, and handle are written sequentially to `ResultVar1`, `ResultVar2`, and `ResultVar3`. Both window info and window operations use `SearchValue` to bind to the window. When a known handle is used, fill in the decimal string, for example `"123"`. Separate multiple handles with `|`. To match by title, use `标题⎖类名⎖进程名` (title, class name, process name). Keep empty fields. For example, use `"123⎖⎖"` to match a window titled 123.
+
+---

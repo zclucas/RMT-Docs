@@ -1,0 +1,17 @@
+---
+title: "📊 Durum sorgulama"
+sidebar_position: 17
+---
+`m` numaralı sekmedeki `n` numaralı makronun durumunu kontrol edin.
+
+```bat
+rmt -status 1-2
+```
+
+| Dönüş değeri | Anlamları |
+|--------|------|
+| `0` | Boş, şu anda çalışmıyor. |
+| `1` | Çalışıyor. |
+| `2` | Duraklatıldı. |
+
+> Diğer yazılımlar, standart çıktındaki bu sayıyı okuyabilir. Başarılı olduğunda çıkış kodu `0`'dır. Sekme veya makro yoksa çıkış kodu `1`'dir.

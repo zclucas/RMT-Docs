@@ -1,0 +1,18 @@
+---
+title: "22 Flow Control"
+sidebar_position: 23
+---
+Category: Flow
+
+Used within loops, conditional branches, or blocks to control where subsequent instructions resume execution.
+
+| Operation | Effect |
+|------|------|
+| Loop - Skip Current Iteration | Skips remaining instructions in the current iteration and proceeds to the next loop iteration. |
+| Loop - Break | Ends a loop at a specified nesting level. |
+| Branch - Break | Breaks out of a conditional branch at a specified nesting level. |
+| Block - Break | Breaks out of a block at a specified nesting level. |
+
+The nesting level can be a positive integer or a variable. If the runtime value is invalid, it defaults to 1. For example, selecting "Loop - Break" with a value of 2 in a two-level nested loop will exit both the inner and outer loops.
+
+---

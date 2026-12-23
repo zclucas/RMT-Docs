@@ -1,0 +1,14 @@
+---
+title: "5. Contenedores de macro anidados"
+sidebar_position: 6
+---
+Los siguientes contenedores se pueden desplegar en el selector. Los pasos dentro de los contenedores utilizan la misma lista blanca de campos; las asignaciones guardan la ruta de anidación completa.
+
+| Instrucción | Contenido desplegable |
+|---|---|
+| Si | Rama verdadera, rama falsa |
+| Si Pro | Ramas 1 a N, rama por defecto |
+| Bucle | Cuerpo del bucle |
+| Buscar / Buscar Pro / Buscar Combo / Buscar Combinado / Buscar Multi | Rama verdadera, rama falsa |
+
+Máximo 5 niveles anidados. Si se modifican o eliminan pasos o contenedores, la ruta de vinculación original puede dejar de funcionar; las rutas inválidas mostrarán una advertencia y no se deben escribir en la ubicación antigua. Las referencias a macros subyacentes en las operaciones de macro son inestables, por lo que no se expandirá recursivamente su macro objetivo.

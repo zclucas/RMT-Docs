@@ -1,0 +1,19 @@
+---
+title: "📚 Impostare un array"
+sidebar_position: 15
+---
+Scrivere una sequenza di valori nella variabile array di RMT. Se non esiste già l'array, crearlo direttamente.
+
+```bat
+rmt -setarr 名单 [1,2,3,4]
+```
+
+| Progetto | Descrizione |
+|------|------|
+| 🏷️ **key** | Nome dell'array. |
+| 🧩 **value** | Incorparlo tra parentesi quadre, separando gli elementi con virgole, ad esempio `[1,2,3,4]`. |
+| 🔤 **Elementi** | Gli elementi vengono salvati come stringhe. Gli spazi all'interno di `[1, 2, 3]` vengono rimossi. |
+
+> Esempio di array annidato: `rmt -setarr 分组 "[1,[2,3],4]"`. Il parentesi quadra sinistro dell'array annidato deve seguire immediatamente la virgola di separazione; scrivere `[1, [2,3],4]` farebbe considerare le parentesi quadre interne come testo letterale. Per includere virgole letterali all'interno di un elemento scrivere `\,`, e per includere parentesi quadre letterali scrivere `\[` e `\]`.
+
+---

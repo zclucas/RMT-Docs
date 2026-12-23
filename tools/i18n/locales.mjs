@@ -148,3 +148,19 @@ export function listTranslationJson(code) {
   walkJson(root);
   return files;
 }
+
+// 已配置版本的语言只处理这些快照。未配置时沿用开发版和最新发布版。
+export function docSourcesFor(locale, allVersions = false) {
+  const sources = listDocSources();
+  if (allVersions) return sources;
+  if (locale.versions) {
+    return sources.filter(({group, versionKey}) =>
+      group === 'docs' && locale.versions.includes(versionKey.replace(/^version-/, '')),
+    );
+  }
+  const file = path.join(siteDir, 'versions.json');
+  const latest = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8'))[0] : null;
+  return sources.filter(({versionKey}) =>
+    versionKey === 'current' || versionKey === 'version-' + latest,
+  );
+}

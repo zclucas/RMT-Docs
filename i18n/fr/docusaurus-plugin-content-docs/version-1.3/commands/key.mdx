@@ -1,0 +1,98 @@
+---
+title: "1 Clé"
+sidebar_position: 2
+---
+Catégorie : Clavier/Souris/Manette
+
+![Interface de configuration de la touche](/img/1.3/MacroCMD/Key.png)
+
+### 📌 Fonctionnalités
+1. **Appuyer / Relâcher / Cliquer** : Exécute l'action correspondante sur les touches cochées dans l'interface.
+2. **Raccourci clavier** : Plusieurs touches peuvent être cochées simultanément. Lors de l'exécution, toutes sont enfoncées dans l'ordre de sélection ; elles sont relâchées dans l'ordre inverse.
+
+### 🧩 Explications de type
+
+| Action | Mode d'exécution |
+| --- | --- |
+| **Appuyer** | Après avoir enfoncé la touche spécifiée, passe immédiatement à la ligne suivante (instantané, ne consomme pas de temps pour cette ligne). |
+| **Relâcher** | Après avoir relâché la touche spécifiée, passe immédiatement à la ligne suivante (instantané). |
+| **Cliquer** | Enfoncer d'abord, attendre la « durée du clic » avant de relâcher ; cela peut être répété plusieurs fois de suite. |
+
+### ⚙️ Paramètres de configuration
+1. **Type d'opération** : Par défaut « Écran », envoie l'entrée selon le type de touche défini dans la macro. Si « Fenêtre cible » est sélectionné, choisissez une fenêtre via « Modifier » ou hérite de la liaison de fenêtre de la macro, et vous pouvez ajouter une note.
+2. **Opération de touche** : Appuyer / Relâcher / Cliquer. Seules les trois options ci-dessous sont actives si « Cliquer » est sélectionné.
+3. **Durée du clic** : Durée écoulée entre l'enfoncement et le relâchement (millisecondes). Si omis, la valeur par défaut est `100`.
+4. **Nombre de clics** : Nombre de clics consécutifs. Si omis, la valeur par défaut est `1`.
+5. **Intervalle par défaut** : Délai d'attente entre deux clics. L'éditeur par défaut est pré-rempli avec `200` ms ; si une commande existe déjà, cette section est omise et l'exécution est de `0`. Entrez un entier non négatif lors de multiples clics.
+
+### 💡 Notes importantes
+
+> 💡 **Relâchement de appariement**
+> Après « Appuyer », il est recommandé d'ajouter ensuite une commande « Relâcher ». Appuyer sans relâcher puis appuyer à nouveau peut rendre les appuis ultérieurs inefficaces (clavier coincé).
+
+1. **Instantané** : Appuyer, relâcher et exécuter immédiatement la commande suivante ; la commande actuelle ne fait pas d'attente.
+2. **Répétition** : Pour répéter explicitement l'envoi des événements d'appui et de relâchement, utilisez « Cliquer » et définissez le nombre de clics. « Appuyer » envoie uniquement l'événement d'appui.
+3. **Clic et Maintien** : La durée du clic contrôle l'intervalle entre l'appui et le relâchement. Le programme cible décide lui-même comment identifier un clic simple et un maintien.
+4. **Temps de clic** : Le temps réel occupé par cette ligne ≈ (Temps de clic + Intervalle par défaut) × Nombre de clics − Intervalle par défaut. Après le dernier relâchement, aucun « Intervalle par défaut » n'est attendu.
+5. **Flottant** : Le temps de clic est affecté par la configuration « Flottance du temps de clic (%) » ; l'intervalle par défaut est affecté par la « Flottance de l'intervalle par défaut (%) ». Appuyer et relâcher sont instantanés et ne sont pas affectés par la flottance du temps de clic. Ces deux éléments ne sont pas non plus une « Flottance de l'intervalle de commande ».
+6. **Terminer la libération du bouton** : Il s'agit du **type de déclenchement** de la macro (Appui / Relâchement / Double-clic / Maintien / Interrupteur), et non de l'Appui / Relâchement / Clic de cette commande. Lorsque le type de déclenchement est Appui, Relâchement, Double-clic ou Maintien, la macro **ne se relâche pas automatiquement** après s'être exécutée normalement tant que le bouton reste enfoncé. Elle ne se relâche que si elle est terminée de force, ou si le type de déclenchement est **Interrupteur** et qu'elle s'achève. C'est pourquoi « Appuyer sans relâcher » semble fonctionner dans les macros Interrupteur, mais provoque souvent des blocages de boutons avec les autres types de déclenchement.
+7. **Type de bouton pour le mode écran** : Déterminé par les « Paramètres de la macro » de cette macro.
+   - **AHK Send** : Universel, convient pour le bureau et la plupart des jeux (avec privilège d'administrateur, il peut fonctionner dans plus de jeux).
+   - **keybd_event** : Interface système, convient pour les logiciels anciens ou les jeux (nécessite privilège d'administrateur).
+   - **AHI** : Utilise le pilote Interception (nécessite privilège d'administrateur et l'installation du pilote Interception).
+   - **VIIPER** : Envoie des entrées clavier/souris via un périphérique USB virtuel ; nécessite l'installation de usbip-win2 et le démarrage du service VIIPER.
+   Lorsque la Note de service est déclenchée mais inefficace dans le jeu, cochez d'abord « Démarrage en tant qu'administrateur », puis modifiez le type de bouton de cette macro plutôt que le temps de clic de cette commande.
+8. **Appui sur appui** : La macro maintient déjà une touche enfoncée. Si une nouvelle commande « Appui » est exécutée, le comportement est déterminé par la configuration « Appui sur appui » : relâchement automatique (par défaut, relâcher avant d'appuyer), ignorer les appuis répétés, ou autoriser les appuis répétés.
+9. **Auto-déclenchement** : Les touches simulées par keybd_event ou AHI peuvent servir de déclencheurs pour la macro. Le déclencheur ne doit pas être identique à la touche produite par cette commande, sinon cela entraînerait un auto-déclenchement et une boucle infinie.
+10. **Recommandation de temps de clic** : Il est recommandé de ne pas être inférieur à **100ms**. En dessous de **30ms**, les commandes ultérieures risquent d'être perdues. Si l'on ne vise pas la vitesse extrême, ajouter un délai après le clic rend l'opération plus stable.
+11. **Manette** : Utilisez cette commande pour la clavier et la souris. Pour les manettes virtuelles, utilisez la commande « Manette ».
+
+### Mode de fenêtre cible
+
+Envoie des messages clavier vers la fenêtre correspondante, supportant les raccourcis, ainsi que les actions de clic, appui et relâchement. Le mode de fenêtre cible masque la souris, la molette, les touches multimédia et les touches système. Certaines jeux et applications peuvent ignorer les messages clavier de fenêtre. Après avoir utilisé « Appui », envoyez la commande correspondante « Relâchement » vers la même fenêtre.
+
+La fenêtre cible est sauvegardée sous le nom `按键序号`, avec une option de commentaire, par exemple `按键1_记事本回车`. Les paramètres sont stockés dans `KeyDataFile.toml`. Lors de la mise à niveau depuis 1.2.2 ou 1.3F6, les anciennes « Touches en arrière-plan » sont converties en ce mode.
+
+### Détection des touches clavier
+1. Cliquez sur le champ de saisie de l'interface.
+2. Appuyez sur la touche ou la combinaison de touches à simuler.
+3. Cliquez sur « OK » ; le logiciel cochera automatiquement la touche correspondante, inutile de la chercher une par une dans la liste.
+
+### 🧾 Format de l'instruction
+- Appuyer : `按键_按键名_按下`
+- Relâcher : `按键_按键名_松开`
+- Cliquer : `按键_按键名_点击_点击时间_点击次数_每次间隔`
+- Multiples touches : séparez les noms de touches par `⎖`, par exemple `按键_Ctrl⎖a_点击_100`
+- Exemple : `按键_a_按下`, `按键_a_点击_100`, `按键_a_点击_100_10_200`. Les anciennes numéros d'écran pour les touches doivent être réécrits en format en ligne.
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "按键",
+  "config": {
+    "KeyName": "b",
+    "KeyType": "点击",
+    "Count": 3,
+    "HoldTime": 80,
+    "IntervalTime": 200
+  }
+}
+```
+
+Les combinaisons de touches pour le mode écran sont séparées par `⎖` ; le mode fenêtre cible utilise `KeyArr`. Pour exécuter directement `execute_instruction`, vous pouvez passer la `hwnd` retournée par la liste de fenêtres vers laquelle envoyer des messages clavier.
+
+Exemple du mode fenêtre cible. Vous pouvez ajouter des notes dans options.remark.
+
+```json
+{
+  "kind": "按键",
+  "config": {
+    "OperationType": "目标窗口",
+    "FrontStr": "记事本⎖⎖",
+    "Type": "点击",
+    "KeyArr": ["Enter"]
+  }
+}
+```
+
+---

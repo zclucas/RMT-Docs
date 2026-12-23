@@ -77,11 +77,7 @@
         },
         {
           "type": "doc",
-          "id": "commands/bg-key"
-        },
-        {
-          "type": "doc",
-          "id": "commands/bg-mouse"
+          "id": "commands/joy"
         },
         {
           "type": "doc",
@@ -90,14 +86,6 @@
         {
           "type": "doc",
           "id": "commands/move-pro"
-        },
-        {
-          "type": "doc",
-          "id": "commands/delta-move"
-        },
-        {
-          "type": "doc",
-          "id": "commands/joy"
         },
         {
           "type": "doc",
@@ -113,10 +101,6 @@
         },
         {
           "type": "doc",
-          "id": "commands/search-pro"
-        },
-        {
-          "type": "doc",
           "id": "commands/search-combo"
         },
         {
@@ -126,6 +110,10 @@
         {
           "type": "doc",
           "id": "commands/output"
+        },
+        {
+          "type": "doc",
+          "id": "commands/prompt"
         },
         {
           "type": "doc",
@@ -149,23 +137,15 @@
         },
         {
           "type": "doc",
-          "id": "commands/file-io"
-        },
-        {
-          "type": "doc",
-          "id": "commands/excel"
-        },
-        {
-          "type": "doc",
           "id": "commands/interval"
         },
         {
           "type": "doc",
-          "id": "commands/loop"
+          "id": "commands/wait"
         },
         {
           "type": "doc",
-          "id": "commands/jump"
+          "id": "commands/loop"
         },
         {
           "type": "doc",
@@ -177,27 +157,15 @@
         },
         {
           "type": "doc",
-          "id": "commands/wait"
+          "id": "commands/jump"
         },
         {
           "type": "doc",
-          "id": "commands/wait-confirm"
+          "id": "commands/process"
         },
         {
           "type": "doc",
-          "id": "commands/time"
-        },
-        {
-          "type": "doc",
-          "id": "commands/run"
-        },
-        {
-          "type": "doc",
-          "id": "commands/run-pro"
-        },
-        {
-          "type": "doc",
-          "id": "commands/macro-op"
+          "id": "commands/window-info"
         },
         {
           "type": "doc",
@@ -205,7 +173,23 @@
         },
         {
           "type": "doc",
+          "id": "commands/control-info"
+        },
+        {
+          "type": "doc",
+          "id": "commands/control-action"
+        },
+        {
+          "type": "doc",
+          "id": "commands/macro-op"
+        },
+        {
+          "type": "doc",
           "id": "commands/rmt-cmd"
+        },
+        {
+          "type": "doc",
+          "id": "commands/run"
         },
         {
           "type": "doc",
@@ -213,7 +197,39 @@
         },
         {
           "type": "doc",
+          "id": "commands/excel"
+        },
+        {
+          "type": "doc",
+          "id": "commands/browser"
+        },
+        {
+          "type": "doc",
+          "id": "commands/file-io"
+        },
+        {
+          "type": "doc",
+          "id": "commands/ai"
+        },
+        {
+          "type": "doc",
+          "id": "commands/yolo"
+        },
+        {
+          "type": "doc",
+          "id": "commands/http"
+        },
+        {
+          "type": "doc",
+          "id": "commands/translate"
+        },
+        {
+          "type": "doc",
           "id": "commands/remark"
+        },
+        {
+          "type": "doc",
+          "id": "commands/block"
         }
       ]
     },
@@ -233,6 +249,10 @@
         {
           "type": "doc",
           "id": "cli/help"
+        },
+        {
+          "type": "doc",
+          "id": "cli/version"
         },
         {
           "type": "doc",
@@ -285,6 +305,14 @@
         {
           "type": "doc",
           "id": "cli/status"
+        },
+        {
+          "type": "doc",
+          "id": "cli/script-results"
+        },
+        {
+          "type": "doc",
+          "id": "cli/troubleshooting"
         }
       ]
     },
@@ -366,15 +394,15 @@
         },
         {
           "type": "doc",
-          "id": "faq/logitech"
-        },
-        {
-          "type": "doc",
           "id": "faq/cmd-lost"
         },
         {
           "type": "doc",
           "id": "faq/key-state"
+        },
+        {
+          "type": "doc",
+          "id": "faq/user-letter"
         }
       ]
     },

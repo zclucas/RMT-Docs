@@ -1,0 +1,79 @@
+---
+title: "12 Variable"
+sidebar_position: 13
+---
+Category: Variable/Data
+
+![Variable Configuration Interface](/img/1.3/MacroCMD/Var.png)
+
+### 📌 Function
+1. **Read/Write Variables**: Assign values to variables, generate random numbers, write strings, read system variables, or delete variables.
+2. **Global Sharing**: Variables created here are global; all macros can read and write to the same name.
+
+### 🧩 Type Descriptions
+
+| Operation Type | Write Rule |
+| --- | --- |
+| **Assignment** | Enter numbers or text directly; `A` represents text, `{A}` reads a variable, and `你好，{A}` writes the replaced result. |
+| **Random Number** | Randomly select a number between the minimum and maximum values and assign it to the target variable. |
+| **System** | Read the current value of a built-in system variable and write it to the target variable. System variables themselves are read-only; writing back to them does not change the original value. |
+| **Time** | Read the date field, hour/minute field, or formatted text of the current time. |
+| **Delete** | Delete a specified variable. No action is taken if the target variable does not exist. |
+
+### ⚙️ Configuration Parameters
+1. **Ignore If Exists**: When checked, if the target variable already exists, it will not be modified. Suitable for "initialization only on first run".
+2. **Variable Row**: Click the "+" to add a variable row, and click the delete button at the end of the row to remove it. Only random values display the minimum and maximum; other types add wider input fields for the new variable and value.
+3. **Variable Name**: Cannot be empty, cannot consist solely of numbers, cannot contain `❖` or `_`, and cannot conflict with reserved system names.
+4. **Note**: Write after the command string serial number; used only for identification.
+
+### 💡 Special Note
+
+> 💡 **System variables are read-only**
+> System variables are uniformly marked with `❖` and default to appearing after custom variables in the dropdown list. System variables cannot be set as save targets; however, numbers and values can still be directly entered in the read box.
+> 1.2.2 upgrades will convert old system variable references and window binding formats, preserving custom variable names and plain text. Old configurations will continue to execute; when editing and saving, they will be validated against the new naming rules.
+
+1. **No Variable Warning**: When a subsequent command references a non-existent variable, whether to display a popup is determined by the setting "No Variable Warning". When the warning is disabled, it may appear as if that command was not executed.
+2. **System Variable Overview**:
+   - **❖ Loop Count**: The current iteration of the most recent "Loop" command
+   - **❖ Macro Loop Count**: The number of iterations already executed by this macro's outer loop (starting from 1)
+   - **❖ Runtime Handle ID**: The handle of the window where the mouse is located during execution
+   - **❖ Runtime Mouse Color**: Such as `EEFF44`
+   - **❖ Runtime X Coordinate / ❖ Runtime Y Coordinate**: The mouse screen coordinates
+   - **❖ Runtime Window X Coordinate / ❖ Runtime Window Y Coordinate**: The coordinates of the mouse relative to the top-left corner of the client area of the current window
+   - **❖ Runtime Clipboard**: Clipboard text
+   - **❖ Runtime Timestamp**: Milliseconds counted from 1970-01-01 00:00:00 local time
+3. **Time Variable Overview**:
+   - **❖ Runtime Year / ❖ Runtime Month / ❖ Runtime Day**: Year, month, and day fields.
+   - **❖ Runtime Week / ❖ Runtime Day of Week**: Week number of the year and day of the week; Monday is `1`.
+   - **❖ Runtime Hour / ❖ Runtime Minute / ❖ Runtime Second**: Hour, minute, and second fields.
+   - **❖ Date Text / ❖ Time Text / ❖ Time-Second Text**: Formats such as `2026-04-12`, `19:46`, `19:46:58`.
+
+### 🧾 Command Format
+- This command's parameters are saved in the configuration; macros only write the sequence number.
+- Format: `变量序号`; if with a note, use `变量序号_备注`.
+- Examples: `变量1`, `变量1_初始化HP`.
+### MCP Generation Example
+
+```json
+{
+  "kind": "变量",
+  "config": {
+    "VariableArr": [
+      "Value"
+    ],
+    "ToggleArr": [
+      1
+    ],
+    "OperaTypeArr": [
+      "赋值"
+    ],
+    "CopyVariableArr": [
+      "7"
+    ]
+  }
+}
+```
+
+All array lengths are consistent; \{变量} indicates a reference, while plain text is a literal value.
+
+---

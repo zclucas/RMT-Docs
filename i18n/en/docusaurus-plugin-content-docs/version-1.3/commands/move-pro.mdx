@@ -1,0 +1,69 @@
+---
+title: "4 Mouse"
+sidebar_position: 5
+---
+Category: Keyboard/Mouse/Gamepad
+
+![Mouse Configuration Interface](/img/1.3/MacroCMD/MovePro.png)
+
+### 📌 Function
+Move the mouse by coordinates, and after arrival, click, double-click, or hold the left button to drag. Supports variable coordinates, window coordinate reference, and realistic trajectory.
+
+The old "Background Mouse" has been merged into the mouse command; select background operations via the current interface. The old "Incremental Move" entry has been hidden; original configurations continue to execute based on relative movement and count without needing to create old commands.
+
+### 🧩 Type Descriptions
+
+| Coordinate Reference | Positioning Method |
+| --- | --- |
+| **Screen Reference** | When moving absolutely, position by screen coordinates; when moving relatively, use the current pointer position as the starting point. |
+| **Window Reference** | Calculate the target point by adding an offset to the top-left corner of the selected window, using absolute movement. |
+
+### ⚙️ Configuration Parameters
+1. **Operation Type**: Screen, Foreground Window, or Background Window. Window operations require filling in the target window; the new version defaults to taking points from the client area, while the old window reference retains the outer frame origin.
+2. **X / Y Coordinates**: Enter a value or variable; the meaning is determined by the coordinate reference, movement method, and mouse action. In absolute drag mode, it displays as the "Start Point".
+3. **End Point**: Only visible in "A to B Drag" under absolute movement; supports values and variables. For standard "Drag", enter only the target point or offset.
+4. **Movement Method**: Absolute or Relative; under window reference, Absolute movement is used exclusively.
+5. **Mouse Object & Action**: First select Left, Right, Middle, Scroll, or Cursor, then select actions such as Click, Press, Release, Scroll, Move, or Drag; Click can be configured for count, duration, and interval.
+   - **Drag**: Hold the left button from the current pointer position, drag to the target point or by X / Y offset, then release.
+   - **A to B Drag**: Move to the start point first, then hold the left button and drag to the end point.
+6. **Movement Speed**: 0～100; higher values mean faster movement; 100 is instant arrival.
+7. **Realistic Trajectory**: When enabled, moves closer to the trajectory of a human hand.
+8. **Remarks**: Helps identify commands without altering execution behavior.
+
+### 💡 Special Note
+- Screen and foreground window operations move the real pointer; background operations select "Background Window" in the unified mouse editor and execute via window messages, without moving the real pointer.
+- Press, release, click, and drag movements follow the key type set in the macro settings, supporting methods such as standard, AHI, or VIIPER.
+- When Realistic Trajectory is enabled, mouse actions are locked to "Move," and "Move Method" and "Mouse Action" become unadjustable; unchecking restores the option. Under AHI key type, standard trajectory movement does not use Realistic Trajectory.
+- Coordinates are affected by the coordinate offset in settings; this command does not execute if the target window cannot be found under window-based mode or if the coordinate is a variable with no value.
+- The left mouse button automatically releases after dragging ends; it also releases if an error occurs or the operation is interrupted, preventing the button from remaining pressed.
+- In AHI and VIIPER modes, a brief delay occurs after relative movement completes before clicking.
+- Legacy Move Pro and Incremental Move configurations remain compatible; the Incremental Move entry is hidden, and editing merges relative move and count; the current interface no longer configures multiple coordinate sets based on screen specifications.
+
+### ⌨️ Keyboard Shortcuts
+- **F1**: Gets the current mouse coordinates. Under relative move, the entered coordinates are converted to an offset; during drag, focus the start or end coordinate box first, then retrieve the corresponding point.
+- **Preview Button**: Toggles command preview, displaying theme-colored path arrows on screen. Clicking again or closing the editor disables it. Dragging from the button's lit pointer position defines the start point to the end point; the window baseline aligns with the target window's top-left corner. Coordinates that are variables cannot be previewed and will prompt to replace them with values; if the target window is not found under the window baseline, a prompt will appear. Preview only draws lines and does not actually move the mouse.
+
+### 🧾 Command Format
+- Parameters are saved in the configuration; write the serial number in the macro.
+- Format: `鼠标序号` or `鼠标序号_备注`
+- Example: `鼠标1`, `鼠标1_点按钮`
+- Old names `移动Pro序号` and `鼠标移动Pro序号` are still recognized and executable; it is recommended to use the new names.
+### MCP Generation Example
+
+```json
+{
+  "kind": "鼠标",
+  "config": {
+    "ActionType": "移动后单击",
+    "MouseObject": "左键",
+    "PosVarX": "200",
+    "PosVarY": "300",
+    "MouseMoveMode": "绝对移动",
+    "RefMode": "屏幕"
+  }
+}
+```
+
+ActionType is a mouse sub-action, kind is mouse; OperationType selects screen, foreground window, or background window; WindowOrigin determines the window coordinate origin. Legacy configurations retain the outer frame semantics.
+
+---

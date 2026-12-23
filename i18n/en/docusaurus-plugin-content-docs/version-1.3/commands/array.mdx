@@ -1,0 +1,67 @@
+---
+title: "15 Array"
+sidebar_position: 16
+---
+Category: Variable/Data
+
+![Create Array Configuration Interface](/img/1.3/MacroCMD/Array1.png)
+![Array Value Retrieval Configuration Interface](/img/1.3/MacroCMD/Array2.png)
+
+### 📌 Function
+1. **List Data**: Create, modify, or query a set of values arranged in sequence.
+2. **Nested Array**: Check "Sub-array" and fill in its index within the original array, then use "Index" to specify the element within it.
+
+### 🧩 Type Descriptions
+
+| Operation | Function |
+| --- | --- |
+| **Create** | Create a new array based on the initial data entered. |
+| **Clone** | Copy an existing array to create another array with identical content. |
+| **Delete** | Delete the entire array. |
+| **Contains** | Determine if the array contains a specified value or another array, and write Yes/No to a variable. |
+| **Get / Set** | Read a specific item by index, or overwrite a specific item. |
+| **Insert / Append** | Insert at a specified position in the middle, or append to the end. |
+| **Remove / Remove Last** | Delete an item by index, or delete the last item. |
+| **Reverse** | Swap the first and last elements; the original first item becomes the last. |
+| **Length** | Write the number of elements to a variable. |
+
+### ⚙️ Configuration Parameters
+1. **Array Name**: The array to operate on.
+2. **Sub-array**: Unchecked by default to operate directly on the original array. When checked, enter an index (default 1) or select a variable.
+3. **Parameter**: Varies by type; may be the value to write, the value to search for, or an index.
+4. **Save Type / Name**: Select "Variable" when extracting a plain value, or "Array" when extracting a nested array.
+5. **Ignore Existing**: If this array name already exists during creation, skip it to avoid clearing the old array.
+6. **Note**: Written after the command sequence number; used only for identification.
+
+### 💡 Special Note
+
+> 💡 **Insert Position**
+> For example, if an array already has 3 items, inserting at index `1` adds it to the beginning, while inserting at index `4` adds it to the end. Skip operations if the element index is `0` or out of bounds.
+
+1. **1-based Index**: The first element has an index of 1, not 0. For example, if "Sub-array" is checked and set to 2, and "Index" is set to 1, it accesses the first element of the second item in the original array.
+2. **Output Expansion**: Use `{ε数组名}` in the output command to expand the array contents into text.
+3. **Global**: Arrays and variables are global; all macros share the same name.
+
+### 🧾 Command Format
+- This command's parameters are saved in the configuration; macros only write the sequence number.
+- Format: `数组序号`; with remarks: `数组序号_备注`
+- Example: `数组1`, `数组1_建技能表`
+### MCP Generation Example
+
+```json
+{
+  "kind": "数组",
+  "config": {
+    "Type": "创建",
+    "Name": "Items",
+    "InitArr": [
+      "x",
+      "y"
+    ]
+  }
+}
+```
+
+InitArr is the array element; Name is the array name.
+
+---

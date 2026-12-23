@@ -1,0 +1,17 @@
+---
+title: "Script içinde sonucu okuma"
+sidebar_position: 18
+---
+PowerShell'de standart çıktı ve çıkma kodu ayrı ayrı okunabilir. Aşağıdaki örnek, makronun durdurulduğunda bir uyarı gösterir; sorgu başarısız olduğunda RMT'nin döndürdüğü nedeni gösterir.
+
+```powershell
+$status = rmt -status 1-2
+$code = $LASTEXITCODE
+if ($code -ne 0) {
+    Write-Error "查询失败（退出码 $code）：$status"
+} elseif ($status -eq '2') {
+    Write-Output '宏已暂停'
+}
+```
+
+CMD'deki batch dosyasında `call rmt.cmd -status 1-2` kullanılır, bir sonraki satırda `%ERRORLEVEL%` ile çıkma kodu alınır. Değişkeni okurken, boş standart çıktı ve çıkma kodu 0 ise değişkenin var olduğunu ve değerinin boş olduğunu gösterir.

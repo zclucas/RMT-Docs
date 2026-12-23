@@ -1,0 +1,45 @@
+---
+title: "23 Gestion des processus"
+sidebar_position: 24
+---
+Catégorie : Processus/Fenêtre
+
+Les macros de l'interface et les nouvelles commandes utilisent le nom de « processus » ; les anciennes commandes et configurations de « gestion des processus » restent compatibles. Si la note est vide, le système génère automatiquement la valeur selon l'action, la méthode de correspondance et la cible, par exemple `检测进程（进程名）：notepad.exe`.
+
+Recherchez et terminez des processus via leur nom de processus Windows ou leur PID, y compris les programmes en arrière-plan sans fenêtre.
+
+- **Détection de processus** : retourne `1` en cas de correspondance, `0` sinon.
+- **Informations sur le processus** : lit le nom du processus, le PID et le chemin du programme pour un processus correspondant, avec des noms de variables par défaut respectifs `Name`, `PID`, `Path`. Vous pouvez également sauvegarder l'existence, l'état, l'heure de démarrage, la durée d'exécution, la consommation CPU/GPU et le niveau de privilèges. Lors de la correspondance par nom de processus ou par expression régulière, sélectionnez le premier ou le dernier processus selon l'ordre croissant du PID. Lors de la liaison par fenêtre, la séquence de correspondance des fenêtres est conservée ; chaque processus ne compte qu'une seule fois.
+- **Liste des processus** : sauvegarde tous les PIDs correspondants dans un tableau de résultats, sans méthode de correspondance par PID. Lors de la correspondance par nom de processus, si la cible est vide, tous les processus sont listés.
+- **Terminaison de processus** : ne fournit pas de variable de résultat ni d'option de terminaison de tous les processus. Si plusieurs processus correspondent, il faut spécifier le PID.
+- **Correspondance régulière** : correspond au nom du processus (y compris l'extension), par exemple `i)^notepad\.exe$`, sans correspondre le chemin du programme.
+- **Chemin complet** : entrez le chemin complet du fichier exécutable, ignorant la casse, sans correspondre avec d'autres processus de même nom dans d'autres dossiers, supportant `{变量}`. Si l'objectif est vide, une suggestion de saisie s'affiche.
+
+Lors de la correspondance par nom de processus, entrez le nom de fichier complet, la correspondance ignorant la casse. La correspondance régulière cible le nom de fichier de processus, par défaut sensible à la casse, utilisable avec `i)` pour ignorer la casse, par exemple `i)^notepad\.exe$`. L'objectif supporte `{变量}`, en mode régulier, une variable peut stocker l'expression complète. Lors de la création d'une commande, l'objectif est pré-rempli avec `notepad.exe`, la variable de résultat avec `Res`.
+
+Lors du choix de « Liaison de fenêtre », vous pouvez sélectionner la liaison de fenêtre du fenêtre actuelle, des paramètres de macro ou d'un module, ou utiliser le bouton d'édition pour spécifier une fenêtre. Dans les autres modes, la liste déroulante de l'objectif peut être saisie manuellement ou sélectionnée parmi les processus ou les variables. Lors de la correspondance par nom de processus ou PID, déplacez la souris sur la fenêtre cible et appuyez sur F1, ou cliquez sur le bouton de sélection de fenêtre dans la barre de titre, puis sélectionnez la fenêtre cible pour remplir le nom de processus ou le PID.
+
+« Présence » retourne `1` ou `0`. Si le processus n'existe pas ou si une donnée ne peut pas être consultée, les autres résultats correspondants sont vides. L'état peut retourner « Normal », « Sans réponse », « Bloqué », « Chargement », « En attente ». Bloqué est déterminé selon la chaîne d'attente de thread lisible, chargement indique que Windows attend toujours que le programme GUI entre dans l'état d'inactivité d'entrée initiale.
+
+Le temps de démarrage utilise l'heure locale, au format `yyyy-MM-dd HH:mm:ss`. La durée d'exécution est comptée en secondes. L'utilisation du CPU est calculée sur la capacité totale de tous les processeurs logiques, et l'utilisation du GPU correspond au moteur le plus occupé par le processus. Le niveau de permission lit le niveau d'intégrité du jeton d'accès Windows. Lors de l'enregistrement dans un macro, seuls les indicateurs supplémentaires configurant des variables de résultat sont consultés.
+
+Le bouton d'exécution en haut à droite de la barre de titre permet de tester l'exécution et de visualiser les résultats ; une confirmation sera demandée avant la fin du processus de test.
+
+### 🧾 Format de l'instruction
+
+`进程序号[_备注]`, par exemple `进程1_读取记事本信息` ; l'ancien `进程管理序号` est conservé pour la compatibilité.
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "进程管理",
+  "config": {
+    "Action": "列出进程",
+    "ResultArray": "Processes"
+  }
+}
+```
+
+Le tableau retourné par la liste des processus utilise ResultArray ; la fin du processus ne peut être effectuée que si une cible précise est définie.
+
+---

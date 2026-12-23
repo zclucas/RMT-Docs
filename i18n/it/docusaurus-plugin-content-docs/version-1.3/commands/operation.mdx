@@ -1,0 +1,59 @@
+---
+title: "14 Calc."
+sidebar_position: 15
+---
+Categoria: Variabile/Dati
+
+![Interfaccia di configurazione delle operazioni](/img/1.3/MacroCMD/Operation.png)
+
+### 📌 Funzionalità
+1. **Valutazione dell'espressione**: calcola un nuovo valore in base all'espressione di operazione inserita e lo scrive nella «Variabile di salvataggio del risultato».
+2. **Non modificare la variabile sorgente**: le variabili presenti nell'espressione vengono solo lette e non vengono modificate.
+
+### ⚙️ Parametri di configurazione
+
+| Parametri | Metodo di inserimento |
+| --- | --- |
+| **Riga di operazione** | Clicca su «+» per aggiungere una riga; le righe attive vengono eseguite dall'alto verso il basso. Le righe successive possono leggere i risultati già scritti nelle righe precedenti. Le riga disattivate vengono mantenute nella configurazione. |
+| **Espressione di operazione** | Le variabili vengono richiamate tra parentesi graffe, ad esempio `{HP}-10`, `({A}+{B})*2`. Sono supportati `+ - * / % ^`, parentesi, `abs`, `min`, `max`, `round`, `ceil`, `floor`, `sqrt` e la costante `π`. |
+| **Variabile di salvataggio del risultato** | Utilizzata per memorizzare il valore calcolato in questa operazione. Per modificare la variabile originale, inserisci lo stesso nome nella variabile di salvataggio del risultato. |
+| **Nota** | Scritto dopo il numero di serie della stringa di comando, serve solo per l'identificazione. |
+
+### 💡 Note importanti
+
+> 💡 **Variabile di risultato**
+> L'espressione utilizza `{HP}`; quando il risultato viene salvato come `HP2`, il valore originale `HP` viene mantenuto. Se l'espressione è invalida o comporta una divisione per zero, viene saltata la riga e il risultato esistente viene conservato.
+
+1. **Nome della variabile**: La variabile di risultato non può essere vuota, non può consistere solo in numeri e non può contenere `_`.
+2. **Potenza e arrotondamento**: L'esponente viene calcolato prima del segno meno; il risultato di `-2^2` è `-4`. I numeri negativi come base devono essere racchiusi tra parentesi. Si può utilizzare `round({金额}, 2)` per mantenere due cifre decimali.
+3. **Pagina della distanza**: Inserisce o seleziona le coordinate X e Y del punto di partenza e del punto di arrivo per calcolare la distanza in linea retta, con un arrotondamento predefinito a due cifre decimali. Ad esempio, `distance(0,0,3,4)` restituisce `5.00`.
+4. **Pagina Geometria**: L'angolo tra tre punti ha il secondo punto come vertice; è possibile selezionare gradi o radiani. Ad esempio `angle(1,0,0,0,0,1)` corrisponde a 90°. È possibile anche utilizzare le funzioni trigonometriche, le funzioni inverse o convertire tra gradi e radiani. Sia `sin(π/2)` che `sind(90)` restituiscono 1; l'opzione unità per le funzioni inverse specifica l'unità di output. In modalità gradi, l'input `180` indica 180°. Per il perimetro e l'area di un cerchio si utilizza un raggio non negativo, che può essere un valore numerico o una variabile personalizzata. Ad esempio `circumference(3)` restituisce 6π, `circlearea(3)` restituisce 9π.
+5. **Pagina Tempo**: Selezionando «Ora», quando l'elabora macro esegue la macro, la data locale del giorno corrente viene convertita in un timestamp in millisecondi RMT per ore, minuti e secondi. Selezionando «Timestamp», è possibile inserire un valore in millisecondi o scegliere una variabile. Il timestamp sottostante viene utilizzato per aggiungere o sottrarre; `60000` è solo un suggerimento di segnaposto e deve essere sostituito con il valore effettivo. Ad esempio `clock(8,30,0)+60000` restituisce il timestamp per le 08:31:00 del giorno corrente, `timestamp({结束})-{开始}` restituisce la differenza in millisecondi.
+6. **Elaborazione dei risultati**: È possibile mantenere il valore originale, arrotondare a intero, o conservare 1, 2 o n cifre decimali. Il numero di cifre personalizzato deve essere un intero da 0 a 17, con zeri di riempimento alla fine. Ad esempio `fixed(sqrt(2),4)` restituisce `1.4142`, `fixed(5,2)` restituisce `5.00`. La configurazione del numero di cifre si applica solo al risultato finale e non può migliorare la precisione significativa dei numeri floating point.
+
+### 🧾 Formato comando
+- I parametri di questo comando vengono salvati nella configurazione; nella macro scrivere solo il numero di serie.
+- Formato: `运算序号`, con nota `运算序号_备注`
+- Esempi: `运算1`, `运算1_HP减伤`
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "运算",
+  "config": {
+    "ExpressionArr": [
+      "2+3"
+    ],
+    "UpdateNameArr": [
+      "Total"
+    ],
+    "ToggleArr": [
+      1
+    ]
+  }
+}
+```
+
+I tre array devono essere della stessa lunghezza.
+
+---

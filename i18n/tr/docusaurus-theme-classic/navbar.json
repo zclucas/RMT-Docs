@@ -1,0 +1,22 @@
+{
+  "title": {
+    "message": "RMT Belgeler",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "RMT Logo",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.使用文档": {
+    "message": "Kullanım kılavuzu",
+    "description": "Navbar item with label 使用文档"
+  },
+  "item.label.更新日志": {
+    "message": "Değişiklikler",
+    "description": "Navbar item with label 更新日志"
+  },
+  "item.label.支持者星空": {
+    "message": "Destekçiler",
+    "description": "Navbar item with label 支持者星空"
+  }
+}

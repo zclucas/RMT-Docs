@@ -1,0 +1,79 @@
+---
+title: "12 Vard"
+sidebar_position: 13
+---
+Kategorie: Variablen/Daten
+
+![Variablenkonfigurationsinterface](/img/1.3/MacroCMD/Var.png)
+
+### 📌 Funktionen
+1. **Variablen lesen und schreiben**: Variablen zuweisen, Zufallszahlen abrufen, Strings schreiben, Systemvariablen lesen oder Variablen löschen.
+2. **Globale Freigabe**: Alle hier erstellten Variablen sind globale Variablen; alle Makros können dieselbe Variable mit demselben Namen lesen und schreiben.
+
+### 🧩 Typen-Erklärung
+
+| Operationstyp | Schreibregel |
+| --- | --- |
+| **Zuweisung** | Geben Sie direkt Zahlen oder Text ein; `A` steht für Text, `{A}` liest eine Variable, `你好，{A}` wird nach dem Ersetzen geschrieben. |
+| **Zufällige Zahlenwerte** | Wählt eine Zahl zufällig zwischen Minimum und Maximum aus und weist sie der Zielvariable zu. |
+| **System** | Liest den aktuellen Wert einer vom System integrierten Variablen und schreibt ihn in die Zielvariable. Die Systemvariablen selbst sind nur lesbar; ein Zurücksetzen ändert sie nicht. |
+| **Zeit** | Liest das Datum, die Uhrzeit oder ein formatiertes Textfeld der aktuellen Zeit. |
+| **Löschen** | Löscht eine spezifische Variable. Wenn die Zielvariable ursprünglich nicht existiert, wird nichts gelöscht. |
+
+### ⚙️ Konfigurationsparameter
+1. **Variablen existenz ignorieren**: Wenn aktiviert, wird die Zielvariable nicht geändert, wenn sie bereits vorhanden ist. Geeignet für «nur bei initialer Erstinitialisierung».
+2. **Variablenzeile**: Klicken Sie auf «+», um eine Variablenzeile hinzuzufügen, und entfernen Sie sie mit dem Löschesymbol am Ende der Zeile. Bei Zufallszahlen werden nur Minimum und Maximum angezeigt; bei anderen Typen werden das Eingabefeld für die neue Variable und den Wert erweitert.
+3. **Variablennamen**: Darf nicht leer sein, darf nicht ausschließlich aus Zahlen bestehen, darf `❖` oder `_` nicht enthalten und darf nicht mit einem vom System reservierten Namen übereinstimmen.
+4. **Hinmerkung**: Nach der Sequenznummer des Befehls schreiben, dient nur zur Identifizierung.
+
+### 💡 Wichtige Hinweise
+
+> 💡 **Systemvariablen sind nur lesbar**
+> Systemvariablen tragen einheitlich das Markierungssymbol `❖`. In der Dropdown-Liste stehen sie standardmäßig nach benutzerdefinierten Variablen. Systemvariablen können nicht als Speichereintrag verwendet werden; Zahlen und Werte können jedoch weiterhin direkt im Eingabefeld eingegeben werden.
+> 1.2.2 Upgrades konvertieren alte Systemvariablenreferenzen und Fensterbindungsformate, während benutzerdefinierte Variablennamen und normales Textformat erhalten bleiben. Alte Konfigurationen können weiterhin ausgeführt werden; bei der Bearbeitung und Speicherung wird nach den neuen Benennungsrregeln validiert.
+
+1. **Warnung bei fehlenden Variablen**: Wenn eine nachfolgende Anweisung eine nicht existierende Variable referenziert, wird die Anzeige eines Pop-up-Fensters durch die Einstellung «Warnung bei fehlenden Variablen» gesteuert. Wenn die Warnung deaktiviert ist, wirkt es so, als wäre die Anweisung nicht ausgeführt worden.
+2. **Übersicht der Systemvariablen**:
+   - **❖ Schleifenanzahl**: Aktuelle Schleifennummer der obersten aktuellen «Schleife»-Anweisung
+   - **❖ Makro-Schleifenanzahl**: Anzahl der bereits ausgeführten Schleifenrunden dieses Makros (beginnt bei 1)
+   - **❖ Laufzeit-Gamepad-ID**: Gamepad-Handle des Fensters, in dem der Mauszeiger zum Zeitpunkt der Ausführung positioniert ist
+   - **❖ Laufzeit-Mausfarbe**: z. B. `EEFF44`
+   - **❖ Laufzeit-Koordinate X / ❖ Laufzeit-Koordinate Y**: Bildschirmkoordinaten des Mauszeigers
+   - **❖ Laufzeit-Fenster-Koordinate X / ❖ Laufzeit-Fenster-Koordinate Y**: Koordinaten des Mauszeigers relativ zur oberen linken Ecke des Kundenbereichs des aktuellen Fensters
+   - **❖ Laufzeit-Clipboard**: Textinhalt der Zwischenablage
+   - **❖ Laufzeit-Zeitstempel**: Millisekunden seit 1970-01-01 00:00:00 lokaler Zeit
+3. **Übersicht der Zeitvariablen**:
+   - **❖ Laufzeitjahr / ❖ Laufzeitmonat / ❖ Laufzeittag**: Felder für Jahr, Monat und Tag
+   - **❖ Laufzeitwoche / ❖ Laufzeitwochentag**: Wochennummer im Jahr und Tag der Woche; Montag ist `1`
+   - **❖ Laufzeitstunde / ❖ Laufzeitminute / ❖ Laufzeitsekunde**: Felder für Stunde, Minute und Sekunde
+   - **❖ Datentext / ❖ Zeittext / ❖ Zeitstempeltext**: z. B. `2026-04-12`, `19:46`, `19:46:58`
+
+### 🧾 Befehlsformat
+- Die Parameter dieses Befehls werden in der Konfiguration gespeichert; im Makro schreiben Sie nur die Seriennummer.
+- Format: `变量序号`; mit Anmerkung: `变量序号_备注`
+- Beispiel: `变量1`, `变量1_初始化HP`
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "变量",
+  "config": {
+    "VariableArr": [
+      "Value"
+    ],
+    "ToggleArr": [
+      1
+    ],
+    "OperaTypeArr": [
+      "赋值"
+    ],
+    "CopyVariableArr": [
+      "7"
+    ]
+  }
+}
+```
+
+Alle Array-Längen müssen identisch sein; \{变量} steht für Referenz, normaler Text ist ein Literalwert.
+
+---

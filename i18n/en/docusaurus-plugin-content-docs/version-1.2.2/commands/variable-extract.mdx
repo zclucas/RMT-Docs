@@ -1,0 +1,60 @@
+---
+title: "12 Extract Variables"
+sidebar_position: 13
+---
+**Command Interface**  
+![Configuration Interface](/img/1.2.2/MacroCMD/ExVariable.png)
+
+## Function Description
+Extract numbers or text from the screen, clipboard, or window and save them to variables
+
+## Basic Parameters
+- **Source**: Screen, Clipboard, Window
+- **Extract Text**: Format of variables to extract from source text
+- **Search Count**: Attempts multiple times until found or the count is exhausted.
+- **Search Interval**: The interval between each search (only effective when count > 1).
+- **Screen Extraction Options**: Necessary options to set when the source is the screen
+- **Result Save Options**: Save extracted results sequentially into corresponding variables
+
+## Window Information
+This configuration is used to lock the target window: Handle ID, Title + Window Class + Process Name.
+When multiple windows match, process content from multiple windows
+
+## Screen Extraction Options
+**Recognition Model**
+- **Chinese Model**: Recognizes Chinese/English/numbers (large character set, slower speed).
+  - Character set file: `Plugins\RapidOcr\ch_models\ppocr_keys_v1.txt`
+- **English Model**: Recognizes English/numbers (small character set, faster speed).
+  - Character set file: `Plugins\RapidOcr\en_models\ppocr_keys_v1.txt`
+
+> ⚠️ If specific text is missing in `ppocr_keys_v1.txt`, manually add it to the top of the file.
+
+**F1**: Left-click to select extraction range (keyboard shortcut)
+**Extraction Range**: The rectangular area corresponding to the `起始坐标` and `终止坐标` points
+
+## Result Save Options
+**Ignore Variable Existence**: If a variable exists, ignore operations on it
+**Toggle**: If unchecked, ignore the corresponding variable assignment operation
+**Variable Name**: Save the extracted content into the corresponding variable
+
+## Extract Text
+- When empty, save all text information from the screen/cutboard into the variable
+- Use &x to replace the position of numeric variables, and use &c to replace the position of text variables.
+- Extract the value of the variable represented by \{变量名} from the text.
+- Format: `"&x"` extracts the first number from the recognized text into variable 1
+- Format: `"&c"` extracts the first paragraph of text from the recognized text into variable 1
+- For text such as `"HP：&x"`, extract the value 3000 from text like `"HP：3,000"` and assign it to variable 1.
+- Format: `"坐标(&x,&x)"`, extracts 10.5 and 8.6 from text like `"坐标(10.5,8.6)"` into Variable1 and Variable2
+- Format: `{Title}："&x"`, if the Title variable value is "HP", extracts 20.5 from text like `"血量：20.5"` into Variable1
+- Format: `{Title}："&x"`, if the Title variable value is "MP", extracts 20.5 from text like `"蓝量：20.5"` into Variable1
+
+## Precautions
+
+Variable extraction is not 100% successful. Taking saving the result to `Num1` as an example:
+
+| Variable already exists | Extraction result | Result |
+|------|------|------|
+| None | Failed | Create `Num1`, value is `0` |
+| None | Success | Create `Num1`, value is the extracted value |
+| Already exists | Failed | No operation performed, original value retained |
+| Already exists | Success | Update `Num1` value to the extracted value |

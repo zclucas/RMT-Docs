@@ -1,0 +1,14 @@
+---
+title: "1. Types de contrôles et de valeurs"
+sidebar_position: 2
+---
+| Type de valeur / Cible | Contrôles disponibles | Validation et comportement |
+|---|---|---|
+| Entier (`int`) | Champ de saisie | Accepte uniquement des entiers et valide la plage spécifiée par le champ |
+| Texte (`text`) | Champ de saisie | Maximum 500 caractères ; par défaut, refuse les séparateurs de macro et `_`, sauf si le champ autorise explicitement les séparateurs |
+| Énumération (`enum`) | Liste déroulante | Permet de sélectionner uniquement des valeurs prédéfinies ; la liste blanche du champ actuel contient des commandes RMT |
+| Booléen (`bool`) | Case à cocher | Commutateur « Exécuter » utilisé pour l'étape actuelle |
+| Champ quelconque | Texte en lecture seule | Affiche uniquement la valeur sans écrire dans le champ |
+| Déclenche une macro (élément d'action) | Bouton | Lie la macro sélectionnée elle-même, sans lier les paramètres d'une étape spécifique |
+
+Les textes en lecture seule peuvent être utilisés pour afficher les champs pris en charge. Le type de valeur d'un champ ne peut pas être interchangeé avec son contrôleur éditable correspondant.

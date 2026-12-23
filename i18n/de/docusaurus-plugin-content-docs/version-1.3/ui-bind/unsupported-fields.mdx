@@ -1,0 +1,17 @@
+---
+title: "6. Momentan nicht unterstützte Felder"
+sidebar_position: 7
+---
+Die folgenden Befehle oder Daten befinden sich derzeit nicht in der Feld-Whitelist. Sie erscheinen nicht automatisch im Auswahler nur weil sie in einem Datenobjekt vorhanden sind.
+
+| Befehl / Feld | Grund für die momentane Nichtunterstützung |
+|---|---|
+| Zeit | `SubMode` entspricht mehreren Modi; dasselbe Feld hat je nach Kontext unterschiedliche Semantik |
+| Kommentare | Wird nicht ausgeführt; Bindungen ändern nur die angezeigten Texte |
+| Wenn / Wenn Pro-Bedingungsfeld | Vergleichstypen und Variablenwerte unterstützen Muster- und Array-Index-Semantik; die Verzweigungskontainer können sich dennoch ausdehnen |
+| Berechnungen / Textverarbeitung / Arrays / Dateimanagement | Felder sind an Betriebsmodi und Arraystrukturen gekoppelt; es gibt noch keine Feldspezifikationen |
+| Screenshot-Erfassung / Grafik-Node / Grafik-Start-Node | Verwendet Pfadobjekte oder Node-Arrays; einzelne Felder sind nicht ausreichenend für vollständige Konfigurationen |
+| Fensterverwaltung | Parameter sind mit Aktionen wie Verschieben, Größenänderung und Schließen gekoppelt |
+| Hintergrundmaus / Tasten (Ziel-Fenster) / Timing / Tastendetektion / Gamepad-Detektion | Datenstrukturen und Schreibsemantik sind noch nicht in die Whiteliste aufgenommen |
+| Ziel-Felder für Makrooperationen | Nach Makro-Typ und Ziel-ID gebunden; muss im Makro-Editor ausgewählt werden |
+| Mehrpunkt-Sampling-Daten für Bilderkennung innerhalb der Suche | Gehört zu Array-Daten; einzelne Feldbearbeitung kann die Sampling-Struktur zerstören |

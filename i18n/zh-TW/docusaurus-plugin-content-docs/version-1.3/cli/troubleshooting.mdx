@@ -1,0 +1,11 @@
+---
+title: "找不到命令或啟動到了舊版本"
+sidebar_position: 19
+---
+在新終端執行 `where.exe rmt` 檢視啟動器的搜尋順序。若第一個結果指向舊安裝，可能提示找不到 exe 並返回 `9009`。先正常開啟一次要使用的若夢兔版本，再在 PowerShell 中直接驗證當前使用者的啟動器：
+
+```powershell
+& "$env:APPDATA\RMT\rmt.cmd" -help
+```
+
+若這條命令成功而 `rmt -help` 仍失敗，請檢查 PATH 中排在前面的舊啟動器。多份安裝並存時，請使用與常駐例項對應的啟動器。

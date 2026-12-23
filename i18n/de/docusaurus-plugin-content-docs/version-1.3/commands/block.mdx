@@ -1,0 +1,33 @@
+---
+title: "40 Block"
+sidebar_position: 41
+---
+Kategorie: Andere
+
+Die Blöcke führen ihre internen Befehle in der ursprünglichen Reihenfolge aus. Sie können Anmerkungen, Beschreibungen und Farben festlegen oder Blöcke verschachteln. Das Ausklappen betrifft nur die Anzeige; um ein ganzes Block auszuführen, verwenden Sie „Befehl überspringen".
+
+Blöcke enthalten Befehle direkt. Rechtsklick auf die erste Zeile eines Blocks fügt oder fügt Befehle ein. Ziehen Sie ihn in den oberen Teil der ersten Zeile, um ihn vor den Block zu platzieren; ziehen Sie ihn in den unteren Teil, um ihn in den Block einzufügen.
+
+Bei der Erstellung oder dem Packen wird die Farbe automatisch basierend auf den umgebenden Blöcken ausgewählt. Doppelklicken Sie auf die erste Zeile eines Blocks, um Anmerkungen und Beschreibungen zu bearbeiten und die Farbe neu aus 12 Farben auszuwählen.
+
+Wählen Sie in der Logikbaumstruktur kontinuierliche Befehle desselben Ebengrades aus und wählen Sie rechtsklick „Als Block packen". Rechtsklicken Sie auf die erste Zeile eines einzelnen, nicht übersprungenen, nicht leeren Blocks und wählen Sie „Block entfernen"; die internen Befehle kehren in ihrer ursprünglichen Reihenfolge zur übergeordneten Ebene zurück.
+
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "区块注释",
+  "config": {},
+  "options": {
+    "title": "说明区块",
+    "body_commands": [
+      {
+        "type": "interval",
+        "ms": 50
+      }
+    ]
+  }
+}
+```
+
+body_commands ist das Array der Befehle, die innerhalb des Blocks in Reihenfolge ausgeführt werden. Um alte Konfigurationen zu unterstützen, behält der MCP-Beispiel „Block-Kommentar" als Typname bei.

@@ -1,0 +1,85 @@
+---
+title: "13 Extract Variables"
+sidebar_position: 14
+---
+Category: Variable/Data
+
+![Variable Extraction Configuration Interface](/img/1.3/MacroCMD/Extract.png)
+
+### 📌 Function
+1. **Extract Text**: First obtain a segment of text from the screen, clipboard, or window, then extract numbers or text according to the template and write them into variables.
+2. **Retryable**: If recognition fails or the template does not match, you can retry based on the number of attempts and intervals.
+
+### 🧩 Type Descriptions
+
+| Source | Extraction Method |
+| --- | --- |
+| **Screen** | Perform OCR on a rectangular region on the screen, then extract according to the template. |
+| **Clipboard** | Do not recognize text on the screen; directly extract text already present in the clipboard. |
+| **Window** | Extract via OCR on the specified window's client area, then parse the result. The window can be in the background and does not need to be in the foreground. |
+
+### ⚙️ Configuration Parameters
+1. **Source**: Screen / Clipboard / Window.
+2. **Text Extraction**: Click the edit button on the right to modify the template; leave it blank to capture the full text with the first variable. Enabling "Support Line Breaks" preserves line breaks and allows cross-line matching; if disabled, matching occurs line-by-line, and the full output merges all lines. `&x` extracts numbers, `&c` extracts text. `{变量名}` placeholders in the template are replaced before matching.
+3. **Extraction Count / Interval**: Only available for Screen and Window sources. Retries automatically until success or the count is exhausted. The interval is affected by "Interval Jitter".
+4. **Window Info**: Only used for Window extraction. You can enter a handle, or match by `标题⎖类名⎖进程名`. If multiple windows match, each is processed individually.
+5. **OCR Model**: Screen and Window extraction always use the global OCR settings.
+6. **Extraction Area**: Screen extraction uses screen coordinates; Window extraction uses client area coordinates. Use F1 to select an area.
+7. **Result Storage**: Default variable is var1. In the editor, click "+" to add extraction items (max 6). After confirming, corresponding variables are displayed in order. On success, existing variables with the same name are overwritten; on failure, existing values are retained.
+8. **Note**: Write after the command string serial number; used only for identification.
+
+### 💡 Special Note
+
+> 💡 **Possible Failure**
+> If OCR misreads characters or the recognition result does not match the template, this extraction will fail and no value will be written.
+
+1. **How to write variables on failure**:
+   - If the variable does not exist and this attempt fails: create the variable with a value of `0`
+   - If the variable already exists and this attempt fails: do not change the original value
+   - If extraction succeeds: write the extracted value
+2. **Template Examples**:
+   - `&x`: Extract the first number
+   - `&c`: Extract the first segment of text
+   - `HP：&x`: Extract `HP：3,000` from `3000`
+   - `坐标(&x,&x)`: Extract two numbers from `坐标(10.5,8.6)`
+   - `{Title}：&x`: If the variable `Title` currently holds `血量`, match `血量：20.5` and extract the value
+3. **Infinite Attempts**: Will continue until success; pause or termination can interrupt.
+
+### ⌨️ Keyboard Shortcuts
+1. **F1**: Select extraction range with the left mouse button.
+
+### 🧾 Command Format
+- This command's parameters are saved in the configuration; macros only write the sequence number.
+- Format: `变量提取序号`; with a note, use `变量提取序号_备注`
+- Examples: `变量提取1`, `变量提取1_读血量`
+### MCP Generation Example
+
+```json
+{
+  "kind": "变量提取",
+  "config": {
+    "ExtractType": "剪切板",
+    "ExtractStr": "HP：&x",
+    "VariableArr": [
+      "HP",
+      "var2",
+      "var3",
+      "var4",
+      "var5",
+      "var6"
+    ],
+    "ToggleArr": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
+```
+
+Templates use &x to extract numbers and &c to extract text; arrays retain six items.
+
+---

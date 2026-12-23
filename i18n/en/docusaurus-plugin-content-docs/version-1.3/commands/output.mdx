@@ -1,0 +1,59 @@
+---
+title: "10 Output"
+sidebar_position: 11
+---
+Category: Input/Output
+
+![Output Configuration Interface](/img/1.3/MacroCMD/Output.png)
+
+### 📌 Function
+1. **Output Information**: Send text to the target program, display as a tooltip, show in the macro monitor, or copy to the clipboard.
+2. **Replace Variables**: Variables and arrays within the content are replaced with their current values before output during execution.
+
+### 🧩 Type Descriptions
+
+| Output Method | Destination |
+| --- | --- |
+| **Content to Send** | Uses AHK `SendText` to send characters one by one to the current focus, simulating typing on a keyboard. |
+| **Paste Content** | Writes the content to the clipboard first, then pastes using Ctrl+V. Use this option if sending within the game is invalid. |
+| **Tooltip Display** | Displays text at a specified location; size adjusts based on content and is draggable. The tooltip closes after the macro ends. |
+| **Macro Monitor** | Content is fixed at the top of the monitor for 5 seconds; new output replaces it and resets the timer. |
+| **Copy to Clipboard** | Writes only to the clipboard; does not press Ctrl+V or pop up a window. |
+
+### ⚙️ Configuration Parameters
+1. **Output Type**: Select the output method from the table above.
+2. **Output Content**: The text to send. `{变量名}` is replaced with the current value of that variable, and `{ε数组名}` is expanded to the array contents.
+3. **Note**: Write after the command sequence number for identification only.
+4. **Display Position**: "Floating Display" allows selecting a window anchor, screen anchor, or custom position. Window anchors follow the target window.
+
+### 💡 Special Note
+
+> 💡 **Send and Paste**
+> Both methods act on the current focus. Paste overwrites the clipboard; if the clipboard is empty or the write fails, paste is skipped.
+
+- **Top Output**: Directly opens the macro monitor, overlaying the top of the content area for 5 seconds without occupying the stream layout or scrolling with it; new messages replace old ones and reset the timer.
+- **Status Floating Window**: The title bar dot collapses; click the floating window to expand it and save the position. Both monitors use the original rabbit icon with a circular badge in the bottom-right corner: variables show `{x}`, and the macro monitor switches icons based on Ready, Running, Paused, or Dormant states.
+- **Record Logs**: Settings → Logs. The "Macro Monitor" records standard logs; "Pin Macro Monitor" independently records pinned messages (default: checked). Each message is recorded only once. Files are named `YYYY-MM-DD.log`; daily logs retain the current day, weekly logs retain the current week, and no full history is retained. System and business logs are saved separately by date in `Log/System` and `Log/Business`.
+- **View Logs**: In the Log Center, select a date first, then choose All, Debug, Info, Warning, Error, Macro Monitor, or Pin Macro Monitor to auto-update; options to Clear and Export are retained. Old files can be viewed via "Legacy Logs".
+- **Key Display**: The monitor samples the currently pressed system keys every 50 milliseconds, displaying up to 8 keys; rapid key presses may be missed. Background messages and in-browser keys may not change the system state.
+- **Variable Monitor**: Default pinned with content area transparency. After checking "Interaction" under Settings → Interface → Variable Monitor, variables can be double-clicked to edit; the title bar remains always operable.
+
+### 🧾 Command Format
+- This command's parameters are saved in the configuration; macros only write the sequence number.
+- Format: `输出序号`; with a note, use `输出序号_备注`.
+- Examples: `输出1`, `输出1_打招呼`.
+### MCP Generation Example
+
+```json
+{
+  "kind": "输出",
+  "config": {
+    "OutputType": "宏监视器",
+    "Text": "完成"
+  }
+}
+```
+
+Select Output Type for Send Content, Paste Content, Floating Display, Macro Monitor, or Copy to Clipboard. Use Prompt commands for software pop-ups.
+
+---

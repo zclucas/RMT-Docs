@@ -1,0 +1,73 @@
+---
+title: "8 Recherche Combo"
+sidebar_position: 9
+---
+L'éditeur indépendant « Rechercher Combo » : la configuration globale des conditions de combinaison se fait dans la colonne de gauche, tandis que chaque objectif de recherche est configuré individuellement sous forme de carte dans la colonne de droite. Les styles des champs de saisie, des icônes et des boutons sont identiques à ceux de « Rechercher ». Le contenu des informations en haut de page passe automatiquement à la ligne lorsque l'espace est insuffisant.
+
+Catégorie : Recherche / Reconnaissance d'image
+
+![Interface de configuration de Rechercher Combo](/img/1.3/MacroCMD/SearchCombo.png)
+
+### 📌 Fonctionnalités
+Plusieurs objectifs de recherche peuvent être configurés dans une seule commande. Le succès de la recherche pour le tour actuel est déterminé selon le nombre d'objectifs « satisfaits ». Chaque objectif peut être recherché séparément par image, couleur ou texte ; tous les objectifs utilisent uniformément la recherche sur l'écran ou la fenêtre.
+
+### ⚙️ Paramètres de configuration
+
+| Paramètres de configuration | Règles de combinaison |
+| --- | --- |
+| **Type de recherche / Fenêtre cible** | Sélectionnez uniformément l'écran ou la fenêtre dans la colonne de droite. Après avoir sélectionné une fenêtre, celle-ci s'affiche comme fenêtre cible, partagée par tous les objectifs. Les anciennes configurations sont initialisées selon le premier objectif, puis unifiées après sauvegarde. |
+| **Liste des objectifs** | Ajoutez, supprimez et sélectionnez l'objectif actuellement édité. Chaque objectif dispose de paramètres indépendants pour le type (image / couleur / texte), la plage, le contenu de l'objectif et le seuil de similarité. |
+| **Nombre d'objectifs satisfaits** | Sélectionnez « Tous » si tous les objectifs doivent être trouvés ; entrez un entier positif pour indiquer que la recherche est considérée comme réussie dès qu'au moins ce nombre d'objectifs est trouvé. Le comptage concerne le nombre d'entrées d'objectifs répondant aux conditions. |
+| **Nombre de tentatives de recherche / Délai entre chaque tentative** | Définissez le nombre maximal de tours d'essai et le délai d'attente entre chaque tour. Si « Infini » est sélectionné, la tentative continue jusqu'à ce que la condition soit remplie ou que la macro soit terminée. |
+| **Actions de la souris** | L'exécution ne se produit que si la condition globale est remplie. Les cibles d'écran peuvent être déplacées avec un curseur, les cibles de fenêtre peuvent être cliquées en arrière-plan. Lors du choix de « Déplacer vers la cible », la cible de fenêtre ne participe que à la recherche. |
+| **Sauvegarde des résultats / Sauvegarde des points cibles** | Le succès ou l'échec peut être écrit dans une variable spécifiée. Les cibles d'écran écrivent les coordonnées d'écran, les cibles de fenêtre écrivent les coordonnées de la zone client. En cas d'échec global, les valeurs de coordonnées existantes sont conservées. |
+| **Après avoir trouvé / Après n'avoir pas trouvé** | L'exécution du branchement correspondant a lieu si la condition globale est remplie ou si le nombre limité d'essais est épuisé sans succès. Les deux segments peuvent être laissés vides. |
+
+### 💡 Notes importantes
+- À chaque tour, la recherche suit l'ordre de la liste des cibles ; une fois le nombre requis atteint, le tour se termine, sans garantie de continuer à rechercher les cibles suivantes.
+- Une fois la condition globale remplie, le branchement « Après avoir trouvé » s'exécute une seule fois ; en présence de plusieurs positions, les variables de coordonnées du même ensemble sont écrites successivement, la dernière position écrite étant conservée.
+- La sélection de zone, la capture d'image et l'extraction de couleur s'appliquent à la cible actuellement sélectionnée. Après avoir changé de cible, les paramètres correspondants sont vérifiés pour éviter de copier la zone d'une cible sur une autre.
+- Par exemple, si la cible A n'est pas trouvée et que la cible B est trouvée, le tour est considéré comme réussi si le nombre requis est de `1`, et échoué si le nombre est défini sur « Tous ».
+- Lorsqu'un seul objectif est recherché, « Rechercher » est utilisé. La version Pro de la recherche multi-cibles peut être édillée dans cet éditeur.
+
+### ⌨️ Raccourcis clavier
+- **F1** : Sélectionne la zone de recherche de la cible actuelle.
+- **F2** : Capture une image de la cible actuelle.
+- **F3** : Extrait la couleur.
+
+### 🧾 Format de l'instruction
+- Les paramètres sont sauvegardés dans la configuration ; écrivez `搜索Combo序号` ou `搜索Combo序号_备注` dans la macro.
+- Exemple : `搜索Combo1`, `搜索Combo1_检查多个按钮`
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "搜索Combo",
+  "config": {},
+  "options": {
+    "targets": [
+      {
+        "text": "按钮一",
+        "mouse": "无动作",
+        "x1": 0,
+        "y1": 0,
+        "x2": 640,
+        "y2": 480
+      },
+      {
+        "text": "按钮二",
+        "mouse": "无动作",
+        "x1": 0,
+        "y1": 0,
+        "x2": 640,
+        "y2": 480
+      }
+    ],
+    "satisfy": "所有"
+  }
+}
+```
+
+Les cibles multiples utilisent un tableau d'objets en haut de niveau ; chaque cible utilise des abréviations courtes comme text/image/color ; il n'est pas nécessaire de copier les champs par défaut complets de SearchTargetArr.
+
+---

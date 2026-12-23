@@ -1,0 +1,46 @@
+---
+title: "38 Çevir"
+sidebar_position: 39
+---
+Kategori: Genişletme
+
+Yeni çeviri komutu eklenmeden önce kullanılabilir yöntemler kontrol edilir: Çeviri modeli indirilmiş ve bileşenler hazır, yerel AI modeli yapılandırılmış, online AI yapılandırılmış; bunlardan en az biri varsa uyarı gösterilmez; hepsi eksikse indirme ve yapılandırma konumlarını açıklayan bir pencere açılır. Gerçek çalışma motoru çeviri modül ayarlarına göre çalışır.
+
+"Ayarlar → Genişletilebilirler → Çeviri Modülü" bölümünde model, cihaz ve terim tablosunu tek bir yerden seçin ve yönetin. "Uygula ve Kaydet" yapıldıktan sonra tüm çeviri komutları çalışırken bu yapılandırma okunur. Yerel Index-Translate 2B, 9B veya AI kanalı seçilebilir; cihaz sadece yerel modeller için geçerlidir. AI kanalı aynı sınıflandırmadaki "AI Asistan" arayüz yapılandırmasını kullanır; bu modül hem model hem de izin ayarlarını içerir.
+
+Terimler sözlüğü her zaman "Harita Düzenleme" ile "Metin Düzenleme" arasında geçiş yapılabilir. Harita yöntemiyle orijinal metin ve çeviri satır satır eklenir; metin yöntemiyle her satırda `key=value` formatında bir satır doldurulur, toplu kopyalama, yapıştırma ve düzenleme desteklenir, geçiş sırasında mevcut içerik senkronize edilir. Boş satırlar görmezden gelir, format hatası, alan veya çeviri boş, tekrar eden alanlar varsa ilgili satırı bildiren ve taslağı koruyan uyarılar gösterir. Alanlardaki eşit işaretleri `\=` ile, satır sonlarını `\n` ile, geri dönüşlü çizgileri `\\` ile kullanın; çeviride eşit işaretleri doğrudan kullanabilirsiniz. Düzenlemeyi iptal etmek taslağı kaydetmez.
+
+Komut çevirisi hedef dili, notları, içeriği ve sonuç değişkenini korur; artık kaynak, model, cihaz ve terimler sözlüğü seçimi ayrı ayrı yapılmaz. İçerik metin yapısı ve `{变量}` destekler, örneğin `你好，{姓名}`; panoya okuma yapılabilir `{运行时剪切板}` ile doldurulabilir. Eski kaynak yapılandırması çalıştırılabilir, düzenleme açıldığında içerik referansına dönüştürülür. Hedef dil "Özel" seçildiğinde dil adı yazılabilir.
+
+Yapay zeka kanalı seçildiğinde, editörde genel zaman aşımı modülü görünür, zaman aşımı milisaniye sayısı ayarlanabilir (değişken destekler), durdurma, görmezden gelme, sınırlı veya sonsuz yeniden deneme, ve zaman aşımı durumu değişkeni ayarlanabilir. Son zaman aşımı `1` olarak yazılır, başarıyla `0` olarak yazılır, makro sonlandırıldığında istek ve yeniden denemeler iptal edilir. Yerel modellerin zaman sınırı çeviri modülünde ayarlanır.
+
+### ⚙️ Komut Parametreleri
+
+- **Hedef Dil**: Varsayılan olarak Basit Çince, yaygın diller veya özel dil adı seçilebilir.
+- **İçerik**: Doğrudan orijinal metni girin veya metin yapısı oluşturun; çalıştırma sırasında `{变量}` değiştirilir; panoya yapıştırma için `{运行时剪切板}` kullanılır.
+- **Sonuç Değişkeni**: Varsayılan `TransRes`, çeviriyi kabul eder; hata değişkenleri artık ayrı bir liste halinde değildir.
+- **Zaman Aşımı**: Sadece AI kanalı için gösterilir, varsayılan `30000` milisaniye, 1 kere tekrar deneme, durum değişkeni `OverState`; yerel çıkarım zaman sınırı çeviri modülünde ayarlanır.
+- **Notlar**: Sadece komut tanımlamayı belirlemek için kullanılır, çeviri içeriğini etkilemez.
+
+Başlık çubuğundaki çalıştırma butonu veya `Alt+L` ile çeviri denenebilir ve çeviri ile zaman harcaması görüntülenebilir.
+
+### 🧾 Komut formatı
+
+`翻译序号[_备注]`, örneğin `翻译1_翻译剪贴板`.
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "翻译",
+  "config": {
+    "Source": "固定文本",
+    "Text": "早上好",
+    "Target": "英语",
+    "ResultVar": "Translation"
+  }
+}
+```
+
+Motor küresel ayarları kullanır; Kaynak sabit metin veya içerik kullanın, model adını tahmin etmeyin.
+
+---

@@ -1,0 +1,54 @@
+---
+title: "29 RMT Commands"
+sidebar_position: 30
+---
+Category: Control
+
+![RMT command configuration interface](/img/1.3/MacroCMD/rabit.png)
+
+### 📌 Function
+1. **Call Software Capabilities**: Invoke the software's own functions, such as screenshots, macro monitor, menu wheel, or sleep mode.
+2. **Toggle System Input**: Enable or disable mouse/keyboard, or toggle mouse acceleration. Most of these operations require administrator privileges.
+
+### 🧩 Type Descriptions
+
+| Command Category | Operation Method |
+| --- | --- |
+| **Screenshots** | Capture screenshot (save to `Images\ScreenShot`), extract text from screenshot (place recognition result on clipboard). |
+| **Input Control** | Enable / Disable mouse, keyboard, or both together; Enable / Disable mouse acceleration. All require administrator privileges; otherwise they will not take effect. |
+| **Macro Control** | Show or hide the wheel, open the floating window interface, close the interface window, disable or enable a module, pause other macros, resume all macros, or terminate all macros. |
+| **Debugging** | Enable / Disable variable monitoring, Enable / Disable macro monitor. |
+| **Software Self** | Suspend, reload, or close the software. |
+
+### ⚙️ Configuration Parameters
+1. **Command Category**: First filter by category, then select an action from "Operation Method". Selecting "All" displays all available actions.
+2. **Wheel Index**: Required only for "Show Wheel"; select the wheel to display.
+3. **Module**: When selecting "Disable Module" or "Enable Module", specify the target module.
+
+### 💡 Special Note
+
+> ⚠️ **Disable Keyboard and Mouse**
+> Ensure you have a recovery method ready (run an enable command later afterward, or prepare a hotkey), otherwise the local keyboard and mouse will be blocked.
+
+1. **Suspend**: Immediately terminate all macros and disable software functions; this is the same action as "Suspend" on the main interface.
+2. **Terminate All Macros**: After stopping, macros cannot be resumed; they must be re-triggered.
+3. **Reload**: Re-load previously saved configurations. Unsaved changes (those not yet "Applied and Saved") will be lost.
+
+### 🧾 Command Format
+- When creating, save as `RMT指令序号_动作备注`, e.g., `RMT指令1_开启宏监视器`.
+- Compatible with `RMT指令_类别_指令`. Old "Show Menu" commands can be written as `RMT指令_宏控制_显示菜单_序号`; omitting the number opens the first one.
+### MCP Generation Example
+
+```json
+{
+  "kind": "RMT指令",
+  "config": {
+    "Category": "全部",
+    "CmdStr": "恢复所有宏"
+  }
+}
+```
+
+CmdStr must be an existing RMT action; to stop a target macro without stopping the current macro action, use a macro operation.
+
+---

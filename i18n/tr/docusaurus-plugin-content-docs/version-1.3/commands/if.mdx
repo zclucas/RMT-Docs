@@ -1,0 +1,92 @@
+---
+title: "20 Eğer"
+sidebar_position: 21
+---
+Sınıflandırma: Akış
+
+![Eğer yapılandırma arayüzü](/img/1.3/MacroCMD/If.png)
+
+### 📌 Özellikler
+1. **Koşul dalanması**: Değerlendirme sonucuna göre "Doğru" veya "Yanlış" olan komut bloğunu çalıştırın. Her iki bölüm de boş bırakılabilir; sadece değerlendirme yapılır, dalanma yapılmaz.
+2. **Koşul atlama**: İlgili branch'e "RMT işlemi" ekleyin, atlama hareketini seçin ve bu işlem doğrudan mevcut RMT'ye uygulanır.
+
+### 🧩 Type Descriptions
+
+| Karşılaştırma yöntemi | Değerlendirme içeriği |
+| --- | --- |
+| **Büyük / Büyük eşit / Eşit / Eşit değil / Küçük eşit / Küçük** | Karşılaştırılacak iki sayısal değeri karşılaştırır. |
+| **Karakter içermesi** | Soldaki metin içinde, sağdaki metin içeriyor mu? |
+| **Değişken var mı** | Soldaki bu değişken adı şu anda mevcut mu? |
+| **Düzenli ifade eşleşmesi** | Sol değer, sağdaki düzenli ifadeyle eşleşiyor mu kontrol eder; örneğin `^OK` metnin `OK` ile başladığını eşleşir. |
+
+### ⚙️ Parametre Ayarları
+1. **Kontrol**: Varsayılan olarak bir tane vardır; ekleme ve silme butonları ile eklenir veya kaldırılır. Her iki tarafta da `{变量名}` şeklinde değişken referans alınır; parantez yoksa metin veya sayı anlamına gelir.
+2. **Mantıksal İlişki**: "VE" tüm koşulların doğru olması gerektiğini belirtir; "VEYA" ise en az bir koşulun doğru olması yeterlidir.
+3. **Dalga Komutu**: "Doğru Olduğunda" ve "Yanlış Olduğunda" bölümleri boş bırakılabilir.
+4. **Sonuç Kaydı**: İşaretliyse, kontrol sonucuna göre yapılandırılan "Doğru" veya "Yanlış" değerleri belirtilen değişkene yazılır. Her iki değer de özelleştirilebilir; örneğin `通过` ve `拒绝`.
+5. **Not**: Komut dizisi numarasının arkasına yazılır ve sadece tanımlama için kullanılır.
+
+### 💡 Önemli Notlar
+
+> 💡 **Değişken Değer Alma**
+> Genellikle aranan değişken bulunamazsa, bu kontrol durur; sonuç kaydedilmez ve dalga komutu çalıştırılmaz. "Değişken Var" komutu ile eksik bir değişkeni dalga komutu için geçerli bir sonuç olarak kabul edebilirsiniz.
+>
+> `{A} 等于 {B}` değişken değerlerini karşılaştırır; `{A} 等于 B` değişken A ile metin "B" değerini karşılaştırır; `{A} 大于 10` sayısal değerleri karşılaştırır. Sistem değişkenleri `{❖运行时坐标X}` şeklinde yazılır. İki liste sadece isimleri gösterir; seçim yapıldığında parantezli referansla doldurulur. Döngü koşulları ve Eğer Pro aynı kuralları kullanır.
+>
+> 1.2.2'ye yükseltildiğinde, önce yapılandırma içinde tanımlanan değişkenler taranır: Mevcut isimlere parantez eklenir, tanımlanmamış isimler metin olarak kalır, sayısal değerler değişmez.
+
+1. **İşlem Sırası**: Önce sonuç değişkenine yazın, ardından ilgili dal içindeki komutları çalıştırın. Dal, yeni kaydedilen sonucu kullanabilir; geçiş, işlemin o noktaya ulaşıldığında etkinleşir.
+2. **Geçiş Komutu Hareketi**:
+   - **Döngü - Bu Turu Atla**: Bu tur döngü gövdesindeki kalan komutları hemen sonlandırın ve bir sonraki tura geçin.
+   - **Döngü - Çıkış**: Mevcut bu katman "Döngü" komutundan çıkın. Eğer şu anda bir döngü komutu içinde değilseniz, tüm makronun dış döngüsünü sonlandırır.
+   - **Dal Çıkışı**: Mevcut dalın kalan komutları atlayın ve üst katmana dönün. En üst düzeyde kullanıldığında bu turun kalan komutlarını sonlandırır.
+3. **Ve Eğer Pro**: Bu komut, koşullar ve doğru/yanlış iki yoldan oluşur. Birden fazla farklı dala öncelik sırasına göre geçiş yapmanız gerekiyorsa "Eğer Pro" kullanın.
+
+### 🧾 Komut formatı
+- Bu komut parametreleri ayarlarda saklanır; makroda sadece seri numarası yazılır.
+- Format: `如果序号`, not varsa `如果序号_备注`
+- Örnek: `如果1`, `如果1_血量不足`
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "如果",
+  "config": {
+    "ToggleArr": [
+      1
+    ],
+    "NameArr": [
+      "{Value}"
+    ],
+    "CompareTypeArr": [
+      "大于"
+    ],
+    "VariableArr": [
+      "5"
+    ],
+    "ConditionOperandsVersion": 1,
+    "TrueMacro": [
+      {
+        "type": "输出",
+        "config": {
+          "OutputType": "宏监视器",
+          "Text": "满足"
+        }
+      }
+    ],
+    "FalseMacro": [
+      {
+        "type": "输出",
+        "config": {
+          "OutputType": "宏监视器",
+          "Text": "不满足"
+        }
+      }
+    ]
+  }
+}
+```
+
+Diziler gibi yapıların eşit uzunluğunu karşılaştırın; NameArr'daki değişkenler \{名称} ile temsil edilir, VariableArr ise sağ değerdir. TrueMacro/FalseMacro, emir nesne dizileri olabilir; MCP kayıt oluşturacak ve sıra kodunu geri dolduracaktır; alan icat etmeyin veya dal kontrolü işlemlerini pencere açma işlemleri olarak kullanmayın.
+
+---

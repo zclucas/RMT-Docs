@@ -1,0 +1,14 @@
+---
+title: "5. Nested macro containers"
+sidebar_position: 6
+---
+The following containers can be expanded in the picker. Steps within containers use the same field whitelist; bindings save the complete nested path.
+
+| Command | Expandable content |
+|---|---|
+| If | True branch, False branch |
+| If Pro | Branch 1 to N, Default branch |
+| Loop | Loop body |
+| Search / Search Pro / Search Combo / Combined search / Search Multi | True branch, False branch |
+
+Nested depth is limited to 5 layers. If steps or containers are modified or deleted, the original binding path may become invalid; invalid paths will trigger warnings, and you should not continue writing to the old location. Macro operation references to sub-macros are unstable, so their target macros will not be recursively expanded.

@@ -1,0 +1,21 @@
+---
+title: "🚀 Command Reference"
+sidebar_position: 1
+---
+This page maps the 39 command entries item by item to the nine categories and display order of the current macro editor. Control information and control operations are described separately; legacy integrated features are retained only in the compatibility notes of the corresponding command.
+
+Section names match the interface, introducing command purpose, type, parameters, and execution precautions. Commands with serial numbers save parameters in the configuration; remarks are used solely for identification. Some legacy inline command formats remain compatible; for new commands, it is recommended to configure them via the editor.
+
+**Auto Remarks**: For commands such as Output, Prompt, Variable Extraction, Text Processing, Background Mouse, Key (Target Window), Window Info, Window Operation, Key Detection, Gamepad Detection, Control Operation, and Process, if the remark field is empty, a summary is generated based on the current configuration. Follow the settings' "Do Not Generate / Auto Generate / Override Generate": Auto Generate preserves handwritten remarks and updates the original auto-generated remarks; Override Generate replaces handwritten remarks. Remarks describe only the configuration and do not execute operations or parse variable values. Key Detection and Gamepad Detection provide separate remark input fields, which are restored independently from key parameters when reopened.
+
+### MCP and AI Operations
+
+When AI operates the computer, first query existing capabilities using `list_instructions`, then execute and read results using `execute_instruction`. For one-time operations, do not save the macro; generate macro configuration only when the user requests to retain the automated workflow.
+
+To generate a single configuration, first call `rmt_instruction_schema(kind)`, then call `generate_rmt_instruction(kind, config, options)`. The MCP examples for each section represent the parameters for this tool: place native fields in `config`, and place structured fields such as branches and search targets in `options`; omit unmodified default values. MCP automatically assigns sequence codes and validates nested instructions; if validation fails, it returns the reason and a corrected example, and does not deliver invalid configurations.
+
+`validation.valid` indicates that the configuration is statically valid, not that the operation has been executed. After execution, you must still check windows, variables, files, or return values; missing targets, timeouts, or non-success status codes do not constitute completion. Global models, plugins, and the engine must be ready before execution.
+
+When confirming that no existing command corresponds to a capability, such as synthesizing new audio, the fully accessible mode can invoke `implement_missing_capability` to supplement the implementation. First, state the checked commands and capability gaps, then run the script and verify the output file; correct any parameter errors or missing dependencies in the original command first. This entry supports timeout and cancellation, adhering to current write permissions. The script reads the verified output paths (e.g., `RMT_OUTPUT_1`, `RMT_OUTPUT_2`) via environment variables (Python uses `os.environ`, PowerShell uses `$env:RMT_OUTPUT_1`), avoiding escape errors when manually writing Windows paths; it preserves the directory and filename specified by the user.
+
+---

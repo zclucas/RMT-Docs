@@ -1,0 +1,13 @@
+---
+title: "Ejecución con error 2"
+sidebar_position: 3
+---
+Ejecución de la aplicación RMT con error
+![Pantalla de error](/img/1.3/Question/Init.png) ![Pantalla de error](/img/1.3/Question/Init1.png)
+
+**Causa:**
+Los archivos de RMT se encuentran en una carpeta protegida, lo que impide que RMT cree carpetas o acceda a su propio archivo de configuración durante el funcionamiento.
+**Solución**
+- Cambiar la ubicación donde se guardan los archivos de RMT.
+- Eliminar las restricciones de protección de los archivos relevantes: Centro de seguridad de Windows -> Protección contra virus y amenazas -> Configuración de gestión -> Restricción de acceso a carpetas -> Carpetas protegidas; localice la carpeta correspondiente y elimine la restricción.
+---

@@ -1,0 +1,14 @@
+---
+title: "1. Tippi e tipi di valore"
+sidebar_position: 2
+---
+| Tippi di valore / Target | Tippi disponibili | Validazione e comportamento |
+|---|---|---|
+| Intero (`int`) | Campo di input | Accetta solo interi e valida l'intervallo specificato dal campo |
+| Testo (`text`) | Campo di input | Massimo 500 caratteri; rifiuta per default i separatori di macro e `_`, a meno che il campo non autorizzi esplicitamente i separatori |
+| Enumerazione (`enum`) | Menu a tendina | Permette solo valori predefiniti; la lista bianca corrente per il campo include comandi RMT |
+| Booleano (`bool`) | Checkbox | Attiva/Disattiva l'esecuzione corrente per il passo |
+| Qualsiasi campo | Testo solo lettura | Visualizza solo il valore senza scriverlo nel campo |
+| Avvia macro (elemento di azione) | Pulsante | Associa la macro selezionata stessa, non un parametro di un passo specifico |
+
+I testi solo lettura possono essere usati per mostrare i campi supportati. Il tipo di valore di un campo non è intercambiabile con il suo corrispondente controllo modificabile.

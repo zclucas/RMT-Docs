@@ -1,0 +1,59 @@
+---
+title: "10 Dehors"
+sidebar_position: 11
+---
+Catégorie : Entrée/Sortie
+
+![Interface de configuration de sortie](/img/1.3/MacroCMD/Output.png)
+
+### 📌 Fonctionnalités
+1. **Informations de sortie** : Envoyer du texte vers la cible, l'afficher en surplomb, dans le moniteur de macro ou dans le presse-papier.
+2. **Remplacement de variables** : Les variables et tableaux contenus dans le texte seront remplacés par leurs valeurs actuelles avant l'exécution, puis affichés.
+
+### 🧩 Explications de type
+
+| Modes de sortie | Destinataires |
+| --- | --- |
+| **Contenu à envoyer** | Envoie caractère par caractère vers le point focal actuel via AHK `SendText`, comme si vous tapiez sur un clavier. |
+| **Contenu à coller** | Écrit d'abord le contenu dans le presse-papier, puis colle avec Ctrl+V. À utiliser si l'envoi dans le jeu est inefficace. |
+| **Affichage en surplomb** | Affiche du texte à une position spécifiée, la taille s'ajustant au contenu, et peut être déplacée. Se ferme après la fin de la macro. |
+| **Moniteur de macro** | Le contenu est affiché en haut du moniteur pendant 5 secondes, l'ancienne sortie est remplacée et le compteur est réinitialisé. |
+| **Copier dans le presse-papier** | Écriture uniquement dans le presse-papier, pas de touche Ctrl+V ni de fenêtre contextuelle. |
+
+### ⚙️ Paramètres de configuration
+1. **Type de sortie** : Sélectionner la méthode de sortie dans le tableau ci-dessus.
+2. **Contenu de sortie** : Le texte à envoyer. `{变量名}` sera remplacé par la valeur actuelle de cette variable, `{ε数组名}` sera développé en contenu de tableau.
+3. **Note** : Insérée après le numéro de séquence de la chaîne d'instructions, elle sert uniquement à l'identification.
+4. **Emplacement d'affichage** : « Affichage flottant » permet de choisir un point d'ancrage de fenêtre, d'écran ou une position personnalisée. Le point d'ancrage de fenêtre suit la fenêtre cible.
+
+### 💡 Notes importantes
+
+> 💡 **Envoi et collage**
+> Les deux méthodes s'appliquent à l'élément au focus actuel. Le collage remplace le presse-papier ; si le presse-papier est vide ou si l'écriture échoue, le collage est ignoré.
+
+- **Sortie en premier plan** : Ouvrir directement le moniteur de macro, afficher le contenu en superposition en haut de la zone de contenu pendant 5 secondes, sans prendre de place dans la disposition en flux et sans faire défiler le flux ; le nouveau message remplace l'ancien et le compteur est réinitialisé.
+- **Fenêtre d'état flottante** : Le point rond de la barre de titre se ferme, la fenêtre flottante s'ouvre au clic, et la position de sauvegarde peut être modifiée par glisser-déposer. Les deux moniteurs affichent l'icône du lapin original avec un petit cercle rouge en bas à droite : la variable est `{x}`, le moniteur de macro change d'état selon les états prêt, en cours d'exécution, en pause et en veille.
+- **Enregistrer les journaux** : Paramètres → Journaux. Le « Moniteur de macros » enregistre le flux normal ; « Moniteur de macros en vedette » enregistre indépendamment les messages en vedette (par défaut coché). Un même message n'est enregistré qu'une seule fois. Le nom du fichier est `YYYY-MM-DD.log` ; conserve uniquement la journée du jour et la semaine en cours, ne conservez jamais l'historique complet. Les journaux système et métier sont séparés et stockés par date dans `Log/System` et `Log/Business`.
+- **Afficher les journaux** : Dans le centre des journaux, sélectionnez d'abord la date, puis tout, débogage, information, avertissement, erreur, moniteur de macros ou moniteur de macros en vedette, mise à jour automatique ; conservez les options de vide et d'exportation, les anciens fichiers sont consultables via « Journaux anciens ».
+- **Affichage des touches** : Le moniteur échantillonne les touches actuellement enfoncées dans le système toutes les 50 ms, jusqu'à 8 touches ; des appuis rapides peuvent être manqués ; les messages en arrière-plan et les touches dans le navigateur ne modifient pas nécessairement l'état du système.
+- **Moniteur de variables** : Par défaut en vedette, zone de contenu transparente ; Paramètres → Interface → Moniteur de variables, cochez « Interactif » pour pouvoir double-cliquer et modifier les variables, la barre de titre reste toujours opérationnelle.
+
+### 🧾 Format de l'instruction
+- Les paramètres de cette commande sont sauvegardés dans la configuration ; dans la macro, écrivez uniquement le numéro de série.
+- Format : `输出序号`, avec note : `输出序号_备注`
+- Exemple : `输出1`, `输出1_打招呼`
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "输出",
+  "config": {
+    "OutputType": "宏监视器",
+    "Text": "完成"
+  }
+}
+```
+
+Sélectionnez OutputType pour le contenu à envoyer, le contenu à coller, l'affichage flottant, le moniteur de macros ou la copie dans le presse-papier. Pour les fenêtres de dialogue du logiciel, utilisez l'instruction d'alerte.
+
+---

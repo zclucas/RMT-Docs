@@ -1,0 +1,19 @@
+---
+title: "Failed to capture or search images (OpenCV)"
+sidebar_position: 8
+---
+OpenCV unavailable, DLL loading failed, or no images found in `Images\TempShot` after capture command or image search.
+
+**Cause:**
+- Incomplete extraction or deletion by antivirus software: `Plugins/OpenCV`
+- Test version (version number includes F) does not match official resources
+- Mistaking "capture" failure for needing to change the "capture method" setting (capture does not use this setting)
+
+**How to fix it**
+- Settings → File Verification, complete the OpenCV plugin
+- Redownload the complete package from the GitHub/GitCode release
+- Check `Setting\<当前方案>\Images\TempShot` for capture; if the installation directory lacks permissions, check the user temporary directory `RMT_TempShot`
+- Only switch between Microsoft/RMT/SC capture methods if tool hotkey screenshot or RMT "capture" command reports an error
+
+---
+- For other issues, please join the user group chat or submit an issue on GitHub for further assistance.

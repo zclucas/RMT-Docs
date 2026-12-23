@@ -1,0 +1,73 @@
+---
+title: "8 Ara Combo"
+sidebar_position: 9
+---
+「Combo Arama」bağımsız editörü kullanır: Sol tarafta genel kombinasyon koşulları ayarlanır, sağ tarafta arama hedefleri kartlarla yapılandırılır. Giriş kutuları, ikonlar ve buton stilleri «Arama» ile tutarlıdır; üstteki bilgi alanı yer yetersiz olduğunda otomatik olarak satır sonuna geçer.
+
+Kategori: Arama / Görsel Tanıma
+
+![Arama Combo Yapılandırma Arayüzü](/img/1.3/MacroCMD/SearchCombo.png)
+
+### 📌 Özellikler
+Aynı komutta birden fazla arama hedefi yapılandırabilirsiniz; «Bulunan Sayı» kriterine göre bu tur arama başarılı olup olmadığını belirleyin. Her hedef bağımsız olarak resim, renk veya metin arama kullanılabilir; tüm hedefler ekran veya pencere arama için aynı şekilde seçilir.
+
+### ⚙️ Parametre Ayarları
+
+| Yapılandırma Öğeleri | Kombinasyon Kuralları |
+| --- | --- |
+| **Arama Tipi / Hedef Penceresi** | Sağ tarafta ekran veya pencere seçimi yapılır; pencere seçildiğinde hedef pencere görüntülenir ve tüm hedefler tarafından paylaşılmaya hazır hale gelir. Eski yapılandırmalar ilk hedefle başlatılır, kaydedildikten sonra tutarlı hale getirilir. |
+| **Hedef Listesi** | Mevcut düzenlenen hedefi ekleme, silme ve seçme işlemi yapılır. Her hedef bağımsız olarak resim/renk/metin tipi, alan, hedef içeriği ve benzerlik derecesi ayarlanır. |
+| **Bulunan Sayı** | «Tümü» seçeneği tüm hedeflerin bulunması gerektiğini belirtir; pozitif tam sayı girildiğinde en az bu kadar hedefin bulunması yeterlidir. İstatistik, koşulu sağlayan hedef öğe sayısını gösterir. |
+| **Sürü Sayısı / Aralık Süresi** | Maksimum deneme sayısı ve turlar arası bekleme süresi ayarlanır; «Sınırsız» seçeneği ile denemeler koşulu sağlanana veya makronun sona ermesine kadar devam eder. |
+| **Mouse Hareketi** | Genel koşul sağlanmadan önce çalışmaz. Ekran hedefi hareketli bir imleç kullanır, pencere hedefi arka planda tıklama yapabilir. "Hedefe Hareket Et" seçildiğinde, pencere hedefi sadece arama için kullanılır. |
+| **Sonuç Kayıt / Hedef Noktası Kayıt** | Başarı veya başarısızlık belirtilen değişkene yazılabilir. Ekran hedefi ekran koordinatlarını, pencere hedefi müşteri alanı koordinatlarını yazar. Genel başarısızlık durumunda mevcut koordinat değerleri korunur. |
+| **Bulunduğunda / Bulunamadığında** | Genel başarı sağlandı veya sınırlı sayıda deneme kalmadan başarısız olduğunda ilgili dalı çalıştırır; her iki bölüm de boş bırakılabilir. |
+
+### 💡 Önemli Notlar
+- Her turda hedef listesine göre sırayla arama yapılır; belirtilen sayıya ulaşıldığında o tur sona erer ve sonraki hedeflerin araması garanti edilmez.
+- Genel koşul sağlandıktan sonra, "Bulunduğunda" dalı sadece bir kez çalışır; birden fazla konum varsa, aynı grup koordinat değişkenleri sırayla yazılır ve sonunda son yazılan konum korunur.
+- Çerçeve seçim aralığı, ekran görüntüsü alma ve renk seçimi şu an seçili hedefe uygulanır. Hedef değiştirildiğinde ilgili parametreler kontrol edilir; böylece bir hedefin aralığı başka bir hedefe taşınmaz.
+- Örneğin hedef A bulunamadı, hedef B bulundu ve sayı `1` olduğunda tüm tur başarılı, "Tümü" seçildiğinde tüm tur başarısız olur.
+- Sadece bir hedef ararken "Ara" kullanılır. Eski çoklu hedef arama Pro özelliği bu editörde devam edebilir.
+
+### ⌨️ Kısayol Tuşları
+- **F1**: Mevcut hedefin arama aralığını çerçeveleştirir.
+- **F2**: Mevcut hedef için ekran görüntüsü alır.
+- **F3**: Renk seçimi yapar.
+
+### 🧾 Komut formatı
+- Parametreler ayarlarda saklanır; makroda `搜索Combo序号` veya `搜索Combo序号_备注` yazın.
+- Örnek: `搜索Combo1`, `搜索Combo1_检查多个按钮`
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "搜索Combo",
+  "config": {},
+  "options": {
+    "targets": [
+      {
+        "text": "按钮一",
+        "mouse": "无动作",
+        "x1": 0,
+        "y1": 0,
+        "x2": 640,
+        "y2": 480
+      },
+      {
+        "text": "按钮二",
+        "mouse": "无动作",
+        "x1": 0,
+        "y1": 0,
+        "x2": 640,
+        "y2": 480
+      }
+    ],
+    "satisfy": "所有"
+  }
+}
+```
+
+- Çoklu hedef için üst düzey targets dizisi kullanın; her hedef için text/image/color gibi kısaltmalarla tanımlayın; SearchTargetArr varsayılan alanlarını tam olarak kopyalamanıza gerek yoktur.
+
+---

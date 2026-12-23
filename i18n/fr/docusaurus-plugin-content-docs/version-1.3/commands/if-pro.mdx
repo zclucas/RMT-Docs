@@ -1,0 +1,83 @@
+---
+title: "21 Si+"
+sidebar_position: 22
+---
+Catégorie : Flux
+
+![Interface de configuration Si Pro](/img/1.3/MacroCMD/IfPro.png)
+
+### 📌 Fonctionnalités
+1. **Multi-branch** : Évaluez les conditions de haut en bas ligne par ligne ; exécutez la première branche dont la condition est vraie et ignorez les suivantes.
+2. **Branch par défaut** : Exécutez « Aucun ci-dessus » lorsque toutes les branches précédentes échouent.
+
+### 🧩 Explications de type
+
+| Branche | Condition de déclenchement |
+| --- | --- |
+| **Condition de branche** | Chaque branche peut contenir plusieurs jugements ; les modes de comparaison sont identiques à ceux de « Si » ; à l'intérieur d'une même branche, combinez plusieurs jugements avec ET / OU. |
+| **Aucun ci-dessus** | Valeur par défaut lorsque aucune ligne n'est correspondante. Vous pouvez également laisser ce champ vide pour indiquer qu'aucune action n'est effectuée. |
+
+### ⚙️ Paramètres de configuration
+1. **Liste des branches** : Configurez indépendamment les conditions et les instructions de chaque branche. Pour contrôler une boucle ou quitter une branche, ajoutez une macro dont la cible est « Cette macro ».
+2. **Branch par défaut** : Instruction exécutée lors de « Aucun ci-dessus » ; vous pouvez également ajouter une macro pour effectuer un saut.
+3. **Note** : Insérée après le numéro de séquence de la chaîne d'instructions, elle sert uniquement à l'identification.
+
+### 💡 Notes importantes
+
+> 💡 **Une seule exécution**
+> Une fois la première ligne correspondante, les branches suivantes, même si elles sont valides, ne seront pas exécutées. Placez les cas les plus spécifiques en haut et les conditions les plus larges en bas.
+
+1. **Contexte droit de la branche** : Faites un clic droit sur une branche pour éditer, insérer vers le haut / vers le bas, déplacer vers le haut (priorité accrue), déplacer vers le bas ou supprimer.
+2. **Et Si** : Utilisez « Si » lorsque vous avez seulement deux chemins (« Vrai / Faux ») ; utilisez cette instruction lorsque vous devez trier selon plusieurs états.
+3. **Prérequis de la valeur par défaut** : Seules les instructions « Aucun des ci-dessus » sont exécutées si toutes les conditions vérifiées sont évaluées et toutes sont fausses. Si une condition manque une variable requise, l'exécution de cette instruction s'arrête immédiatement. La situation de manque de variable peut être détectée en utilisant le jugement « Variable présente ».
+
+### 🧾 Format de l'instruction
+- Les paramètres de cette commande sont sauvegardés dans la configuration ; dans la macro, écrivez uniquement le numéro de série.
+- Format : `如果Pro序号`, avec note : `如果Pro序号_备注`
+- Exemple : `如果Pro1`, `如果Pro1_状态机`
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "如果Pro",
+  "config": {},
+  "options": {
+    "branches": [
+      {
+        "conditions": [
+          {
+            "left": "Value",
+            "op": "大于",
+            "right": "5"
+          }
+        ],
+        "commands": [
+          {
+            "type": "interval",
+            "ms": 50
+          }
+        ]
+      },
+      {
+        "conditions": [
+          {
+            "left": "Value",
+            "op": "小于等于",
+            "right": "5"
+          }
+        ],
+        "commands": [
+          {
+            "type": "interval",
+            "ms": 80
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Les branches multiples utilisent les branches racines ; chaque branche contient un tableau de conditions et de commandes.
+
+---

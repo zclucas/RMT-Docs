@@ -1,0 +1,59 @@
+---
+title: "9 Input"
+sidebar_position: 10
+---
+Categoria: Input/Output
+
+![Interfaccia di configurazione della finestra di input](/img/1.3/MacroCMD/Input.png)
+
+![Finestra di input durante l'esecuzione e pulsante di input vocale](/img/1.3/MacroCMD/InputVoice.png)
+
+![Interfaccia di configurazione della selezione file](/img/1.3/MacroCMD/InputFile.png)
+
+### 📌 Funzionalità
+Durante l'esecuzione del macro, attendere l'input dell'utente e salvare testo, risultati di selezione o percorsi file in una variabile.
+
+### 🧩 Descrizione dei tipi
+
+| Modalità di interazione | Contenuto scritto nella variabile |
+| --- | --- |
+| **Popup** | Aprende una finestra di input, scrivendo nel contenuto inserito dall'utente in una variabile. È adatto per scenari che richiedono la digitazione, come chiedere quantità o nomi. |
+| **Stato** | Apre due pulsanti: Vero / Falso. Selezionando Vero scrive `1`, selezionando Falso scrive `0`. È adatto per richiedere un semplice sì/no. |
+| **Radio Button** | Seleziona un'opzione dalla lista e salva il testo selezionato. Compatibile con la configurazione vecchia "Seleziona". |
+| **Seleziona file** | Apre la finestra di selezione file del sistema, salvando il percorso completo del file selezionato. In caso di annullamento, mantiene il valore originale della variabile di risultato. |
+| **Seleziona directory** | Apre la finestra di selezione directory del sistema, salvando il percorso completo della directory selezionata. In caso di annullamento, mantiene il valore originale della variabile di risultato. |
+| **Multi-selezione** | Seleziona più opzioni dalla lista, salvando il testo selezionato unito da virgole. |
+
+### ⚙️ Parametri di configurazione
+1. **Messaggio**: Testo da mostrare all'utente. «Seleziona file» e «Seleziona directory» lo usano come titolo della finestra.
+2. **Durante l'interazione**: Se si seleziona «Pausa tutte le macro», le altre macro vengono ripristinate dopo la chiusura della finestra.
+3. **Salva variabile**: Riceve il testo, il percorso o il valore di stato inserito dall'utente.
+4. **Valore predefinito**: Contenuto iniziale per Popup, Radio Button e Multi-selezione.
+5. **Nota**: Scritta dopo il numero di sequenza dell'istruzione, per facilitarne l'identificazione.
+6. **Opzioni**: Per Radio Button e Multi-selezione, le opzioni possono essere separate da righe, virgole cinesi o virgole inglesi. Il risultato salva il testo delle opzioni.
+
+### 💡 Note importanti
+- «Finestra di dialogo» supporta l'inserimento vocale. Tenere premuto l'abbreviazione di tasto vocale per parlare; rilasciare il tasto aggiungerà il risultato riconosciuto alla casella di testo. Non è preimpostato un'abbreviazione di tasto vocale; può essere configurato in «Impostazioni → Abbreviazioni di tasto → Strumenti». Confermare con Invio, andare a capo con Shift+Invio.
+- Le macro vecchie con «Continua» e «Continua & Annulla» possono ancora essere eseguite. Per i passaggi di conferma manuale, è possibile utilizzare il tipo «Conferma» di «Aspetta».
+- Per l'inserimento di comandi non è impostato un timeout; l'esecuzione attende la conclusione dell'operazione da parte dell'utente. Quando si annulla la selezione di file o cartelle, il valore originale della variabile di risultato viene mantenuto.
+
+### 🧾 Formato comando
+- I parametri di questo comando vengono salvati nella configurazione; nella macro scrivere solo il numero di serie.
+- Formato: `输入序号`, con nota: `输入序号_备注`
+- Esempio: `输入1`, `输入1_问数量`
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "输入",
+  "config": {
+    "Type": "弹窗",
+    "Prompt": "请输入内容",
+    "SaveName": "Answer"
+  }
+}
+```
+
+Il testo di suggerimento utilizza Prompt; non è presente il campo Title.
+
+---

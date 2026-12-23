@@ -1,0 +1,11 @@
+---
+title: "Comando non trovato o avvio versione vecchia"
+sidebar_position: 19
+---
+Esegui `where.exe rmt` in un nuovo terminale per vedere l'ordine di ricerca dell'avviatore. Se il primo risultato punta a un'installazione vecchia, potrebbe segnalare "comando non trovato" e restituire `9009`. Apri prima normalmente la versione di RMT da usare, poi verifica direttamente l'avviatore per l'utente corrente in PowerShell:
+
+```powershell
+& "$env:APPDATA\RMT\rmt.cmd" -help
+```
+
+Se questo comando funziona ma `rmt -help` fallisce, controlla se c'è un vecchio avviatore in prima posizione nel PATH. Quando sono presenti più installazioni, usa l'avviatore corrispondente all'istanza in esecuzione.

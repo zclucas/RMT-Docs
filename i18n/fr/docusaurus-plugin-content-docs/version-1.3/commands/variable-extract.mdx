@@ -1,0 +1,85 @@
+---
+title: "13  Extrait"
+sidebar_position: 14
+---
+Catégorie : Variable / Données
+
+![Interface de configuration d'extraction de variables](/img/1.3/MacroCMD/Extract.png)
+
+### 📌 Fonctionnalités
+1. **Extraction de texte** : D'abord obtenir un bloc de texte depuis l'écran, le presse-papier ou une fenêtre, puis extraire des chiffres ou du texte selon un modèle pour l'écrire dans une variable.
+2. **Réessai possible** : En cas d'échec de reconnaissance ou de non-correspondance du modèle, il est possible de réessayer plusieurs fois avec des intervalles définis.
+
+### 🧩 Explications de type
+
+| Source | Méthode d'extraction |
+| --- | --- |
+| **Écran** | Effectuer une OCR sur un rectangle de l'écran, puis extraire selon le modèle. |
+| **Pressé-papier** | Ne pas reconnaître le texte sur l'écran, extraire directement le texte déjà présent dans le presse-papier. |
+| **Fenêtre** | Extraire d'abord par OCR la zone client spécifiée, puis extraire les données. La fenêtre peut être en arrière-plan et n'a pas besoin d'être au premier plan. |
+
+### ⚙️ Paramètres de configuration
+1. **Source d'extraction** : Écran / Presse-papier / Fenêtre.
+2. **Texte à extraire** : Cliquez sur le bouton Modifier à droite pour modifier le modèle. Si le champ est vide, la première variable reçoit tout le texte. Cocher « Prendre en compte les sauts de ligne » conserve les sauts de ligne et permet la correspondance sur plusieurs lignes ; si non coché, la correspondance se fait ligne par ligne et le résultat final fusionne toutes les lignes. `&x` extrait un nombre, `&c` extrait du texte. Les `{变量名}` dans le modèle sont remplacés avant la correspondance.
+3. **Nombre d'extractions / Délai entre chaque** : Affiché uniquement pour l'écran et la fenêtre. Si l'extraction échoue, l'opération se répète jusqu'à succès ou épuisement du nombre d'essais. Le délai est influencé par la « Fluctuation du délai entre chaque ».
+4. **Informations sur la fenêtre** : Utilisé uniquement lors de l'extraction de fenêtre. Vous pouvez saisir un handle ou correspondre selon `标题⎖类名⎖进程名`. Si plusieurs fenêtres correspondent, chaque fenêtre est traitée séparément.
+5. **Modèle OCR** : L'extraction écran et fenêtre utilise toujours les paramètres OCR globaux.
+6. **Zone d'extraction** : L'extraction écran utilise les coordonnées d'écran, l'extraction fenêtre utilise les coordonnées de la zone client. Utilisez F1 pour sélectionner une zone.
+7. **Sauvegarde des résultats** : Affiche par défaut var1. Dans l'éditeur, cliquez sur « + » pour ajouter les éléments d'extraction, jusqu'à 6 maximum. Après confirmation, les variables correspondantes s'affichent dans l'ordre. En cas de succès, la variable de même nom est remplacée ; en cas d'échec, la valeur existante est conservée.
+8. **Remarque** : à écrire après le numéro de séquence de la chaîne d'instructions, uniquement pour l'identification.
+
+### 💡 Notes importantes
+
+> 💡 **Échec possible**
+> Si l'OCR lit un caractère incorrect ou si le résultat de reconnaissance ne correspond pas au modèle, cette extraction échouera et aucune valeur n'écrit.
+
+1. **Comment écrire les variables en cas d'échec** :
+   - Si la variable n'existe pas et que l'extraction échoue : créer cette variable avec une valeur de `0`
+   - Si la variable existe déjà et que l'extraction échoue : ne pas modifier la valeur originale
+   - Si l'extraction réussit : écrire la valeur extraite à cet instant
+2. **Exemple de modèle** :
+   - `&x` : extraire le premier nombre
+   - `&c` : extraire le premier segment de texte
+   - `HP：&x` : extraire `HP：3,000` à partir de `3000`
+   - `坐标(&x,&x)` : extraire deux nombres à partir de `坐标(10.5,8.6)`
+   - `{Title}：&x` : si la variable `Title` contient actuellement `血量`, correspondre à `血量：20.5` et extraire la valeur
+3. **Nombre illimité** : continuer à extraire jusqu'à succès ; la pause ou l'arrêt peuvent interrompre le processus.
+
+### ⌨️ Raccourcis clavier
+1. **F1** : sélection de la zone d'extraction avec le bouton gauche.
+
+### 🧾 Format de l'instruction
+- Les paramètres de cette commande sont sauvegardés dans la configuration ; dans la macro, écrivez uniquement le numéro de série.
+- Format : `变量提取序号`, avec une note : `变量提取序号_备注`
+- Exemple : `变量提取1`, `变量提取1_读血量`
+### Exemple de génération MCP
+
+```json
+{
+  "kind": "变量提取",
+  "config": {
+    "ExtractType": "剪切板",
+    "ExtractStr": "HP：&x",
+    "VariableArr": [
+      "HP",
+      "var2",
+      "var3",
+      "var4",
+      "var5",
+      "var6"
+    ],
+    "ToggleArr": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
+```
+
+Les modèles utilisent &x pour extraire des chiffres et &c pour extraire du texte ; les tableaux conservent six éléments.
+
+---

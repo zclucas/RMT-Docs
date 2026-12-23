@@ -1,0 +1,69 @@
+---
+title: "4 Mouse"
+sidebar_position: 5
+---
+Categoría: Teclado/Ratón/Controlador
+
+![Interfaz de configuración del ratón](/img/1.3/MacroCMD/MovePro.png)
+
+### 📌 Funcionalidad
+Mueve el ratón por coordenadas y, al llegar, puede hacer clic, doble clic o mantener presionado el botón izquierdo para arrastrar. Soporta coordenadas variables, referencia de ventana y trayectorias realistas.
+
+El antiguo «Ratón en segundo plano» se ha fusionado con la instrucción de ratón; seleccione la operación en segundo plano según la interfaz actual. La entrada de «Movimiento incremental antiguo» está oculta; las configuraciones anteriores se ejecutan según el movimiento relativo y el número de veces, sin necesidad de crear nuevas instrucciones antiguas.
+
+### 🧩 Explicación de tipos
+
+| Referencia de coordenadas | Método de localización |
+| --- | --- |
+| **Referencia de pantalla** | Al mover absolutamente, localice según coordenadas de pantalla; al mover relativamente, use la posición actual del puntero como punto de partida. |
+| **Referencia de ventana** | Calcule el punto objetivo sumando un desplazamiento a la esquina superior izquierda de la ventana seleccionada, usando movimiento absoluto. |
+
+### ⚙️ Parámetros de configuración
+1. **Tipo de operación**: Pantalla, ventana activa o ventana en segundo plano. Las operaciones de ventana requieren especificar la ventana objetivo; la nueva versión toma por defecto el punto en la zona de cliente, manteniendo el origen del marco exterior para la referencia de ventana antigua.
+2. **Coordenadas X / Y**: Se puede ingresar un valor o una variable; el significado depende del punto de referencia de coordenadas, el método de movimiento y la acción del ratón. En el arrastre absoluto se muestra como «Punto de inicio».
+3. **Punto final**: Solo aparece en el «Arrastre de A a B» del movimiento absoluto; admite valores y variables. En el arrastre normal («Arrastre») solo se debe ingresar el punto objetivo o la cantidad de desplazamiento.
+4. **Método de movimiento**: Movimiento absoluto o relativo; bajo la referencia de ventana se utiliza exclusivamente el movimiento absoluto.
+5. **Objeto del ratón y acción**: Primero seleccione el botón izquierdo, derecho, medio, rueda o cursor, y luego la acción de hacer clic, mantener presionado, soltar, hacer scroll, mover o arrastrar; para hacer clic se puede configurar la cantidad de veces, el tiempo y el intervalo.
+   - **Arrastre**: Mantenga presionado el botón izquierdo desde la posición actual del puntero, arrastre hasta el punto objetivo o arrastre según el desplazamiento X / Y, y luego suelte.
+   - **Arrastre de A a B**: Primero mueva al punto de inicio, luego mantenga presionado el botón izquierdo y arrastre hasta el punto final.
+6. **Velocidad de movimiento**: 0～100; cuanto mayor, más rápido; 100 es llegada instantánea.
+7. **Traectoria realista**: Al activarse, se mueve siguiendo una trayectoria más cercana a la de una mano humana.
+8. **Notas**: Ayudan a identificar la instrucción sin alterar el comportamiento de ejecución.
+
+### 💡 Notas especiales
+- Las operaciones de pantalla y ventana de primer plano mueven el puntero real; las operaciones de fondo se seleccionan en el editor de ratón unificado como «Ventana de fondo» y se ejecutan mediante mensajes de ventana sin mover el puntero real.
+- El presionar y soltar de mover, hacer clic y arrastrar siguen el tipo de tecla definido en la configuración de la macro, soportando métodos de envío como estándar, AHI o VIIPER.
+- Al habilitar la trayectoria realista, la acción del ratón se bloquea en «Mover», y «Método de movimiento» y «Acción del ratón» dejan de ser ajustables; al desmarcar, se restaura la opción. Bajo el tipo de tecla AHI, el movimiento con trayectoria estándar no utiliza la trayectoria realista.
+- Las coordenadas están sujetas a la variación de coordenadas definida en la configuración; bajo la referencia de ventana, si no se encuentra la ventana objetivo o si la coordenada es una variable sin valor, esta instrucción no se ejecuta.
+- Al finalizar el arrastre, se suelta automáticamente el botón izquierdo; en caso de error o interrupción durante el proceso, también se suelta para evitar que el botón izquierdo permanezca presionado.
+- En los modos AHI y VIIPER, tras completar el movimiento relativo, hay un breve retraso antes de hacer clic.
+- La configuración de Movimiento Pro antiguo y Movimiento incremental sigue siendo compatible; la entrada de Movimiento incremental está oculta y, al editar, se fusiona con el movimiento relativo y la cantidad; la interfaz actual ya no configura múltiples conjuntos de coordenadas según las especificaciones de pantalla.
+
+### ⌨️ Atajos de teclado
+- **F1**: Obtiene las coordenadas actuales del ratón. En movimiento relativo, el valor de coordenada ya rellenado se convierte en una cantidad de desplazamiento; al arrastrar, primero se enfoca el cuadro de coordenadas de inicio o final, y luego se obtiene el punto correspondiente.
+- **Botón de vista previa en la barra de título**: Alterna la vista previa de comandos, mostrando en pantalla de forma continua flechas con el esquema de colores del tema; se cierra al hacer clic nuevamente o al cerrar el editor. El punto de inicio se define por la posición del puntero cuando el botón se ilumina; al arrastrar se muestra la línea desde el punto de inicio hasta el de fin, alineando la ventana de referencia a la esquina superior izquierda de la ventana objetivo. No se puede previsualizar si las coordenadas son variables; se mostrará un mensaje indicando que primero deben cambiarse a valores numéricos. Si no se encuentra la ventana objetivo bajo la ventana de referencia, también se mostrará un mensaje. La vista previa solo dibuja líneas y no mueve realmente el ratón.
+
+### 🧾 Formato de la instrucción
+- Los parámetros se guardan en la configuración; en la macro se escribe el número de serie.
+- Formato: `鼠标序号` o `鼠标序号_备注`
+- Ejemplo: `鼠标1`, `鼠标1_点按钮`
+- Los nombres antiguos `移动Pro序号` y `鼠标移动Pro序号` siguen siendo reconocidos y ejecutables, pero se recomienda cambiar a los nuevos nombres.
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "鼠标",
+  "config": {
+    "ActionType": "移动后单击",
+    "MouseObject": "左键",
+    "PosVarX": "200",
+    "PosVarY": "300",
+    "MouseMoveMode": "绝对移动",
+    "RefMode": "屏幕"
+  }
+}
+```
+
+ActionType es una subacción del ratón, kind es ratón; OperationType selecciona Pantalla, Ventana en primer plano o Ventana en segundo plano, WindowOrigin determina el origen de coordenadas de la ventana. La configuración anterior conserva el significado de marco exterior.
+
+---

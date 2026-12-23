@@ -1,0 +1,51 @@
+---
+title: "17 Intervallo"
+sidebar_position: 18
+---
+Categoria: Flusso
+
+![Interfaccia di configurazione dell'intervallo](/img/1.3/MacroCMD/Delay.png)
+
+### 📌 Funzionalità
+1. **Inserisci intervallo**: Posizionato tra due comandi. Quando l'esecuzione raggiunge questo comando, si attende prima di continuare con i comandi successivi.
+2. **Intervallo di ciclo**: Posizionato alla fine dell'intera macro. Dopo che ogni ciclo esterno ha completato l'esecuzione dei comandi, si attende questo intervallo prima di iniziare il ciclo successivo. Non modifica il numero di «Cicli» nella configurazione della macro.
+
+### 🧩 Descrizione dei tipi
+
+| Modalità | Regole di selezione valore |
+| --- | --- |
+| **Fisso** | Si attende sempre lo stesso intervallo di tempo. |
+| **Casuale** | Si seleziona un intervallo di tempo tra il tempo A e il tempo B. A ogni esecuzione viene selezionato nuovamente un valore, applicando poi «Fluttuazione del comando di intervallo». |
+
+### ⚙️ Parametri di configurazione
+1. **Intero**: Durata di attesa, unità in millisecondi. Ad esempio `3000` indica 3 secondi, `0` significa nessuna attesa.
+2. **Variabile**: Legge il valore corrente della variabile e lo utilizza come durata di attesa (in millisecondi).
+
+### 💡 Note importanti
+
+> 💡 **Fluttuazione dell'intervallo di comando**
+> La pagina di configurazione «Fluttuazione dell'intervallo di comando (%)» si applica solo a questo comando. Se non vengono specificati segni di meno o più, la fluttuazione avviene in entrambe le direzioni; ad esempio, con un intervallo di `3000` e una fluttuazione di `10`, il valore effettivo è circa `2700～3300` ms. Le attese tra il click ripetuto dei tasti e le ricerche multiple seguono l'«Intervallo di fluttuazione per ogni volta» e non sono correlate a questo elemento.
+
+1. **Intervallo di ciclo**: Il numero di volte in cui la macro deve ripetere è determinato dalla «Numero di cicli» configurata per questa macro; questo comando non può modificare tale numero. Posizionarlo alla fine fa sì che ogni ciclo si completi prima di attendere e poi procedere al ciclo successivo; ogni ciclo estrae casualmente un nuovo intervallo.
+2. **Interruzione**: Durante l'attesa è possibile sospendere o terminare la macro. Per attendere una condizione specifica o ottenere un risultato di timeout, utilizzare il comando «Attendi».
+
+### 🧾 Formato comando
+- Fisso: `间隔_时间A_备注`
+- Casuale: `间隔_时间A~时间B_备注`
+- Esempio: `间隔_500`, `间隔_500_等待`, `间隔_500~1000`, `间隔_500~1000_随机等待`
+- La configurazione precedente con `间隔序号` rimane operativa; dopo averla modificata e salvata, utilizzare il formato sopra indicato.
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "间隔",
+  "config": {
+    "Type": "固定",
+    "Time1": "250"
+  }
+}
+```
+
+Time1 è in millisecondi; in caso di valore casuale, inserire Time1 e Time2.
+
+---

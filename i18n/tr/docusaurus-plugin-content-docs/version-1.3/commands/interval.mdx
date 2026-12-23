@@ -1,0 +1,51 @@
+---
+title: "17 Aralık"
+sidebar_position: 18
+---
+Sınıflandırma: Akış
+
+![Aralıklı ayar arayüzü](/img/1.3/MacroCMD/Delay.png)
+
+### 📌 Özellikler
+1. **Aralıklı ekleme**: İki komut arasına yerleştirilir. Bu komuta ulaşıldığında önce beklenir, ardından sonraki komutlar çalışmaya devam eder.
+2. **Döngü aralıklı**: Bu komutun makronun sonuna yerleştirilmesi gerekir. Her dış döngüde tüm komutlar çalıştıktan sonra, bu süre boyunca beklenir ve sonraki döngü başlar. Makro ayarlarındaki "Döngü sayısı"nı değiştirmez.
+
+### 🧩 Type Descriptions
+
+| Mod | Değer alma kuralları |
+| --- | --- |
+| **Sabit** | Her çalışmada aynı süre beklenir. |
+| **Rastgele** | Zaman A ve Zaman B arasında bir süre çekilir. Her çalışmada yeniden çekilir ve ardından "Aralıklı komut dalgalanması" uygulanır. |
+
+### ⚙️ Parametre Ayarları
+1. **Integer**: Bekleme süresi, birim milisaniye. Örneğin `3000` 3 saniye, `0` ise bekleme yoktur.
+2. **Variable**: Değişkenin mevcut değerini okur ve bekleme süresi olarak kullanır (aynı zamanda milisaniyedir).
+
+### 💡 Önemli Notlar
+
+> 💡 **Interval Command Float**
+> Ayar sayfası "Interval Command Float (%)" sadece bu komuta uygulanır. İşaret yoksa hem yukarı hem de aşağı yönde dalgalanma olur; örneğin bekleme `3000`, dalgalanma `10` ise gerçek süre yaklaşık `2700～3300` ms olur. Tuş hızlıca basma (rapid fire) ve aramada birden fazla arama arasındaki bekleme "Her Bekleme Dalgalanması" üzerinden gerçekleşir ve bu öğeyle ilgilidir.
+
+1. **Loop Interval**: Makronun kaç kez döndüğü, bu makonda ayarlanan "Döngü Sayısı"na bağlıdır, bu komut bu sayıyı değiştiremez. Sona yerleştirilirse her döngü tamamlanınca bekleme yapılır ve sonraki döngüye geçilir; rastgele bekleme her döngüde yeniden çekilir.
+2. **Interrupt**: Bekleme sırasında makronun durdurulması veya sonlandırılması mümkündür. Bir koşulu beklemek veya zaman aşımına uğramasını sağlamak için "Bekle" komutunu kullanın.
+
+### 🧾 Komut formatı
+- Fixed: `间隔_时间A_备注`
+- Random: `间隔_时间A~时间B_备注`
+- Example: `间隔_500`, `间隔_500_等待`, `间隔_500~1000`, `间隔_500~1000_随机等待`
+- Eski ayarlardaki `间隔序号` hala çalışır; düzenleme ve kayıttan sonra yukarıdaki formatta kullanılır.
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "间隔",
+  "config": {
+    "Type": "固定",
+    "Time1": "250"
+  }
+}
+```
+
+Time1 milisaniye cinsinden; rastgele seçim yaparken Time1 ve Time2 değerlerini girin.
+
+---

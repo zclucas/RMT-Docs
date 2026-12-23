@@ -1,0 +1,66 @@
+---
+title: "16 Text Ops"
+sidebar_position: 17
+---
+Kategorie: Variablen/Daten
+
+![Textverarbeitung-Konfigurationsinterface](/img/1.3/MacroCMD/TextOps.png)
+
+### 📌 Funktionen
+1. **Textumwandlung**: Aufteilen, Extrahieren, Ersetzen, Leerzeichen entfernen, Groß-/Kleinschreibung ändern, Statistiken erstellen, Zusammenfügen oder Zeitstempel umwandeln.
+2. **Ergebnis ausgeben**: Das verarbeitete Ergebnis speichert in Variablen oder Arrays, ohne die Quelldaten zu ändern (es sei denn, das Ergebnis wird unter demselben Namen gespeichert).
+
+### 🧩 Typen-Erklärung
+
+| Verarbeitungstypen | Verhalten |
+| --- | --- |
+| **Textaufteilung** | Unterstützung des Aufteilens nach Trennzeichen, fester Länge oder regulären Ausdrücken. Trennzeichen können Tabulatorzeichen, Zeilenumbruch, Zeilenumbruch mit Zeilenumbruch oder die aktuelle Zwischenablage sein. |
+| **Textextraktion** | Extrahieren Sie Zahlen, Buchstaben oder Chinesische Zeichen aus dem Text oder extrahieren Sie den passenden Teil nach Regular-Expressions. |
+| **Textersetzung** | Suchen und Ersetzen. Kann nach normalem Text oder nach Regular-Expressions erfolgen. |
+| **JSON** | 「Array zu JSON» wandelt einen angegebenen Array in JSON-Text um und schreibt ihn in eine Variable. «JSON zu Array» liest einen JSON-Array aus Text oder einer Variable und schreibt ihn in das Ziel-Array. |
+| **Leerzeichen entfernen** | Entfernen Sie Leerzeichen vor, nach oder an beiden Seiten oder entfernen Sie alle Leerzeichenzeichen. |
+| **Groß-/Kleinschreibung umwandeln** | Alles in Großbuchstaben, alles in Kleinbuchstaben oder jedes Wort in Großbuchstaben beginnen. |
+| **Textstatistik** | Zählen Sie Zeichen, Wörter oder Zeilen. Wörter werden nach zusammenhängenden englischen Buchstabenblöcken gezählt. |
+| **Textzusammenfügen** | In einem benutzerdefinierten Modus können Sie Text eingeben und Variablen oder Array-Referenzen einfügen. Im Array-Modus werden die Elemente eines angegebenen Arrays in der Reihenfolge zusammengefügt. |
+| **Zeitstempelverarbeitung** | Kann in Datum/Uhrzeit, Datum, Uhrzeit oder ein benutzerdefiniertes Format umgewandelt werden, oder ein oder alle Zeitmengen extrahiert werden. |
+
+### ⚙️ Konfigurationsparameter
+1. **Textquelle**: Hier können Sie Text eingeben oder eine Variable auswählen. Wenn der eingegebene Wert exakt einem existierenden Variablennamen entspricht, wird der aktuelle Wert der Variable bevorzugt verwendet. Für Textzusammenfügen ist «Benutzerdefiniert» standardmäßig ausgewählt; bei Auswahl von «Array» können Sie einen Array-Namen und ein Zusammenfügezeichen angeben.
+2. **Typ-Optionen / Typ-Parameter**: Ändern sich je nach obiger Verarbeitungstyp, z. B. Trennzeichen, Länge pro Abschnitt, Suchtext, Ersetztext, Regular-Expression.
+3. **Speichernamen**: «Texttrennung», «Textextraktion», «JSON zu Array» und «Alle Zeitmengen extrahieren» schreiben in ein Array, alle anderen Typen in eine Variable.
+4. **Hinmerkung**: Nach der Sequenznummer des Befehls schreiben, dient nur zur Identifizierung.
+5. **Verbindungssymbol**: Standardmäßig `-`, kann ein anderes Symbol eingegeben werden, oder Tabulator, Zeilenumbruch, Zeilenumbruch mit Zeilenumbruch oder die aktuelle Zwischenablage ausgewählt werden. Bei Auswahl der Zwischenablage liest der ausgeführte Befehl den Text der Zwischenablage.
+
+### 💡 Wichtige Hinweise
+
+> 💡 **JSON-Konvertierung**
+> Unterstützt verschachtelte Arrays, z. B. ["A",[1,2]]. Bei der Importierung werden true, false und null jeweils in 1, 0 und leere Zeichenketten umgewandelt. Bei falschem Eingabeformat oder vorhandenem Objekt wird das ursprüngliche Ergebnis beibehalten.
+
+> 💡 **Ersatz und Extraktion**
+> RegEx-Ersatz kann in der Ersatztextkette `$1` zur Referenz von Erfassungsgruppen verwenden. RegEx-Extraktion sammelt vollständige Übereinstimmungen; bei fehlender Übereinstimmung wird ein leeres Array geschrieben.
+
+1. **Trennresultat**: Nach dem Trennen sind es meist mehrere Abschnitte, die normalerweise in ein Array gespeichert werden, um dann mit dem «Array»-Befehl nach Positionen Werte abzurufen.
+2. **Zeitstempel**: «Aktueller Zeitstempel», Zeitstempel-Werte oder Variablen können verwendet werden. «Zeitmenge extrahieren» gibt den Integer des ausgewählten Teils zurück. «Alle Zeitmengen extrahieren» schreibt in der Reihenfolge Jahr, Monat, Tag, Stunde, Minute, Sekunde, Millisekunde in ein Array.
+3. **Benutzerdefiniertes Format**: Ein heller Hintergrund zeigt an, dass die Zeitdauer aktiviert ist. Beim Hinzufügen von Häkchen, Sortieren oder Ändern von Trennzeichen wird das Ergebnis rechts neben „Verarbeitungsmethode" vorgezeigt. Laufende Zeitstempel oder noch nicht zugewiesene Variablen werden mit dem aktuellen Zeitpunkt vorgezeigt.
+
+### 🧾 Befehlsformat
+- Die Parameter dieses Befehls werden in der Konfiguration gespeichert; im Makro schreiben Sie nur die Seriennummer.
+- Format: `文本处理序号`, mit Anmerkung: `文本处理序号_备注`
+- Beispiel: `文本处理1`, `文本处理1_按逗号拆`
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "文本处理",
+  "config": {
+    "Type": "大小写转换",
+    "Name": "HELLO",
+    "ArgsType": "全部小写",
+    "SaveName": "Lower"
+  }
+}
+```
+
+Type ist die Verarbeitungstyp; ArgsType muss einem Muster dieser Type entsprechen; bei normalen Namen wird bei fehlendem gleichnamigen Variablen der Text wörtlich verarbeitet.
+
+---

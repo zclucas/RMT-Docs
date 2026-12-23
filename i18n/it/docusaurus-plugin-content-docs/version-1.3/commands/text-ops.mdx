@@ -1,0 +1,66 @@
+---
+title: "16 Ops di testo"
+sidebar_position: 17
+---
+Categoria: Variabile/Dati
+
+![Interfaccia di configurazione dell'elaborazione testo](/img/1.3/MacroCMD/TextOps.png)
+
+### 📌 Funzionalità
+1. **Trasformazione testo**: Supporta la separazione, l'estrazione, la sostituzione, la rimozione degli spazi, il cambio di maiuscole/minuscole, la statistica, l'unione e la conversione degli orologi.
+2. **Scrittura del risultato**: Salva il risultato elaborato in una variabile o un array senza modificare la variabile sorgente (a meno che il risultato non venga assegnato allo stesso nome).
+
+### 🧩 Descrizione dei tipi
+
+| Tipi di elaborazione | Comportamento |
+| --- | --- |
+| **Separazione testo** | Supporta la separazione tramite delimitatore, lunghezza fissa o regolare. Il delimitatore può essere tabulazione, ritorno a capo, avanzamento di riga, ritorno a capo avanzamento di riga o l'attuale area di taglio. |
+| **Estrazione testo** | Estrai numeri, lettere o caratteri cinesi dal testo, oppure estrai le parti corrispondenti tramite espressioni regolari. |
+| **Sostituzione testo** | Cerca e sostituisci. È possibile corrispondere tramite testo normale o tramite espressioni regolari. |
+| **JSON** | 「Conversione array in JSON» converte un array specifico in testo JSON e lo scrive in una variabile. «Conversione JSON in array» legge un array JSON contenuto in testo o in una variabile e lo scrive in un array di destinazione. |
+| **Rimozione spazi** | Rimuovi spazi all'inizio, alla fine, da entrambi i lati, oppure rimuovi tutti i caratteri bianchi. |
+| **Conversione maiuscole/minuscole** | Maiuscolo tutto, minuscolo tutto, oppure capitalizza la prima lettera di ogni parola. |
+| **Statistica testo** | Conta il numero di caratteri, parole o righe. Il conteggio delle parole si basa su segmenti di lettere inglesi continui. |
+| **Concatenazione testo** | Il modello personalizzato consente di inserire testo e riferimenti a variabili o array. Il modello array concatena in ordine gli elementi di un array specificato. |
+| **Elaborazione timestamp** | Può essere convertito in data/ora, data, ora o un formato personalizzato, oppure può estrarre una o tutte le quantità temporali. |
+
+### ⚙️ Parametri di configurazione
+1. **Origine testo**: È possibile inserire testo o selezionare una variabile. Se il valore inserito corrisponde esattamente al nome di una variabile esistente, viene utilizzata preferibilmente il valore corrente della variabile. Per la concatenazione di testo il valore predefinito è «Personalizzato»; selezionando «Array» è possibile specificare il nome dell'array e il simbolo di concatenazione.
+2. **Opzioni tipo / Parametri tipo**: Variano in base al tipo di elaborazione sopra indicato, ad esempio separatore, lunghezza per segmento, testo da cercare, testo da sostituire, espressioni regolari.
+3. **Nome file**: «Divisione testo», «Estrazione testo», «Conversione JSON in array» e «Estrazione di tutte le quantità temporali» vengono scritti in un array; gli altri tipi vengono scritti in una variabile.
+4. **Note**: Scritte dopo il numero di sequenza della stringa di comando, servono solo per l'identificazione.
+5. **Simbolo di concatenazione**: Di default `-`, è possibile inserire altri simboli o selezionare tabulazione, ritorno a capo, avanzamento di riga, ritorno a capo e avanzamento di riga o l'attuale area di taglio. Quando si seleziona l'area di taglio, durante l'esecuzione del comando viene letto il testo dell'area di taglio.
+
+### 💡 Note importanti
+
+> 💡 **Conversione JSON**
+> Supporta array nidificati, ad esempio ["A",[1,2]]. Durante l'importazione, true, false e null vengono convertiti rispettivamente in 1, 0 e stringa vuota. In caso di formato di input errato o presenza di oggetti, il risultato originale viene mantenuto.
+
+> 💡 **Sostituzione ed estrazione**
+> La sostituzione regolare può fare riferimento ai gruppi di cattura con `$1` nel testo di sostituzione. L'estrazione regolare raccoglie l'intero match; in caso di mancato ritrovamento, viene scritto un array vuoto.
+
+1. **Risultato di divisione**: Dopo il taglio, di solito si ottengono più segmenti, che vengono generalmente salvati in un array, per poi essere recuperati in base alla posizione usando il comando «Array».
+2. **Timestamp**: È possibile utilizzare «Timestamp corrente», il valore numerico del timestamp o una variabile. «Estrazione quantità temporale» restituisce l'intero del segmento selezionato. «Estrazione tutte le quantità temporali» scrive in ordine anno, mese, giorno, ora, minuto, secondo, millisecondo in un array.
+3. **Format personalizzato**: Lo sfondo chiaro indica che la quantità temporale è attiva. Quando si seleziona, si ordina per trascinamento o si modifica il separatore, viene mostrata una anteprima dei risultati a destra di «Metodo di elaborazione». Durante l'esecuzione, gli orologi temporali o le variabili non ancora assegnate mostrano l'ora corrente.
+
+### 🧾 Formato comando
+- I parametri di questo comando vengono salvati nella configurazione; nella macro scrivere solo il numero di serie.
+- Formato: `文本处理序号`, con nota: `文本处理序号_备注`
+- Esempio: `文本处理1`, `文本处理1_按逗号拆`
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "文本处理",
+  "config": {
+    "Type": "大小写转换",
+    "Name": "HELLO",
+    "ArgsType": "全部小写",
+    "SaveName": "Lower"
+  }
+}
+```
+
+Type è il tipo di elaborazione; ArgsType deve appartenere a uno dei pattern di quel Type; se un Name normale non trova una variabile con lo stesso nome, elabora il testo letteralmente.
+
+---

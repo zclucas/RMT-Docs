@@ -1,0 +1,227 @@
+---
+title: "Esempi di utilizzo"
+sidebar_position: 3
+---
+### 1️⃣. Attivatore di ripetizione tramite tasto
+
+**Descrizione delle funzionalità**: Quando premi il tasto di attivazione, il software RMT ti aiuta a cliccare rapidamente e in modo continuo il tasto.
+
+**Procedura operativa**:
+
+1. Nella scheda «Macro», nel modulo «Macro di attivazione», clicca su «Nuova macro» e seleziona «Tastiera e mouse» come origine di attivazione.
+2. Imposta il tasto di attivazione: clicca sul pulsante `Modifica` dell'editor dei tasti di attivazione, nella nuova finestra seleziona il tasto di attivazione (ad esempio `F6`) e clicca su `OK`.
+3. Apri l'editor delle macro, seleziona «Tasto», spunta A. L'operazione del tasto è impostata su «Clicca», la durata del clic è impostata su 100 millisecondi, il numero di clic su 10, l'intervallo tra ogni clic su 200 millisecondi. Conferi successivamente la finestra del tasto e quella dell'editor delle macro.
+![Schema di configurazione della macro di attivazione](/img/1.3/Quickly/KeyMacro.png)
+ ***Immagine: Interfaccia di editing della macro di attivazione***
+
+![Interfaccia di configurazione del pulsante finale](/img/1.3/Quickly/MultiplyClickSet.png)
+***Immagine: Layout del pulsante della versione precedente, il campo corrente è «Numero di click».***
+4. Clicca sul pulsante `Salva` in basso a sinistra dell'interfaccia principale.
+
+**Effetto della configurazione**: quando si preme il pulsante di attivazione `F6`, il software simula la pressione di `10` volte il tasto `A`, con un tempo di pressione di `100ms` e un intervallo di `200ms` per ogni pressione; la durata totale dell'istruzione è `2800ms`.
+
+---
+
+### 2️⃣. Attivazione della macro tramite combinazione di tasti
+
+**Descrizione della funzione**: la macro viene attivata solo quando una specifica combinazione di tasti viene premuta contemporaneamente.
+
+**Procedura operativa**:
+
+1. Nella scheda «Macro», nel modulo «Macro di attivazione», clicca su «Nuova macro» e seleziona «Tastiera e mouse» come origine di attivazione.
+2. Imposta i tasti di attivazione: nell'interfaccia di editing del `Chiave di scatto`, seleziona la combinazione desiderata, ad esempio `Ctrl + Alt + A`.
+![Interfaccia di configurazione del tasto di attivazione](/img/1.3/Quickly/ComTriggerSet.png)
+***Immagine: Interfaccia di configurazione del tasto di attivazione***
+
+3. Impostazione comando macro: nell'interfaccia di editing `宏指令` → nel menu di comando cliccare su `Fuori.` → inserire `RMT` in `Contenuto di output` → cliccare sul pulsante `OK` dell'interfaccia di editing dell'output → cliccare sul pulsante `OK` dell'interfaccia di editing della macro.
+![Interfaccia di configurazione delle ultime impostazioni dei tasti](/img/1.3/Quickly/OutputSet.png)
+***Immagine: Interfaccia di configurazione delle comandi di output***
+
+4. Clicca sul pulsante `Salva` in basso a sinistra dell'interfaccia principale.
+
+**Effetto della configurazione**: quando si preme il tasto di attivazione `Ctrl + Alt + A`, il software assiste nell'output del testo `RMT`
+
+---
+
+### 3️⃣. Combinazione di tasti per l'attivazione
+
+**Descrizione della funzione**: premendo un tasto, esegue automaticamente un insieme di azioni di combinazione di tasti, ad esempio premendo `F9` invia automaticamente `Ctrl + V`.
+
+**Procedura operativa**:
+
+1. Nella scheda «Macro», nel modulo «Macro di attivazione», clicca su «Nuova macro» e seleziona «Tastiera e mouse» come origine di attivazione.
+2. Imposta il tasto di attivazione: clicca sul pulsante `Chiave di scatto`, nella nuova finestra seleziona il tasto di attivazione, ad esempio `F9`.
+3. Impostazione comando macro: nell'interfaccia di editing `宏指令` → nel menu di comando cliccare su `Chiave` → cliccare su `Ctrl` → cliccare su `V` → Conferma → cliccare sul pulsante `OK` dell'interfaccia di editing della macro.
+![Interfaccia di configurazione finale](/img/1.3/Quickly/ComMacro.png)
+***Immagine: Interfaccia di configurazione della combinazione di tasti***
+
+4. Clicca sul pulsante `Salva` in basso a sinistra dell'interfaccia principale.
+
+**Effetto della configurazione**: quando si preme il tasto di attivazione `F9`, il software assiste nella pressione di `Ctrl + V`
+
+---
+
+### 4️⃣. Registrazione dei comandi (Registratore macro)
+
+**Descrizione della funzione**: registra automaticamente le tue operazioni su tastiera e mouse, generando automaticamente comandi macro.
+
+**Procedura operativa**:
+
+1. Apri l'editor macro: Interfaccia principale → Pulsante Modifica macro
+2. Attiva la registrazione: Interfaccia di modifica macro → seleziona `Registrazione`
+3. Esegui in qualsiasi luogo le azioni che desideri registrare (premi tasti, fai clic, ecc.).
+4. Termina la registrazione: Interfaccia di modifica macro → deseleziona `Registrazione` (i comandi registrati vengono automaticamente inseriti nella casella dei comandi e copiati negli appunti).
+![Immagine registrazione comandi](/img/1.3/Quickly/RecordSet.png)
+***Immagine: Interfaccia registrazione comandi***
+
+5. Clicca sul pulsante `OK` nell'interfaccia di modifica comandi macro.
+6. Imposta il tasto di attivazione: clicca sul pulsante `Chiave di scatto`, nella nuova finestra seleziona il tasto di attivazione, ad esempio `F9`.
+7. Clicca sul pulsante `Salva` in basso a sinistra nell'interfaccia principale per completare la configurazione.
+
+**Effetto della configurazione**: quando si preme il tasto di attivazione `F9`, viene eseguita automaticamente la registrazione.
+📌 Il registratore è adatto per creare rapidamente flussi operativi, che possono essere successivamente affinati manualmente.
+
+---
+
+### 5️⃣. Macro stringa
+
+**Descrizione funzionalità**:
+- Quando viene premuto una serie di stringhe impostate, viene attivata la macro.
+- Ad esempio, inserire stringhe come `wasd、word、aa、aaaa`
+- La differenza tra macro stringa e macro tasto è che la macro stringa si attiva in base alla stringa inserita, mentre la macro tasto si attiva in base allo stato del tasto.
+
+**Procedura operativa**:
+1. Nella scheda «Macro», trova il modulo «Attiva macro».
+2. Clicca su «Nuova macro» e imposta la fonte di attivazione su «Stringa».
+3. Imposta il tasto di attivazione: clicca sul pulsante `Chiave di scatto`, nella nuova finestra clicca due volte su `按钮A`.
+![Interfaccia di configurazione finale delle combinazioni di tasti](/img/1.3/Quickly/StrTriggerSet.png)
+***Immagine: Interfaccia di configurazione delle chiavi di attivazione per le macro testuali***
+
+3. Impostare il comando macro: fare clic sul pulsante `宏指令` → nel menu Comandi fare clic su `Corri!` → inserire `notepad.exe` nel campo Destino → fare clic sul pulsante `OK` nell'interfaccia di modifica → fare clic sul pulsante `OK` nell'interfaccia di modifica del comando macro.
+![Interfaccia di configurazione finale delle combinazioni di tasti](/img/1.3/Quickly/RunSet.png)
+***Immagine: Interfaccia di configurazione del comando di esecuzione***
+
+4. Clicca sul pulsante `Salva` in basso a sinistra dell'interfaccia principale.
+
+**Effetto della configurazione**: quando si fa doppio clic su `按键A`, il software apre notepad.exe
+
+---
+
+### 6️⃣. Macro temporizzate (attivazione a un orario specifico)
+
+**Descrizione della funzione**: quando l'orario specificato viene raggiunto, la macro viene attivata.
+
+**Procedura operativa**:
+
+1. Nel scheda «Macro», nel modulo «Attiva macro», fare clic su «Aggiungi macro», selezionare «Temporizzato» come origine dell'attivazione.
+2. Fare clic sul pulsante «Temporizzato», selezionare «Singolo», impostare l'orario di inizio a due minuti dopo. Per eseguire ripetutamente, selezionare «Attivazione ciclica» e impostare l'intervallo, oppure scegliere «All'avvio del software».
+3. Imposta l'orario di fine e la durata del compito in base alle esigenze. La durata fissa viene calcolata a partire da ogni attivazione; al raggiungimento della scadenza viene fermata solo l'esecuzione corrente. Prima di salvare, è possibile visualizzare l'orario di prossima attivazione nell'editor.
+![Interfaccia di configurazione finale delle pulsanti](/img/1.3/Quickly/TimingSet.png)
+***Immagine: Interfaccia di configurazione del tempo per le macro temporizzate***
+
+4. Clicca su «Comando macro», aggiungi un comando «Messaggio», seleziona «Finestra software», inserisci il testo da visualizzare e salva il comando macro.
+![Interfaccia di configurazione finale delle pulsanti](/img/1.3/Quickly/TimingOutputSet.png)
+***Immagine: Interfaccia di configurazione delle comandi di output***
+
+5. Clicca su «Applica e salva» in basso a sinistra dell'interfaccia principale.
+
+**Effetto della configurazione**: Quando viene raggiunto il tempo impostato, la finestra software visualizza il contenuto di testo specificato.
+
+---
+
+### 7️⃣. Cerca immagini (Riconoscimento immagine)
+
+**Descrizione della funzione**: Cerca un'immagine specifica sullo schermo; una volta trovata, esegui l'azione di clic. (Realizza il like su Bilibili tramite pulsante)
+
+**Procedura operativa**:
+1. Nella scheda «Macro», nel modulo «Macro di attivazione», clicca su «Nuova macro» e seleziona «Tastiera e mouse» come origine di attivazione.
+2. Imposta la chiave di attivazione: clicca sul pulsante `Chiave di scatto`, seleziona la chiave nella nuova finestra, ad esempio `F7`.
+3. Imposta il comando macro: nell'interfaccia di modifica `宏指令` → nella sezione comandi clicca su `Ricerca`.
+4. Apri un video di Bilibili dell'UP: https://www.bilibili.com/video/BV1oWVRzaEzk
+5. Imposta l'immagine: clicca sul pulsante `Cattura schermo`, cattura l'immagine che vuoi riconoscere; includi solo le parti caratteristiche riconoscibili.
+![Screenshot](/img/1.3/Quickly/Star.png)
+***Immagine di riferimento: cattura lo screenshot (devi farlo tu, poiché i colori e le dimensioni di zoom possono variare tra computer diversi)***
+
+6. Imposta l'area di ricerca (opzionale): premi `F1` e poi clicca e trascina con il `鼠标左键` un'area rettangolare
+7. Imposta il click: seleziona la casella per trovare il target e poi muovi il mouse sul target per cliccare
+![Interfaccia di configurazione della ricerca finale](/img/1.3/Quickly/SearchSetting.png)
+ ***Immagine di riferimento: interfaccia di configurazione dell'istruzione di ricerca***
+
+8. Conferma la configurazione: clicca il pulsante `OK` nell'interfaccia di modifica della ricerca → clicca il pulsante `OK` nell'interfaccia di modifica dell'istruzione macro.
+9. Clicca il pulsante `Salva` in basso a sinistra nell'interfaccia principale per completare l'operazione.
+
+**Effetto della configurazione**: quando premi il trigger key `F7`, il software aiuta a trovare l'icona del like, si sposta automaticamente e clicca
+
+📌 Nota: l'immagine non deve essere ingrandita o ridimensionata; le dimensioni 48*48 garantiscono il miglior riconoscimento. Ridurre l'area di ricerca riduce il consumo delle prestazioni e aumenta la velocità di ricerca.
+
+---
+
+### 8️⃣. Ricerca colore
+
+**Descrizione della funzione**: cerca un colore specifico in un'area dello schermo designata (utile per rilevare lo stato dell'interfaccia utente).
+
+**Procedura operativa**:
+
+1. Nella scheda «Macro», nel modulo «Macro di attivazione», clicca su «Nuova macro» e seleziona «Tastiera e mouse» come origine di attivazione.
+2. Imposta il tasto di attivazione: clicca il pulsante `Chiave di scatto`, nella nuova finestra seleziona un tasto di attivazione, ad esempio `F6`.
+3. Imposta il comando macro: nell'interfaccia di modifica `宏指令` → nella sezione comandi clicca su `Ricerca`.
+4. Imposta il tipo di ricerca: seleziona Colore per il tipo di ricerca
+5. Prendi il colore: posiziona il mouse sulla posizione di prelievo e premi `F3` per completare l'operazione di prelievo; il riquadro di testo del colore verrà automaticamente riempito con il valore del colore
+6. Imposta l'istruzione dopo il find: configura qualsiasi istruzione desiderata
+7. Impostazione dopo il mancato rilevamento: configura un qualsiasi comando
+![Interfaccia di configurazione della ricerca finale](/img/1.3/Quickly/SearchColorSet.png)
+***Immagine di riferimento: interfaccia di configurazione dell'istruzione di ricerca***
+
+8. Conferma delle impostazioni: clicca il pulsante `OK` nell'interfaccia di modifica dell'output → clicca il pulsante `OK` nell'interfaccia di modifica del comando macro.
+9. Clicca il pulsante `Salva` nella parte sinistra dell'interfaccia principale.
+
+**Effetto della configurazione**: quando viene premuto il trigger key `F6`, il software esegue il comando dopo il rilevamento se trova il colore, altrimenti esegue il comando dopo il mancato rilevamento.
+
+📌 Nota: ridurre l'ambito di ricerca riduce il consumo delle prestazioni e aumenta la velocità di ricerca; se non si limita l'ambito di ricerca, qualsiasi presenza di questo colore sullo schermo scaterà l'evento, il che potrebbe non essere ciò che desideri.
+
+---
+
+### 9️⃣. Ricerca testo (Riconoscimento OCR)
+
+**Descrizione della funzione**: riconosce il contenuto testuale sullo schermo ed esegue operazioni condizionali in base a questo.
+
+**Procedura operativa**:
+
+1. Nella scheda «Macro», nel modulo «Macro di attivazione», clicca su «Nuova macro» e seleziona «Tastiera e mouse» come origine di attivazione.
+2. Impostazione del trigger key: clicca il pulsante `Chiave di scatto`, nella nuova finestra seleziona il trigger key, ad esempio `F3`.
+3. Imposta il comando macro: nell'interfaccia di modifica `宏指令` → nella sezione comandi clicca su `Ricerca`.
+4. Impostazione del tipo di ricerca: seleziona Testo per il tipo di ricerca.
+5. Impostazione del testo: inserisci il testo da cercare nella casella di modifica del testo (ad esempio: testo di test).
+6. Imposta l'area di ricerca (opzionale): premi `F1` e poi clicca e trascina con il `鼠标左键` un'area rettangolare
+7. Impostazione del comando dopo il rilevamento: configura un qualsiasi comando.
+8. Impostazione del comando dopo il mancato rilevamento: configura un qualsiasi comando.
+![Interfaccia di configurazione della ricerca finale](/img/1.3/Quickly/SearchTextSet.png)
+***Immagine di riferimento: interfaccia di configurazione dell'istruzione di ricerca***
+
+9. Conferma delle impostazioni: fai clic sul pulsante `OK` nell'interfaccia Cerca/Modifica → fai clic sul pulsante `OK` nell'interfaccia Modifica Comandi Macro.
+10. Fai clic sul pulsante `Salva` nella parte sinistra dell'interfaccia principale.
+
+**Effetto della configurazione**: quando viene premuto il trigger key `F3`, il software esegue il comando dopo la ricerca una volta identificato il testo, altrimenti esegue il comando dopo la ricerca non trovata.
+
+---
+
+### 🔟. Spostamento
+
+**Descrizione della funzione**: sposta il mouse alle coordinate specificate. Per lo spostamento assoluto inserisci le coordinate dello schermo, per quello relativo inserisci lo spostamento rispetto al cursore corrente. Per l'uso di variabili coordinate, il click dopo lo spostamento, il riferimento delle coordinate della finestra o per tracciati realistici usa «Mouse», per ruotare la telecamera in gioco usa «Spostamento incrementale». Per ulteriori dettagli consulta il manuale dei comandi.
+
+**Procedura operativa**:
+
+1. Nella scheda «Macro», nel modulo «Macro di attivazione», clicca su «Nuova macro» e seleziona «Tastiera e mouse» come origine di attivazione.
+2. Imposta la chiave di attivazione: fai clic sul pulsante `Chiave di scatto`, nella nuova finestra seleziona la chiave di attivazione, ad esempio `F4`.
+3. Imposta il comando macro: fai clic sul pulsante `宏指令` → nella sezione Comandi fai clic su `Muovetevi!`.
+4. Imposta le coordinate di spostamento: modifica `坐标位置x`, `坐标位置y`.
+5. Imposta la velocità di spostamento: modifica la velocità di spostamento (100 significa teletrasporto).
+![Interfaccia di configurazione del movimento finale](/img/1.3/Quickly/MoveSet.png)
+***Immagine: Interfaccia di configurazione del comando di spostamento***
+
+6. Fai clic sul pulsante `OK` nell'interfaccia di modifica del movimento → fai clic sul pulsante `OK` nell'interfaccia di modifica del comando macro.
+7. Fai clic sul pulsante `Salva` nella parte sinistra dell'interfaccia principale.
+
+**Configurazione effetto**: Quando si preme la chiave di attivazione `F4`, il software sposta il cursore del mouse alle coordinate desktop (100, 100)
+
+---

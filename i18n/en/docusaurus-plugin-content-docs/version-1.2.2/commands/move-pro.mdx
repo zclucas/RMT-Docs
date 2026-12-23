@@ -1,0 +1,30 @@
+---
+title: "6 Move Pro"
+sidebar_position: 7
+---
+**Command Interface**  
+![Configuration Interface](/img/1.2.2/MacroCMD/MovePro.png) 
+
+## Function Description
+The mouse pointer moves or clicks according to the parameters.
+
+## Keyboard Shortcuts
+- **F1**: Sets the current coordinates to the command target point.
+
+## Basic Parameters
+- **Coordinate Position X**: Integer/Variable.
+- **Coordinate Position Y**: Integer/Variable.
+- **Move Count**: Performs multiple moves (this parameter is only valid under relative displacement).
+- **Interval Between Moves**: Delays the next move after a set time following the start of movement (this parameter is only valid when Move Count > 1).
+
+## Relative Displacement
+1. **Check**: When checked, use relative displacement:
+  - Target Point X Coordinate: Current Mouse X Coordinate + Coordinate Position X.
+  - Target Point Y Coordinate: Current Mouse Y Coordinate + Coordinate Position Y.
+2. **Unchecked**: When unchecked, use absolute displacement.
+  - Target Point X Coordinate: Coordinate Position X.
+  - Target Point Y Coordinate: Coordinate Position Y.
+
+## Game View
+- This option is primarily used to adjust the game's camera view.
+- In this mode, mouse actions are forced to be movement, relative displacement, with a speed of 100.

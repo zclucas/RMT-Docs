@@ -1,0 +1,85 @@
+---
+title: "13 Extracto"
+sidebar_position: 14
+---
+Categoría: Variable/Datos
+
+![Configuración de extracción de variables](/img/1.3/MacroCMD/Extract.png)
+
+### 📌 Funcionalidad
+1. **Extracción de texto**: Primero obtenga un bloque de texto de la pantalla, el portapapeles o una ventana, luego extraiga números o texto según una plantilla y guárdelo en una variable.
+2. **Reintentable**: Si el reconocimiento falla o la plantilla no coincide, puede intentar nuevamente según el número de intentos y el intervalo.
+
+### 🧩 Explicación de tipos
+
+| Origen | Método de extracción |
+| --- | --- |
+| **Pantalla** | Realiza OCR en un rectángulo de la pantalla y luego extrae según la plantilla. |
+| **Portapapeles** | No realiza reconocimiento de texto en la pantalla; extrae directamente el texto existente en el portapapeles. |
+| **Ventana** | Extraer OCR en la zona de cliente de la ventana especificada y luego procesar el resultado. La ventana puede estar en segundo plano y no necesita estar en primer plano. |
+
+### ⚙️ Parámetros de configuración
+1. **Fuente de extracción**: Pantalla / Portapapeles / Ventana.
+2. **Texto a extraer**: Haga clic en el botón de edición a la derecha para modificar la plantilla; si está vacío, el primer variable recibirá todo el texto. Marque «Soportar saltos de línea» para conservar los saltos de línea y realizar coincidencias entre líneas; si no está marcado, se realizará una coincidencia por línea y el texto completo se unirá. `&x` extrae números, `&c` extrae texto. Los `{变量名}` en la plantilla se reemplazarán antes de la coincidencia.
+3. **Número de intentos / Intervalo entre intentos**: Solo se muestran estos elementos para la extracción de pantalla y ventana. Si la extracción no tiene éxito, se intentará de nuevo hasta lograrlo o agotar el número de intentos. El intervalo está sujeto a la «Variación del intervalo por intento».
+4. **Información de ventana**: Solo se utiliza durante la extracción de ventanas. Puede rellenar el identificador de ventana o coincidir por `标题⎖类名⎖进程名`. Si se coinciden múltiples ventanas, se procesará cada una por separado.
+5. **Modelo OCR**: La extracción de pantalla y ventana siempre utiliza la configuración global de OCR.
+6. **Rango de extracción**: La extracción de pantalla usa coordenadas de pantalla; la extracción de ventanas usa coordenadas de la zona de cliente. Puede seleccionar con F1.
+7. **Guardado de resultados**: Por defecto muestra var1. En el editor, haga clic en «+» para rellenar secuencialmente el contenido de extracción, con un máximo de 6 elementos. Al confirmar, se mostrarán las variables correspondientes en orden. Al tener éxito, sobrescribe las variables con el mismo nombre; en caso de fallo, conserva los valores existentes.
+8. **Nota**: Se escribe después del número de serie de la cadena de comandos, solo para identificación.
+
+### 💡 Notas especiales
+
+> 💡 **Posible fallo**
+> Si el OCR lee mal un carácter o si el resultado de reconocimiento no coincide con la plantilla, esta extracción fallará y no se escribirá el valor extraído.
+
+1. **Cómo escribir variables en caso de fallo**:
+   - Si la variable no existe y esta extracción falla: crea la variable con un valor de `0`.
+   - Si la variable ya existe y esta extracción falla: no cambies el valor original.
+   - Si la extracción es exitosa: escribe el valor extraído en esta ocasión.
+2. **Ejemplo de plantilla**:
+   - `&x`: extrae el primer número.
+   - `&c`: extrae el primer segmento de texto.
+   - `HP：&x`: extrae `HP：3,000` de `3000`.
+   - `坐标(&x,&x)`: extrae dos números de `坐标(10.5,8.6)`.
+   - `{Title}：&x`: si la variable `Title` actualmente es `血量`, coincide con `血量：20.5` y extrae el valor.
+3. **Número ilimitado**: continuará extrayendo hasta que tenga éxito; se puede interrumpir con Pausa o Terminar.
+
+### ⌨️ Atajos de teclado
+1. **F1**: selección de rango de extracción con el botón izquierdo del ratón.
+
+### 🧾 Formato de la instrucción
+- Los parámetros de este comando se guardan en la configuración; en la macro solo escriba el número de serie.
+- Formato: `变量提取序号`, con nota como `变量提取序号_备注`.
+- Ejemplo: `变量提取1`, `变量提取1_读血量`.
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "变量提取",
+  "config": {
+    "ExtractType": "剪切板",
+    "ExtractStr": "HP：&x",
+    "VariableArr": [
+      "HP",
+      "var2",
+      "var3",
+      "var4",
+      "var5",
+      "var6"
+    ],
+    "ToggleArr": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
+```
+
+Las plantillas usan &x para extraer números y &c para extraer texto; el array conserva seis elementos.
+
+---

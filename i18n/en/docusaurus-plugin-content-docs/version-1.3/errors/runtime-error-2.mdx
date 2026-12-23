@@ -1,0 +1,13 @@
+---
+title: "Runtime Error 2"
+sidebar_position: 3
+---
+Error occurs when running the RMT application
+![Problem Screenshot](/img/1.3/Question/Init.png) ![Problem Screenshot](/img/1.3/Question/Init1.png)
+
+**Cause:**
+RMT files are placed in a protected folder, causing RMT to lack permissions to create folders or access its own configuration file when running.
+**How to fix it**
+- Move the RMT files to a different location.
+- Remove protection restrictions on the relevant file: Windows Security Center -> Virus & threat protection -> Manage settings -> Folder block access -> Find the corresponding folder and remove it.
+---

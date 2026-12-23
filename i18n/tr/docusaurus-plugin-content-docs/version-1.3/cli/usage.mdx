@@ -1,0 +1,26 @@
+---
+title: "📌 Kullanım talimatları"
+sidebar_position: 2
+---
+Önce RMT'yi normal şekilde açın. Yazılım, program yolunu `rmt` ortam değişkenine yazacak ve `rmt` komutunu mevcut kullanıcının PATH'e ekleyecek. Sonra **terminali yeniden açın**; böylece herhangi bir dizinde doğrudan komut girebilirsiniz.
+
+| Proje | Açıklama |
+|------|------|
+| 🔤 **Ortam değişkeni `rmt`** | Derleme sürümü exe'ye, kaynak kodu sürümü ise `rmt.cmd`'ya (ve bu, AutoHotkey'yi çağırır) işaret eder. |
+| 🖥️ **`rmt` komutu** | Yeni açılan terminalde doğrudan kullanın; yazılım dizinine girmenize gerek yoktur. |
+| 🔢 **`m-n` konumu** | `m` sekme numarası, `n` ise o sekmedeki makro numarasıdır. İkisi de **1** ile başlar. Modül başlıklarını saymayın. Sıralama değiştiğinde numaraları tekrar kontrol edin. Örneğin `1-2`, ilk sekmedeki ikinci makroyu seçer. |
+| ✅ **Çıkış kodu `0`** | Başarılı bir çalıştırma. Sorgulama komutlarının sonuçları standart çıktıya yazılır. |
+| ❌ **Çıkış kodu `1`** | Yanlış parametreler veya sekme, makro, değişken veya dizinin bulunmaması. Nedeni standart çıktıya yazılır. |
+| ⏱️ **Çıkış kodu `2`** | Sürekli çalışan örneğin başlatma bekleme süresi doldu (maksimum 120 saniye), başlatma başarısız oldu veya bekleme komutu sonucu süresi doldu (15 saniye). Süre dolduktan sonra komut yine de çalışabilir; yeniden denemeden önce durumu kontrol edin. |
+
+> RMT zaten açıkken, komut mevcut örneğe devredilir ve çalışan makrolar kapatılmaz. RMT açık değilse, komut önce yazılımı başlatacak, ardından çalıştırılacaktır.
+
+> Yönetici olarak çalışırken, aynı isimli değişkenler ayrıca sistem ortam değişkenlerine yazılır ve sistem komutu girişi güncellenir.
+
+Her çağrı bir komutu çalıştırır. Değer içinde boşluk varsa çift tırnak kullanın. Başlatma anahtarları `-min`, `-admin`, `-elevated` ayrı ayrı analiz edilir; bu tam dizilerin `-set` veya `-get`'e bağımsız parametre olarak geçirilmesi engellenir.
+
+```bat
+rmt -set 标题 "第一行 内容"
+```
+
+---

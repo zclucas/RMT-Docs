@@ -1,0 +1,73 @@
+---
+title: "8 Búsqueda Combo"
+sidebar_position: 9
+---
+«Buscar Combo» utiliza un editor independiente: configure las condiciones generales de la combinación en el panel izquierdo y configure cada objetivo de búsqueda en tarjetas en el panel derecho. Los estilos de entrada de texto, iconos y botones son consistentes con «Buscar»; el contenido de información superior se envuelve automáticamente si el espacio es insuficiente.
+
+Categoría: Buscar / Reconocer imagen
+
+![Interfaz de configuración de Buscar Combo](/img/1.3/MacroCMD/SearchCombo.png)
+
+### 📌 Funcionalidad
+Configure múltiples objetivos de búsqueda en la misma instrucción; el éxito de la búsqueda en esta ronda se determina según el «Número de coincidencias». Cada objetivo puede buscar individualmente mediante imagen, color o texto; todos los objetivos seleccionan uniformemente la pantalla o ventana de búsqueda.
+
+### ⚙️ Parámetros de configuración
+
+| Elementos de configuración | Regla de combinación |
+| --- | --- |
+| **Tipo de búsqueda / Ventana objetivo** | Seleccione uniformemente pantalla o ventana en el panel derecho; tras seleccionar una ventana, esta se muestra como ventana objetivo para ser compartida por todos los objetivos. Las configuraciones antiguas se inicializan con el primer objetivo y se unifican tras guardar. |
+| **Lista de objetivos** | Añada, elimine y seleccione el objetivo actual en edición. Configure independientemente para cada objetivo el tipo (imagen / color / texto), alcance, contenido objetivo y umbral de similitud. |
+| **Número de coincidencias** | Seleccione «Todos» para indicar que se deben encontrar todos los objetivos; escriba un entero positivo para indicar que basta con encontrar al menos ese número de objetivos. La estadística cuenta el número de entradas de objetivos que cumplen la condición. |
+| **Número de intentos de búsqueda / Intervalo entre intentos** | Configure el número máximo de rondas de intento y el tiempo de espera entre rondas; si se selecciona «Infinito», se intentará continuamente hasta cumplir la condición o hasta que la macro se termine. |
+| **Acciones del ratón** | Se ejecuta solo cuando se cumplen todas las condiciones generales. El objetivo de pantalla puede ser un puntero móvil; el objetivo de ventana puede hacer clic en segundo plano. Al seleccionar «Mover al objetivo», el objetivo de ventana solo participa en la búsqueda. |
+| **Guardar resultados / Guardar puntos objetivo** | El éxito o el fracaso se puede escribir en una variable especificada. Los objetivos de pantalla escriben coordenadas de pantalla; los objetivos de ventana escriben coordenadas de la zona del cliente. Cuando hay un fallo general, se conservan los valores de coordenadas existentes. |
+| **Después de encontrar / Después de no encontrar** | Se ejecuta la rama correspondiente cuando se cumple la condición general o cuando se agotan los intentos limitados sin éxito. Ambas secciones pueden dejarse vacías. |
+
+### 💡 Notas especiales
+- Se busca cada ronda en orden según la lista de objetivos; una vez alcanzado el número de coincidencias requeridas, se termina la ronda sin garantizar que se continúe buscando objetivos posteriores.
+- Una vez cumplida la condición general, la rama «Después de encontrar» se ejecuta una sola vez; si hay múltiples posiciones, las variables de coordenadas del mismo grupo se escriben secuencialmente, conservándose finalmente la última posición escrita.
+- El rango seleccionado, la captura de pantalla y la extracción de color actúan sobre el objetivo seleccionado actualmente. Al cambiar de objetivo, se verifican los parámetros correspondientes para evitar rellenar el rango de un objetivo en otro.
+- Por ejemplo, si el objetivo A no se encuentra y el objetivo B se encuentra, la ronda es exitosa cuando el número de coincidencias es `1`, y fallida cuando se establece en «Todos».
+- Cuando se busca solo un objetivo, se usa «Buscar». La búsqueda Pro de múltiples objetivos de la versión antigua puede seguir editándose en este editor.
+
+### ⌨️ Atajos de teclado
+- **F1**: Selecciona el rango de búsqueda del objetivo actual.
+- **F2**: Captura una imagen del objetivo actual.
+- **F3**: Extrae el color.
+
+### 🧾 Formato de la instrucción
+- Los parámetros se guardan en la configuración; en la macro escriba `搜索Combo序号` o `搜索Combo序号_备注`.
+- Ejemplo: `搜索Combo1`, `搜索Combo1_检查多个按钮`
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "搜索Combo",
+  "config": {},
+  "options": {
+    "targets": [
+      {
+        "text": "按钮一",
+        "mouse": "无动作",
+        "x1": 0,
+        "y1": 0,
+        "x2": 640,
+        "y2": 480
+      },
+      {
+        "text": "按钮二",
+        "mouse": "无动作",
+        "x1": 0,
+        "y1": 0,
+        "x2": 640,
+        "y2": 480
+      }
+    ],
+    "satisfy": "所有"
+  }
+}
+```
+
+Los objetivos múltiples se usan con el array de objetivos superior, cada objetivo con abreviaturas como text/image/color; no es necesario copiar los campos predeterminados de SearchTargetArr completos.
+
+---

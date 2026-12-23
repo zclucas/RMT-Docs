@@ -1,0 +1,65 @@
+---
+title: "31 Screen Capture"
+sidebar_position: 32
+---
+Category: Extension
+
+![Screenshot Configuration Interface](/img/1.3/MacroCMD/ScreenShot.png)
+
+### 📌 Function
+1. **Region Screenshot**: Captures a rectangular area on the screen, or a rectangular area within a specific window's client region.
+2. **For Search**: Can write the full path of the saved image to a variable for use in subsequent "Search" or "Search Pro" commands as image material.
+
+### 🧩 Type Descriptions
+
+| Screenshot Type | Coordinate Reference |
+| --- | --- |
+| **Screen Screenshot** | Captures based on screen coordinates; independent of which window is in the foreground. |
+| **Window Screenshot** | Captures based on the window's client region coordinates; the window can be in the background. |
+| **Custom Screenshot** | Manually select the region when executing; if the selection is cancelled, this screenshot is skipped. |
+
+### ⚙️ Configuration Parameters
+1. **Screenshot Type**: Select Screen Screenshot, Window Screenshot, or Custom Screenshot. Custom Screenshot ignores preset coordinates.
+2. **Window Information**: Required only for Window Screenshot; cannot be empty. Click "Edit" to select with the mouse.
+3. **Start/End Coordinates**: Can use variables. The end coordinates (horizontal and vertical) must be greater than the start coordinates; the difference determines the image width and height. Screen Screenshot uses screen coordinates; Window Screenshot uses client region coordinates.
+4. When **Naming Method** is set to "Fixed", `NameType` is `固定名称`, such as saving a screenshot as `Shot3.png`. When set to "Auto-Increment", `NameType` is `默认`, and the next available number is used for naming.
+5. **Result Variables** save the full image path using `ResultSaveName`. The default is `ImgPath`; leaving it empty saves only the image.
+6. **Copy to Clipboard** corresponds to `ToClipboard=1`, copying the image along with saving the file.
+7. **Notes** are written after the serial number and are used only for identification.
+
+### 💡 Special Note
+
+> 💡 **Save Location**
+> Fixed saves to the current scheme's `Setting\<方案>\Images\TempShot`. If write permissions are denied in the installation directory, it saves to the cache directory `Cache/RMT_TempShot/<方案>`. You cannot manually specify a save path in the interface.
+
+1. **Search Reference**: Enter the same variable name in the image path field of the command to search for the most recently captured image.
+2. **Overwrite**: When **Naming Method** is set to "Fixed", repeated captures will overwrite files with the same name.
+3. **Depends on OpenCV**: This command uses OpenCV to capture screenshots; it will fail and prompt if the plugin is unavailable. It is unrelated to the "Screenshot Method" (Microsoft / RMT / SC) setting in the configuration, which is only used by "RMT Command · Screenshot".
+4. **Window Capture**: Captures only the first matching window; it will not capture multiple windows separately.
+
+### ⌨️ Keyboard Shortcuts
+1. **F1** / **Left-click to select capture area**: After selection, writes the start and end coordinates.
+
+### 🧾 Command Format
+- This command's parameters are saved in the configuration; macros only write the sequence number.
+- Format: `抓图序号`, with notes as `抓图序号_备注`
+- Examples: `抓图1`, `抓图1_当前血条`
+### MCP Generation Example
+
+```json
+{
+  "kind": "抓图",
+  "config": {
+    "ScreenShotType": "屏幕抓图",
+    "StartPosX": 0,
+    "StartPosY": 0,
+    "EndPosX": 200,
+    "EndPosY": 150,
+    "ResultSaveName": "ImagePath"
+  }
+}
+```
+
+Auto-save to the current configuration Images directory; ResultSaveName is a path variable, not a filename or directory. To customize the output path, use the direct screenshot command.
+
+---

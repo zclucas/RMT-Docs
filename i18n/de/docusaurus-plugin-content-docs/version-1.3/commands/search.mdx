@@ -1,0 +1,82 @@
+---
+title: "7 Suchen"
+sidebar_position: 8
+---
+Kategorie: Suche / Bilderkennung
+
+![Suchkonfigurationsinterface](/img/1.3/MacroCMD/Search.png)
+
+### 📌 Funktionen
+1. **Bildschirm-Suche**: Suchen Sie nach Bildern, Farben oder Text in einem bestimmten Bereich des Bildschirms.
+2. **Zweigausführung**: Führen Sie bei Erfolg oder Misserfolg jeweils einen Befehl aus (lassen Sie es leer, um nur zu suchen und keine Verzweigung zu verwenden).
+3. **Unabhängiger Einstiegspunkt**: „Suchen" verarbeitet die Zuordnung eines oder aller Ziele; „Suchen Combo" verarbeitet Zielkombinationen. Beide unterstützen das Bild-, Farb- und Textmatchen in Bildschirmen und Fenstern.
+
+### Suchmodus
+
+- **Eine Übereinstimmung**: Eine Zielposition wird übereinstimmt gefunden; Mausaktionen können ausgeführt und X-, Y-Koordinaten gespeichert werden.
+- **Alle Übereinstimmungen**: Alle Koordinaten übereinstimmender Ziele werden zurückgegeben; Koordinaten werden in der Suchreihenfolge in ein Koordinatenarray geschrieben; bei fehlender Übereinstimmung wird das Array geleert.
+
+Bei der Bildsuche öffnen Sie den Bildeditor über das Stiftsymbol in der rechten oberen Ecke des Vorschaufensters. Wählenkeite links Werkzeuge aus und passen Sie oben die Parameter an. Beim Zuschneiden können Sie den Auswahlbereich mit dem Haken in der rechten oberen Ecke des Arbeitsbereichs anwenden; vor dem Wechseln des Werkzeugs können Sie den unvollendeten Zuschneidevorgang entweder anwenden oder verwerfen. Die Werkzeuge zum Mehrfachmarkieren und zum Über-Mehrfachmarkieren links erlauben das Markieren von Punkten einzeln. Das Originalbild wird mit blauen Kreisen und lila Quadraten für zwei Punktsätze angezeigt. Das Löschen der aktuell verwendeten Punktsätze stellt die Originalbilderkennung wieder her. Klicken Sie auf Bestätigen, um den aktuellen Zielzustand zurückzuschreiben.
+Für Suchkriterien mit mehreren Zielen verwenden Sie bitte die unabhängige Anweisung «Suche Combo», konfigurieren Sie die Kriterien separat in der Zielliste und legen Sie mindestens eine Trefferanzahl fest.
+
+Neue Einzeldziel-Anweisungen verwenden `搜索序号`, neue Mehrziel-Anweisungen verwenden `搜索Combo序号`. Alte Such-Pro, Such-All sowie Mehrziel-Daten, die zuvor in «Suche» gespeichert wurden, können weiterhin bearbeitet und ausgeführt werden; bei der Öffnung wird der entsprechende Editor nach dem tatsächlichen Modus ausgewählt.
+
+### 🧩 Typen-Erklärung
+
+| Suchziel | Eingabemethode |
+| --- | --- |
+| **Bildschirmbild** | Zielaufnahmen im Bereich abgleichen. Bilder können als lokale Dateien ausgewählt oder mit F2 direkt vor Ort eingefangen werden. |
+| **Bildschirmfarbe** | Im Bereich nach einer bestimmten Farbe suchen. Farben können manuell als HEX eingegeben oder mit F3 die Farbe an der aktuellen Mausposition abgerufen werden. |
+| **Bildschirmtext** | Im Bereich nach Text abgleichen, Unterstützung für reguläre Ausdrücke. |
+
+### ⚙️ Konfigurationsparameter
+1. **Suchbereich**: Tragen Sie vier ganze Zahlen für die Bildschirmkoordinaten in den Editor ein. Der Startpunkt muss sich links oben oder mit dem Endpunkt übereinstimmen. Der Suchbereich muss das Material bei der Bilderkennung enthalten; für OCR sind sowohl Breite als auch Höhe erforderlich. Der Bereich unterstützt variable Koordinaten; die genaue Gültigkeit wird vom aktuellen Editor überprüft.
+2. **Suchziel**: Wählen Sie ein lokales Dateiverzeichnis oder einen Screenshot für Bilder; geben Sie HEX-Farbcodes ein oder verwenden Sie F3 zum Farbauswahl; geben Sie Text direkt ein (Unterstützung für reguläre Ausdrücke, auch Variablenreferenzen möglich). Bei der Textsuche können OCR-Modelle ausgewählt werden; standardmäßig folgen sie den globalen Einstellungen.
+3. **Mausaktion**: Was soll mit der Maus geschehen, nachdem das Ziel gefunden wurde: Keine Aktion / Zum Ziel bewegen / Zum Ziel bewegen und 1-mal klicken / Zum Ziel bewegen und 2-mal klicken.
+4. **Zweigbefehle**: Sowohl der Befehl „Nachdem gefunden" als auch der Befehl „Nachdem nicht gefunden" können leer gelassen werden. Ein leerer Befehl bedeutet, dass nach der Suche der Hauptablauf fortgesetzt wird.
+5. **Hinweis**: Schreiben Sie nach der Sequenznummer des Befehls eine Notiz, die ausschließlich zur Identifizierung dient und die Suche nicht beeinflusst.
+
+### 💡 Wichtige Hinweise
+
+> 💡 **Puffer vor Zweig hinzufügen**
+> Nach dem Finden wird zuerst die Mausaktion ausgeführt, dann der Zweig „Nachdem gefunden". Wenn das Zielprogramm langsam reagiert, müssen am Anfang des Zweigs Puffer hinzugefügt werden, um zu vermeiden, dass sofort nach dem Klicken der nächste Schritt ausgeführt wird.
+
+1. **Match-Modus**: Bei der Suche nach Bildern und Farben werden Pixelmerkmale verglichen; bei der Suche nach Text wird zuerst OCR durchgeführt und dann der Text abgeglichen. Bei Änderungen der Zielgröße, Skalierung oder des Hintergrunds kann es notwendig sein, das Bild neu auszuwählen.
+2. **Textunterstützung für reguläre Ausdrücke**: Textsuche kann nach regulären Ausdrücken abgeglichen werden.
+3. **Bereich und Assets**: Je kleiner der Bereich und je kleiner das Bild, desto schneller ist die Geschwindigkeit. Schnapp dir nur die charakteristischen Teile, nicht den sich ändernden Hintergrund (Empfehlung: 32×32 oder 48×48).
+4. **dll-Ladefehler**: Bei Fehlermeldungen zu fehlgeschlagener DLL-Beladung für Bilder oder Textsuche, siehe „Probleme und Gegenmaßnahmen" oder führe auf der Werkzeugseite eine Dateiüberprüfung durch, um Plugins zu ergänzen.
+5. **Verlorene Bilder**: Bei Meldung „Bild nicht vorhanden", wenn sich der Softwareordner geändert hat, führe auf der Konfigurationsverwaltung eine „Konfigurationskalibrierung" durch.
+6. **Vereinheitlichte Suchfähigkeiten**: Die aktuelle Suche unterstützt Bildschirm- oder Fenstersuche, Suchanzahl und Intervall, Erfolg/Misserfolg und Koordinatenspeicherung; vollständige Übereinstimmungen werden über ein Koordinatenarray empfangen. „Pro-Suche" und „Alle-Suche" sind veraltete Kompatibilitätsnamen; bei der Verwendung neuer Funktionen wähle „Suche" oder „Suche Combo".
+
+### ⌨️ Tastenkürzel
+1. **F1**: Auswahlbereich aktivieren (nach Loslassen der linken Maustaste deaktivieren).
+2. **F2**: Schnappbild als Such-Asset verwenden und automatisch Suchbereich nach Bildposition und -größe auswählen.
+3. **F3**: Aktuelle Mauspositionsfarbe als Asset für Farbsuche auswählen.
+4. **Koordinaten- und Farbwahlwerkzeug**: Präzisere Bestimmung von Koordinaten und Farbauswahl.
+5. **Bereichsvorschau**: Auf Koordinatenetiketten klicken, um Vorschau zu wechseln; Vorschau-Rahmen ziehen, um Bereich zurückzugeben.
+
+### 🧾 Befehlsformat
+- Die Parameter dieses Befehls werden in der Konfiguration gespeichert; im Makro schreiben Sie nur die Seriennummer.
+- Format: `搜索序号`, mit Anmerkung: `搜索序号_备注`
+- Beispiel: `搜索1`, `搜索1_找血条`
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "搜索",
+  "config": {
+    "SearchType": "屏幕文本",
+    "SearchText": "按钮",
+    "StartPosX": 0,
+    "StartPosY": 0,
+    "EndPosX": 640,
+    "EndPosY": 480,
+    "SearchCount": 1,
+    "MouseActionType": "无动作"
+  }
+}
+```
+
+SearchText ist ein regulärer Ausdruck. Wenn MouseActionType=Keine Aktion ist, bewegt sich der Mauszeiger nicht. Bei Suche nach All werden die Ergebnis-Array mit AllSaveName gespeichert.
+
+---

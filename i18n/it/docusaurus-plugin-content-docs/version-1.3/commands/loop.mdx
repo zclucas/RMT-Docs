@@ -1,0 +1,56 @@
+---
+title: "19 Loop"
+sidebar_position: 20
+---
+Categoria: Flusso
+
+![Interfaccia di configurazione del ciclo](/img/1.3/MacroCMD/Loop.png)
+
+### 📌 Funzionalità
+1. **Esecuzione ripetuta**: esegue il blocco di istruzioni all'interno del ciclo un numero di volte specificato.
+2. **Controllo condizionale**: è possibile valutare una condizione all'inizio di ogni iterazione per decidere se eseguire quella volta o uscire dal ciclo.
+
+### 🧩 Descrizione dei tipi
+
+| Tipi di condizione | Esegui questa volta? |
+| --- | --- |
+| **Nessuno** | Nessuna condizione impostata; esegue solo in base al «numero di iterazioni». Termina quando il conteggio è raggiunto. |
+| **Condizione di continuità** | A ogni iterazione viene valutata prima la condizione. L'esecuzione del corpo del ciclo avviene solo se la condizione è soddisfatta; altrimenti il ciclo viene abbandonato. |
+| **Condizione di uscita** | A ogni iterazione viene valutata prima la condizione. Se la condizione è soddisfatta, il ciclo viene abbandonato immediatamente senza eseguire il corpo dell'iterazione corrente. |
+
+### ⚙️ Parametri di configurazione
+1. **Numero di iterazioni**: Imposta il numero massimo di volte in cui il corpo del ciclo può essere eseguito. È possibile inserire un numero, selezionare una variabile o scegliere «Infinito». La condizione può comunque terminare il ciclo in anticipo.
+2. **Condizione del ciclo**: Nessuno / Condizione di continuità / Condizione di uscita. È possibile aggiungere un numero arbitrario di condizioni, utilizzando lo stesso metodo di confronto e «se» utilizzato per le condizioni semplici.
+3. **Relazione logica**: Le condizioni multiple sono collegate da «E» (tutte devono essere soddisfatte) o «O» (basta che una sia soddisfatta).
+4. **Corpo del ciclo**: Combinazione di comandi da eseguire ad ogni iterazione.
+5. **Nota**: Scritta dopo il numero di sequenza della stringa di comando, serve solo per l'identificazione.
+
+### 💡 Note importanti
+
+> 💡 **Variabile numero di iterazioni**
+> Il corpo del ciclo può leggere la variabile di sistema «Numero di iterazioni». Il valore iniziale è `1`. All'inizio di ogni iterazione, tale variabile viene aggiornata prima della valutazione della condizione.
+
+1. **Salto**: Nel corpo del ciclo, aggiungi un «operazione macro», seleziona l'azione di salto e agisci direttamente sulla macro corrente. «Ciclo-Scappa da questa iterazione» passa all'iterazione successiva; «Ciclo-Scappa» termina l'ultimo livello di ciclo. Quando è necessaria una condizione, inserisci l'operazione macro nel ramo «Se / Se Pro».
+2. **Loop esterno**: Il numero di "cicli" nella configurazione della macro esegue l'intera macro di nuovo da capo; questo comando aggiunge un livello di ciclo all'interno della macro.
+3. **Pausa / Terminazione**: Durante l'esecuzione del ciclo, l'operazione può essere sospesa o interrotta.
+4. **Recupero variabile fallito**: Se la variabile necessaria per la condizione di valutazione non viene trovata, il ciclo termina. Per verificare l'esistenza di una variabile, selezionare "Variabile presente".
+
+### 🧾 Formato comando
+- I parametri di questo comando vengono salvati nella configurazione; nella macro scrivere solo il numero di serie.
+- Formato: `循环序号`, con nota: `循环序号_备注`
+- Esempio: `循环1`, `循环1_点十次`
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "循环",
+  "config": {
+    "LoopCount": "3",
+    "LoopBody": "间隔_50"
+  }
+}
+```
+
+Per i cicli di numero fisso usare config.LoopCount; per corpi di ciclo semplici è possibile usare una stringa nativa come config.LoopBody, ad esempio _intervallo_50. Per corpi di ciclo complessi usare un array di comandi loop_commands a livello superiore, non inventare body_type/body_config.
+
+---

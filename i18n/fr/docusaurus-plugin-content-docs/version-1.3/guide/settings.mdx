@@ -1,0 +1,42 @@
+---
+title: "⚙️ Paramètres logiciels"
+sidebar_position: 8
+---
+Utilisé pour régler les paramètres globaux régissant le comportement général et la simulation de la réalité :
+
+| Paramètres | Description |
+|--------|------|
+| ⏱️ **Variation du temps de clic (%)** | Fourchette de variation du temps de clic de la touche. Par exemple : si défini sur 10, un clic de 50 ms devient environ 45 ~ 55 ms. |
+| ⏳ **Variation de l'intervalle entre chaque clic (%)** | Délai de fluctuation pour plusieurs clics, recherches et extractions. Par exemple : si défini sur 10, 500 ms → environ 450 ~ 550 ms. |
+| ⌛ **Fluctuation de la commande d'intervalle (%)** | Plage de fluctuation de la commande d'intervalle. Par exemple : si défini sur 10, 3000 ms → environ 2700 ~ 3300 ms. |
+| ↔️ **Fluctuation de la coordonnée X (px)** | Plage de fluctuation de la coordonnée X lors de la simulation de clic. Par exemple : si défini sur 30, X=900 → environ 870 ~ 930. |
+| ↕️ **Fluctuation de la coordonnée Y (px)** | Plage de fluctuation de la coordonnée Y lors de la simulation de clic. Par exemple : si défini sur 50, Y=400 → environ 350 ~ 450. |
+| 🧵 **Nombre de threads** | `-1` : expansion à la demande, file d'attente en cas de manque de ressources ; `0` : un seul thread ; `n` : plusieurs threads fixes à n. |
+| ⚡ **Lancement au démarrage** | Lancer automatiquement le logiciel au démarrage. |
+| 🛡️ **Lancement en tant qu'administrateur** | Le logiciel obtient les privilèges d'administrateur après lancement. |
+| ⌨️ **Déverrouillage automatique des touches de modification** | Lors de l'activation d'une macro avec une touche de modification + une touche normale, la touche de modification se déverrouille automatiquement. |
+| 🔁 **Activation continue** | Appuyer, basculer ou maintenir enfoncé permet une activation continue. (Les touches sans événement de relâchement, comme la molette, ne sont pas affectées par cette option) |
+| 💬 **Avertissement sans variable** | Affiche une fenêtre de message si une variable inexistante est utilisée. |
+| 🪟 **Sous-fenêtre modale** | Seule la sous-fenêtre peut être fermée pour interagir avec la fenêtre principale. |
+| 🌐 **Langue / Langue** | Configure la langue d'affichage du logiciel. |
+| 🔤 **Police du logiciel** | Configure la police d'interface. |
+| 🧩 **Éditeur par défaut** | Configure le type d'éditeur qui s'ouvre lorsque le contenu de la macro est vide. |
+| 📸 **Méthode de capture** | Configure la méthode de réalisation de la capture ; si une erreur de capture se produit, veuillez basculer vers une autre méthode de capture. |
+| 🎮 **Type de manette** | Configure le type de bouton pour les macros de manette. |
+| ⌨️ **Appuyer en appuyant** | Options de réglage spécial lors d'un nouvel appui après que le bouton de la macro ait été enfoncé. |
+| 🎨 **Thème** | Configure les ratios de couleurs de l'ensemble du logiciel. |
+| ⌨️ **Raccourcis** | Modifiez les raccourcis clavier de l'ensemble du logiciel. |
+| ⏺️ **Enregistrement des commandes** | Configure certains détails d'enregistrement lors de l'enregistrement des commandes. |
+| 🎡 **Roue** | Configure la taille de la roue du menu, la méthode de déclenchement et l'emplacement d'affichage. |
+| 🪟 **Fenêtre flottante d'interface** | Configure la position par défaut, la taille et autres paramètres pour les macros de fenêtre flottante. |
+| 📺 **Surveilleur de macros** | Affiche les commandes exécutées, avec option de repliement en fenêtre flottante d'état en temps réel. |
+
+### Configuration et surveilleur
+
+- **Extension → Paramètres du module** : Configuration centralisée des outils de capture d'écran, OCR, mode d'ouverture d'Excel et reconnaissance d'images. Les modèles de traduction, les appareils et les glossaires sont configurés de manière unifiée dans le module de traduction ; après application et sauvegarde, ils sont disponibles pour toutes les commandes de traduction.
+- **Raccourcis clavier** : Classés en global, outils et débogage ; l'entrée vocale, l'extraction de texte, la capture d'écran, le free-paste et la "manga girl" sont regroupés dans la catégorie outils, non liés par défaut, les anciennes associations personnalisées sont conservées.
+- **Interface** : Le nom du menu déroulant est défini sur « Macro du menu déroulant – Menu déroulant » ; pour la « Fenêtre flottante de macro », l'affichage est activé au premier lancement de l'interface, sans paramètre de taille de police séparé.
+- **Fenêtre flottante du surveilleur** : Le point de la barre de titre se replie, le clic sur la fenêtre la déploie, le glisser-dépose sauvegarde la position. L'icône est un lapin avec un petit cercle en bas à droite ; le surveilleur de variables utilise `{x}`, le surveilleur de macros affiche les états prêt, en cours d'exécution, en pause ou en veille. Le contenu des variables est par défaut transparent, la barre de titre reste toujours opérationnelle ; l'interaction activée permet de modifier les variables en double-clic.
+- **Journal** : Le « Surveilleur de macros » contrôle le journal de flux standard ; « Surveilleur de macros en premier plan » enregistre indépendamment les messages en premier plan, option par défaut activée. Les journaux sont sauvegardés par date, le centre de journal propose un filtrage par date et niveau de langue, mise à jour automatique, possibilité de vidanger ou d'exporter.
+- **Extension → RMT** : Sous les permissions d'écriture, vous pouvez rafraîchir la base de connaissances, ajouter des fichiers ou des dossiers, ouvrir la liste d'indexation et les dossiers. Les documents sont copiés dans Docs/MyKnowledge et indexés automatiquement après mise à jour. Prend en charge le texte, la reconnaissance de texte dans les images et les documents Office. Lorsqu'un modèle API est utilisé, les fragments pertinents et les sources sont envoyés avec la question.
+- **Restauration et permissions** : Un bouton de restauration est disponible dans le coin supérieur droit de chaque module, désactivé par défaut ; il est activé par défaut lors du lancement par un administrateur. Définissez les permissions d'écriture dans « Paramètres → Extension → RMT ».

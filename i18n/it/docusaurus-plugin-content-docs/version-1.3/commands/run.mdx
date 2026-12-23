@@ -1,0 +1,45 @@
+---
+title: "30 Corri!"
+sidebar_position: 31
+---
+Categoria: Regolazione
+
+![Interfaccia configurazione esecuzione](/img/1.3/MacroCMD/Run.png)
+
+### 📌 Funzionalità
+1. **Apri target**: esegui file, processo o script, oppure apri un URL con il metodo predefinito del sistema.
+2. **Impostazioni avanzate**: per attendere la fine, impostare il modo di visualizzazione della finestra o per l'accesso all'input/output standard, seleziona «Avanzate» nell'editor. La funzione «Esegui Pro» originale è stata integrata qui.
+
+### ⚙️ Parametri di configurazione
+1. **Target**: inserisci percorso, URL o riga di comando. I `{变量名}` contenuti nel testo verranno sostituiti prima dell'esecuzione; i percorsi con spazi devono essere racchiusi tra virgolette doppie.
+2. **Nota**: utilizzata per identificare questo comando.
+3. **Modalità di esecuzione**: Le impostazioni avanzate supportano «senza attesa», «attesa + ritorno codice», «senza attesa + input», «attesa + input/output».
+4. **Modalità finestra**: Sfondo (nascosto) / Predefinito / Minimizzato / Massimizzato.
+5. **Input standard**: Utilizzato solo da «senza attesa + input» e «attesa + input/output»; il contenuto può fare riferimento a `{变量名}` già definito.
+6. **Variabile risultato**: «Attesa + ritorno codice» scrive il codice di uscita; «attesa + input/output» scrive in sequenza il codice di uscita, l'output standard e l'output di errore.
+7. **Codifica**: «Senza attesa + input» imposta la codifica di input; «Attesa + input/output» può impostare separatamente la codifica per input, output e flusso di errore, che devono corrispondere a quella del programma target.
+
+### 💡 Note importanti
+- «Senza attesa» continua immediatamente dopo l'avvio; le modalità di attesa continuano dopo la fine del processo target.
+- Se il target è vuoto o rimane vuoto dopo la sostituzione delle variabili, questa riga fallisce e il programma non viene avviato.
+- Le istruzioni «Esegui Pro» nelle configurazioni precedenti sono ancora compatibili; non è necessario creare istruzioni simili separatamente.
+
+### 🧾 Formato comando
+- I parametri vengono salvati nella configurazione; nella macro si indicano solo il numero di serie e eventuali note opzionali.
+- Esempio: `运行1`, `运行1_打开记事本`; compatibile con il formato vecchio `运行Pro1`.
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "运行",
+  "config": {
+    "Target": "C:\\Windows\\System32\\notepad.exe",
+    "Mode": "不等待",
+    "Option": "默认"
+  }
+}
+```
+
+Target è il percorso del programma target; Mode è senza attesa/attesa + ritorno codice, ecc.
+
+---

@@ -1,0 +1,17 @@
+---
+title: "📊 Query status"
+sidebar_position: 17
+---
+Check the status of macro `n` on tab `m`.
+
+```bat
+rmt -status 1-2
+```
+
+| Return value | Meaning |
+|--------|------|
+| `0` | Idle, currently not running. |
+| `1` | Running. |
+| `2` | Paused. |
+
+> Other software can read this number from the standard output. Exit code is `0` on success. Exit code is `1` if the tab or macro does not exist.

@@ -1,0 +1,98 @@
+---
+title: "18 Bekle"
+sidebar_position: 19
+---
+Sınıflandırma: Akış
+
+![Bekleme Yapılandırma Arayüzü (Değişken Koşulu)](/img/1.3/MacroCMD/Wait.png)
+
+### 📌 Özellikler
+Belirli bir koşulu tekrar kontrol eder, koşul sağlanınca aşağıdaki komutu çalıştırır. Pencere, dosya veya arayüz durumunun değişmesini beklemek için uygundur; sabit aralıklarla tamamlanma zamanını tahmin etmek yerine kullanmak yerine tercih edilir.
+
+### 🧩 Type Descriptions
+
+| Beklenen Nesne | Tamamlanma Koşulu |
+| --- | --- |
+| **Değişken** | Değişken değerlerini karşılaştırabilir, değişkenin var olup olmadığını kontrol edebilir ve "ve" veya "veya" kullanarak birden fazla koşulu birleştirebilirsiniz. |
+| **Tuş** | Klavye, fare veya oyun kolu tuşlarının basılı veya serbest bırakılmasını bekleyebilir; çoklu tuş kontrolü yapılandırılabilir. |
+| **Ekran Değişimi** | Ekran değişimini bekler. |
+| **Fare** | Fare hareketini veya farenin durmasını bekler. |
+| **Dosya** | Dosyanın varlığını, silinmesini veya değişimini bekleyin. |
+| **Panodan** | Sistem panosunun güncellenmesini bekleyin; aynı içeriği tekrar kopyalamak da tetikleyebilir. |
+| **Süreç** | Süreç adı veya PID'ye göre sürecin varlığını veya kapanışını bekleyin; her iki yöntem de değişken referansı kabul eder. |
+| **Pencere** | Pencere varlığını, etkinleştirilmesini, ekran değişikliğini, boyut değişikliğini, taşınmasını, kapanışını veya küçültülmesini bekleyin. |
+| 2. **Değişken Satırı**: "＋" ile değişken satırı ekleyin, satırın sonundaki silme düğmesine tıklayarak kaldırmak için. Sadece rastgele sayı türü için en küçük ve en büyük değer gösterir; diğer türler yeni değişken ve değer giriş kutusunu genişletir. | Sabit veya rastgele milisaniye sayısı, süre, an ve zaman damgası desteklenir. Rastgele milisaniye sayısı için en kısa ve en uzun süre girilebilir veya değişken referansı kullanılabilir. Zaman damgaları milisaniye cinsinden tutarlıdır ve eski saniye değerleriyle uyumludur. Zaman damgası beklemesi varsayılan olarak bir dakika sonra otomatik olarak doldurulur; aralık zaman damgaları varsayılan olarak o gün 06:00 ile 18:00 aralığında otomatik olarak doldurulur. |
+| **Tamamla** | Uyarı gösterir ve kullanıcıya devam, durdur veya makroyu askıya alma seçeneğini bekler. |
+
+### ⚙️ Parametre Ayarları
+
+> 💡 **Zaman aşımı ve durum değişkenleri**
+> "Zaman" altındaki "Bekle" ayarında zaman aşımı yoktur ve zaman aşımı durumu yazılmaz. "Aralık belirleme" ve diğer bekleme koşullarında zaman aşımı ayarlanabilir; varsayılan her denemede 5000 milisaniye, yeniden denemeden önce yaklaşık 500 milisaniye bekler. "Sınırsız" seçeneğini seçin veya 0 girerek zaman aşımı işlemini gizleyin. Zaman aşımı işleminin varsayılanı 1 kez yeniden denemektir; durdur, görmezden gel, 2 kez yeniden dene veya sonsuz dene seçenekleri de mevcuttur. Sınırlı yeniden deneme tükenince mevcut makro durdurulur. Durum değişkeni varsayılan olarak `OverState`'dir; son zaman aşımı `1` olarak yazılır, zaman aşımı yoksa `0` olarak yazılır.
+
+1. **Beklenen nesne**: Önce nesneyi seçin, ardından ilgili koşulu seçin.
+2. **Kontrol Parametreleri**: Değişken adı ve beklenen değer, tuş, işlem adı, pencere bilgisi, dosya yolu veya tarihi türüne göre girin.
+3. **Kontrol Aralığı**: Ekran değişiklikleri için başlangıç ve bitiş koordinatları kullanın. Önizleme kutusunu açmak veya kapatmak için koordinet etiketini tıklayın; kenarları veya köşeleri sürükleyerek koordinetleri ayarlayın veya sağ üstteki ikonla kutuyu yeniden seçin.
+4. **Notlar**: İlk satıra girin, beklenen kullanım kolayca ayırt edilebilir.
+5. **Değişken Koşulu**: "Kontrol İlişkisi" bölümünde tümünün sağlanması veya herhangi birinin sağlanması seçeneğini seçin. Liste aynı anda beş koşulu gösterebilir; aşağıdaki artı işaretine tıklayarak eklemeye devam edebilirsiniz. Değişkenin varlığını kontrol ederken tam \{变量名} formatını girin.
+6. **Kontrol Aralığı**: Varsayılan `500` milisaniyedir, standart kontrol tekrarları için kullanılır. Tuş bekleme için tek seferlik uyku süresi yaklaşık 16 milisaniyedir.
+7. **Tuş Seçimi**: Tuş kutusunun sağ tarafında klavye veya oyun kolu seçilebilir. Joystick'ı eğik yönde ittiğinizde, "Yön Karşılaştırma" bölümü ile pozitif ve negatif eşiği ayrı ayrı kontrol edin.
+
+![Bekleme Yapılandırma Arayüzü (Tuş Koşulu)](/img/1.3/MacroCMD/WaitKey.png)
+
+### 💡 Önemli Notlar
+- Değişken koşullar, bu satıra gelindiğinde mevcut durumu temel alır ve ardından oluşan değişiklikleri bekler.
+- "Tuşu Sıvurmaya Bekleme" özelliği önce tuşun basıldığını algılamayı gerektirir. Zaten basılı tutulan tuşlar, doğrudan sıvurulma bekleme yapılabilir.
+- Fare varsayılan olarak 500 milisaniye boyunca hareketsiz kalır ve ardından işlem devam eder.
+- Varsayılan olarak aralık içinde kaldığı sürece beklenir; "Aralık dışında devam et" seçeneği işaretlendiğinde aralık dışında beklenir.
+- Zaman aralıkları gece yarısını geçebilir; örneğin `22:00:00` ile `06:00:00` arasında.
+
+### 🧾 Komut formatı
+- Parametreler ayarlarda saklanır; makrolarda `等待序号` veya `等待序号_备注` yazın.
+- Örnek: `等待1`, `等待1_等待下载完成`
+
+### Bekleme Onayı
+
+![Bekleme Onayı Ayar Arayüzü](/img/1.3/MacroCMD/WaitConfirm.png)
+
+"Bekle" editöründe tür olarak "Onay" seçin.
+
+#### 📌 Özellik Açıklaması
+Kullanıcıya devam, sonlandır veya makroyu durdurma seçeneği sunan bir uyarı gösterir. Kritik adımlar öncesi manuel kontrol için uygundur; ayrıca zaman aşımı sonrası yapılacak işlem de ayarlanabilir.
+
+#### 🧩 Tür Açıklaması
+1. **Devam**: Devam etmek için onay ekranı gösterir.
+2. **Devam & Sonlandır & Duraklat**: Devam, sonlandır ve duraklat işlemlerini sağlar.
+
+#### ⚙️ Parametre Analizi
+1. **İpucu**: Kullanıcıya gösterilecek açıklama metni; değişkenlere atıf yapılabilir.
+2. **İnteraksiyon Sırasında**: Sadece mevcut makroyu durdurur veya interaksyon sırasında tüm makroları durdurur.
+3. **Zaman Aşımı**: Bekleme komutunun zaman aşımı, zaman aşımı işleme ve zaman aşımı durumu ayarlarını kullanır.
+4. **Sonlandır / Duraklat Kapsamı**: Tuş işleminin mevcut makro için mi yoksa tüm makrolar için mi olduğunu ayrı ayrı belirtir.
+5. **Notasyon**: Bu adımın yapay onay adımını kolayca ayırt etmesi için.
+
+#### 💡 Özel Açıklama
+- Devam butonuna tıklanınca çalıştırma devam eder; durdur veya askıya alma seçeneği seçildiğinde ayarlanan aralığa göre işlem yapılır.
+- Etkileşim sırasında tüm makroların askıya alınması durumunda, devam edildiğinde ilgili makrolar geri yüklenir; durdurma veya askıya alma işlemleri seçilen aralığa göre işlenir.
+- Kullanıcının metin veya seçenek girmesi gerektiğinde «Giriş» kullanılır; bu komut onaylama ve çalıştırma kontrolünü üstlenir.
+
+#### 🧾 Komut Formatı
+- Yeni kaydedilen makrolar `等待序号` kullanır; örneğin `等待1_确认提交`.
+- Eski makrolardaki `等待确定序号` çalışmaya devam eder; yeniden düzenleyip kaydettikten sonra bekletme komutuna dönüştürülür.
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "等待",
+  "config": {
+    "WaitType": "等待时间",
+    "TimeConfig": {
+      "Param1": "250",
+      "Param2": "毫秒"
+    }
+  }
+}
+```
+
+TimeConfig iç içe bir nesnedir; bekleme süresi Param1 milisaniye sayısına ve Param2=milisaniye olarak yazılır.
+
+---

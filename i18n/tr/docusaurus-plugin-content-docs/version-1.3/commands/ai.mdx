@@ -1,0 +1,42 @@
+---
+title: "35 AI kararı"
+sidebar_position: 36
+---
+Kategori: Genişletme
+
+![AI Karar Verme Ayar Arayüzü (Ekran Metni ve Seçenekler)](/img/1.3/MacroCMD/AiDecision.png)
+
+"Genişletme → AI Karar Verme" soruyu seçeneğe göre seçer ve seçilen seçeneğin değerini "Sonuç Değişkeni"ne yazar. API URL, API Anahtarı ve modeli ayarlardan doldurunca komut istek gönderir. Yayınlanmış sürüm, ayar eksikliği varsa editörü açmadan önce tamamlamayı ister.
+
+Çalışma sırasında yerel tarih sağlanır. "Sadece Soru" doğrudan karar verme için kullanılır; "Aktif Pencere" ise mevcut pencerenin başlığı ve işlemci bilgilerini de ekler.
+
+- "Ekran Metni" ve "Pencere Metni" önce yerel OCR ile işlenir, ardından tanımlanan metinler AI'ya gönderilir.
+- "Ekran İçeriği" ve "Pencere İçeriği" seçilen alanın ekran görüntüsünü doğrudan AI'ya gönderir; görsel giriş destekleyen modeller gereklidir.
+- Sorunun altında başlangıç ve bitiş koordinatları girilebilir. Sol taraftaki koordinet etiketini tıklayarak çerçeveyi önizleyip sürükleyebilirsiniz; başlık çubuğundaki seçim butonuna tıklayarak alanı yeniden seçebilirsiniz. Pencere modunda "Pencere Bağlantısı" ayarlanmalıdır; koordinetler hedef pencerenin müşteri alanının sol üst köşesinden hesaplanır.
+
+Seçenekleri eklemek için alt kısımdaki artı işaretine tıklayın, liste kaydırılabilir. Her satırda "Seçenek Adı" ve "Kayıt Değeri" girilir. Kayıt değeri boş bırakıldığında sonuç değişkeni seçenek adını kullanır. "Diğer" varsayılan seçeneği olarak ayarlanabilir. Model geçersiz numara döndürürse işlem başarısız sayılır.
+
+Örneğin, "Bugün hangi gün?" sorusunu doldurun ve "Pazartesi", "Salı", "Diğer" kayıtlarını sırasıyla `1`, `2`, `3` olarak ayarlayın; sonuç değişkeni varsayılan olarak `AiRes` kullanılabilir.
+
+Şekildeki zaman aşımı örnek değerdir. AI tahmini her istek için maksimum 60000 milisaniye beklemeyi önerir; 1~3600000 milisaniye arası ayarlanabilir. Zaman aşımı işleme ve zaman aşımı durumu değişkeni ayarlanabilir; varsayılan olarak 1 kez tekrar denenebilir ve nihai zaman aşımı durumu `OverState` değişkenine yazılır (zaman aşımı `1`, zaman aşımı yoksa `0`). Zaman aşımı işleminde "Yoksay" seçeneği seçildiğinde, sonuç değişkeni temizlenir ve makro çalışmaya devam edilir.
+
+### 🧾 Komut formatı
+
+- Makroda `AI判断序号` veya `AI判断序号_备注` yazın; örneğin `AI判断1_识别当前界面`.
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "AI判断",
+  "config": {
+    "Source": "仅问题",
+    "Question": "3大于2吗？",
+    "Options": "是|yes\n否|no",
+    "ResultVar": "Decision"
+  }
+}
+```
+
+Her satırda bir etiket|Dönüş değerleri en az iki satır olmalıdır. Görsel kaynak görsel modelini gerektirir; başarısızlık "hayır" anlamına gelmez. Sadece kullanıcı tarafından verilen sabit metin veya soru için Source="Sadece soru"; sabit metin yoksa ekrandaki metin seçilmez.
+
+---

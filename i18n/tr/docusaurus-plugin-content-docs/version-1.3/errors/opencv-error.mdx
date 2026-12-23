@@ -1,0 +1,19 @@
+---
+title: "Görsel yakalama / Görsel arama başarısız (OpenCV)"
+sidebar_position: 8
+---
+OpenCV kullanılamıyor, DLL yüklenemedi veya `Images\TempShot` klasöründe resim bulunamadığında görüntü yakalama komutu veya resim arama hatası verir.
+
+**Sebep:**
+- Açılım tamamlanmadı veya `Plugins/OpenCV` klasörü virüs taraması sırasında silindi.
+- Beta sürümü (versiyon numarasında "F" harfi olan) ve resmi kaynaklar eşleşmiyor.
+- "Görüntü Yakalama" başarısız olduğuna inanarak ayarlardaki "Ekran Görüntüsü Alma Yöntemi" değişikliği yapılması gerektiği düşünülüyor (çünkü görüntü yakalama bu ayar üzerinden çalışmaz).
+
+**Çözüm**
+- Ayarlar → Dosya Doğrulama bölümünden OpenCV eklentisi tamamlanır.
+- GitHub / GitCode dağıtımından tam paket yeniden indirilir.
+- Görüntü yakalama `Setting\<当前方案>\Images\TempShot` klasöründe kontrol edilir; kurulum dizinine yazma izni verilmediyse kullanıcı geçici dizini `RMT_TempShot` kontrol edilir.
+- Araç kısayol ekran görüntüsü alma veya RMT komutu "Ekran Görüntüsü Alma" hatası verdiğinde ayarlarda Microsoft / RMT / SC seçeneği değiştirilir.
+
+---
+- Başka bir sorununuz varsa, kullanıcı grubuna katılın veya GitHub'da bir issue açarak daha fazla yardım alın.

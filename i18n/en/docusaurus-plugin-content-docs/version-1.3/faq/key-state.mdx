@@ -1,0 +1,27 @@
+---
+title: "Macro key states"
+sidebar_position: 10
+---
+### Basic Rules
+- After completing macro configuration, ensure all macro keys are **released**; otherwise, this may cause the configuration to fail or keys to become stuck (unless you intentionally need to keep them pressed).
+- The "Click" action for a macro key is actually composed of three commands: **Press → Delay (click duration) → Release**.
+
+### Click Duration and Behavior
+| Click Duration | Behavior |
+|---------|------|
+| ≤ 250ms | Click Action |
+| 250ms ~ 500ms | Varies depending on the software and game |
+| ≥ 500ms | Long Press Action |
+
+### Repeated Presses
+The behavior of a macro key "pressing without releasing and pressing again" can be configured in the software settings.
+
+> A real keyboard cannot trigger this behavior (usually ineffective); some key detection websites may not detect it, but it will output normally in Notepad.
+
+### Random Intervals
+The following random fluctuations can be configured in the "Numeric Options" of the settings interface:
+
+- **Click Time Fluctuation**: Random fluctuation of the macro key click duration
+- **Per-Interval Fluctuation**: Random fluctuation of each interval when the macro key is clicked multiple times
+---
+- For other issues, please join the user group chat or submit an issue on GitHub for further assistance.

@@ -1,0 +1,56 @@
+---
+title: "19 Schleife"
+sidebar_position: 20
+---
+Kategorie: Workflow
+
+![Schleifenkonfigurationsinterface](/img/1.3/MacroCMD/Loop.png)
+
+### 📌 Funktionen
+1. **Wiederholung**: Führen Sie den Abschnitt aus dem Schleifenkörper gemäß der angegebenen Anzahl von Malen wiederholt aus.
+2. **Bedingte Steuerung**: Sie können bei jedem Durchlauf zunächst eine Bedingung prüfen, um zu entscheiden, ob der Durchlauf ausgeführt oder der Schleife verlassen werden soll.
+
+### 🧩 Typen-Erklärung
+
+| Bedingungsart | Wird in dieser Runde ausgeführt |
+| --- | --- |
+| **Nein** | Keine Bedingungen festlegen; nur nach Anzahl der Runden ausführen. Wenn die Anzahl erreicht ist, endet die Schleife. |
+| **Fortlaufbedingung** | In jeder Runde wird zuerst geprüft. Die Schleifenkörper wird ausgeführt, wenn die Bedingung erfüllt ist; sonst wird die Schleife verlassen. |
+| **Beendigungsbedingung** | In jeder Runde wird zuerst geprüft. Wenn die Bedingung erfüllt ist, wird die Schleife sofort verlassen und das Schleifenkörper der aktuellen Runde wird nicht ausgeführt. |
+
+### ⚙️ Konfigurationsparameter
+1. **Anzahl der Runden**: Legen Sie fest, wie viele Male das Schleifenkörper maximal ausgeführt werden soll. Sie können eine Anzahl eingeben, eine Variable auswählen oder «Unendlich» wählen. Die Bedingung kann die Schleife dennoch vorzeitig beenden.
+2. **Schleifenbedingung**: Keine / Fortlaufbedingung / Beendigungsbedingung. beliebig viele können hinzugefügt werden; der Vergleichsmodus und die «Wenn»-Logik sind identisch.
+3. **Logische Beziehung**: Zwischen mehreren Bedingungen wird entweder «UND» (alle müssen erfüllt sein) oder «ODER» (es reicht, wenn eine erfüllt ist) verwendet.
+4. **Schleifenkörper**: Die Kombination von Befehlen, die in jeder Runde ausgeführt werden sollen.
+5. **Hinmerkung**: Wird hinter der Seriennummer des Befehls geschrieben und dient ausschließlich zur Kennzeichnung.
+
+### 💡 Wichtige Hinweise
+
+> 💡 **Schleifenanzahl-Variable**
+> Das Schleifenkörper kann das Systemvariable «Anzahl der Runden» lesen; in der ersten Runde beträgt der Wert `1`. Das Variable wird zu Beginn jeder Runde aktualisiert, bevor die Bedingung geprüft wird.
+
+1. **Wechsel**: Fügen Sie in das Schleifenkörper eine «Makro-Operation» hinzu, wählen Sie die Wechselaktion aus und wirken Sie sie direkt auf das aktuelle Makro. «Schleife-Ausbrechen aus dieser Runde» führt zur nächsten Runde, «Schleife-Ausbrechen» beendet die aktuellste Schleifenebene. Wenn eine Bedingung geprüft werden muss, wird die Makro-Operation in den Zweig von «Wenn/Wenn Pro» eingefügt.
+2. **Außenloop**: Die „Anzahl der Wiederholungen" in der Makro-Konfiguration bestimmt, wie oft die gesamte Makro von vorne ausgeführt wird; dieser Befehl erstellt einen weiteren Loop innerhalb der Makro.
+3. **Pause / Abbruch**: Der Loop kann während der Ausführung pausiert oder abgebrochen werden.
+4. **Erfolglose Variablenabfrage**: Wenn die für die Bedingung benötigte Variable nicht abgerufen werden kann, endet der Loop. Um zu prüfen, ob eine Variable existiert, können Sie „Variable existiert" auswählen.
+
+### 🧾 Befehlsformat
+- Die Parameter dieses Befehls werden in der Konfiguration gespeichert; im Makro schreiben Sie nur die Seriennummer.
+- Format: `循环序号`, mit Anmerkung: `循环序号_备注`
+- Beispiel: `循环1`, `循环1_点十次`
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "循环",
+  "config": {
+    "LoopCount": "3",
+    "LoopBody": "间隔_50"
+  }
+}
+```
+
+Für eine feste Anzahl von Iterationen verwenden Sie config.LoopCount; einfache Schleifenkörper können mit dem nativen String config.LoopBody (z. B. interval_50) angegeben werden. Für komplexe Schleifenkörper verwenden Sie das Array der Top-Level-Befehle loop_commands und erfinden Sie keine body_type/body_config.
+
+---

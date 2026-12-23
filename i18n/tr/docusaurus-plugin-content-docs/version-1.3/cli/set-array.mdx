@@ -1,0 +1,19 @@
+---
+title: "📚 Diziler ayarla"
+sidebar_position: 15
+---
+RMT'nin dizisi değişkenine bir dizi değer yazın. Bu diziyi yoksa doğrudan yeni bir diziyi oluşturun.
+
+```bat
+rmt -setarr 名单 [1,2,3,4]
+```
+
+| Proje | Açıklama |
+|------|------|
+| 🏷️ **key** | Dizim adı. |
+| 🧩 **value** | Köşeli parantezlerle sarın, öğeler İngilizce virgülle ayrılsın, örneğin `[1,2,3,4]`. |
+| 🔤 **Öğe** | Öğeler string olarak saklanır. `[1, 2, 3]` içindeki boşluklar kaldırılır. |
+
+> Yırtık diziler örneği: `rmt -setarr 分组 "[1,[2,3],4]"`. Alt dizinin sol parantezi ayırıcı virgülün hemen ardından olmalıdır; `[1, [2,3],4]` şeklinde yazmak iç parantezleri öğe metni olarak kabul eder. Metin içinde litera virgül kullanmak için `\,`, litera köşeli parantez kullanmak için `\[` ve `\]` yazın.
+
+---

@@ -1,0 +1,51 @@
+---
+title: "26 Control Info"
+sidebar_position: 27
+---
+Category: Process/Window
+
+Query desktop controls via Windows UI Automation; also supports Excel cells. Select "Basic Information" or "Control Position/Size"; each instruction executes only the selected operation and does not provide timeout, retry, or error variables.
+
+### ⚙️ Target Control
+
+Click the locate button to move to the target control preview highlight, press Enter to confirm or Esc to cancel; the Details button can view the selector. You can also select a saved control variable from the dropdown. Relocate upon execution; sequence numbers in paths for similar controls will change as the target interface is added, removed, or rearranged. If multiple windows match, add title conditions.
+
+### 📋 Basic Information
+
+| UI Parameters | Output and Defaults |
+| --- | --- |
+| **Existence Variable** | Default `Res`, write `1` if found, write `0` if not found; does not indicate control visibility or interactivity. |
+| **Control Value Variable** | Default `ConValue`, saves current text, state, option index, or range ratio; remains empty if unable to read. |
+| **Control Variable** | Default `TargetCon`, saves target reference for subsequent control commands; clears if not found. |
+| **Handle ID Variable** | Optional, input hint is `ConHwnd`; saves the control's own window handle, returns `0` if no independent handle exists. |
+| **Control State** | Optional, input hint is `ConState`; returns states such as "Interactive-Visible" or "Non-Interactive-Visible"; returns "Invisible" if not found. |
+
+Leaving output variable empty prevents saving; hint text is not a filled variable. Lack of control detection is a result; if an existence variable is present, write `0`; otherwise, restore default values.
+
+**Meaning of Control Values**: Checkboxes or toggles return `0/1`; three-state checkboxes return `0.5`; radio buttons return `0/1`; expandable controls return `0` when folded and `1` when expanded; dropdowns return the option index starting from `1`, with `0` for unselected; range controls return a `0～1` ratio. Text boxes read the current text; standard buttons or labels can read their name text. An empty string is a valid value, but layout containers or controls without the corresponding interface may not be readable.
+
+### 📋 Control Position/Dimensions
+
+Configure screen coordinates X/Y, window coordinates X/Y, width variable, and height variable separately. Default names are `ConX`, `ConY`, `ConWinX`, `ConWinY`, `ConWidth`, `ConHeight`. Coordinates are taken from the control's center and rounded down; window coordinates use the top-left corner of the client area of the parent window as the origin, measured in physical pixels. Leaving a field blank skips it; output variables cannot have duplicate names.
+
+This operation does not scroll or focus the control; an error is prompted if the control is not found or has no valid rectangle. If configured positions and dimensions are set, they output as `0`. Excel merged regions calculate position based on the entire area; basic information is read from the top-left cell. Effective screen positions cannot be read if the target is in an invisible worksheet or pane.
+
+### 🧾 Command Format
+
+`控件信息序号[_备注]`, e.g., `控件信息1_读取保存按钮`. Press the title bar execution button or `Alt+L` to run a trial and view output. When re-editing old read control value operations, they are merged into "Basic Info" and no longer listed separately.
+### MCP Generation Example
+
+```json
+{
+  "kind": "控件信息",
+  "config": {
+    "ActionType": "检测控件存在",
+    "Selector": "{\"version\":1,\"exe\":\"notepad.exe\",\"windowClass\":\"Notepad\",\"titleContains\":\"记事本\",\"path\":[{\"type\":50004,\"index\":1,\"id\":\"\",\"name\":\"文本编辑器\",\"class\":\"Edit\"}]}",
+    "ResultVar": "Exists"
+  }
+}
+```
+
+The Selector is the complete JSON returned by picking a control or control list; it does not support guessing names like this. This example only illustrates the structure; actual execution requires picking first.
+
+---

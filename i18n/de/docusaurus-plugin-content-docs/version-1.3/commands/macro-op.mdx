@@ -1,0 +1,62 @@
+---
+title: "28 Ctrl"
+sidebar_position: 29
+---
+Kategorie: Steuerung
+
+![Makro-Operationen-Konfigurationsinterface](/img/1.3/MacroCMD/MacroAction.png)
+
+### 📌 Funktionen
+1. **Wiederverwendende Makro**: Befehle einer anderen Makro werden in den aktuellen Ablauf eingefügt und ausgeführt, oder eine separate Makro wird parallel gestartet.
+2. **Makro-Steuerung**: Eine bereits definierte Makro kann pausiert, wiederhergestellt oder abgebrochen werden.
+
+### 🧩 Typen-Erklärung
+
+| Operation | Ausführungsart |
+| --- | --- |
+| **Loop - Ausbrechen aus der aktuellen Runde** | Die verbleibenden Befehle der aktuellen Runde des innersten Loops werden übersprungen. Nur die „aktuelle Makro" ist auswählbar. |
+| **Loop - Ausbrechen** | Beendet die letzte aktive Schleife und führt die nachfolgenden Befehle aus. Nur für die «aktuelle Makro» verfügbar. |
+| **Zweigverlassen** | Verlässt den aktuellen Zweig und führt den nächsten äußeren Ablauf fort. Bei Verwendung auf der obersten Ebene beendet dies den Rest der Befehle für die aktuelle Runde. Nur für die «aktuelle Makro» verfügbar. |
+| **Aufrufen** | Führt die Befehle der Ziel-Makro aus und führt danach den aktuellen Ablauf fort. Die «Anzahl der Aufrufe» kann eingestellt werden. |
+| **Auslösen** | Startet die Ziel-Makro zusätzlich parallel zur aktuellen Makro (dies belegt einen weiteren Ausführungs-Thread). |
+| **Pausieren** | Pausiert die laufende, angegebene Makro. Wenn die Ziel-Makro derzeit nicht läuft, hat dieser Befehl keine Wirkung. |
+| **Pausen aufheben** | Aktiviert die zuvor gepausste, angegebene Makro. Wenn die Ziel-Makro derzeit nicht im Pausenzustand ist, hat dieser Befehl keine Wirkung. |
+| **Beenden** | Beendet die laufende oder gepausste, angegebene Makro. Wenn die Ziel-Makro weder läuft noch pausiert ist, hat dieser Befehl keine Wirkung. |
+
+### ⚙️ Konfigurationsparameter
+1. **Bedienung**: Beim Erstellen wird standardmäßig «Aufrufen» ausgewählt, die Anzahl der Aufrufe beträgt 1. Die Modultypen zeigen nur die vom Modul unterstützten Ziele an. Bei Auswahl von «Aufrufen» oder «Auslösen» werden die entsprechenden Hinweise angezeigt.
+2. **Gruppe**: Standardmäßig «Alle». Nach Auswahl einer Gruppe werden nur Makros mit der entsprechenden Reihenfolge innerhalb dieser Gruppe angezeigt. Bei erneutem Bearbeiten werden die Werte nach der Ziel-Makro-Gruppe zurückgesetzt.
+3. **Modultyp**: Aufrufen, Pausieren und Beenden unterstützen die aktuelle Makro, ausgelöste Makros, Roulette-Makros und Floating-Window-Makros. Bei der Erstellung von Auslöse- und Pausenaufhebungsoperationen kann die aktuelle Makro nicht ausgewählt werden; bereits in 1.2.2 gespeicherte Kombinationen können weiterhin verwendet werden. Tastenersetzung kann kein Ziel sein.
+4. **Makro-Nummer**: Beim Erstellen wird standardmäßig das erste verfügbare Makro ausgewählt; beim Bearbeiten bleibt das ursprüngliche Ziel erhalten. Nach dem Ausklappen können nach Nummer, Makronamen, Modul oder Auslöse-Taste gesucht werden; mehrere Schlüsselwörter durch Leerzeichen trennen. Durch Klicken auf den Modul-Titel kann dieser ausgeklappt oder eingeklappt werden. Mit ↑ ↓ auswählen, Enter bestätigen, Esc abbrechen. Nach dem Speichern nach Eintrag-ID suchen; das Ziel kann auch an anderer Position gefunden werden.
+5. **Aufrufanzahl**: Wird nur bei „Aufrufen" angezeigt. Geben Sie eine nicht-negative ganze Zahl oder eine Variable ein; 0 bedeutet überspringen. Vermeiden Sie direkte Selbstaufrufe im Zieltext.
+6. **Hinweis**: Nach der Sequenznummer des Befehls geschrieben; dient nur zur Identifizierung.
+
+### 💡 Wichtige Hinweise
+
+> 💡 **Aufruf und Auslösen**
+> Aufruf wird in der aktuellen Abfolge sequentiell ausgeführt. Auslösen startet ein separates Makro zur parallelen Ausführung.
+
+1. **Aktuelles Makro**: Wenn der Modultyp auf „Aktuelles Makro" gesetzt ist, sind Gruppe und Makro-Nummer grau ausgeblendet. Nur Anmerkungen und Funktionsweise bleiben für die drei Sprünge erhalten. Beim Zurücksetzen zu „Abbrechen" wird der externe Modultyp wiederhergestellt; das Ziel kann erneut ausgewählt werden.
+2. **Untermakro**: Im Modul „Auslösendes Makro" wird die Auslösequelle des Eintrags auf „Makro" festgelegt. Dieser Eintrag verfügt über keine eigene Hotkey-Zuordnung und kann von anderen Makros aufgerufen oder ausgelöst werden.
+3. **Importieren und Zusammenführen**: Wählen Sie sowohl das aufrufende Makro als auch das Zielmakro aus; nach dem Import wird es neu an das importierte Ziel gebunden. Bei der einfachen Einfügung von Makros aus anderen Konfigurationen oder Sitzungen muss ein neues Ziel ausgewählt werden.
+4. **Alte Sprünge**: Bei der Aktualisierung der Konfiguration wird „Sprung" in die entsprechende Aktion von „Aktuelles Makro" in „Makro-Aktion" umgewandelt.
+
+### 🧾 Befehlsformat
+- Die Parameter dieses Befehls werden in der Konfiguration gespeichert; im Makro schreiben Sie nur die Seriennummer.
+- Format: `宏操作序号`, with notes as `宏操作序号_备注`
+- Example: `宏操作1`, `宏操作1_插入登录`
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "宏操作",
+  "config": {
+    "CallType": "暂停",
+    "MacroType": "当前宏"
+  }
+}
+```
+
+When operating the current macro, set MacroType to "Current Macro" and do not fill in MacroSerial. When operating other macros, use the corresponding module and the macro ID from the actual configuration. Avoid self-insertion to prevent recursion.
+
+---

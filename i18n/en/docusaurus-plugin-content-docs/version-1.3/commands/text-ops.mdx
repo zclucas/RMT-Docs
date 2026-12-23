@@ -1,0 +1,66 @@
+---
+title: "16 Text Processing"
+sidebar_position: 17
+---
+Category: Variable/Data
+
+![Text Processing Configuration Interface](/img/1.3/MacroCMD/TextOps.png)
+
+### 📌 Function
+1. **Transform Text**: Supports splitting, extracting, replacing, removing spaces, changing case, counting, concatenating, and converting timestamps.
+2. **Output Result**: Saves the processed result to a variable or array without modifying the source variable (unless the result is written to the same name).
+
+### 🧩 Type Descriptions
+
+| Processing Types | Behavior |
+| --- | --- |
+| **Text Splitting** | Supports splitting by delimiter, fixed length, or regular expression. Delimiters can be tab, carriage return, line feed, carriage return + line feed, or the current clipboard. |
+| **Text Extraction** | Extract numbers, letters, or Chinese characters from text, or extract matching portions using regular expressions. |
+| **Text Replacement** | Find and replace. Support matching by plain text or regular expressions. |
+| **JSON** | "Array to JSON" converts a specified array into JSON text and writes it to a variable. "JSON to Array" reads a JSON array from text or a variable and writes it to the target array. |
+| **Remove Spaces** | Remove leading, trailing, or all whitespace characters. |
+| **Case Conversion** | Convert to all uppercase, all lowercase, or title case (first letter of each word). |
+| **Text Statistics** | Count characters, words, or lines. Word count is based on continuous English letter segments. |
+| **Text Concatenation** | Custom mode allows inputting text and inserting variables or array references. Array mode concatenates elements of a specified array in order. |
+| **Timestamp Processing** | Convert to date/time, date, time, or a custom format; or extract one or all time components. |
+
+### ⚙️ Configuration Parameters
+1. **Text Source**: Enter text or select a variable. If the entered value exactly matches an existing variable name, use the variable's current value. Text concatenation defaults to "Custom"; selecting "Array" allows specifying an array name and concatenation symbol.
+2. **Type Options / Type Parameters**: Vary based on the processing type selected above, such as delimiters, segment length, find text, replace text, or regular expressions.
+3. **Save Name**: Write "Text Split", "Text Extract", "JSON to Array", and "Extract All Time Quantities" to an array; write other types to a variable.
+4. **Note**: Write after the command string serial number; used only for identification.
+5. **Concatenation Symbol**: Default is `-`; you can input other symbols, or select tab, carriage return, line feed, carriage return + line feed, or current clipboard. When selecting clipboard, the command reads clipboard text upon execution.
+
+### 💡 Special Note
+
+> 💡 **JSON Conversion**
+> Supports nested arrays, such as ["A",[1,2]]. During import, true, false, and null are converted to 1, 0, and an empty string respectively. If the input format is incorrect or contains objects, the original result is retained.
+
+> 💡 **Replace and Extract**
+> Regular expression replacement can reference capture groups in the replacement text using `$1`. Regular expression extraction collects full matches; if none are found, an empty array is written.
+
+1. **Split Result**: After splitting, it is generally multiple segments; usually saved to an array, then accessed by position using the "Array" command.
+2. **Timestamp**: You can use "Current Timestamp", a timestamp value, or a variable. "Extract Time Quantity" returns the integer of the selected portion. "Extract All Time Quantities" writes to an array in the order of year, month, day, hour, minute, second, and millisecond.
+3. **Custom Format**: A light background indicates that the time duration is enabled. When checking, dragging to sort, or modifying separators, the result is previewed to the right of the "Processing Method". Timestamps used during runtime or variables that have not yet been assigned use the current time for preview.
+
+### 🧾 Command Format
+- This command's parameters are saved in the configuration; macros only write the sequence number.
+- Format: `文本处理序号`; with a note, it becomes `文本处理序号_备注`
+- Example: `文本处理1`, `文本处理1_按逗号拆`
+### MCP Generation Example
+
+```json
+{
+  "kind": "文本处理",
+  "config": {
+    "Type": "大小写转换",
+    "Name": "HELLO",
+    "ArgsType": "全部小写",
+    "SaveName": "Lower"
+  }
+}
+```
+
+Type is the processing type; ArgsType must belong to a pattern of that Type; if a normal Name cannot find a variable with the same name, it processes it as literal text.
+
+---

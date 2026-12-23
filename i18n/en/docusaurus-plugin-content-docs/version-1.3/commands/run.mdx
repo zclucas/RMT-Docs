@@ -1,0 +1,45 @@
+---
+title: "30 Run"
+sidebar_position: 31
+---
+Category: Control
+
+![Run Configuration Interface](/img/1.3/MacroCMD/Run.png)
+
+### 📌 Function
+1. **Target**: Run a file, process, or script, or open a URL using the system default method.
+2. **Advanced Settings**: Check "Advanced" in the editor if you need to wait for completion, set window display modes, or read/write standard input/output. The original "Run Pro" feature has been merged here.
+
+### ⚙️ Configuration Parameters
+1. **Target**: Enter a path, URL, or command line. `{变量名}` placeholders within the content will be replaced before execution; paths containing spaces must be enclosed in double quotes.
+2. **Note**: Used to identify this command.
+3. **Execution Modes**: Advanced settings support "No Wait", "Wait + Return Value", "No Wait + Input", and "Wait + Input/Output".
+4. **Window Mode**: Background (Hidden) / Default / Minimized / Maximized.
+5. **Standard Input**: Used only in "No Wait + Input" and "Wait + Input/Output" modes; content can reference defined `{变量名}`.
+6. **Result Variables**: "Wait + Return Value" writes the exit code; "Wait + Input/Output" writes the exit code, standard output, and standard error sequentially.
+7. **Encoding**: "No Wait + Input" sets the input encoding; "Wait + Input/Output" can set encoding separately for input, output, and error streams, which should match the target program.
+
+### 💡 Special Note
+- "No Wait" continues immediately after launch; wait modes continue after the target process ends.
+- This command fails if the target is empty or remains empty after variable substitution, and the program will not launch.
+- "Run Pro" commands in old configurations remain compatible; no need to create separate commands of this type.
+
+### 🧾 Command Format
+- Parameters are saved in the configuration; macros only contain the sequence number and optional remarks.
+- Examples: `运行1`, `运行1_打开记事本`; compatible with the old `运行Pro1` format.
+### MCP Generation Example
+
+```json
+{
+  "kind": "运行",
+  "config": {
+    "Target": "C:\\Windows\\System32\\notepad.exe",
+    "Mode": "不等待",
+    "Option": "默认"
+  }
+}
+```
+
+Target is the target path; Mode is No Wait/Wait + Return Value, etc.
+
+---

@@ -1,0 +1,371 @@
+---
+title: "Guide de développement"
+sidebar_position: 1
+---
+Ce document s'adresse aux contributeurs au développement de RMT, présentant les points d'entrée du code, les responsabilités des modules, le flux pour ajouter de nouvelles commandes ainsi que les méthodes de validation et de publication. Les signatures de fonctions, les classifications de ressources et les paramètres de flux de travail sont basés sur le code source actuel.
+
+## Commencer le développement et soumettre une PR
+
+1. Créez une branche de fonctionnalité ou de correction à partir de la branche `Dev` la plus récente, et lisez le fichier `AGENTS.md` situé dans le répertoire racine du projet avant de modifier.
+2. Recherchez d'abord les implémentations existantes pour confirmer que vous n'ajoutez pas de fonctionnalité en double ; nettoyez les implémentations obsolètes ou redondantes lors de l'ajustement de la logique concernée.
+3. Exécutez le code source, compilez ou validez la fonctionnalité selon l'étendue des modifications, et expliquez dans la PR l'objectif du changement, l'étendue de l'impact et les résultats de la validation.
+4. **La branche cible (base) de la PR doit être `Dev` ; le dépôt de la PR ne doit pas être fait sur `master`.** Vérifiez à nouveau la branche cible après avoir créé la PR.
+
+La version est déterminée par `RMT_VERSION` dans `RMT.ahk`. Les ajouts de fonctionnalités, les optimisations et les corrections sont enregistrés dans le chapitre de version correspondant du fichier `Docs/Web/更新日志.md`, présentés dans l'ordre décroissant des versions ; les entrées doivent être concises et éviter de détailler les implémentations.
+
+## Environnement de développement et répertoires
+
+- Windows : Le programme principal utilise AutoHotkey v2, l'interface est basée sur AHK-XAML / WPF.
+- AutoHotkey v2 et Ahk2Exe : L'exécution du code source nécessite l'interpréteur v2 ; la compilation nécessite Ahk2Exe et le programme de base correspondant à l'architecture. Le script de construction cherche par défaut `C:\Program Files\AutoHotkey`.
+- .NET Framework 4.8 ou version supérieure : Environnement d'exécution pour l'interface et les composants connexes, vérifié lors du démarrage par la logique de prérequis.
+- Node.js : Utilisé lors de la régénération des documents d'aide hors ligne.
+- DLL de plugin, modèles et pilotes : Préparer en fonction des fonctionnalités utilisées ; les règles de dépendance et de téléchargement sont décrites dans `Main/SelfCheck.ahk` et le fichier de stratégie des ressources. Utiliser x64 ou x86 nécessite de correspondre aux composants binaires correspondants ; les fonctionnalités spécifiques sont également limitées par l'architecture supportée par le plugin.
+
+- Principaux répertoires :
+
+- `RMT.ahk` : Point d'entrée du programme principal et numéro de version.
+- `Main/` : Modèles de données, déclencheurs, planification, moteur d'exécution et fenêtre principale.
+- `Main/Shared/` : Configurations, données d'instructions et logique d'exécution partagées entre le programme principal et les Workers.
+- `Main/Util/` : Outils pour l'exécution des macros, lecture/écriture de configuration, simulation d'entrée, reconnaissance, réseau, etc.
+- `Gui/` : Éditeur d'instructions, fenêtres de configuration et autres interfaces métier.
+- `Thread/` : Entrées pour les processus de travail, de mise à jour du programme et autres processus d'assistance.
+- `Plugins/` : Encapsulation des plugins, dépendances binaires et partie du code source des plugins.
+- `Lang/` : Textes linguistiques et ressources de drapeaux ; les textes en chinois simplifié sont intégrés dans le code source.
+- `Images/`, `Audio/` : Images d'interface et sons de notification.
+- `Images/Avatars/` : Avatars des contributeurs intégrés et logos de projets tiers ; voir [Ressources d'images](https://github.com/zclucas/RMT/blob/Dev/Docs/Web/图片资源.md) pour les sources et la liste complète.
+- `Setting/` : Configuration utilisateur à l'exécution, principalement au format TOML ; le format ancien est migré par une logique de compatibilité.
+- `Log/`, `Cache/` : Journaux d'exécution et cache du programme.
+- `Scripts/` : Scripts de construction, d'emballage, de vérification de traduction et de stratégie de ressources officiellement maintenus.
+- `.github/` : Flux de travail CI, publication et scripts d'assistance.
+- `Docs/` : README multilingue sur GitHub ; `Docs/Web/` contient la documentation d'aide, le générateur et le fichier `index.html` généré.
+- `ReleaseX64/`、`ReleaseX86/` : répertoires de distribution temporaires générés automatiquement lors du packaging, pas besoin de les conserver.
+- `Test/` : contenu de validation temporaire, ajouté à `.gitignore`.
+
+Les scripts de test, les fixtures, les pages de référence, les maquettes d'interface, les captures d'écran et les sorties de test sont tous placés sous `Test/`, en utilisant les sous-répertoires `Test/scripts/`, `Test/reference/`, `Test/output/` selon l'usage. Ne forcez pas l'ajout de Git et ne mélangez pas avec le code source officiel, les documents ou les ressources de packaging.
+
+## Démarrage et exécution des macros
+
+### Démarrage du programme principal
+
+`RMT.ahk` : point d'entrée de démarrage du programme (vérification préliminaire de l'environnement, chargement de la configuration, initialisation de l'interface et démarrage du service de déclenchement).
+
+Ordre de démarrage principal :
+
+1. Vérifie le répertoire de démarrage et l'état de récupération des mises à jour, gère les instances existantes et le relai des commandes via `EnsureSingleInstance()`.
+2. Enregistre l'entrée de ligne de commande, exécute `RuntimePrecheck()`, vérifie les polices et préchauffe l'hôte XAML.
+3. Appelle `InitFilePath()`, `LoadCurMacroSetting()`, `HandleOpenArg()`, prépare les chemins, la configuration actuelle et les paramètres de démarrage.
+4. Enregistrez la protection native du défilement de la liste déroulante, puis appelez `InitData()`, `InitUI()` et `SetEditData()`.
+5. Appelez `PluginInit()` pour initialiser le plugin et la pool de Workers ; cela doit être exécuté après le chargement de la configuration actuelle, car les Workers lisront la configuration.
+6. Lancez le planificateur de tâches, le déclenchement réseau et le déclenchement vocal, puis appelez `BindKey()` pour enregistrer la touche chaude.
+7. Lancez l'écoute de la file d'attente des commandes ; après que la fenêtre principale soit prête, exécutez la commande de démarrage et la vérification de délai.
+
+`SelfCheckMissingFiles()` n'est pas la première étape d'exécution fixe dans l'entrée actuelle ; les vérifications de fichiers et les compléments à la demande doivent être investigués selon l'entrée d'appel réelle.
+
+### Chemin d'exécution des macros
+
+```text
+热键 / 热字串 / 定时 / 网络 / 语音等触发
+    ↓
+各触发模块与任务分发
+    ├─ 主进程执行
+    └─ WorkPool → Thread/Work.exe 执行
+           ↓
+RunMacroTrigger（触发初始化、循环与收尾）
+    ↓
+RunMacroBodyOnce（线性宏体）/ GraphMacroUtil（流程图）
+    ↓
+ExecuteMacroCmdOnce → MacroCommandActions → 各指令处理函数
+```
+
+Le "Multithreading" dans l'interface est implémenté via un processus Worker indépendant pour l'exécution parallèle. Le programme principal et les Workers collaborent via la mémoire partagée, les tampons circulaires et les notifications de messages ; il ne faut pas considérer les objets globaux dans le processus principal comme un état partagé inter-processus.
+
+## Modules principaux
+
+Les noms de fichiers ci-dessous sont relatifs au répertoire d'appartenance. Les modules simples sont décrits en une seule ligne ; les modules impliquant des limites d'exécution ou une collaboration multi-fichiers doivent être supplémentaires.
+
+### Entrées de chargement et modèles de données (`Main/`)
+
+- `AssetUtil.ahk` : Entrée de chargement commune pour le programme principal et le Worker (introduction des outils d'exécution, des modules partagés et des numéros de message IPC).
+- `GlobalUtil.ahk` : Références de modules du programme principal et initialisation globale (chargement de l'interface graphique, du service de déclenchement et de l'objet du processus principal).
+- `MainGlobalUtil.ahk` : Initialisation exclusive du processus principal et logique d'assistance.
+- `DataClass.Ahk` : Modèle de données pour les configurations, les entrées de table de macros et les divers types d'instructions.
+- `SelfCheck.ahk` : Vérification des dépendances d'exécution et complétion des ressources manquantes.
+
+La logique d'exécution partagée est introduite via `AssetUtil.ahk` ; l'initialisation de la fenêtre principale, des opérations sur les contrôles et celle utilisée uniquement par le processus principal se trouve dans la chaîne de chargement du programme principal. Lors de l'ajout de fonctions partagées, vérifiez la chaîne de références de `Thread/Work.ahk` pour éviter que le Worker ne fasse référence à des fonctions exclusives du programme principal.
+
+### Modules partagés (`Main/Shared/`)
+
+- `MainSettings.ahk` : Lecture des paramètres généraux, valeurs par défaut et enregistrement des chemins via `InitDataFilePaths()`.
+- `RuntimeStartup.ahk` : Initialisation des données d'exécution et mappage des fichiers d'instructions et des classes de données.
+- `MacroTableStorage.ahk` : Lecture et écriture des fichiers TOML pour les tables de macros, les modules et les entrées.
+- `MacroTableRuntime.ahk` : État d'exécution de la table de macros et récupération des touches.
+- `CommandData.ahk` : Séparation des commandes, lecture/écriture des données de paramètres et balisage d'affichage.
+- `VariableResolution.ahk` : Résolution des variables et évaluation des conditions.
+- `WindowBinding.ahk` : Logique de partage liée aux associations de fenêtres.
+- `Hotkeys.ahk` : Outils de partage liés aux raccourcis clavier.
+- `ThemeSettings.ahk` : Logique liée à la configuration des thèmes.
+- `OfficialLanguages.ahk` : Langues officielles et enregistrement des fichiers de langue.
+
+### Exécution et outils (`Main/Util/`)
+
+- `MacroUtil.ahk` : Déclenchement des macros, exécution du corps de macro et distribution des commandes individuelles.
+- `GraphMacroUtil.ahk` : Exécution des macros sous forme de diagramme de flux.
+- `MacroClipboardUtil.ahk` : Copie, colle et import/export de macros.
+- `SerialUtil.ahk` : Attribution et enregistrement des numéros de série des commandes.
+- `ConfigUtil.ahk`、`TomlUtil.ahk` : encapsulation for configuration access and TOML read/write.
+- `JsonUtil.ahk` : JSON parsing and serialization.
+- `InputUtil.ahk` : input commands and related input handling.
+- `TextOpsUtil.ahk` : text processing command execution.
+- `SearchUtil.ahk`、`SearchAllUtil.ahk` : image search and multi-result search.
+- `SearchImageAssetUtil.ahk` : search command image resource management.
+- `CompareUtil.ahk`、`ExpressUtil.ahk` : conditional comparison and expression calculation.
+- `FileIOUtil.ahk`、`ExcelUtil.ahk` : file and Excel read/write.
+- `HttpRequestUtil.ahk`、`BrowserUtil.ahk` : network requests and browser automation.
+- `WindowControlUtil.ahk`、`ProcessManageUtil.ahk` : window control automation and process management.
+- `AiDecisionUtil.ahk`、`YoloUtil.ahk`、`TranslateCommand.ahk` : Décision IA, YOLO et traduction des commandes.
+- `PressKeyUtil.ahk`、`HumanMouse.ahk` : Simulation de touches de niveau basique et déplacement de souris humanisé.
+- `SharedMemory.ahk`、`RingBuffer.ahk` : Mémoire partagée et tampon circulaire utilisés pour la communication entre processus.
+- `ShmVariableMap.ahk` : Cartographie des variables partagées entre le programme principal et les workers.
+- `PluginUtil.ahk` : Initialisation et chargement des plugins.
+- `LangUtil.ahk` : Recherche et commutation des textes linguistiques.
+- `LogUtil.ahk`、`ErrorHandler.ahk` : Journalisation et gestion globale des erreurs.
+- `RmtCmdUtil.ahk` : Logique liée aux lignes de commande, au mode unique instance et à la file d'attente des commandes.
+- `RmtUpdate.ahk`、`RmtDownloadManager.ahk` : Mise à jour du programme et gestion de téléchargement en arrière-plan.
+- `Gdip_All.ahk` : Encapsulation du traitement d'images GDI+.
+- `XamlText.ahk` : Outil d'échappement de texte XAML.
+
+`MacroUtil.ahk` : Point d'entrée principal :
+
+- `RunMacroTrigger()` : Gère l'initialisation, la boucle, les hooks avant/après et la finalisation d'une exécution de macro.
+- `RunMacroBodyOnce()` : Exécute un corps de macro linéaire ; les branches conditionnelles et les boucles sont également prises en charge.
+- `ExecuteMacroCmdOnce()` : Exécute une seule commande, partagée entre les macros linéaires et les nœuds de diagramme de flux.
+- `MacroCommandActions()` : Centralise l'enregistrement des noms de commandes et des fonctions de traitement, utilisé tant en temps d'exécution que pour les vérifications statiques.
+
+La logique de compatibilité se divise en deux catégories : `FixCompatUtil.ahk` gère le transfert des anciens dossiers et fichiers de configuration (chargé uniquement par le programme principal) ; `CompatDataUtil.ahk` complète les champs anciens des données à l'exécution (partagé entre le programme principal et le Worker). En cas de configuration ancienne, vérifiez simultanément les versions correspondantes de `Compatv*.ahk` ; n'exécutez jamais les écritures de migration dans le Worker.
+
+### Déclenchement, planification et autres modules (`Main/`)
+
+- `WorkPool.ahk` : Pool de processus Worker (création de processus, file d'attente des tâches, distribution et communication).
+- `BindUtil.ahk` : raccourcis clavier globaux, enregistrement de chaînes de caractères et routage des déclencheurs.
+- `TimingScheduler.ahk` : planification des macros à intervalles réguliers.
+- `NetworkUtil.ahk` : service de déclenchement réseau.
+- `GestureUtil.ahk`, `GestureTouchpad.ahk` : logique liée aux gestes et au pavé tactile.
+- `VariableUtil.ahk` : enregistrement et gestion des variables de macro.
+- `RecordUtil.ahk` : enregistrement des macros clavier et souris.
+- `RecordJoyUtil.ahk` : enregistrement des macros pour manette.
+- `JoyMacro.ahk` : entrée manette et support des macros.
+- `TriggerKeyData.ahk` : gestion des états de déclenchement (appui, relâchement, maintien, double-clic).
+- `WindowHotkeyManager.ahk` : gestionnaire de raccourcis clavier par fenêtre (rattachement de raccourcis à des fenêtres spécifiques).
+- `FolderPackager.ahk` : outil de regroupement de dossiers pour l'exportation des configurations.
+- `UIUtil.ahk` : références aux contrôles d'interface utilisateur du programme principal, coordination de la disponibilité des fenêtres et logique d'assistance à l'interface.
+- `VirtualListHost.ahk` : hôte de la liste virtuelle de la fenêtre principale.
+
+## Module d'interface (`Gui/` et `Main/MainWindow/`)
+
+- `Main/MainWindowXaml.ahk` : Entrée principale de la fenêtre (construction, cycle de vie de la fenêtre et changement d'onglets).
+- `Main/MainWindow/` : Méthodes de division de la fenêtre principale en onglets latéraux, sessions IA, liste des macros, paramètres et pages statiques.
+- `Gui/MacroEditGui.ahk` : Entrée de l'éditeur de macros linéaire.
+- `Gui/MacroEditor/` : Directoire des commandes, interactions arborescentes, édition, annulation et débogage.
+- `Gui/MacroEditModel.ahk` : Modèle arborescent de l'éditeur de macros.
+- `Gui/ImageProcessGui.ahk` : Alignement d'échantillons et traitement de la découpe.
+- `Gui/ImageEditor/` : Canvas, sélection de points, masques, effacement et alignement d'échantillons.
+- `Gui/MacroGraph/` : Données, nœuds, connexions, événements, mise en page et fonctionnalités d'édition de l'éditeur de diagramme de flux.
+
+La fenêtre principale, l'éditeur de macros et l'éditeur d'image incluent les méthodes divisées via `#Include` au sein de la classe, ne pouvant être exécutées comme des scripts indépendants. La vérification syntaxique et l'exécution doivent être lancées depuis `RMT.ahk` ou l'entrée de Worker appropriée.
+
+Emplacements de modification courants :
+
+- Affichage des messages IA : `Main/MainWindow/AiMessageMarkup.ahk`.
+- Modèle de liste de macros : `Main/MainWindow/MacroListTemplates.ahk`.
+- Entrée des commandes et enregistrement de l'éditeur de sous-commandes : `Gui/MacroEditor/CommandCatalog.ahk`.
+- Point d'arrêt et débogage pas à pas : `Gui/MacroEditor/Debugger.ahk`.
+- Alignement des échantillons d'image : `Gui/ImageEditor/SampleAlignmentQueue.ahk` (planification), `SampleAlignmentWorkers.ahk` (communication), `SampleAlignmentMatching.ahk` (correspondance).
+
+L'éditeur d'instructions est généralement nommé `*Gui.ahk`, par exemple `KeyGui.ahk` (clavier), `RunGui.ahk` (lancer), `RunProGui.ahk` (lancer Pro), `SearchGui.ahk` (recherche), `HttpRequestGui.ahk` (requête réseau), `YoloGui.ahk` (YOLO). La configuration et les fenêtres d'outils incluent `SettingMgrGui.ahk` (gestion des paramètres), `TriggerKeyGui.ahk` (configuration des touches déclencheuses), `TimingGui.ahk` (configuration du temporisateur) et `VarListenGui.ahk` (écouteur de variables). La liste complète de l'éditeur est définie par `CommandCatalog.ahk` et les références réelles.
+
+### Conventions de formulaire XAML
+
+- Pour ajouter une case de saisie à une ligne, utilisez `Style="{StaticResource RmtSingleLineTextBox}"`, alignant le début du texte avec les cases à choix multiples standards.
+- Ajout d'une zone de saisie multi-lignes utilisant `Style="{StaticResource RmtMultiLineTextBox}"` ; l'espace blanc en haut du texte est réduit de 6 DIP par rapport à la zone de saisie multi-lignes de l'éditeur de commandes original ; la disposition des zones de saisie existantes est conservée.
+- Lors de la construction de contrôles avec AHK, utilisez `.Style("{StaticResource RmtSingleLineTextBox}")` ou `.Style("{StaticResource RmtMultiLineTextBox}")` pour faire référence.
+- Lors de l'ajout ou de la modification d'un formulaire de commande, la largeur de chaque étiquette est réservée pour 5 caractères chinois plus 1 point-virgule plein ; cette largeur varie avec la taille de la police ; les étiquettes sont abrégées à moins de 5 caractères ; les contrôles de saisie sont placés immédiatement après la colonne d'étiquettes, alignés sur la même ligne de départ.
+- Les messages au survol servent à compléter l'usage, les valeurs ou les restrictions.
+- Lors de l'assemblage de texte XAML, vous pouvez utiliser `EscapeXamlXml()` ; les retours à la ligne, les valeurs de propriétés et les extensions de balises doivent toujours être traitées selon le contexte d'utilisation.
+
+- La configuration des couleurs de thème est décrite dans `Gui/THEME_COLORS.md`.
+
+## Journal
+
+Le journal d'exécution dans le logiciel utilise un seul chemin d'écriture : `Main/Util/LogUtil.ahk` via la fonction `RMTLog(级别, 通道, 来源, 消息)`. Ne créez pas de fichier de journal séparé par `FileAppend` pour un module spécifique, et ne laissez pas les plugins ou les composants C# écrire leurs propres journaux ; vérifiez d'abord si le nouveau journal peut être intégré à un canal existant.
+
+### Canaux
+
+Un dossier par canal, un fichier par jour, `Log/<通道>/<YYYY-MM-DD>.log` :
+
+| Canal | Dossier | Contenu | Niveau par défaut |
+| --- | --- | --- | --- |
+| `system` | `Log/System` | Exécution du logiciel, raccourcis clavier, démarrage et arrêt | Avertissements et au-dessus |
+| `ui` | `Log/Ui` | Fenêtre principale, éditeur, fenêtres contextuelles, bulles d'information et autres interfaces | Erreurs |
+| `macro` | `Log/Macro` | Flux d'exécution des macros (chaque commande), canal indépendant, accessible aux utilisateurs | Fermeture |
+| `network` | `Log/Network` | État des requêtes et de l'écoute des déclenchements réseau | Informations et au-dessus |
+| `config` | `Log/Config` | Lecture/écriture et importation des configurations | Avertissements et au-dessus |
+| `plugin` | `Log/Plugin` | Initialisation des plugins, composants natifs, moteur d'interface | Avertissements et au-dessus |
+| `diag` | `Log/Diagnostic` | Détails de débogage tels que capture d'image, recherche, déplacement de la souris, diagnostic de fenêtre | Avertissements et au-dessus |
+
+Le moniteur de macros conserve les dossiers et les interrupteurs personnalisés par l'utilisateur ; le format de ligne et le niveau sont identiques à ceux des autres canaux (`monitor` / `pinned`).
+
+### Niveaux et écriture
+
+- Les niveaux sont uniquement `debug` / `info` / `warn` / `error` ; un niveau indique l'écriture de « ce niveau et au-dessus » ; le niveau par canal est configuré dans « Paramètres → Journal » par canal.
+- Le format de ligne est fixé à `[来源] [pid] [时间戳] [级别] 消息` ; le contenu multi-lignes (pile d'exception) suit la ligne d'en-tête sans préfixe.
+- Encapsulations courantes : `RMTLogSys` (exécution du logiciel), `RMTLogUi`, `RMTLogBusiness` (exécution des macros), `RMTLogNetwork`, `RMTLogConfig`, `RMTLogPlugin`, `RMTLogDiag`. Les entrées de type diagnostic (`JoyDebugLog`, `ShotDebugLog`, `SearchDebugLog`, `MouseMoveLog`, `XamlUiDiag`, etc.) sont déjà uniformément redirigées vers les canaux correspondants ; il suffit d'appeler directement ces fonctions pour ajouter du code.
+- Utilisez `RMTLogDiag` / `RMTLogNow` (écriture immédiate avec persistance sur disque) lorsque vous devez laisser des traces avant une panne ; dans tous les autres cas, la persistance sur disque est gérée de manière asynchrone par le tampon et le temporisateur.
+- `warn` / `error` déclenchent des notifications selon les options « Bulle d'avertissement » et « Centre d'erreur » ; les canaux d'exécution de macro et de diagnostic ne sont enregistrés que dans le fichier, sans affichage de notification.
+- Les fichiers de canal sont automatiquement conservés pendant 7 jours.
+
+### Produits qui ne sont pas des journaux
+
+Les journaux de compilation, les enregistrements d'emballage, les fichiers de dépannage de crash d'engine, les fichiers de statut, les XAML des scènes d'échec, etc. sont des produits de construction ou de débogage, et non des journaux : placez-les tous dans `Cache/Build` (côté AHK `RMTLogBuildDir()`, côté engine variable d'environnement `RMT_XAML_BUILD_DIR`), et écrivez une autre ligne de journal avec la raison de l'échec dans le canal correspondant. Les journaux de compilation et d'emballage ne sont pas envoyés au centre de journalisation.
+
+### Centre de journalisation et composants C#
+
+`Gui/LogCenterGui.ahk` lit tous les canaux selon « canal + date + niveau », permet le vide et l'exportation. Les composants C# obtiennent le répertoire racine des journaux via la variable d'environnement `RMT_LOG_DIR` ; le format des lignes doit être identique à celui du côté AHK (voir `XAML_AHK_Bridge.cs`, `Discourse.cs`).
+
+## Travaux et plugins
+
+### Worker（`Thread/`）
+
+- `Work.ahk` : entrée du travail, compilé en `Work.exe`, exécute des macros parallèles et certaines tâches auxiliaires.
+- `WorkUtil.ahk` : initialisation du travail, gestion des tâches et outils de communication.
+- `WorkGlobalUtil.ahk` : état global et initialisation du travail.
+- `Update.ahk` : Entrée de programme de mise à jour indépendante, compilée en `Update.exe`.
+
+Les Workers de macro ordinaires ne créent pas de dialogues d'affichage d'affaires ; les demandes d'interaction sont gérées par le processus principal pour l'affichage et le retour des résultats. Lors de la modification du protocole de communication, des structures partagées ou de l'exécution du code, une vérification synchrone du programme principal et du Worker recompiled est obligatoire pour éviter le mélange de binaires anciens et de sources nouvelles.
+
+### Plugins (`Plugins/`, sélection partielle)
+
+- `AHK-XAML/` : Hôte d'interface XAML / WPF et encapsulation des contrôles.
+- `OpenCV/` : Reconnaissance et correspondance d'images.
+- `RapidOcr/`, `TesseractOcr/` : Moteurs OCR et support des modèles.
+- `ViGEm/` : Simulation de manette virtuelle via ViGEmBus.
+- `VIIPER/` : Plugin de périphérique d'entrée virtuel.
+- `AhiDriver/` : Support d'entrée clavier/souris basé sur le pilote.
+- `ScreenCapture/` : Programme d'assistance à la capture d'écran.
+- `CLR/`, `RMT/` : Appels .NET et composants d'assistance C#.
+- `YOLO/` : Support de l'inférence et de la détection de modèles.
+- `Translate/` : Support de l'inférence de traduction locale.
+- `ShmVar/` : Composant de variables partagées.
+- `RMTMcps/` : Intégration liée à MCP.
+
+Pour les limitations de développement, de construction et d'architecture des plugins, consultez d'abord leurs README respectifs. Ne présumez pas que toutes les dépendances sont présentes simplement parce que les dossiers existent ; les modèles, les bibliothèques d'exécution ou les pilotes peuvent nécessiter une préparation supplémentaire.
+
+## Flux d'ajout d'instructions
+
+Les exemples ci-dessous concernent des instructions nécessitant une configuration de données indépendante. Sélectionnez d'abord une instruction existante de structure similaire en référence, puis vérifiez si des capacités déjà existantes peuvent être réutilisées.
+
+1. **Définir le modèle de données.** Ajoutez une classe de données dans `Main/DataClass.Ahk` et définissez les champs par défaut ainsi que les attributs essentiels tels que `SerialStr`. `SerialStr` identifie une configuration d'instruction sauvegardée et n'est pas le type d'instruction lui-même ; il est attribué via `GetCMDSerialStr("示例")` pour éviter la concaténation manuelle des numéros.
+2. **Enregistrer le stockage et le type.** Enregistrez les chemins de fichiers de configuration dans `InitDataFilePaths()` de `Main/Shared/MainSettings.ahk`, puis complétez `DataFileMap` et `DataClassMap` dans `InitData()` de `Main/Shared/RuntimeStartup.ahk`. Les types d'instructions, les fichiers de configuration et les classes de données doivent correspondre ; le programme principal et les Workers partagent cette même mapping.
+3. **Implémenter l'éditeur.** Ajouter un éditeur dans `Gui/` en utilisant `GetMacroCMDData()` et `SaveMacroCMDData()` pour lire et sauvegarder les paramètres, en suivant les interfaces d'ajout, de modification, de confirmation et d'annulation des éditeurs existants. Les nouveaux contrôles d'entrée doivent respecter les conventions XAML ci-dessus.
+4. **Enregistrer l'entrée d'édition.** Intégrer l'éditeur dans `Gui/MacroEditGui.ahk` ; compléter les noms de commande, les icônes et les paramètres d'enregistrement tels que `SubGuiConfig` dans `Gui/MacroEditor/CommandCatalog.ahk`. Vérifier selon les besoins si les nœuds de l'arbre, le diagramme de flux, la copie/exportation et l'enregistrement des variables nécessitent également une adaptation.
+5. **Implémenter la logique d'exécution.** Ajouter la correspondance `Main/Util/MacroUtil.ahk` dans `MacroCommandActions()` de `"示例", OnExample` pour implémenter la fonction de traitement correspondante. Les logiques complexes peuvent être décomposées en fichiers d'outils indépendants et introduites via un point d'entrée de chargement partagé, garantissant que la principale application et le Worker puissent tous deux les appeler.
+6. **Compléter la compatibilité et la documentation.** Fournir des valeurs par défaut pour les champs manquants dans les anciennes données ; utiliser l'entrée de compatibilité du processus principal lors du transfert de fichiers requis. Synchroniser le manuel des commandes, les traductions et le journal de version actuel. Enregistrer la classification et la stratégie de téléchargement lors de l'ajout de ressources.
+7. **Vérifier l'intégralité de la chaîne.** Examiner l'ajout, le sauvegarde, la réédition, l'annulation, l'exécution et l'import/export ; vérifier les chemins correspondants respectivement pour les variables, les boucles, les diagrammes de flux ou les Workers. Pour les commandes incluant des attentes ou des opérations longues, vérifier également les comportements de mise en pause, d'arrêt et de délai d'expiration.
+
+Les commandes avec des paramètres en ligne ou celles réutilisant des classes de données existantes n'ont pas nécessairement besoin d'un fichier de configuration indépendant ; il faut suivre la mise en œuvre de la catégorie similaire ; ne pas ajouter mécaniquement de fichier pour chaque commande.
+
+### Synchronisation de la documentation des commandes
+
+`Docs/Web/指令手册.md` doit suivre l'ordre `Gui/MacroEditGui.ahk` de `CmdCategory` ; chaque entrée de commande visible doit avoir sa propre section, avec des balises de catégorie, un nom et un panneau correspondant. Les paramètres doivent être vérifiés conjointement avec les champs visibles de l'éditeur actuel, les valeurs par défaut des données et les branches d'exécution ; conserver uniquement les explications de compatibilité pour les anciennes opérations, en évitant de les mélanger avec les nouvelles options. Le bouton d'aide utilise `#指令手册/指令名`, sans dépendre des numéros de section.
+
+Exécutez `node Docs/Web/JS/SingleHtml.js` pour générer le `Docs/Web/index.html` réellement ouvert par le logiciel. Le générateur vérifie le nombre, l'ordre et la classification des chapitres d'instructions ; il s'arrête en cas de manquement, de duplication ou d'incohérence de classification. Les anciens numéros et anciens noms restent compatibles via les alias de routage. Lors du packaging, utilisez cette page hors ligne ; le `Docs/index.html` du répertoire de distribution doit également être mis à jour.
+
+## Exécution, construction et validation
+
+### Exécution et compilation du code source
+
+Exécutez le projet en utilisant AutoHotkey v2 depuis le fichier `RMT.ahk` dans le répertoire racine. Il est recommandé d'utiliser x64 par défaut ; vérifiez la compatibilité des plugins si vous utilisez une autre architecture.
+
+Exécutez les commandes suivantes dans le répertoire racine du projet :
+
+```powershell
+# 编译 x64 主程序、Worker，并刷新更新程序
+.\Scripts\Build.ps1
+
+# 仅重编 Worker（同时刷新更新程序）
+.\Scripts\Build.ps1 work
+
+# 编译 x86 主程序与 Worker，并刷新更新程序
+.\Scripts\Build.ps1 x86
+```
+
+Le programme principal s'écrit dans `RMT.exe` dans le répertoire racine, et le Worker s'écrit dans `Thread/Work.exe`. Le script peut terminer les instances en cours d'utilisation des fichiers de sortie dans ce projet ; sauvegardez vos modifications avant de compiler. Ne considérez pas `clean` comme un paramètre de compilation normal : il nettoie les données spécifiées, et sans plage, il nettoie `Log/` et `Setting/`.
+
+Après avoir modifié la logique d'exécution, la structure de données ou le code de communication des commandes référencées dans `Work.ahk`, il est nécessaire de recompiler Worker. Désactiver temporairement le traitement multithreadé sur 0 peut aider à déboguer l'exécution du processus principal, mais ne remplace pas la validation par Worker.
+
+Si vous compilez manuellement avec Ahk2Exe, sélectionnez le fichier source `Thread/Work.ahk`, choisissez le programme de base AutoHotkey v2 correspondant à l'architecture requise et utilisez `Images/Soft/rabit.ico` pour l'icône. Placez temporairement le résultat de la compilation dans `Test/output/` ; une fois confirmé, remplacez le Worker officiel.
+
+### Traduction et documentation d'aide
+
+```powershell
+# 检查所有语言文件，不自动修复
+.\Scripts\CheckTranslations.ps1
+
+# 严格检查，发现问题时返回失败状态
+.\Scripts\CheckTranslations.ps1 -Strict
+
+# 根据 Markdown 重新生成离线帮助
+node Docs/Web/JS/SingleHtml.js
+```
+
+Les langues sont enregistrées dans `Main/Shared/OfficialLanguages.ahk`. Les langues actuelles incluent le chinois simplifié, le chinois traditionnel, l'anglais, l'espagnol, le français, l'allemand, l'italien et le turc. Lors de l'ajout ou de la modification de texte d'interface, synchronisez les clés linguistiques correspondantes ; le script de vérification de traduction avec l'option `-Fix` modifie les fichiers de langue, à utiliser ensuite pour vérifier les différences.
+
+Modifiez les fichiers Markdown sous `Docs/Web/`, puis le générateur insère les images et les scripts pour produire `Docs/Web/index.html`. Ouvrez la page d'aide après génération pour vérifier les sauts de section, la recherche et les modifications. Le mode source utilise `Docs/Web/index.html`, la version distribuée utilise `Docs/index.html`, et la base de connaissances se synchronise vers `Docs/Knowledge/`. Lors du packaging, les manuels utilisateurs Markdown actuels et le README sont placés dans `Docs/Knowledge/Manual/` pour la recherche par l'IA intégrée.
+
+### Vérification avant soumission
+
+Sélectionnez l'étendue de vérification en fonction des modifications réelles et documentez les résultats dans la PR :
+
+- Logique : Couvrez les entrées normales, les paramètres invalides, les substitutions de variables et les modes d'exécution pertinents.
+- GUI : Vérifiez l'ouverture, l'enregistrement, l'annulation, les changements de taille de police, les thèmes et l'alignement de la mise en page.
+- Configuration : Vérifiez le rechargement après enregistrement ; validez la migration et les valeurs par défaut lorsque des données anciennes sont impliquées.
+- Worker : Vérifiez l'exécution, l'arrêt et l'interaction avec le processus principal après réécriture.
+- Documentation : Reconstituez la page d'aide et vérifiez le contenu et la navigation.
+
+L'exécution actuelle de PR CI compile le programme principal x64 et les Workers, ainsi que les programmes de mise à jour x64/x86, et vérifie le codage AHK. La compilation ne signifie pas que la validation fonctionnelle à l'exécution est terminée. Le codage, le BOM et les règles CRLF des fichiers AHK sont définis par `.github/scripts/check-encoding.ps1`.
+
+## Emballage et publication des ressources
+
+### Point d'entrée d'emballage
+
+`Scripts/PackRMT.ps1` : compilation, vérification de la traduction, génération de la documentation d'aide et point d'entrée d'emballage du package d'édition.
+
+```powershell
+.\Scripts\PackRMT.ps1
+```
+
+Le type de package d'édition par défaut est sélectionné interactivement ; les paramètres non interactifs, le répertoire de sortie et les options CI sont indiqués dans l'en-tête du script. `Scripts/Build.ps1` est utilisé pour la compilation de développement et ne génère pas un package d'édition complet.
+
+### Classification et vérification des ressources
+
+La classification des ressources est définie par `Scripts/ResourceLayout.json`, et la stratégie de téléchargement côté client est définie par `Scripts/AssetDownloadPolicy.json` :
+
+- Version tag : Langue, icônes d'interface, composants principaux et moteur d'interface. `RMT.zip` contient MCP intégré, la page d'aide et `Docs/Knowledge`. `Docs/MyKnowledge` et `Cache/AI` ne participent pas au paquetage, à la vérification ou à la mise à jour par couverture.
+- `Common` : Plugins et modèles partagés pour l'audio, le manette, les images, la reconnaissance optique de caractères, la voix, YOLO et la traduction.
+- `Patch` : VC++, DirectX, .NET, polices, correctifs système et environnement d'exécution hors ligne.
+
+Chaque version et architecture a un `A-Assets.json` qui enregistre le nom, la catégorie, l'emplacement, la taille, SHA-256 et le contenu du paquet compressé du ressource. La liste des versions verrouille les dépendances de cette version ; les mises à jour de la zone partagée ne peuvent pas modifier le contenu requis par les anciennes versions. Audio et ViGEm utilisent un paquet commun ; les paquets partagés liés à d'autres architectures suivent la stratégie `_x64.zip`, `_x86.zip` ; avant la publication d'un paquet commun, il doit être confirmé que le contenu des deux architectures est cohérent.
+
+Le client de téléchargement vérifie d'abord les pièces jointes de la version actuelle, puis recherche dans la liste `Common` ou `Patch`. Seuls les retours 404 explicites des deux sites déclenchent le repliement selon les règles ; les erreurs réseau et les échecs de vérification ne sont pas considérés comme l'absence de ressources. Le contenu téléchargé doit passer la vérification de la liste ; les règles de compatibilité avec les noms de liste anciens sont déterminées par l'implémentation du téléchargement.
+
+### Limites de publication et maintenance
+
+La publication des ressources sur GitHub et GitCode est gérée de manière coordonnée par les flux de travail de publication, de complétion et de partage de ressources situés dans `.github/scripts/resource_layout.py` et `.github/workflows/` :
+
+- Avant toute modification des ressources partagées, archiver d'abord les fichiers originaux encore dépendus par les anciennes versions et vérifier les téléchargements sur les deux sites ; une fois la validation réussie, remplacer les fichiers partagés. La comparaison du contenu ZIP se base sur le contenu interne des fichiers, afin d'éviter l'archivage répété dû uniquement à un changement d'horodatage.
+- Les versions officielles et les balises non identifiées sont par défaut protégées : seule l'ajout de ressources est autorisé ; il est interdit de couvrir les fichiers originaux, de supprimer les pièces jointes ou de supprimer/reconstruire les balises ; la liste des dépendances ne peut que s'ajouter, ne pas modifier les enregistrements de dépendance existants. Les balises de version bêta F explicites sont maintenues selon les règles du flux de travail.
+- Pour mettre à jour `Common` / `Patch`, utiliser le flux de travail « Mettre à jour les ressources partagées ou appliquer des correctifs », en fournissant l'adresse des nouvelles ressources, le nom de la pièce jointe cible et le SHA-256, sans couvrir directement les pièces jointes partagées.
+- La publication automatique, la complétion, le transfert et la maintenance des ressources partagées utilisent le groupe de concurrence `rmt-resource-publication`. En cas d'interruption de publication, conserver les dépendances déjà verrouillées ; il est interdit de faire reculer la zone partagée avec une ancienne compilation.
+- Avant toute publication, enregistrez d'abord la classification et la stratégie d'architecture, puis vérifiez les paquets de téléchargement x64/x86 requis. En cas de fichiers partagés manquants, confirmez d'abord une capture valide ou restaurez le fichier haché d'origine ; la validation ne peut être contournée.
+- Le réordonnancement des étiquettes, le renommage de la liste, la suppression des ressources et la restauration historique relèvent d'opérations de maintenance spécifiques ; exécutez-les selon les paramètres et les règles de protection du flux de travail actuel. Ne considérez pas les étapes de migration ponctuelles de l'historique comme faisant partie du processus de publication quotidien.
+
+- Avant publication, vérifiez le flux de travail, la version, la liste des ressources et les résultats des deux sites ; les options de maintenance spécifiques sont définies par le flux de travail actuel.

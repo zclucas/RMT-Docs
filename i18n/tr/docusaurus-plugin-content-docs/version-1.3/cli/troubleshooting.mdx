@@ -1,0 +1,11 @@
+---
+title: "Komut bulunamadı veya eski bir sürüme başlatıldı"
+sidebar_position: 19
+---
+Yeni terminalde `where.exe rmt` çalıştırarak başlatıcının arama sırasını kontrol edin. İlk sonuç eski kurulumu işaret ediyorsa, exe bulunamadı hatası verip `9009` döndürebilir. Kullanılmak üzere olan RMT sürümünü önce normal şekilde açın, ardından PowerShell'de mevcut kullanıcının başlatıcısını doğrudan doğrulayın:
+
+```powershell
+& "$env:APPDATA\RMT\rmt.cmd" -help
+```
+
+Bu komut başarılı olsa da `rmt -help` hala başarısız olursa, PATH'de öncelikli olan eski başlatıcıyı kontrol edin. Birden fazla kurulum varsa, aktif olan örnekle uyumlu başlatıcıyı kullanın.

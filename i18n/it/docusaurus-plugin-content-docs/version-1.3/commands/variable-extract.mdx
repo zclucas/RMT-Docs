@@ -1,0 +1,85 @@
+---
+title: "13 Estratto di estratto"
+sidebar_position: 14
+---
+Categoria: Variabile/Dati
+
+![Interfaccia di configurazione dell'estrazione variabili](/img/1.3/MacroCMD/Extract.png)
+
+### 📌 Funzionalità
+1. **Estrazione testo**: Prima ottenere un testo dallo schermo, dal buffer di taglio o da una finestra, poi estrarre numeri o testo in base al modello e scriverlo in una variabile.
+2. **Ripetibile**: In caso di fallimento dell'identificazione o incompatibilità del modello, è possibile tentare di nuovo un numero di volte con un intervallo di tempo specificato.
+
+### 🧩 Descrizione dei tipi
+
+| Sorgente | Metodo di estrazione |
+| --- | --- |
+| **Schermo** | Esegue l'OCR su un rettangolo dello schermo, poi estrae in base al modello. |
+| **Buffer di taglio** | Non esegue il riconoscimento del testo sullo schermo, estrae direttamente il testo già presente nel buffer di taglio. |
+| **Finestra** | Esegui prima l'OCR sulla zona cliente del finestra specificata, poi estrai i dati. La finestra può essere in background e non deve essere al primo piano. |
+
+### ⚙️ Parametri di configurazione
+1. **Origine estrazione**: Schermo / Taglia e incolla / Finestra.
+2. **Testo estratto**: Clicca sul pulsante Modifica a destra per cambiare il template; se lasciato vuoto, il primo variabile riceve tutto il testo. Selezionando «Supporta i salti di riga» si conservano i salti di riga e si effettua una corrispondenza trans-riga; se non selezionato, la corrispondenza avviene riga per riga e l'output completo unisce tutte le righe. `&x` estrae numeri, `&c` estrae testo. I `{变量名}` nel template vengono sostituiti prima della corrispondenza.
+3. **Numero estrazioni / Intervallo tra estrazioni**: Solo per Schermo e Finestra. Se l'estrazione non ha successo, riprova fino al successo o fino a esaurimento dei tentativi. L'intervallo è influenzato dal «Fluttuazione intervallo per estrazione».
+4. **Informazioni finestra**: Utilizzato solo per l'estrazione da finestra. Si può inserire l'handle o corrispondere in base a `标题⎖类名⎖进程名`. Se vengono trovate più finestre in corrispondenza, ogni finestra viene elaborata separatamente.
+5. **Modello OCR**: Per l'estrazione da Schermo e Finestra viene sempre utilizzato il setting OCR globale.
+6. **Area estrazione**: Per l'estrazione da Schermo vengono usati i coordinate dello schermo; per l'estrazione da Finestra vengono usati i coordinate della zona cliente. Si può selezionare con F1.
+7. **Salvataggio risultati**: Di default viene visualizzato var1. Nell'editor, clicca su «+» per inserire sequenzialmente i contenuti estratti, fino a un massimo di 6 voci. Confermati, vengono visualizzati i variabili corrispondenti in ordine. In caso di successo, sovrascrive il variabile con lo stesso nome; in caso di fallimento, mantiene il valore esistente.
+8. **Nota**: Scrivila dopo il numero di serie della stringa di comando, utilizzata solo per l'identificazione.
+
+### 💡 Note importanti
+
+> 💡 **Possibile fallimento**
+> Se l'OCR legge male un carattere o se il risultato di riconoscimento non corrisponde al template, questa estrazione fallirà e non verrà scritto alcun valore estratto.
+
+1. **Come scrivere le variabili in caso di fallimento**:
+   - Se la variabile non esiste e questa operazione fallisce: crea la variabile con valore `0`
+   - Se la variabile esiste già e questa operazione fallisce: non modificare il valore originale
+   - Estrazione riuscita: scrivi il valore estratto in questa occasione
+2. **Esempio di template**:
+   - `&x`: estrae il primo numero
+   - `&c`: estrae il primo segmento di testo
+   - `HP：&x`: estrae `3000` da `HP：3,000`
+   - `坐标(&x,&x)`: estrae due numeri da `坐标(10.5,8.6)`
+   - `{Title}：&x`: se la variabile `Title` è attualmente `血量`, corrisponde a `血量：20.5` ed estrae il valore
+3. **Numero illimitato**: continuerà a ripetere finché non avrà successo; pause o terminazione possono interrompere il processo.
+
+### ⌨️ Scorciatoie da tastiera
+1. **F1**: seleziona l'area di estrazione con il tasto sinistro del mouse.
+
+### 🧾 Formato comando
+- I parametri di questo comando vengono salvati nella configurazione; nella macro scrivere solo il numero di serie.
+- Formato: `变量提取序号`, con nota diventa `变量提取序号_备注`
+- Esempio: `变量提取1`, `变量提取1_读血量`
+### Esempio generazione MCP
+
+```json
+{
+  "kind": "变量提取",
+  "config": {
+    "ExtractType": "剪切板",
+    "ExtractStr": "HP：&x",
+    "VariableArr": [
+      "HP",
+      "var2",
+      "var3",
+      "var4",
+      "var5",
+      "var6"
+    ],
+    "ToggleArr": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
+```
+
+1> I template utilizzano &x per estrarre i numeri e &c per estrarre il testo; l'array mantiene sei elementi.
+
+---

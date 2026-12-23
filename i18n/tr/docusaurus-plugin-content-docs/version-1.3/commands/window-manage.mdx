@@ -1,0 +1,43 @@
+---
+title: "25 Pencere eylemi"
+sidebar_position: 26
+---
+Kategori: Süreç/Pencere
+
+![Pencil İşlem Yapılandırma Arayüzü](/img/1.3/MacroCMD/WindowAdjust.png)
+
+"Pencere Bilgisi" ile aynı pencere bağlamasını kullanın; tüm eşleşen, ilk veya son eşleşen pencereyi seçin. Başlık, sınıf adı veya işlem adı eşleşmesi kullanıldığında görünür pencereler eşleşir.
+
+
+| İşlem Türü | Uygulanabilir Aksiyonlar |
+| --- | --- |
+| **Pencere İşlemleri** | Pencereyi aktif edin veya kapatın. |
+| **Pencereyi Taşıma** | Mutlak ekran koordinatlarını ayarlayın, kaydırma miktarına göre göreli olarak taşıyın veya pencerenin bulunduğu monitördeki çalışma alanına ortalam. Göreli taşıma negatif sayıları destekler; örneğin `X=-20` 20 piksel sola kaydırma yapar. |
+| **Boyut Ayarı** | Sadece genişlik ve yüksekliği değiştirin veya konum ile birlikte genişlik ve yüksekliği de değiştirin. Genişlik ve yükseklik başlık çubuğu ve kenarları dahil edilir. |
+| **Görünüm Durumu** | Tam ekran, küçültme veya geri yükleme. |
+| **En Üste Alma ve Fare Geçirgenliği** | Durumu açık, kapalı veya değiştirilebilir hale getirilebilir. |
+| **Başlık ve Görünürlük Değiştirme** | Değişkenleri destekler; görünürlük aralığı 0~100'dür. |
+
+> ⚠️ **İşlem Sonlandırma**
+> İşaretleme işareti konulduğunda eşleşen pencereye ait işlem sonlandırılır; bu işlemin diğer pencereleri de kapanır.
+
+### 🧾 Komut formatı
+
+- Makroda `窗口操作序号` yazın; örneğin `窗口操作1_居中`. Eski makrolardaki `调整窗口序号`, `窗口管理序号` yapılandırma yükseltme sırasında otomatik olarak dönüştürülür.
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "窗口操作",
+  "config": {
+    "SearchValue": "记事本⎖⎖",
+    "ActionType": "移动窗口",
+    "PosX": 50,
+    "PosY": 80
+  }
+}
+```
+
+Pencere bağlamı "Pencere Bilgisi" ile aynıdır; ActionType mevcut işlem seçin.
+
+---

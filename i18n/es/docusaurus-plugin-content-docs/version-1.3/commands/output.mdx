@@ -1,0 +1,59 @@
+---
+title: "10 Fuera."
+sidebar_position: 11
+---
+Categoría: Entrada/Salida
+
+![Interfaz de configuración de salida](/img/1.3/MacroCMD/Output.png)
+
+### 📌 Funcionalidad
+1. **Información de salida**: Envía texto al programa objetivo, muestra como flotante, en el monitor de macros o en el portapapeles.
+2. **Reemplazo de variables**: Las variables y arrays en el contenido se reemplazarán por sus valores actuales antes de la ejecución y luego se enviarán.
+
+### 🧩 Explicación de tipos
+
+| Métodos de salida | Destino |
+| --- | --- |
+| **Contenido a enviar** | Se envía carácter por carácter al foco actual usando `SendText` de AHK, como si se estuviera escribiendo en un teclado. |
+| **Contenido a pegar** | Primero se escribe el contenido en el portapapeles y luego se pega con Ctrl+V. Si el envío dentro del juego es inválido, utilice esta opción. |
+| **Mostrar flotante** | Muestra texto en una posición especificada; el tamaño se ajusta según el contenido y es arrastrable. Se cierra al finalizar la macro. |
+| **Monitor de macros** | El contenido se muestra fijo en la parte superior del monitor durante 5 segundos; el nuevo contenido reemplaza el anterior y reinicia el temporizador. |
+| **Copiar al portapapeles** | Solo escribe en el portapapeles; no presiona Ctrl+V y no muestra ventanas emergentes. |
+
+### ⚙️ Parámetros de configuración
+1. **Tipo de salida**: Seleccione el método de salida desde la tabla superior.
+2. **Contenido de salida**: El texto a enviar. `{变量名}` se reemplaza con el valor actual de esa variable, y `{ε数组名}` se expande al contenido del array.
+3. **Notas**: Se escribe después del número de secuencia de la instrucción y solo sirve para identificar.
+4. **Ubicación de visualización**: «Visualización flotante» permite anclaje a ventana, pantalla o posición personalizada. El anclaje de ventana sigue la ventana objetivo.
+
+### 💡 Notas especiales
+
+> 💡 **Enviar y pegar**
+> Ambas opciones actúan sobre el elemento con foco. La acción de pegar sobrescribe el portapapeles; se salta si el portapapeles está vacío o si el intento de escritura falla.
+
+- **Salida en primer plano**: Abre directamente el monitor de macros, mostrando el contenido en la parte superior durante 5 segundos sin ocupar el diseño de flujo ni desplazarse con él; los nuevos mensajes reemplazan a los antiguos y reinician el temporizador.
+- **Ventana de estado flotante**: El punto en la barra de título se oculta; al hacer clic en la ventana flotante, esta se expande y puede arrastrarse para guardar su posición. Ambos monitores utilizan el icono original del conejo con una etiqueta circular en la esquina inferior derecha: la variable es `{x}` y el monitor de macros cambia de estado según esté listo, ejecutándose, pausado o en suspensión.
+- **Registrar de registros**: Configuración → En el registro, el «Monitor de macros» registra el flujo normal; «Monitor de macros destacado» registra independientemente los mensajes destacados, marcado por defecto. Cada mensaje se registra una sola vez. El nombre del archivo es `YYYY-MM-DD.log`; se conserva el día actual diariamente, la semana actual semanalmente y nunca se conservan todos. Los registros del sistema y del negocio se guardan por separado por fecha en `Log/System` y `Log/Business`.
+- **Ver registros**: En el centro de registros, primero seleccione la fecha y luego todo, depuración, información, advertencia, error, monitor de macros o monitor de macros destacado; se actualiza automáticamente; se conservan las opciones de limpiar y exportar, y los archivos antiguos se visualizan mediante «Registros de versiones anteriores».
+- **Mostrar teclas**: El monitor muestra cada 50 milisegundos las teclas actuales presionadas en el sistema, hasta 8 teclas; los pulsaciones rápidas pueden omitirse; los mensajes de fondo y las teclas dentro del navegador no necesariamente cambian el estado del sistema.
+- **Monitor de variables**: Destacado por defecto, contenido con penetración; en Configuración → Interfaz → Monitor de variables, al marcar «Interacción» se puede hacer doble clic para editar variables, y la barra de título siempre es operable.
+
+### 🧾 Formato de la instrucción
+- Los parámetros de este comando se guardan en la configuración; en la macro solo escriba el número de serie.
+- Formato: `输出序号`, con nota como `输出序号_备注`.
+- Ejemplo: `输出1`, `输出1_打招呼`.
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "输出",
+  "config": {
+    "OutputType": "宏监视器",
+    "Text": "完成"
+  }
+}
+```
+
+OutputType selecciona contenido de envío, contenido de pegado, visualización flotante, monitor de macros o copia al portapapeles. Para ventanas emergentes del software utilice la instrucción de aviso.
+
+---

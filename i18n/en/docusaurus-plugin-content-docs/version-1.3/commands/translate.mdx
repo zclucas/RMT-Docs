@@ -1,0 +1,46 @@
+---
+title: "38 Translate"
+sidebar_position: 39
+---
+Category: Extension
+
+Before adding a new translate command, the system checks available methods: if a translation model has been downloaded and components are ready, a local AI model is configured, or an online AI is configured, no prompt will appear; if all are missing, a popup will explain where to download and configure them. The actual runtime engine still follows the translation module settings.
+
+In "Settings → Extensions → Translation Module", uniformly select models and devices and maintain the terminology table. After applying and saving, all translate commands will read this configuration at runtime. You can optionally use local Index-Translate 2B, 9B, or the AI channel. The device setting is only valid for local models. The AI channel uses the interface configuration from "AI Assistant" in the same category; this module also contains model and permission settings.
+
+The glossary can be toggled between "Mapping Edit" and "Text Edit". In mapping mode, add source and target text line by line; in text mode, enter one `key=value` pair per line, supporting batch copy, paste, and modification. Content syncs when switching modes. Blank lines are ignored. Format errors, empty fields or translations, and duplicate fields trigger warnings for the affected line while preserving the draft. Use `\=` for equals signs within fields, `\n` for newlines, and `\\` for backslashes. Translations may directly contain equals signs. Canceling edit discards the draft.
+
+Translated commands retain the target language, notes, content, and result variables, eliminating the need to separately select source, model, device, or glossary. Content supports text construction and `{变量}` placeholders, such as `你好，{姓名}`. Reading the clipboard populates `{运行时剪切板}`. Legacy source configurations remain executable; opening the editor converts them to content references. After selecting "Custom" for the target language, you can enter the language name.
+
+When using an AI channel, the editor displays a generic timeout module where you can set timeout milliseconds (supporting variables), stop, ignore, limit, or enable infinite retries, along with a timeout status variable. The final timeout writes `1`; success writes `0`. Upon macro termination, the request and retries are cancelled. Local model timeouts are configured within the translation module.
+
+### ⚙️ Command Parameters
+
+- **Target Language**: Defaults to Simplified Chinese; select a common language or enter a custom language name.
+- **Content**: Enter the original text directly or use text construction; `{变量}` is replaced at runtime; fill `{运行时剪切板}` by reading the clipboard.
+- **Result Variable**: Defaults to `TransRes`, receives the translation; error variables are no longer listed separately.
+- **Timeout**: Displayed only in the AI channel, defaults to `30000` milliseconds, retries 1 time, status variable `OverState`; local inference timeout is configured in the translation module.
+- **Remarks**: Used only for command recognition and does not affect translation content.
+
+Press the execution button in the title bar or use `Alt+L` to preview translation, view the result, and check execution time.
+
+### 🧾 Command Format
+
+`翻译序号[_备注]`, for example `翻译1_翻译剪贴板`.
+### MCP Generation Example
+
+```json
+{
+  "kind": "翻译",
+  "config": {
+    "Source": "固定文本",
+    "Text": "早上好",
+    "Target": "英语",
+    "ResultVar": "Translation"
+  }
+}
+```
+
+Engine inherits global settings; Source uses fixed text or content; do not guess the model name.
+
+---

@@ -1,0 +1,22 @@
+{
+  "link.title.文档": {
+    "message": "Documentazione",
+    "description": "The title of the footer links column with title=文档 in the footer"
+  },
+  "link.item.label.使用文档": {
+    "message": "Guida utente",
+    "description": "The label of footer link with label=使用文档 linking to /"
+  },
+  "link.item.label.指令手册": {
+    "message": "Riferimento dei comandi",
+    "description": "The label of footer link with label=指令手册 linking to /commands/"
+  },
+  "link.item.label.常见问题": {
+    "message": "Domande frequenti",
+    "description": "The label of footer link with label=常见问题 linking to /faq/"
+  },
+  "copyright": {
+    "message": "Copyright © 2026 RMT. Built with Docusaurus.",
+    "description": "The footer copyright"
+  }
+}

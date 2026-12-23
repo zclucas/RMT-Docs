@@ -1,0 +1,45 @@
+---
+title: "23 Süreç Yönetimi"
+sidebar_position: 24
+---
+Kategori: Süreç/Pencere
+
+Arayüz ve yeni oluşturulan komutlar "Süreç" adı kullanır; eski "Süreç Yönetimi" komutu ve yapılandırmalar hala uyumludur. Not alanı boşken, işlem, eşleştirme yöntemi ve hedefe göre otomatik olarak doldurulur; örneğin `检测进程（进程名）：notepad.exe`.
+
+Windows süreç adı veya PID ile süreçleri sorgulama ve sonlandırma; penceresi olmayan arka plan programlarını destekler.
+
+- **Süreç Kontrolü**: Eşleşme varsa `1` döndürür, eşleşme yoksa `0` döndürür.
+- **Süreç Bilgisi**: Bir eşleşen sürecin adı, PID ve program yolunu okur; varsayılan değişken isimleri sırasıyla `Name`, `PID`, `Path`'tir. Varlık durumu, durum, başlatma zamanı, çalışma süresi, CPU / GPU kullanımı ve yetki seviyesini de kaydedebilirsiniz. Süreç adı veya düzenli ifade eşleştirmesinde, PID'ye göre en küçük veya en büyük ilkini seçer. Pencere bağlamında, pencere eşleştirme sırasını kullanır ve aynı süreç sadece bir kez sayılır.
+- **Süreç Listeleme**: Tüm eşleşen PID'leri sonuç dizisine kaydeder, PID eşleştirme yöntemi sağlamaz. Süreç adı eşleştirmesinde hedef boş bırakılırsa tüm süreçler listelenir.
+- **Süreç Sonlandırma**: Sonuç değişkeni ve tümünü sonlandırma seçeneği sağlamaz. Birden fazla süreç eşleştiğinde, PID belirtmeniz gerekir.
+- **Düzenli İfade Eşleştirme**: Süreç adını (genişleme adı dahil) eşleştirir; örneğin `i)^notepad\.exe$`, program yolunu eşleştirmez.
+- **Tam Yol** : Çalıştırılabilir dosyanın tam yolunu girin, büyük/küçük harf duyarlılığına bakılmaksızın, aynı isimli diğer dizinlerindeki süreçlerle eşleşmesin, `{变量}` destekler. Hedef boş olduğunda doldurma ipucu gösterilir.
+
+Süreç adı eşleşme ile eşleşirken tam dosya adını girin, eşleşme büyük/küçük harf duyarlılığına bakılmaksızın. Düzenli ifade eşleşmesi süreç dosya adına yönelik, varsayılan olarak büyük/küçük harf duyarlıdır, `i)` ile büyük/küçük harf duyarlılığını atlayabilirsiniz, örneğin `i)^notepad\.exe$`. Hedef `{变量}` destekler, düzenli ifade modunda tek bir değişkenle tam ifadeyi saklayabilirsiniz. Yeni komut oluştururken hedef önceden `notepad.exe` olarak doldurulur, sonuç değişkeni önceden `Res` olarak doldurulur.
+
+"Pencere Bağlantısı" seçildiğinde, mevcut pencere, makro ayarları veya modülün pencere bağlantısını seçebilir veya düzenleme düğümü ile pencereyi belirtin. Diğer modların hedef açılır menüsü manuel olarak girilebilir veya süreç veya değişken seçilebilir. Süreç adı veya PID ile eşleşme yaparken, hedef pencereye farenizi getirip F1'e basın veya başlık çubuğundaki pencere alma düğümüne tıklayıp hedef pencereyi seçerek süreç adı veya PID girin.
+
+"Var mı" `1` veya `0` döndürür. Süreç yoksa veya belirli bir veri sorgulanamazsa, ilgili diğer sonuçlar boş olur. Durum "Normal", "Yanıt Vermiyor", "Kilitlenmiş", "Yükleniyor", "Askıda" olarak döndürülebilir. Kilitlenmiş, okunabilir thread bekleme zincirine göre belirlenir, yüklenmiş Windows'un GUI uygulamasının ilk giriş boşluğa girmeyi beklediğini gösterir.
+
+Başlangıç zamanı yerel zaman kullanır, format `yyyy-MM-dd HH:mm:ss`'dir. Çalışma süresi saniye cinsindendir. CPU kullanım oranı tüm mantık işleyicilerinin toplam kapasitesine göre hesaplanır; GPU kullanım oranı bu işlemin en yoğun motorunu kullanır. Yetki seviyesi Windows erişim tokeninin tamamlanma seviyesini okur. Makroya kaydedilirken sadece sonuç değişkeni yapılandırılmış ek göstergeler sorgulanır.
+
+Başlığın sağ üst köşesindeki Çalıştır butonuna tıklanarak deneme çalıştırılabilir ve sonuçlar görüntülenebilir; deneme çalıştırma işlemi sonlandırılmadan önce onay isteği gösterilir.
+
+### 🧾 Komut formatı
+
+`进程序号[_备注]`, örneğin `进程1_读取记事本信息`; eski `进程管理序号` uyumluluk için korunmuştur.
+### MCP oluşturma örneği
+
+```json
+{
+  "kind": "进程管理",
+  "config": {
+    "Action": "列出进程",
+    "ResultArray": "Processes"
+  }
+}
+```
+
+İşlem listesini döndüren diziyi ResultArray kullanın; işlemi sonlandırmak için açık bir hedef olmalıdır.
+
+---

@@ -1,0 +1,17 @@
+---
+title: "2. Parametri inline"
+sidebar_position: 3
+---
+I parametri inline sono scritti direttamente nel testo del passo della macro. Vengono elencati solo i parametri effettivamente presenti nel passo e consentiti per il binding; i parametri mancanti non vengono automaticamente completati.
+
+| Istruzione | Parametri | Tipo / Intervallo | Descrizione |
+|---|---|---|---|
+| Intervallo | 2° segmento: Durata | Intero `0–3600000` | Se il valore corrente è un intero puro, viene verificato come intero |
+| Intervallo | 2° segmento: Durata~Limite massimo | Testo | `N~M` elaborato come testo intero |
+| Tasto | 2° segmento: Nome tasto | Testo | I nomi tasti speciali registrati possono contenere `_` |
+| Tasto | 4° segmento: Durata click | Intero `0–60000` | Se il valore corrente non è un intero puro, viene elaborato come testo |
+| Tasto | 5° segmento: Numero click | Intero `1–9999` | Se il valore corrente non è un intero puro, viene elaborato come testo |
+| Tasto | Sezione 6: Intervallo tra ogni esecuzione | Intero `0–60000` | Se il valore corrente non è un intero puro, viene elaborato come testo |
+| Altri passaggi inline | I parametri effettivi a partire dalla sezione 2 | Testo | L'etichetta viene visualizzata come «Sezione N» |
+
+La sezione 3 del pulsante «Azione» e la sezione 3 usata come nota all'interno dell'intervallo/pulsante non ammettono l'assegnazione. Il testo inline non può contenere di default `_`, virgole, virgole cinesi, salti di riga o `⫶`, per non compromettere la struttura dei passaggi e dei parametri.

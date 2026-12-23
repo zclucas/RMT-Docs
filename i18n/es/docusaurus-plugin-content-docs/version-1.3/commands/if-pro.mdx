@@ -1,0 +1,83 @@
+---
+title: "21 Si+"
+sidebar_position: 22
+---
+Categoría: Flujo
+
+![Interfaz de configuración Si Pro](/img/1.3/MacroCMD/IfPro.png)
+
+### 📌 Funcionalidad
+1. **Varias ramas**: Las condiciones se evalúan de arriba abajo. Se ejecuta la primera rama cuya condición se cumple y se omiten las demás.
+2. **Rama por defecto**: Ejecuta «Ninguna de las anteriores» cuando ninguna de las ramas anteriores se cumple.
+
+### 🧩 Explicación de tipos
+
+| Rama | Condición de activación |
+| --- | --- |
+| **Condición de rama** | Cada rama puede contener múltiples condiciones de evaluación; el modo de comparación es el mismo que en «Si»; dentro de la misma rama, combina varias condiciones usando AND / OR. |
+| **Ninguna de las anteriores** | Función de respaldo cuando ninguna rama anterior coincide. También puede dejarse vacío, lo que indica que si no hay coincidencias, no se hará nada. |
+
+### ⚙️ Parámetros de configuración
+1. **Lista de ramas**: Configura independientemente la condición y la instrucción de cada rama. Para controlar un bucle o salir de las ramas, añade una operación de macro con el objetivo «Esta macro».
+2. **Rama por defecto**: Instrucción que se ejecuta cuando se cumple «Ninguna de las anteriores»; también puedes añadir operaciones de macro para saltar.
+3. **Notas**: Se escribe después del número de secuencia de la instrucción y solo sirve para identificar.
+
+### 💡 Notas especiales
+
+> 💡 **Solo una rama**
+> Una vez que se cumple la primera rama, las siguientes no se ejecutarán aunque también se cumplan. Coloca las situaciones más específicas arriba y las condiciones más generales abajo.
+
+1. **Contexto derecho de la rama**: En la rama, haz clic derecho para editar, insertar hacia arriba / hacia abajo, mover hacia arriba (prioridad más alta), mover hacia abajo o eliminar.
+2. **Y Si**: Cuando solo hay dos caminos («Cumple / No cumple»), es más sencillo usar «Si». Para distribuir según múltiples estados, usa esta instrucción.
+3. **Prerrequisito de respaldo**: Solo se accede a «Ninguno de los anteriores» cuando se cumplen todas las condiciones de verificación y ninguna es verdadera. Si faltan las variables necesarias, la instrucción se detendrá inmediatamente. Se puede utilizar el juicio «Variable existe» para detectar esta situación.
+
+### 🧾 Formato de la instrucción
+- Los parámetros de este comando se guardan en la configuración; en la macro solo escriba el número de serie.
+- Formato: `如果Pro序号`, con nota: `如果Pro序号_备注`
+- Ejemplo: `如果Pro1`, `如果Pro1_状态机`
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "如果Pro",
+  "config": {},
+  "options": {
+    "branches": [
+      {
+        "conditions": [
+          {
+            "left": "Value",
+            "op": "大于",
+            "right": "5"
+          }
+        ],
+        "commands": [
+          {
+            "type": "interval",
+            "ms": 50
+          }
+        ]
+      },
+      {
+        "conditions": [
+          {
+            "left": "Value",
+            "op": "小于等于",
+            "right": "5"
+          }
+        ],
+        "commands": [
+          {
+            "type": "interval",
+            "ms": 80
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Las múltiples ramas se gestionan mediante ramas principales (top-level branches), donde cada rama contiene un array de condiciones y comandos.
+
+---

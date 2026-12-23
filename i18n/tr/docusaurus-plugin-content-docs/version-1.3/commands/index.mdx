@@ -1,0 +1,21 @@
+---
+title: "🚀 Komut kılavuzu"
+sidebar_position: 1
+---
+Bu sayfa, mevcut makro editörünün dokuz kategorisi ve görüntüleme sırasına göre 39 emir giriş noktasını sırayla eşleştirir. Kontroller bilgisi ve kontroller işlemleri ayrı ayrı açıklanmıştır; entegre edilmiş eski özellikler, ilgili emirin uyumluluk açıklamasında korunmuştur.
+
+Her bölümün adı arayüzle tutarlıdır; emirlerin kullanım amacı, türü, parametreleri ve uygulama dikkat edilmesi gerekenleri açıklanır. Seri numaralı emirler parametreleri yapılandırma dosyasında saklar; notlar yalnızca tanımlama için kullanılır. Bazı eski sürüm iç emir formatları hala uyumludur; yeni emirler editör yapılandırması yoluyla önerilir.
+
+**Otomatik Not**: Çıktı, uyarı, değişken çıkarma, metin işleme, arka plan fare, tuş (hedef pencere), pencere bilgisi, pencere işlemleri, tuş algılama, kontrolcü algılama, kontroller işlemleri ve süreç emirleri için not boş olduğunda mevcut yapılandırma ile özet oluşturulur. Ayarlardaki «Oluşturma Yama / Otomatik Oluşturma / Yama Oluşturma» kurallarına uyulur: Otomatik Oluşturma, el yazısı notları korur ve orijinal otomatik notları günceller; Yama Oluşturma el yazısı notları yer değiştirir. Notlar yalnızca yapılandırma açıklaması içerir; işlem gerçekleştirmez veya değişken değerlerini çözer. Tuş algılama ve kontrolcü algılama bağımsız not girişi kutusu sağlar; yeniden açıldığında tuş parametreleriyle ayrı ayrı geri yüklenir.
+
+### MCP ve Yapay Zeka İşlemleri
+
+Yapay zeka bilgisayarla çalışırken, önce `list_instructions` ile mevcut yetenekleri sorgulayın, ardından `execute_instruction` ile çalıştırın ve sonucu okuyun. Tek seferlik işlemler makro olarak kaydedilmemelidir; kullanıcı otomasyon akışını korumayı istediğinde yalnızca bu durumda makro yapılandırması oluşturulur.
+
+Tek bir yapılandırma oluşturmak için önce `rmt_instruction_schema(kind)` çağrısı yapılır, ardından `generate_rmt_instruction(kind, config, options)` çağrısı yapılır. Her bölümün MCP örneği, bu aracın parametreleridir: `config` yerel alanları, `options` ise dallanma, arama hedefi gibi yapılandırılmış alanları içerir; değiştirilmemiş varsayılan değerler atlanır. MCP otomatik olarak seri numarası atar ve iç içe emirleri doğrular; doğrulama başarısız olduğunda neden ve düzeltme örneği döner, geçersiz yapılandırma teslim edilmez.
+
+`validation.valid` yapılandırmanın statik olarak geçerli olduğunu gösterir, işlemün çalıştırıldığını göstermez. Çalıştırıldıktan sonra hala pencere, değişken, dosya veya dönüş değerini kontrol etmeniz gerekir; hedef bulunamama, zaman aşımı veya başarılı olmayan durum kodu tamamlanmamış sayılır. Küresel model, eklentiler ve motor çalıştırılmadan önce hazır olmalıdır.
+
+Yeni bir ses oluşturmak gibi henüz yetkinlik ataması yapılmamış komutlar olduğunda, tam erişim modu `implement_missing_capability` ile tamamlama sağlayabilir. Önce kontrol edilen komutlar ve eksik yetkinlikler açıklanmalı, ardından script çalıştırılarak çıktı dosyası doğrulanmalıdır; mevcut komutlardaki parametre hataları veya bağımlılık eksiklikleri öncelikle orijinal komutta düzeltilmelidir. Bu giriş noktası zaman aşımı ve iptal desteği sunar ve mevcut yazma izinlerini takip eder. Script, Python için `os.environ`, PowerShell için `$env:RMT_OUTPUT_1` gibi çevre değişkenlerini kullanarak doğrulanmış çıktı yolunu okur (`RMT_OUTPUT_1`, `RMT_OUTPUT_2`); Windows yollarını elle yazarken çıkarma hatalarını önler ve kullanıcı tarafından belirtilen klasörü ve dosya adını korur.
+
+---

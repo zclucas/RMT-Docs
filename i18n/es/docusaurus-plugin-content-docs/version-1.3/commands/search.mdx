@@ -1,0 +1,82 @@
+---
+title: "7 Búsqueda"
+sidebar_position: 8
+---
+Categoría: Buscar / Reconocer imagen
+
+![Configuración de búsqueda](/img/1.3/MacroCMD/Search.png)
+
+### 📌 Funcionalidad
+1. **Búsqueda en pantalla**: Busque imágenes, colores o texto dentro de un área específica de la pantalla.
+2. **Ejecución condicional**: Ejecute un conjunto de comandos si se encuentra el objetivo o si no se encuentra (deje vacío para solo buscar sin bifurcación).
+3. **Entrada independiente**: «Buscar» procesa coincidencia de un solo objetivo (uno o todos); «BuscarCombo» procesa combinaciones de múltiples objetivos. Ambos soportan coincidencia de imágenes, colores y texto en pantalla y ventanas.
+
+### Modos de búsqueda
+
+- **Coincidir uno**: Coincide con una posición de objetivo, puede ejecutar acciones del ratón y guardar las coordenadas X e Y.
+- **Coincidir todos**: Devuelve todas las coordenadas coincidentes del mismo objetivo, escribiendo las coordenadas en un array según el orden de búsqueda; si no se encuentra, vacía el array.
+
+Al buscar imágenes, abra el editor de imágenes desde el lápiz en la esquina superior derecha del previsualizador. Seleccione herramientas en el lado izquierdo y ajuste los parámetros en la parte superior. Al recortar, puede aplicar la selección con el signo de verificación en la esquina superior derecha del lienzo; antes de cambiar de herramienta, puede elegir aplicar o descartar el recorte incompleto. Las herramientas de múltiples puntos y supermúltiples puntos en el lado izquierdo permiten seleccionar puntos respectivamente. La imagen original se muestra con puntos circulares azules y cuadrados púrpuras para dos grupos de puntos. Puede restaurar la coincidencia de la imagen original vaciando el grupo de puntos en uso. Haga clic en Confirmar para escribir de vuelta el objetivo actual.
+Para condiciones de múltiples objetivos, utilice la instrucción independiente «Buscar Combo», configure las condiciones por separado en la lista de objetivos y establezca al menos la cantidad de aciertos.
+
+Las nuevas instrucciones de objetivo único utilizan `搜索序号`, y las nuevas instrucciones de múltiples objetivos utilizan `搜索Combo序号`. Los datos de búsqueda Pro antiguo, búsqueda All y los datos de múltiples objetivos guardados anteriormente en «Buscar» pueden seguir editándose y ejecutándose; al abrirlos, seleccione el editor correspondiente según el modo real.
+
+### 🧩 Explicación de tipos
+
+| Buscar objetivos | Método de entrada |
+| --- | --- |
+| **Imagen de pantalla** | Coincide con la imagen de objetivo dentro del rango. La imagen puede ser un archivo local o una captura de pantalla en vivo con F2. |
+| **Color de pantalla** | Busca un color específico dentro del rango. El color puede escribirse manualmente en HEX o tomarse con F3 desde la posición actual del ratón. |
+| **Texto de pantalla** | Coincide con texto dentro del rango, soporta expresiones regulares. |
+
+### ⚙️ Parámetros de configuración
+1. **Rango de búsqueda**: Especifique cuatro coordenadas de pantalla enteras en el editor. El punto de inicio debe estar a la izquierda y arriba del punto de finalización o coincidir con él. El rango debe contener al menos el material para la búsqueda de imágenes, y debe tener áreas de ancho y alto para OCR. El rango soporta coordenadas variables; consulte el editor actual para la validación específica.
+2. **Objetivo de búsqueda**: Seleccione un archivo local o una captura de pantalla para la imagen; ingrese el color en formato HEX o utilice F3 para seleccionar el color; ingrese el texto directamente (soporta expresiones regulares y también puede referenciar variables). La búsqueda de texto puede seleccionar un modelo de OCR, por defecto siguiendo la configuración global.
+3. **Acción del ratón**: ¿Qué debe hacer el ratón tras encontrar el objetivo: Sin acción / Moverse al objetivo / Moverse al objetivo y hacer clic 1 vez / Moverse al objetivo y hacer clic 2 veces.
+4. **Instrucciones de rama**: Tanto la sección «Después de encontrar» como «Después de no encontrar» pueden dejarse vacías. Dejarlas vacías indica que, tras finalizar la búsqueda, se continúa con el flujo principal posterior.
+5. **Notas**: Escriba después del número de secuencia de la cadena de instrucciones; solo sirve para identificación y no afecta la búsqueda.
+
+### 💡 Notas especiales
+
+> 💡 **Añada un intervalo antes de la rama**
+> Tras encontrar el objetivo, se ejecutará primero la acción del ratón y luego la rama «Después de encontrar». Cuando la aplicación objetivo responda lentamente, es necesario añadir un intervalo al inicio de la rama para evitar que se ejecute inmediatamente el siguiente paso tras hacer clic.
+
+1. **Método de coincidencia**: La búsqueda de imágenes y de colores compara características de píxeles; la búsqueda de texto realiza primero OCR y luego coincide el texto. Si cambian el tamaño del objetivo, la escala o el fondo, puede ser necesario seleccionar de nuevo la imagen.
+2. **Soporte de texto con expresiones regulares**: La búsqueda de texto puede coincidir con expresiones regulares.
+3. **Rango y recursos**: Cuanto menor sea el rango y la imagen, más rápido será el proceso. Para capturas de pantalla, seleccione solo la parte característica y no incluya fondos que puedan cambiar (se recomienda 32×32 o 48×48).
+4. **Carga de dll fallida**: Si aparece un mensaje de error de dll al buscar imagen o texto, consulte la sección «Problemas y medidas correctivas» o realice la verificación y reparación de archivos en la página de herramientas para actualizar los complementos.
+5. **Pérdida de imagen**: Si aparece un mensaje de que la imagen no existe y el directorio del software ha cambiado, realice la «Calibración de configuración» en la gestión de configuraciones.
+6. **Capacidad de búsqueda unificada**: La búsqueda actual soporta pantalla o ventana, número de intentos e intervalo, éxito/fracaso y guardado de coordenadas; los resultados completos se reciben mediante un array de coordenadas. «Buscar Pro» y «Buscar All» son nombres de configuración antiguos para compatibilidad; al crear nuevos elementos utilice «Buscar» o «Buscar Combo».
+
+### ⌨️ Atajos de teclado
+1. **F1**: Activar el rango de selección (se desactiva al soltar el botón izquierdo del ratón).
+2. **F2**: Capturar la imagen como recurso de búsqueda y seleccionar automáticamente el rango de búsqueda según la posición y tamaño de la imagen.
+3. **F3**: Seleccionar el valor de color en la posición actual del ratón como recurso para la búsqueda de color.
+4. **Localizador de color**: Determinar coordenadas y seleccionar color con mayor precisión.
+5. **Vista previa de rango**: Haga clic en la etiqueta de coordenadas para cambiar la vista previa; arrastre los bordes de la vista previa para rellenar el rango.
+
+### 🧾 Formato de la instrucción
+- Los parámetros de este comando se guardan en la configuración; en la macro solo escriba el número de serie.
+- Formato: `搜索序号`, con nota como `搜索序号_备注`.
+- Ejemplo: `搜索1`, `搜索1_找血条`
+### Ejemplo de generación de MCP
+
+```json
+{
+  "kind": "搜索",
+  "config": {
+    "SearchType": "屏幕文本",
+    "SearchText": "按钮",
+    "StartPosX": 0,
+    "StartPosY": 0,
+    "EndPosX": 640,
+    "EndPosY": 480,
+    "SearchCount": 1,
+    "MouseActionType": "无动作"
+  }
+}
+```
+
+SearchText es una expresión regular. MouseActionType=Sin acción significa que no se moverá el ratón. Buscar All guarda el resultado en un array usando AllSaveName.
+
+---

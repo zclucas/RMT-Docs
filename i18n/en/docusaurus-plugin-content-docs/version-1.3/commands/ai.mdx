@@ -1,0 +1,42 @@
+---
+title: "35 AI Decision"
+sidebar_position: 36
+---
+Category: Extension
+
+![AI Decision Configuration Interface (Screen Text and Candidate Options)](/img/1.3/MacroCMD/AiDecision.png)
+
+"Expand → AI Judgment" selects an option from the candidate list based on the question and writes the configured value of that option into the "Result Variable". After filling in the API URL, API Key, and model in the AI settings, the command can initiate a request. The release version prompts to complete missing configurations before opening the editor.
+
+The local date is provided during execution. "Question Only" is used for direct judgment; "Active Window" additionally provides the current window title and process information.
+
+- "Screen Text" and "Window Text" first perform OCR locally, then submit the recognized text to the AI.
+- "Screen Content" and "Window Content" directly submit screenshots of the selected area to the AI, requiring a model that supports image input.
+- Starting and ending coordinates for the question can be filled below. Clicking the coordinate label on the left allows previewing and dragging the border; clicking the selection button in the top-right corner of the title bar allows reselecting the area. Window mode requires setting "Window Binding"; coordinates are calculated from the top-left corner of the target window's client area.
+
+Add options below the candidate area using the plus sign; the list is scrollable. Fill in "Option Name" and "Save Value" for each line separately. If the Save Value is left empty, the Result Variable uses the Option Name. You can configure "Other" as a fallback option. If the model returns an invalid ID, it is treated as an execution failure.
+
+For example, fill in the question "What day of the week is it today?", set the Save Values for "Monday", "Tuesday", and "Other" to `1`, `2`, and `3` respectively, and use the default value `AiRes` for the Result Variable.
+
+The timeout in the figure is an example value. AI Judgment defaults to a maximum wait of 60000 milliseconds per request, allowing a setting range of 1 to 3600000 milliseconds. You can configure timeout handling and timeout status variables; by default, it retries once and writes the final timeout status to `OverState` (timeout equals `1`, no timeout equals `0`). When timeout handling is set to "Ignore", it clears the result variable and continues running the macro.
+
+### 🧾 Command Format
+
+- Write `AI判断序号` or `AI判断序号_备注` in the macro, for example `AI判断1_识别当前界面`.
+### MCP Generation Example
+
+```json
+{
+  "kind": "AI判断",
+  "config": {
+    "Source": "仅问题",
+    "Question": "3大于2吗？",
+    "Options": "是|yes\n否|no",
+    "ResultVar": "Decision"
+  }
+}
+```
+
+Options per line tag|Return value, at least two lines. Visual source requires a visual model; failure does not equal false. Based solely on fixed text or questions provided by the user, set Source=Question only; if there is no fixed text, do not select screen text.
+
+---

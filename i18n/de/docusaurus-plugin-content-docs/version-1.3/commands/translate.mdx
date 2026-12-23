@@ -1,0 +1,46 @@
+---
+title: "38 Übersetzen"
+sidebar_position: 39
+---
+Kategorie: Erweiterung
+
+Vor dem Hinzufügen einer Übersetzungsanweisung werden verfügbare Methoden geprüft: heruntergeladener Übersetzungsmodell mit kompletten Komponenten, konfigurierte lokale KI-Modelle, konfigurierte Online-KI. Wenn mindestens eine erfüllt ist, wird keine Meldung angezeigt; fehlen alle, wird ein Fenster mit Download- und Konfigurationspfaden angezeigt. Die tatsächliche Laufzeit des Engines folgt jedoch den Übersetzungsmodul-Einstellungen.
+
+Wählen Sie in „Einstellungen → Erweiterungen → Übersetzungsmodul" einheitlich Modell, Gerät und Glossar aus, speichern Sie und drücken Sie auf „Anwenden und Speichern". Alle Übersetzungsanweisungen lesen dann diese Konfiguration bei der Ausführung. Wählen Sie lokal Index-Translate 2B, 9B oder den KI-Channel aus; Geräte sind nur für lokale Modelle gültig. Der KI-Channel verwendet die Schnittstellenkonfiguration aus derselben Kategorie wie „KI-Assistent"; dieses Modul enthält sowohl Modell- als auch Berechtigungssettings.
+
+Die Begriffstabelle kann jederzeit zwischen „Mapping-Edit" und „Text-Edit" umgeschaltet werden. Bei der Mapping-Methode werden Originaltext und Übersetzung einzeln hinzugefügt; bei der Textmethode wird pro Zeile ein `key=value`-Eintrag eingegeben. Batch-Kopieren, Einfügen und Bearbeiten sind unterstützt; beim Umschalten wird der aktuelle Inhalt synchronisiert. Leere Zeigen werden ignoriert. Formatfehler, fehlende Felder oder Übersetzungen, leere Felder oder doppelte Felder führen zu Warnungen für die betroffene Zeile, wobei der Entwurf erhalten bleibt. Das Gleichheitszeichen in Feldern wird durch `\=` ersetzt, Zeilenumbrüche durch `\n` und durchgestrichene Zeichen durch `\\`. Gleichheitszeichen sind in Übersetzungen direkt zulässig. Das Abbrechen des Editierens speichert den Entwurf nicht.
+
+Bei der Übersetzung von Befehlen werden Zielsprache, Anmerkungen, Inhalt und Ergebnisvariablen beibehalten; die Auswahl von Quelle, Modell, Gerät und Begriffstabelle entfällt. Der Inhalt unterstützt Textkonstruktionen und `{变量}`, z. B. `你好，{姓名}`. Das Schneiden des Puffers kann als `{运行时剪切板}` ausgelesen und eingegeben werden. Alte Quellenkonfigurationen können weiterhin ausgeführt werden; beim Öffnen des Editors werden diese in Inhaltsreferenzen umgewandelt. Nach der Auswahl der Zielsprache „Benutzerdefiniert" kann der Sprachname eingegeben werden.
+
+Bei der Auswahl eines AI-Kanals zeigt der Editor den allgemeinen Timeout-Modul an. Hier können die Timeout-Wartezeit in Millisekunden (unterstützt Variablen), das Stoppen, Ignorieren, Begrenzte oder Unbegrenzte Wiederholungen sowie die Timeout-Statusvariable festgelegt werden. Der finale Timeout wird mit `1` geschrieben, ein erfolgreicher Timeout mit `0`. Beim Beenden der Makro werden die Anfrage und die Wiederholungen abgebrochen. Die Zeitbegrenzung lokaler Modelle wird im Übersetzungsmodul konfiguriert.
+
+### ⚙️ Befehlsparameter
+
+- **Zielsprache**: Standardmäßig vereinfachtes Chinesisch; gängige Sprachen oder benutzerdefinierte Sprachnamen sind auswählbar.
+- **Inhalt**: Fügen Sie den Originaltext ein oder erstellen Sie Text, wobei `{变量}` während der Ausführung ersetzt wird; fügen Sie den Zwischenablageinhalt ein, um `{运行时剪切板}` zu lesen.
+- **Ergebnisvariable**: Standardmäßig `TransRes`, empfängt die Übersetzung; Fehlervariable wird nicht mehr separat aufgeführt.
+- **Zeitüberschreitung**: Nur im AI-Kanal sichtbar, Standardwert `30000` Millisekunden, 1 Wiederholungsversuch, Statusvariable `OverState`; die lokale Inferenz-Grenzwerte werden im Übersetzungsmodul konfiguriert.
+- **Hinweis**: Dient ausschließlich zur Erkennung von Befehlen und beeinflusst den Übersetzungsinhalt nicht.
+
+Die Übersetzungs-Button in der Titelleiste oder `Alt+L` ermöglicht eine Testübersetzung sowie die Anzeige des Übersetzungstextes und der Dauer.
+
+### 🧾 Befehlsformat
+
+`翻译序号[_备注]`, z. B. `翻译1_翻译剪贴板`.
+### MCP-Generierungsbeispiel
+
+```json
+{
+  "kind": "翻译",
+  "config": {
+    "Source": "固定文本",
+    "Text": "早上好",
+    "Target": "英语",
+    "ResultVar": "Translation"
+  }
+}
+```
+
+Der Engine verwendet die globalen Einstellungen; Source verwendet festes Text oder Inhalt, Modellnamen werden nicht erraten.
+
+---
