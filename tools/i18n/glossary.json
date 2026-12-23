@@ -21,7 +21,10 @@
   "preferred": {
     "界面宏": "UI Macro",
     "按键宏": "Key Macro",
-    "指令手册": "Command Reference",
+    "指令手册": "Commands",
+    "命令行": "CLI",
+    "界面宏字段绑定": "UI Bindings",
+    "开发指南": "Development",
     "图文识别": "Image-Text Recognition",
     "相似度": "Similarity",
     "偏移": "Offset",
@@ -32,9 +35,9 @@
     "延时": "Delay",
     "预览": "Preview",
     "常见问题": "FAQ",
-    "常见报错": "Common Errors",
+    "常见报错": "Errors",
     "快速上手": "Quick Start",
     "软件介绍": "Overview",
-    "更新日志": "Changelog"
+    "更新日志": "Changes"
   }
 }

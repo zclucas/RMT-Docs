@@ -12,7 +12,7 @@
     "description": "The label for category '快速上手' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.指令手册": {
-    "message": "Komut kılavuzu",
+    "message": "Komutlar",
     "description": "The label for category '指令手册' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.命令行": {
@@ -20,19 +20,19 @@
     "description": "The label for category '命令行' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.界面宏字段绑定": {
-    "message": "Arayüz makrosu alanlarını bağlama",
+    "message": "Arayüz bağları",
     "description": "The label for category '界面宏字段绑定' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.常见问题": {
-    "message": "Sık sorulan sorular",
+    "message": "SSS",
     "description": "The label for category '常见问题' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.常见报错": {
-    "message": "Yaygın hatalar",
+    "message": "Hatalar",
     "description": "The label for category '常见报错' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.开发指南": {
-    "message": "Geliştirici kılavuzu",
+    "message": "Geliştirme",
     "description": "The label for category '开发指南' in sidebar 'rmtSidebar'"
   }
 }

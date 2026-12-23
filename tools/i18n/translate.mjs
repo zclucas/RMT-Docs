@@ -161,7 +161,8 @@ function buildSystemPrompt({localeLabel, glossary}) {
 5. 专业术语按下表处理，除表中的词，其余一律翻译：
 保持原样：${keep}
 ${preferred ? `固定译法：\n${preferred}` : ''}
-6. 语气与原文一致：面向普通用户的操作说明要自然口语化，参数说明要精确。不要添加原文没有的内容。`;
+6. 语气与原文一致：面向普通用户的操作说明要自然口语化，参数说明要精确。不要添加原文没有的内容。
+7. 导航、分类、指令名和表头优先使用简短的本地软件术语，通常用一到三个词。保留编号和区分功能所需的关键词，避免生造缩写。正文和问题描述保留完整含义。`;
 }
 
 // 把块按字数打包，保证一次请求不超长
@@ -239,6 +240,12 @@ async function translateDocFile({
         glossary,
       });
       newFrontMatter = applyFrontMatterTranslations(frontMatter, items, translatedValues);
+    }
+    // 部分译文为长标题单独设置了短导航名，更新正文时保留它。
+    if (!/^sidebar_label:/m.test(frontMatter) && fs.existsSync(target)) {
+      const previous = parseFrontMatter(fs.readFileSync(target, 'utf8'));
+      const label = previous.frontMatter?.match(/^sidebar_label: .+$/m)?.[0];
+      if (label) newFrontMatter += `\n${label}`;
     }
   }
 

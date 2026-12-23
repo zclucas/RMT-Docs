@@ -1,6 +1,6 @@
 {
   "title": {
-    "message": "RMT Documentation",
+    "message": "Doc RMT",
     "description": "The title in the navbar"
   },
   "logo.alt": {
@@ -8,11 +8,11 @@
     "description": "The alt text of navbar logo"
   },
   "item.label.使用文档": {
-    "message": "Guide utilisateur",
+    "message": "Guide",
     "description": "Navbar item with label 使用文档"
   },
   "item.label.更新日志": {
-    "message": "Historique des modifications",
+    "message": "Nouveautés",
     "description": "Navbar item with label 更新日志"
   },
   "item.label.支持者星空": {

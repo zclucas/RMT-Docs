@@ -12,7 +12,7 @@
     "description": "The label for category '快速上手' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.指令手册": {
-    "message": "Befehlsreferenz",
+    "message": "Befehle",
     "description": "The label for category '指令手册' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.命令行": {
@@ -20,19 +20,19 @@
     "description": "The label for category '命令行' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.界面宏字段绑定": {
-    "message": "Feldbindungen für UI-Makros",
+    "message": "UI-Bindungen",
     "description": "The label for category '界面宏字段绑定' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.常见问题": {
-    "message": "Häufige Fragen",
+    "message": "FAQ",
     "description": "The label for category '常见问题' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.常见报错": {
-    "message": "Häufige Fehler",
+    "message": "Fehler",
     "description": "The label for category '常见报错' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.开发指南": {
-    "message": "Entwicklerhandbuch",
+    "message": "Entwicklung",
     "description": "The label for category '开发指南' in sidebar 'rmtSidebar'"
   }
 }

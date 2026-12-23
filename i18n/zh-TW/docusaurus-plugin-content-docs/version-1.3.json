@@ -20,7 +20,7 @@
     "description": "The label for category '命令行' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.界面宏字段绑定": {
-    "message": "介面宏欄位繫結",
+    "message": "介面宏綁定",
     "description": "The label for category '界面宏字段绑定' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.常见问题": {

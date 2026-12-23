@@ -12,7 +12,7 @@
     "description": "The label for category '快速上手' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.指令手册": {
-    "message": "Command Reference",
+    "message": "Commands",
     "description": "The label for category '指令手册' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.常见问题": {
@@ -20,11 +20,11 @@
     "description": "The label for category '常见问题' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.常见报错": {
-    "message": "Common Errors",
+    "message": "Errors",
     "description": "The label for category '常见报错' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.doc.开发指南": {
-    "message": "Developer Guide",
+    "message": "Development",
     "description": "The label for the doc item '开发指南' in sidebar 'rmtSidebar', linking to the doc dev/index"
   }
 }

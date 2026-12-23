@@ -4,15 +4,15 @@
     "description": "The title of the footer links column with title=文档 in the footer"
   },
   "link.item.label.使用文档": {
-    "message": "Benutzerhandbuch",
+    "message": "Handbuch",
     "description": "The label of footer link with label=使用文档 linking to /"
   },
   "link.item.label.指令手册": {
-    "message": "Befehlsreferenz",
+    "message": "Befehle",
     "description": "The label of footer link with label=指令手册 linking to /commands/"
   },
   "link.item.label.常见问题": {
-    "message": "Häufige Fragen",
+    "message": "FAQ",
     "description": "The label of footer link with label=常见问题 linking to /faq/"
   },
   "copyright": {

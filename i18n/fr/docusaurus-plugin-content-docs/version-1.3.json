@@ -8,31 +8,31 @@
     "description": "The label for category '软件介绍' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.快速上手": {
-    "message": "Démarrage rapide",
+    "message": "Démarrage",
     "description": "The label for category '快速上手' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.指令手册": {
-    "message": "Référence des commandes",
+    "message": "Commandes",
     "description": "The label for category '指令手册' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.命令行": {
-    "message": "Ligne de commande",
+    "message": "Console",
     "description": "The label for category '命令行' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.界面宏字段绑定": {
-    "message": "Liaison des champs des macros d’interface",
+    "message": "Liaisons UI",
     "description": "The label for category '界面宏字段绑定' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.常见问题": {
-    "message": "Questions fréquentes",
+    "message": "FAQ",
     "description": "The label for category '常见问题' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.常见报错": {
-    "message": "Erreurs courantes",
+    "message": "Erreurs",
     "description": "The label for category '常见报错' in sidebar 'rmtSidebar'"
   },
   "sidebar.rmtSidebar.category.开发指南": {
-    "message": "Guide de développement",
+    "message": "Développement",
     "description": "The label for category '开发指南' in sidebar 'rmtSidebar'"
   }
 }
