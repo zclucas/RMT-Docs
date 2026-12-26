@@ -6,6 +6,7 @@
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
     "build": "docusaurus build",
+    "postbuild": "node tools/merge-sitemaps.mjs",
     "build:offline": "node tools/build_offline.mjs",
     "build:offline:next": "node tools/build_offline.mjs next",
     "swizzle": "docusaurus swizzle",
@@ -31,7 +32,8 @@
     "prism-react-renderer": "^2.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "remark-breaks": "^4.0.0"
+    "remark-breaks": "^4.0.0",
+    "xml-js": "1.6.11"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "3.10.2",

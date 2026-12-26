@@ -13,6 +13,8 @@ npm run docs:version 1.3.0     # 把当前 docs/ 快照为新版本
 npm run build:offline          # 离线版，默认取最新已发布版
 ```
 
+完整运行 `npm run build` 后，`postbuild` 会按 `locales.json` 合并各语言的站点地图，并保留各语言目录下的原文件。向搜索引擎提交 `https://docs.ruomengtu.com/sitemap.xml` 即可覆盖全部语言。
+
 ## 目录
 
 | 路径 | 用途 |
