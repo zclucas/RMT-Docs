@@ -183,12 +183,9 @@ const config: Config = {
           position: 'left',
         },
         {
-          // 独立静态页面，不参与使用文档的版本化。
-          // pathname:// 强制使用普通页面跳转，避免 SPA 路由接管静态页面。
-          href: 'pathname:///supporters/',
-          autoAddBaseUrl: false,
+          href: 'https://rmt.ruomengtu.com/supporters/',
           target: '_blank',
-          label: '支持者星空',
+          label: '若梦星河',
           position: 'left',
         },
         // 语言切换器：locales.json 里不止一门语言时才出现
